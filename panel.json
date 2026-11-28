@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T22:58:04Z",
+ "updated": "2026-11-28T22:58:32Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -24,7 +24,7 @@
   "flagged": 3263,
   "checked": 49,
   "filtered": 1,
-  "lines": 6008,
+  "lines": 6009,
   "last_rug": {
    "coin": "PVE",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1795870680,
-   47.79
-  ],
   [
    1795870740,
    47.79
@@ -2472,6 +2468,10 @@
   [
    1795906644,
    47.79
+  ],
+  [
+   1795906704,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -4625,15 +4625,6 @@
  ],
  "log": [
   {
-   "t": "2026-11-28T22:13:37Z",
-   "time": "23:13:37",
-   "agent": "SIZER",
-   "coin": "KBM",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 5809
-  },
-  {
    "t": "2026-11-28T22:13:46Z",
    "time": "23:13:46",
    "agent": "SCANNER",
@@ -6423,6 +6414,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 3.8 SOL in · +27% since the create · mcap 37 SOL",
    "n": 6008
+  },
+  {
+   "t": "2026-11-28T22:58:21Z",
+   "time": "23:58:21",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.4 a minute · 0 watched · 15 rejected (snipe not bought: only to size 9, mayhem mode 6)",
+   "n": 6009
   }
  ],
  "nights": [
@@ -6489,7 +6489,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 61 watched · ws off · odd curve readings 2184 (540 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 60 watched · ws off · odd curve readings 2184 (540 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6497,15 +6497,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 650,
-    "last_event_age_s": 5.0,
+    "events": 653,
+    "last_event_age_s": 8.2,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9008,
+    "events": 9034,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -6514,7 +6514,7 @@
     "name": "metadata",
     "connected": true,
     "events": 395,
-    "last_event_age_s": 4.7,
+    "last_event_age_s": 32.7,
     "errors": 33,
     "last_error": "qelm.xyz: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -6527,9 +6527,9 @@
   "exit_ms": 122.5,
   "exit_last_ms": 113,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.4,
   "watching": 0,
-  "followed": 10,
+  "followed": 9,
   "odd_readings": 2184,
   "odd_coins": 540
  },
@@ -6578,30 +6578,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5270,
+   "sent": 5300,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5279,
+   "sent": 5309,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RDWATRE",
+   "name": "ROGUES DIRTY BATHWATER",
+   "mint": "GCh35ABjPsM5Z8UFna6PAUhTvT6UHsJsafopqso9pump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SHIBA",
+   "name": "Turbo Shiba",
+   "mint": "GuB4eh2D8FN9d2yybYQVYSJF6ReBVaA5BPGCNdD6vqkd",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "LOAD",
    "name": "LoadOuts",
    "mint": "3VzLCLb7itejpj53gLhkyxLr3zkauznbWWgHFBP2pump",
-   "age_s": 4,
-   "sol_in": 2.18,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 14.7,
-   "mcap_sol": 33.7,
+   "age_s": 32,
+   "sol_in": -0.56,
+   "buys": 4,
+   "sells": 6,
+   "rise_pct": -3.6,
+   "mcap_sol": 28.3,
    "dev_pct": 2.6,
-   "big_sell": 1.08,
+   "big_sell": 2.49,
    "x": "https://x.com/loadoutsfun",
    "tg": false,
    "web": "https://www.loadouts.fun",
@@ -6612,7 +6648,7 @@
    "symbol": "FDSFDSFDS",
    "name": "dsfsd",
    "mint": "J9pZBugEKciMXG8NjguagU8EvD6zubbS33xNBiAzpump",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6630,7 +6666,7 @@
    "symbol": "$CATINU",
    "name": "CatInu PUMP",
    "mint": "5LhUENU6VtrxwyvZ5pv8nYo4J2aQfEF9b8GMprQopump",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6648,7 +6684,7 @@
    "symbol": "BARTER",
    "name": "first proper commodity pad",
    "mint": "3xj23f3W2WoXaaKGjLYaQuPEpmPqBXfY279p4HCcK6oV",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6666,7 +6702,7 @@
    "symbol": "BARTER",
    "name": "first proper commodity pad",
    "mint": "2WS4AbescxSfPWrzxMkMvQKWmCLnMsNgUUBgwNDX58KN",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6684,7 +6720,7 @@
    "symbol": "BARTER",
    "name": "first proper commodity pad",
    "mint": "38yHTkrWdP8DZ257vWzv1N1b5txdcmicAJSSydBxZwMo",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6702,7 +6738,7 @@
    "symbol": "BARTER",
    "name": "first proper commodity pad",
    "mint": "EMjAtx2wKa8gBM8pMqHknCCvkeJKFRyNatFkk62QkwFt",
-   "age_s": 78,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6720,7 +6756,7 @@
    "symbol": "BARTER",
    "name": "first proper commodity pad",
    "mint": "69n36PbHVrrqEmyhyRc3oPMkbFCh9xCA6QxE4F98yHDJ",
-   "age_s": 78,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6738,7 +6774,7 @@
    "symbol": "USDT",
    "name": "USDT",
    "mint": "5rWdJL7EV7U7QyJGzLoaSrVrFNkmqZTieSji1w9xpump",
-   "age_s": 88,
+   "age_s": 116,
    "sol_in": 0.37,
    "buys": 10,
    "sells": 0,
@@ -6756,12 +6792,12 @@
    "symbol": "gud",
    "name": "GUD",
    "mint": "8xsXTNnPersyMGsNPuDvpUUNMuTTMF5JqECTA7SLpump",
-   "age_s": 89,
-   "sol_in": 0.6,
-   "buys": 2,
+   "age_s": 117,
+   "sol_in": 0.61,
+   "buys": 3,
    "sells": 2,
-   "rise_pct": 3.9,
-   "mcap_sol": 30.0,
+   "rise_pct": 4.0,
+   "mcap_sol": 30.1,
    "dev_pct": 1.7,
    "big_sell": 0.52,
    "x": false,
@@ -6774,7 +6810,7 @@
    "symbol": "FDSFDSFDS",
    "name": "dsfsd",
    "mint": "3bE4sfuPLFxJnumhNy5iNN4eqh5UTZJD6jJRCuWppump",
-   "age_s": 98,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6792,7 +6828,7 @@
    "symbol": "MAYHEM",
    "name": "MAYHEM COIN",
    "mint": "Aw5mLSXrbKL4L7B94uvkdRaqAi1RQtQLYVd8tpwckq9W",
-   "age_s": 123,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6810,7 +6846,7 @@
    "symbol": "CHIMP",
    "name": "$CHIMPSHOT",
    "mint": "Y26inMe1qASuTP6pQm8TTy7jWC67mRXSETGgXgraCjd",
-   "age_s": 141,
+   "age_s": 169,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 0,
@@ -6821,42 +6857,6 @@
    "x": false,
    "tg": false,
    "web": "https://clonepump.fun",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "LYRA",
-   "name": "LYRA the Prism Queen",
-   "mint": "3viSbEUDHXUa6z5U3GPftYSPG1CLMJnwhE1UEPASpump",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "ape",
-   "name": "apeonputer",
-   "mint": "28FxBQSCvScF6L76yquXzR4pZ3xF82u32jZC6hJ4tvEx",
-   "age_s": 176,
-   "sol_in": -3.1,
-   "buys": 4,
-   "sells": 6,
-   "rise_pct": -17.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 10.0,
-   "big_sell": 4.24,
-   "x": "https://x.com/mqrunners/status/2126812065092268305",
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
