@@ -59,51 +59,6 @@
   "started": "2026-11-27T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-11-28T19:27:19Z",
-    "time": "20:27:19",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 9.8 a minute · 0 watched · 29 rejected (serial launcher 12, snipe not bought: only to size 8, mayhem mode 5)",
-    "n": 5010
-   },
-   {
-    "t": "2026-11-28T19:28:08Z",
-    "time": "20:28:08",
-    "agent": "SCANNER",
-    "coin": "[VotePad]",
-    "action": "flag",
-    "text": "snipe · first reading 0.5 s after the create · 14.1 SOL in · +114% since the create · mcap 62 SOL",
-    "n": 5011
-   },
-   {
-    "t": "2026-11-28T19:28:13Z",
-    "time": "20:28:13",
-    "agent": "SCANNER",
-    "coin": "COUPLES",
-    "action": "flag",
-    "text": "snipe · first reading 1.1 s after the create · 0.8 SOL in · +6% since the create · mcap 30 SOL",
-    "n": 5012
-   },
-   {
-    "t": "2026-11-28T19:28:19Z",
-    "time": "20:28:19",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 9.2 a minute · 0 watched · 28 rejected (serial launcher 15, snipe not bought: only to size 5, mayhem mode 4)",
-    "n": 5013
-   },
-   {
-    "t": "2026-11-28T19:28:21Z",
-    "time": "20:28:21",
-    "agent": "SCANNER",
-    "coin": "SINTEL",
-    "action": "flag",
-    "text": "snipe · first reading 0.6 s after the create · 4.8 SOL in · +31% since the create · mcap 45 SOL",
-    "n": 5014
-   },
-   {
     "t": "2026-11-28T19:28:43Z",
     "time": "20:28:43",
     "agent": "SCANNER",
@@ -5457,6 +5412,51 @@
     "action": "scan",
     "text": "new pairs · 8.0 a minute · 0 watched · 27 rejected (snipe not bought: last min of th 11, mayhem mode 8, serial launcher 7)",
     "n": 5609
+   },
+   {
+    "t": "2026-11-28T21:35:24Z",
+    "time": "22:35:24",
+    "agent": "LOGGER",
+    "coin": null,
+    "action": "tape",
+    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+    "n": 5610
+   },
+   {
+    "t": "2026-11-28T21:35:25Z",
+    "time": "22:35:25",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "feed",
+    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+    "n": 5611
+   },
+   {
+    "t": "2026-11-28T21:35:36Z",
+    "time": "22:35:36",
+    "agent": "LEARNER",
+    "coin": null,
+    "action": "snipe",
+    "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+    "n": 5612
+   },
+   {
+    "t": "2026-11-28T21:35:36Z",
+    "time": "22:35:36",
+    "agent": "SCANNER",
+    "coin": "RB",
+    "action": "flag",
+    "text": "snipe · first reading 0.5 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
+    "n": 5613
+   },
+   {
+    "t": "2026-11-28T21:35:36Z",
+    "time": "22:35:36",
+    "agent": "SIZER",
+    "coin": "RB",
+    "action": "skip",
+    "text": "only $4.78 left to size",
+    "n": 5614
    }
   ],
   "trades": [
@@ -8102,16 +8102,11 @@
   "streak": 4,
   "cooldown_until": 1795822054.960666,
   "scans": 0,
-  "flagged": 3000,
+  "flagged": 3001,
   "checked": 49,
   "filtered": 1,
-  "lines": 5609,
+  "lines": 5614,
   "flags": [
-   {
-    "coin": "PRILIUS",
-    "why": "snipe",
-    "t": "2026-11-28T21:27:49Z"
-   },
    {
     "coin": "SI",
     "why": "snipe",
@@ -8146,13 +8141,14 @@
     "coin": "Yann LeCun",
     "why": "snipe",
     "t": "2026-11-28T21:29:37Z"
+   },
+   {
+    "coin": "RB",
+    "why": "snipe",
+    "t": "2026-11-28T21:35:36Z"
    }
   ],
   "curve": [
-   [
-    1795865700,
-    47.79
-   ],
    [
     1795865760,
     47.79
@@ -10548,6 +10544,10 @@
    [
     1795901642,
     47.79
+   ],
+   [
+    1795901724,
+    47.79
    ]
   ],
   "last_rug": {
@@ -11251,7 +11251,7 @@
   },
   "sizer_said": {
    "why": "cash",
-   "at": 1795901287.885378
+   "at": 1795901736.192307
   }
  },
  "last_night": {
