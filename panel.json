@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T14:56:49Z",
+ "updated": "2026-11-28T14:57:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,21 +21,16 @@
   "start_equity": 59.14,
   "started": "2026-11-27T23:00:00Z",
   "scans": 0,
-  "flagged": 1773,
+  "flagged": 1774,
   "checked": 49,
   "filtered": 1,
-  "lines": 3713,
+  "lines": 3714,
   "last_rug": {
    "coin": "PVE",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "bochenboi",
-   "why": "snipe",
-   "t": "2026-11-28T14:53:49Z"
-  },
   {
    "coin": "DeVinci",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "GEMMA",
    "why": "snipe",
    "t": "2026-11-28T14:56:21Z"
+  },
+  {
+   "coin": "ATC",
+   "why": "snipe",
+   "t": "2026-11-28T14:56:53Z"
   }
  ],
  "curve": [
-  [
-   1795841820,
-   47.79
-  ],
   [
    1795841880,
    47.79
@@ -2472,6 +2468,10 @@
   [
    1795877760,
    47.79
+  ],
+  [
+   1795877820,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -4627,15 +4627,6 @@
   {
    "t": "2026-11-28T14:16:44Z",
    "time": "15:16:44",
-   "agent": "SCANNER",
-   "coin": "GRUMPO",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
-   "n": 3514
-  },
-  {
-   "t": "2026-11-28T14:16:44Z",
-   "time": "15:16:44",
    "agent": "SIZER",
    "coin": "GRUMPO",
    "action": "skip",
@@ -6423,6 +6414,15 @@
    "action": "scan",
    "text": "new pairs · 5.4 a minute · 0 watched · 17 rejected (serial launcher 10, snipe not bought: only to size 7)",
    "n": 3713
+  },
+  {
+   "t": "2026-11-28T14:56:53Z",
+   "time": "15:56:53",
+   "agent": "SCANNER",
+   "coin": "ATC",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 5.0 SOL in · +32% since the create · mcap 47 SOL",
+   "n": 3714
   }
  ],
  "nights": [
@@ -6492,7 +6492,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 71 watched · ws off · odd curve readings 1293 (354 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 69 watched · ws off · odd curve readings 1293 (354 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6500,24 +6500,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1547,
-    "last_event_age_s": 10.0,
+    "events": 1549,
+    "last_event_age_s": 17.4,
     "errors": 11,
     "last_error": "TimeoutError: timed out while waiting for handshake response"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 33029,
-    "last_event_age_s": 0.6,
+    "events": 33068,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 938,
-    "last_event_age_s": 18.0,
+    "events": 939,
+    "last_event_age_s": 24.9,
     "errors": 32,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6532,7 +6532,7 @@
   "launch_to_entry_s": 0.0,
   "creates_per_min": 5.4,
   "watching": 0,
-  "followed": 17,
+  "followed": 16,
   "odd_readings": 1293,
   "odd_coins": 354
  },
@@ -6581,28 +6581,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18011,
+   "sent": 18041,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18011,
+   "sent": 18041,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ATC",
+   "name": "Ask The Cat",
+   "mint": "87TBotzTbRG8fTHNEB5qzBna3zXzbMDxhbbDrktPpump",
+   "age_s": 25,
+   "sol_in": 16.67,
+   "buys": 13,
+   "sells": 7,
+   "rise_pct": 123.0,
+   "mcap_sol": 79.0,
+   "dev_pct": 12.0,
+   "big_sell": 3.33,
+   "x": "https://x.com/AskTheCatCheck",
+   "tg": false,
+   "web": "https://askthecat.fun",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "LI",
    "name": "Land Inu",
    "mint": "8cd2E4L6E5UcdNoGWVpX7daro4PqQXYDPdiZyD9HZ2Ru",
-   "age_s": 18,
-   "sol_in": -1.29,
+   "age_s": 46,
+   "sol_in": -1.42,
    "buys": 4,
-   "sells": 5,
-   "rise_pct": -7.2,
-   "mcap_sol": 35.2,
+   "sells": 6,
+   "rise_pct": -8.0,
+   "mcap_sol": 34.9,
    "dev_pct": 15.2,
    "big_sell": 3.03,
    "x": "https://x.com/meggarwicky/status/2126691547596918795",
@@ -6615,7 +6633,7 @@
    "symbol": "GEMMA",
    "name": "GEMINI",
    "mint": "HHorNELwR3Lvbuizp61vAZqLYaZX4FFFoNqaRUFgBwCC",
-   "age_s": 29,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6633,7 +6651,7 @@
    "symbol": "uhh",
    "name": "specifically said monalisa",
    "mint": "BBJpubfveHhAZkAZkGpM9fiH5ZfRE6UaqnBLd34qpump",
-   "age_s": 32,
+   "age_s": 60,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6651,7 +6669,7 @@
    "symbol": "uhh",
    "name": "specifically said monalisa",
    "mint": "62N1djiuCBnNGrowcMymuvgHR43rEe6s8Jrpjy2Qpump",
-   "age_s": 32,
+   "age_s": 60,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6669,7 +6687,7 @@
    "symbol": "uhh",
    "name": "specifically said monalisa",
    "mint": "r3CJqgA5NFjk5WRETt4bLfZrDqyn2hqA8hkpwSrpump",
-   "age_s": 37,
+   "age_s": 65,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6687,7 +6705,7 @@
    "symbol": "uhh",
    "name": "specifically said monalisa",
    "mint": "9bZLwnXCBUbreaBoDhXYpzveA5tEBdRJ3byeoMzPpump",
-   "age_s": 37,
+   "age_s": 65,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6705,7 +6723,7 @@
    "symbol": "LAND",
    "name": "Landcoin",
    "mint": "BpuUFaaxyaT8x7nisy5pwfEayjXhwcmQGGd36FxW4Mkq",
-   "age_s": 37,
+   "age_s": 65,
    "sol_in": -4.08,
    "buys": 3,
    "sells": 5,
@@ -6723,12 +6741,12 @@
    "symbol": "Rebirth",
    "name": "生まれ変わる",
    "mint": "57yvuP7LXbSFrfHCk9SLJgcJMGy8SpqKuCt22HaEpump",
-   "age_s": 62,
-   "sol_in": -1.09,
-   "buys": 12,
-   "sells": 34,
-   "rise_pct": -6.1,
-   "mcap_sol": 35.6,
+   "age_s": 90,
+   "sol_in": -0.55,
+   "buys": 16,
+   "sells": 41,
+   "rise_pct": -3.1,
+   "mcap_sol": 36.7,
    "dev_pct": 15.2,
    "big_sell": 6.04,
    "x": "https://x.com/chrisxsolana/status/2126691492899029206",
@@ -6741,7 +6759,7 @@
    "symbol": "Slapcat",
    "name": "Slapcat",
    "mint": "8T19iLcpkNNjth7bgdbb6oxtbLXGXapAKvrZZnrcpump",
-   "age_s": 82,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -6759,7 +6777,7 @@
    "symbol": "TOKITO",
    "name": "TokitoCoin",
    "mint": "5geVadX91RNZxU2fvZ9dQbh4CAwefqPjJj2ojJoupump",
-   "age_s": 90,
+   "age_s": 118,
    "sol_in": 0.51,
    "buys": 4,
    "sells": 4,
@@ -6777,12 +6795,12 @@
    "symbol": "Singularity",
    "name": "Singularity",
    "mint": "EkV6yTeerYLLJRanivSskaimGxBKeydgrztkrfjPpump",
-   "age_s": 98,
-   "sol_in": -0.27,
-   "buys": 8,
+   "age_s": 126,
+   "sol_in": -0.14,
+   "buys": 10,
    "sells": 19,
-   "rise_pct": -1.8,
-   "mcap_sol": 28.0,
+   "rise_pct": -0.9,
+   "mcap_sol": 28.2,
    "dev_pct": 1.0,
    "big_sell": 7.84,
    "x": "https://x.com/PursueAGI/status/2126691040350597273?a=Gd1XPnxA2pFwXVR6z3Q&s=20",
@@ -6795,7 +6813,7 @@
    "symbol": "Raydiumiha",
    "name": "Raydiumihao",
    "mint": "6pzEknfQ3n8rJikNqpwrAsmEZGCe9ZriWm3vVDUppump",
-   "age_s": 98,
+   "age_s": 126,
    "sol_in": -9.8,
    "buys": 2,
    "sells": 1,
@@ -6813,7 +6831,7 @@
    "symbol": "DeVinci",
    "name": "DeVinci the og mona lisa dev",
    "mint": "2jCmKeB8jaya2NpHMS2JzT5h8jvoMwjwvEyvaLfKpump",
-   "age_s": 122,
+   "age_s": 150,
    "sol_in": -0.1,
    "buys": 2,
    "sells": 3,
@@ -6831,7 +6849,7 @@
    "symbol": "SMOOVE",
    "name": "Smoove Off",
    "mint": "6CRQdh3Xk85oVD2BtwrDG9MoYU91QPhSbptUBYQQnLz",
-   "age_s": 130,
+   "age_s": 158,
    "sol_in": -0.7,
    "buys": 3,
    "sells": 4,
@@ -6849,7 +6867,7 @@
    "symbol": "BOI",
    "name": "Loong Boi",
    "mint": "8girB197jkunqbCM2ejiQ3gJPKT3TA1eGfM7GRBXwihD",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6862,42 +6880,6 @@
    "web": false,
    "status": "rejected: serial launcher: 12 more coins in 60 min",
    "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "BlueBalls",
-   "name": "BlueBalls",
-   "mint": "AgsGVFNb21PNK6BerzTnGnyFE8up2VLske8CwAQYinmT",
-   "age_s": 157,
-   "sol_in": -4.93,
-   "buys": 4,
-   "sells": 9,
-   "rise_pct": -26.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 15.2,
-   "big_sell": 4.49,
-   "x": "https://x.com/MarioPrezldente/status/2126691129697726607",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 28 more coins in 60 min",
-   "why": "serial launcher: 28 more coins in 60 min"
-  },
-  {
-   "symbol": "Pamuk",
-   "name": "The Apprentice",
-   "mint": "Am1e1MeJEddDoLczMmJLY8seAHsjjWY4DTNnyTVbpump",
-   "age_s": 165,
-   "sol_in": -2.12,
-   "buys": 27,
-   "sells": 28,
-   "rise_pct": -11.7,
-   "mcap_sol": 33.6,
-   "dev_pct": 15.3,
-   "big_sell": 3.52,
-   "x": "https://x.com/devilsiopf/status/2126690993810354352",
-   "tg": false,
-   "web": "https://x.com/mynet/status/2126330214368293240",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
