@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T22:27:15Z",
+ "updated": "2026-11-28T22:27:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,26 +21,16 @@
   "start_equity": 59.14,
   "started": "2026-11-27T23:00:00Z",
   "scans": 0,
-  "flagged": 3166,
+  "flagged": 3168,
   "checked": 49,
   "filtered": 1,
-  "lines": 5868,
+  "lines": 5870,
   "last_rug": {
    "coin": "PVE",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "APFOX362",
-   "why": "snipe",
-   "t": "2026-11-28T22:23:37Z"
-  },
-  {
-   "coin": "SI",
-   "why": "snipe",
-   "t": "2026-11-28T22:24:15Z"
-  },
   {
    "coin": "PONGU",
    "why": "snipe",
@@ -70,13 +60,19 @@
    "coin": "TRiXi",
    "why": "snipe",
    "t": "2026-11-28T22:27:07Z"
+  },
+  {
+   "coin": "FBI",
+   "why": "snipe",
+   "t": "2026-11-28T22:27:20Z"
+  },
+  {
+   "coin": "HALL",
+   "why": "snipe",
+   "t": "2026-11-28T22:27:49Z"
   }
  ],
  "curve": [
-  [
-   1795868820,
-   47.79
-  ],
   [
    1795868880,
    47.79
@@ -2472,6 +2468,10 @@
   [
    1795904784,
    47.79
+  ],
+  [
+   1795904844,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -4625,24 +4625,6 @@
  ],
  "log": [
   {
-   "t": "2026-11-28T21:45:18Z",
-   "time": "22:45:18",
-   "agent": "SCANNER",
-   "coin": "KARENBENCH",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.025 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 2083 odd readings from 515 coins tonight",
-   "n": 5669
-  },
-  {
-   "t": "2026-11-28T21:45:22Z",
-   "time": "22:45:22",
-   "agent": "SCANNER",
-   "coin": "HIPPO",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 18.2 SOL in · +137% since the create · mcap 84 SOL",
-   "n": 5670
-  },
-  {
    "t": "2026-11-28T21:45:40Z",
    "time": "22:45:40",
    "agent": "SCANNER",
@@ -6423,6 +6405,24 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 18 rejected (snipe not bought: only to size 7, mayhem mode 6, serial launcher 4)",
    "n": 5868
+  },
+  {
+   "t": "2026-11-28T22:27:20Z",
+   "time": "23:27:20",
+   "agent": "SCANNER",
+   "coin": "FBI",
+   "action": "flag",
+   "text": "snipe · first reading 1.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 5869
+  },
+  {
+   "t": "2026-11-28T22:27:49Z",
+   "time": "23:27:49",
+   "agent": "SCANNER",
+   "coin": "HALL",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 5870
   }
  ],
  "nights": [
@@ -6489,7 +6489,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 2179 (535 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 2179 (535 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6497,24 +6497,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 423,
-    "last_event_age_s": 8.8,
+    "events": 427,
+    "last_event_age_s": 2.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5998,
-    "last_event_age_s": 0.4,
+    "events": 6011,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 243,
-    "last_event_age_s": 8.7,
+    "events": 245,
+    "last_event_age_s": 2.2,
     "errors": 14,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6527,9 +6527,9 @@
   "exit_ms": 122.5,
   "exit_last_ms": 113,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 5.0,
+  "creates_per_min": 4.8,
   "watching": 0,
-  "followed": 9,
+  "followed": 11,
   "odd_readings": 2179,
   "odd_coins": 535
  },
@@ -6578,23 +6578,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3302,
+   "sent": 3340,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3311,
+   "sent": 3349,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "HALL",
+   "name": "Hall Monitor AI",
+   "mint": "DbxtHdiaWnGy2sprrjc6DLKJq9THjiPVuDu3QDnNDf8F",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/elonmusk/status/2126803467662426393",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "FBI",
+   "name": "FBI OPEN UP",
+   "mint": "8u1rdKAKrCTNG2eaGxMrt8BBdCcn9qwMEgrd8fjipump",
+   "age_s": 31,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.01,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "TRiXi",
    "name": "TRX",
    "mint": "6GiCrLxDxDd1Cp972v9JCG5o8XsXGGfA5L3iPBcrpump",
-   "age_s": 8,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6612,7 +6648,7 @@
    "symbol": "?",
    "name": "",
    "mint": "4M9FkCety6St9KK9TeAcvXNb1bCZ3qY3RZEeaQzNgmEw",
-   "age_s": 18,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6630,7 +6666,7 @@
    "symbol": "GAYCOIN",
    "name": "GAYCOIN",
    "mint": "8AoMxXRAb8oMVZpT3mK2n9K1SK9VL89XMw7Hvbtfpump",
-   "age_s": 21,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6648,14 +6684,14 @@
    "symbol": "Karen",
    "name": "the Dog",
    "mint": "GLkTJ26KrcfJxFBAfuRLzBgXMpRGzzKfvcQgdnHopump",
-   "age_s": 30,
-   "sol_in": 0.11,
+   "age_s": 65,
+   "sol_in": -2.47,
    "buys": 3,
-   "sells": 1,
-   "rise_pct": 0.7,
-   "mcap_sol": 33.0,
+   "sells": 3,
+   "rise_pct": -14.6,
+   "mcap_sol": 28.0,
    "dev_pct": 8.2,
-   "big_sell": 0.11,
+   "big_sell": 2.49,
    "x": "https://x.com/mistermainer/status/1881861574455140438",
    "tg": false,
    "web": false,
@@ -6666,7 +6702,7 @@
    "symbol": "BTC",
    "name": "Buy The Clown",
    "mint": "2gQ5LtAKiEwY1E1NfiZeJXkga6D4yoE222rzcUx4pump",
-   "age_s": 30,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6684,7 +6720,7 @@
    "symbol": "HADESCOIN",
    "name": "Hades Coin",
    "mint": "D8s8cs8yzSQiEgs61qn8LbnAbaACmBbbmUG6ir1SfNPs",
-   "age_s": 38,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6702,7 +6738,7 @@
    "symbol": "CRYPTOGR",
    "name": "Cryptography Hero",
    "mint": "8e3tVc92BBe1pMfWYQFVmV8qmWd1z3ZxYJapi9zbD4WU",
-   "age_s": 48,
+   "age_s": 83,
    "sol_in": -3.02,
    "buys": 0,
    "sells": 1,
@@ -6720,7 +6756,7 @@
    "symbol": "GILGAMESHC",
    "name": "Gilgamesh Coin",
    "mint": "39vMp7NrHPXkUxwMNsgU6JS1pPhFypnVRHbQLmX2uQhn",
-   "age_s": 63,
+   "age_s": 98,
    "sol_in": -0.5,
    "buys": 0,
    "sells": 2,
@@ -6738,10 +6774,10 @@
    "symbol": "y = mx + c",
    "name": "The Elliptic Pepe",
    "mint": "HPt1WshxtgawvRLTdGoT9sPsvQcLVfhSaC1YUFoA8uXQ",
-   "age_s": 76,
+   "age_s": 111,
    "sol_in": -5.93,
    "buys": 0,
-   "sells": 2,
+   "sells": 3,
    "rise_pct": -30.3,
    "mcap_sol": 28.0,
    "dev_pct": 17.7,
@@ -6756,14 +6792,14 @@
    "symbol": "BMINUS",
    "name": "B Minus",
    "mint": "BY86bFNdoaihHBXvBVreQVMgPz8mpsFJd3tKR29ppump",
-   "age_s": 79,
-   "sol_in": 0.14,
-   "buys": 9,
-   "sells": 0,
-   "rise_pct": 0.9,
-   "mcap_sol": 28.4,
+   "age_s": 114,
+   "sol_in": 0.17,
+   "buys": 11,
+   "sells": 1,
+   "rise_pct": 1.1,
+   "mcap_sol": 28.5,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/dasungta_zhang/status/2126690223921008892",
    "tg": false,
    "web": false,
@@ -6774,7 +6810,7 @@
    "symbol": "GAYCOIN",
    "name": "GAYCOIN",
    "mint": "DJoiQDxdTnEQZQfHZKyWsjsc4hJnSHqgdziTaMFFpump",
-   "age_s": 88,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6792,7 +6828,7 @@
    "symbol": "ECDSA",
    "name": "Elliptic Squiggle",
    "mint": "HYeqicgxHU2517HvuF8TPx55zo7aq8bbNkfaZQJKpump",
-   "age_s": 102,
+   "age_s": 137,
    "sol_in": -0.48,
    "buys": 1,
    "sells": 2,
@@ -6810,7 +6846,7 @@
    "symbol": "GAYCOIN",
    "name": "GAYCOIN",
    "mint": "3TyBkryZYMxGt1HnSMSa488mYtFdUqytj8eBuKUPpump",
-   "age_s": 113,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6828,7 +6864,7 @@
    "symbol": "PONGU",
    "name": "Pongu",
    "mint": "Fz1djAzGu7pQJm83NnKYiPimfBdsZwYVWGq5AvN3pump",
-   "age_s": 138,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6841,42 +6877,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "FNPH",
-   "name": "FORTNITE POWER HOUR 2X-10X-15X",
-   "mint": "FKnuriGThhqtTbeWFhpPRFJgLRMw5qK66TzX68ffpump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GAYCOIN",
-   "name": "GAYCOIN",
-   "mint": "3v8Eq2dMVrkw6XMLbVJrrghcCayzvtskveeMuvowpump",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
