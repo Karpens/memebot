@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:42:47Z",
+ "updated": "2026-11-28T17:43:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,21 +21,16 @@
   "start_equity": 59.14,
   "started": "2026-11-27T23:00:00Z",
   "scans": 0,
-  "flagged": 2265,
+  "flagged": 2266,
   "checked": 49,
   "filtered": 1,
-  "lines": 4471,
+  "lines": 4473,
   "last_rug": {
    "coin": "PVE",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "Charity",
-   "why": "snipe",
-   "t": "2026-11-28T17:36:32Z"
-  },
   {
    "coin": "T117",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "ANU",
    "why": "snipe",
    "t": "2026-11-28T17:42:09Z"
+  },
+  {
+   "coin": "PATCH",
+   "why": "snipe",
+   "t": "2026-11-28T17:43:12Z"
   }
  ],
  "curve": [
-  [
-   1795851780,
-   47.79
-  ],
   [
    1795851840,
    47.79
@@ -2472,6 +2468,10 @@
   [
    1795887722,
    47.79
+  ],
+  [
+   1795887782,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -4625,24 +4625,6 @@
  ],
  "log": [
   {
-   "t": "2026-11-28T17:00:00Z",
-   "time": "18:00:00",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape 2026-11-28T16 · 9909 lines (7617 curve readings) · 1.7 MB · 396 coins",
-   "n": 4272
-  },
-  {
-   "t": "2026-11-28T17:00:19Z",
-   "time": "18:00:19",
-   "agent": "SCANNER",
-   "coin": "TLKA",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 4273
-  },
-  {
    "t": "2026-11-28T17:00:45Z",
    "time": "18:00:45",
    "agent": "SCANNER",
@@ -6423,6 +6405,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 2.789e+05 is not 30 + real SOL 2e-09 (off +2.789e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1626 odd readings from 409 coins tonight",
    "n": 4471
+  },
+  {
+   "t": "2026-11-28T17:43:12Z",
+   "time": "18:43:12",
+   "agent": "SCANNER",
+   "coin": "PATCH",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 7.0 SOL in · +51% since the create · mcap 44 SOL",
+   "n": 4472
+  },
+  {
+   "t": "2026-11-28T17:43:16Z",
+   "time": "18:43:16",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 3, mayhem mode 3, odd curve reading: virtual SOL i 1)",
+   "n": 4473
   }
  ],
  "nights": [
@@ -6492,7 +6492,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1626 (409 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1626 (409 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6500,24 +6500,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 775,
-    "last_event_age_s": 12.1,
+    "events": 776,
+    "last_event_age_s": 10.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13723,
-    "last_event_age_s": 3.9,
+    "events": 13739,
+    "last_event_age_s": 1.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 470,
-    "last_event_age_s": 14.0,
+    "connected": true,
+    "events": 471,
+    "last_event_age_s": 9.8,
     "errors": 40,
     "last_error": "saneojmlgtmvtglgwdcj.supabase.co: timeout after 2 s"
    }
@@ -6530,9 +6530,9 @@
   "exit_ms": 122.5,
   "exit_last_ms": 113,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 4.2,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 1626,
   "odd_coins": 409
  },
@@ -6581,23 +6581,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6881,
+   "sent": 6917,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6874,
+   "sent": 6910,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PATCH",
+   "name": "Patch",
+   "mint": "FAxPFn5FEV815KybD4JSxMopaHBi4zdn5nQrhgCgpump",
+   "age_s": 10,
+   "sol_in": 6.74,
+   "buys": 5,
+   "sells": 2,
+   "rise_pct": 49.1,
+   "mcap_sol": 43.1,
+   "dev_pct": 1.7,
+   "big_sell": 5.76,
+   "x": "https://x.com/usePatchtrade",
+   "tg": false,
+   "web": "https://www.usepatch.trade/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "ESSKARLOS",
    "name": "ESSENCE OF KARLOS",
    "mint": "6GqSiprm1JBBzqV9yGUtSQztzHvAoZMDMKmetNiGpump",
-   "age_s": 12,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6615,7 +6633,7 @@
    "symbol": "ARTSMK3",
    "name": "Art Smoke Test 3",
    "mint": "8LBRwiyEfZE6WfrwsZHegMzaLQxzkruDhp1rT4KXtpLe",
-   "age_s": 16,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6633,7 +6651,7 @@
    "symbol": "ANU",
    "name": "ANUBIS",
    "mint": "3VGod1NaHfNQVoxajRPqBunZVQGkb8mu588QFyoYpump",
-   "age_s": 38,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -6651,7 +6669,7 @@
    "symbol": "?",
    "name": "",
    "mint": "9UTVjctUEesUa8iwq9wFq8F9Zm5E2Q7xLnpZdA7Wpump",
-   "age_s": 46,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6669,7 +6687,7 @@
    "symbol": "ESSKARLOS",
    "name": "ESSENCE OF KARLOS",
    "mint": "J7Hv39dvJhyVYyoDNQwZEH9d181fQvmCZbqS75Uhpump",
-   "age_s": 66,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6687,7 +6705,7 @@
    "symbol": "FoboLabs69",
    "name": "Fobo Labs 69",
    "mint": "Amuy4jvFQZSjXnSYAxJMB4Vfa29ysVrr4yhuHKVApump",
-   "age_s": 99,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6705,12 +6723,12 @@
    "symbol": "IRFAQO",
    "name": "IRFAQO",
    "mint": "A8ygpRDcKHxMTretX6nmNnhKaU19GiPu8snwqJ4Cpump",
-   "age_s": 141,
-   "sol_in": 6.88,
+   "age_s": 175,
+   "sol_in": 6.78,
    "buys": 11,
-   "sells": 10,
-   "rise_pct": 48.7,
-   "mcap_sol": 45.5,
+   "sells": 11,
+   "rise_pct": 47.8,
+   "mcap_sol": 45.2,
    "dev_pct": 4.7,
    "big_sell": 2.24,
    "x": "https://x.com/IRFAQO_Official",
