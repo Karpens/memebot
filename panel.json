@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T22:41:19Z",
+ "updated": "2026-11-28T22:41:49Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,26 +21,16 @@
   "start_equity": 59.14,
   "started": "2026-11-27T23:00:00Z",
   "scans": 0,
-  "flagged": 3200,
+  "flagged": 3202,
   "checked": 49,
   "filtered": 1,
-  "lines": 5921,
+  "lines": 5923,
   "last_rug": {
    "coin": "PVE",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "WATBAL",
-   "why": "snipe",
-   "t": "2026-11-28T22:37:40Z"
-  },
-  {
-   "coin": "Gilla",
-   "why": "snipe",
-   "t": "2026-11-28T22:37:42Z"
-  },
   {
    "coin": "PIKA",
    "why": "snipe",
@@ -70,13 +60,19 @@
    "coin": "Camera",
    "why": "snipe",
    "t": "2026-11-28T22:40:12Z"
+  },
+  {
+   "coin": "Cantgry",
+   "why": "snipe",
+   "t": "2026-11-28T22:41:22Z"
+  },
+  {
+   "coin": "DECOY",
+   "why": "snipe",
+   "t": "2026-11-28T22:41:24Z"
   }
  ],
  "curve": [
-  [
-   1795869660,
-   47.79
-  ],
   [
    1795869720,
    47.79
@@ -2472,6 +2468,10 @@
   [
    1795905624,
    47.79
+  ],
+  [
+   1795905684,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -4625,24 +4625,6 @@
  ],
  "log": [
   {
-   "t": "2026-11-28T21:56:42Z",
-   "time": "22:56:42",
-   "agent": "SCANNER",
-   "coin": "ALYA",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 5722
-  },
-  {
-   "t": "2026-11-28T21:56:49Z",
-   "time": "22:56:49",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.8 a minute · 0 watched · 26 rejected (snipe not bought: only to size 13, mayhem mode 6, no symbol or name 3)",
-   "n": 5723
-  },
-  {
    "t": "2026-11-28T21:57:00Z",
    "time": "22:57:00",
    "agent": "SCANNER",
@@ -6423,6 +6405,24 @@
    "action": "scan",
    "text": "new pairs · 9.8 a minute · 0 watched · 38 rejected (serial launcher 26, snipe not bought: only to size 6, no symbol or name 4)",
    "n": 5921
+  },
+  {
+   "t": "2026-11-28T22:41:22Z",
+   "time": "23:41:22",
+   "agent": "SCANNER",
+   "coin": "Cantgry",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 5922
+  },
+  {
+   "t": "2026-11-28T22:41:24Z",
+   "time": "23:41:24",
+   "agent": "SCANNER",
+   "coin": "DECOY",
+   "action": "flag",
+   "text": "snipe · first reading 1.2 s after the create · 1.8 SOL in · +12% since the create · mcap 32 SOL",
+   "n": 5923
   }
  ],
  "nights": [
@@ -6489,7 +6489,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 61 watched · ws off · odd curve readings 2181 (537 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 54 watched · ws off · odd curve readings 2181 (537 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6497,24 +6497,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 529,
-    "last_event_age_s": 5.1,
+    "events": 532,
+    "last_event_age_s": 13.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7031,
-    "last_event_age_s": 3.1,
+    "events": 7065,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 311,
-    "last_event_age_s": 67.1,
+    "events": 314,
+    "last_event_age_s": 13.0,
     "errors": 16,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6527,9 +6527,9 @@
   "exit_ms": 122.5,
   "exit_last_ms": 113,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 9.8,
+  "creates_per_min": 10.0,
   "watching": 0,
-  "followed": 31,
+  "followed": 23,
   "odd_readings": 2181,
   "odd_coins": 537
  },
@@ -6578,23 +6578,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4201,
+   "sent": 4233,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4210,
+   "sent": 4242,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CA",
+   "name": "chad Asmongold",
+   "mint": "E9HXSn1gUn6LY9DbKsHXnBQq4EP5x91CGNUBhmSXpump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/ysoke145/status/2126627159133577352",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "DECOY",
+   "name": "Decoy",
+   "mint": "EuSrJTcxMbrEbfAVb2H3xtS18r1uFPv5mJK7A7HoFxof",
+   "age_s": 26,
+   "sol_in": 10.45,
+   "buys": 10,
+   "sells": 5,
+   "rise_pct": 81.1,
+   "mcap_sol": 51.4,
+   "dev_pct": 0.8,
+   "big_sell": 1.67,
+   "x": "https://x.com/Decoy_Chat",
+   "tg": false,
+   "web": "https://decoychat.fun",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "Cantgry",
+   "name": "Angry FlipFlop Cat",
+   "mint": "E9yGDFnkPHdwBi9vFyTjq8ySEX2UwjQpkKKGVbZfpump",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "8uvvX7wJGJZu16Dn9gFK7k8F7Gc9JZXHoT123o4oMX2s",
-   "age_s": 19,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6612,7 +6666,7 @@
    "symbol": "$CATINU",
    "name": "CatInu PUMP",
    "mint": "BYi67fkCx2kvTJqZuTsvRQcPazwGBC3AKB2YzY28pump",
-   "age_s": 24,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6630,14 +6684,14 @@
    "symbol": "Camera",
    "name": "Karen Killer",
    "mint": "3amSrSTyBVGLvMe2HcWb5ZUxWYhTU5BVHtyPUNTupump",
-   "age_s": 67,
-   "sol_in": 0.52,
-   "buys": 10,
-   "sells": 13,
-   "rise_pct": 2.8,
-   "mcap_sol": 45.9,
+   "age_s": 97,
+   "sol_in": -4.86,
+   "buys": 13,
+   "sells": 19,
+   "rise_pct": -24.0,
+   "mcap_sol": 33.9,
    "dev_pct": 22.4,
-   "big_sell": 2.04,
+   "big_sell": 3.23,
    "x": "https://x.com/bang1000x/status/2126807985833885926?a=j-seZnpCFRCV3z9SM_Y&s=20",
    "tg": false,
    "web": false,
@@ -6648,7 +6702,7 @@
    "symbol": "GIGA",
    "name": "GigaChad",
    "mint": "AU5QdWJPr5NfW2KLPJxFMozbXCq65Jxs7t3GJv8Bpump",
-   "age_s": 76,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 3,
@@ -6666,7 +6720,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8FAaBD9fXna7pncUGuww3rDJKNsjoqQvcQac3qrH2Yuj",
-   "age_s": 83,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6684,7 +6738,7 @@
    "symbol": "?",
    "name": "",
    "mint": "redL5xPxDGufstAbZsLeXEJbmobNRvDmzsCL9uBqVHH",
-   "age_s": 94,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6702,7 +6756,7 @@
    "symbol": "FNPH",
    "name": "FORTNITE POWER HOUR 2X-10X-15X",
    "mint": "Gh3QAN1j4mXfwgS8cByCf2KdrL49xfFCqyxUwq7Tpump",
-   "age_s": 97,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6720,7 +6774,7 @@
    "symbol": "wemby",
    "name": "wembanyama",
    "mint": "8cNV7rrnHTHgG3FvtuxEEwG36rfbmf8ZbFMq3EtWpump",
-   "age_s": 97,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -6738,7 +6792,7 @@
    "symbol": "?",
    "name": "",
    "mint": "9bZdG8oZnkxnAnLf23d3yT1gWc9i7bjkxTE8VAmtpump",
-   "age_s": 123,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6756,7 +6810,7 @@
    "symbol": "BIGO",
    "name": "Big O",
    "mint": "93Ykoy8fcz98XaVSkHnyikdXCEjAxdzLYSxisNYpDDB1",
-   "age_s": 124,
+   "age_s": 154,
    "sol_in": -1.97,
    "buys": 0,
    "sells": 1,
@@ -6774,7 +6828,7 @@
    "symbol": "LQDMANZANA",
    "name": "LiquidManzana",
    "mint": "3bUrc7fze8dPQatXkiLV7swAW9SeZNtgy56aJBVYfTug",
-   "age_s": 131,
+   "age_s": 161,
    "sol_in": -0.95,
    "buys": 1,
    "sells": 1,
@@ -6792,7 +6846,7 @@
    "symbol": "GA",
    "name": "Giga Asmongold",
    "mint": "4zgeFgjqR2FCcggQgE9L3KL5gLZNq7KVRE3y8FLEpump",
-   "age_s": 132,
+   "age_s": 162,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -6810,7 +6864,7 @@
    "symbol": "IPR",
    "name": "I Play Rocky",
    "mint": "A5t9Cz1Pv9Nw9BPLCaLEQQcyJos29bQ6u8d5n8BGxVXc",
-   "age_s": 144,
+   "age_s": 174,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6828,7 +6882,7 @@
    "symbol": "IPR",
    "name": "I Play Rocky",
    "mint": "sUhTvuVUhYM277o7oZ1vrRGSKEBSX8vgRrmC2HTezYV",
-   "age_s": 144,
+   "age_s": 174,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6846,7 +6900,7 @@
    "symbol": "IPR",
    "name": "I Play Rocky",
    "mint": "9pjpErR7LcT2g6hUXj2WPSQYDhE9xtEgnaRXxhqD57Vi",
-   "age_s": 144,
+   "age_s": 174,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6864,7 +6918,7 @@
    "symbol": "IPR",
    "name": "I Play Rocky",
    "mint": "DuwLDiGf6AoAcwAAwyN6n2M2S8qho3s8J5Svct3bjpD3",
-   "age_s": 144,
+   "age_s": 174,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6882,7 +6936,7 @@
    "symbol": "IPR",
    "name": "I Play Rocky",
    "mint": "39y5AwMbepEqAUsaTUAuYN5iieSLxACkpTmvBWsjeA6D",
-   "age_s": 145,
+   "age_s": 175,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 2,
@@ -6895,60 +6949,6 @@
    "web": false,
    "status": "rejected: serial launcher: 20 more coins in 60 min",
    "why": "serial launcher: 20 more coins in 60 min"
-  },
-  {
-   "symbol": "IPR",
-   "name": "I Play Rocky",
-   "mint": "3BWCFUrtEL2xBWQrYUDymhJAqPRBKC4GRGdcfUgqNQtZ",
-   "age_s": 145,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/warlorddilley/status/2126808042817667214",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 19 more coins in 60 min",
-   "why": "serial launcher: 19 more coins in 60 min"
-  },
-  {
-   "symbol": "IPR",
-   "name": "I Play Rocky",
-   "mint": "39t2DgGffhfhUqFY54RGPsKPmytrHoJiRp4n1FApajrS",
-   "age_s": 145,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/warlorddilley/status/2126808042817667214",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 18 more coins in 60 min",
-   "why": "serial launcher: 18 more coins in 60 min"
-  },
-  {
-   "symbol": "IPR",
-   "name": "I Play Rocky",
-   "mint": "3W47dbtn96buVfoA6KzXgcirrn382zKcdDU1neB88GEw",
-   "age_s": 145,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/warlorddilley/status/2126808042817667214",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
   }
  ],
  "strategies": [
