@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:30:47Z",
+ "updated": "2026-11-28T23:31:20Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 73,
+  "flagged": 75,
   "checked": 0,
   "filtered": 0,
-  "lines": 119,
+  "lines": 122,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PERPCAT",
-   "why": "snipe",
-   "t": "2026-11-28T23:27:09Z"
-  },
-  {
-   "coin": "KAREN",
-   "why": "snipe",
-   "t": "2026-11-28T23:27:45Z"
-  },
   {
    "coin": "Frosty",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "SLIME",
    "why": "snipe",
    "t": "2026-11-28T23:29:37Z"
+  },
+  {
+   "coin": "ERMINE",
+   "why": "snipe",
+   "t": "2026-11-28T23:30:50Z"
+  },
+  {
+   "coin": "PNP",
+   "why": "snipe",
+   "t": "2026-11-28T23:30:53Z"
   }
  ],
  "curve": [
@@ -192,6 +192,10 @@
   ],
   [
    1795908600,
+   47.79
+  ],
+  [
+   1795908660,
    47.79
   ]
  ],
@@ -1271,6 +1275,33 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 7, mayhem mode 2, no symbol or name 1)",
    "n": 119
+  },
+  {
+   "t": "2026-11-28T23:30:50Z",
+   "time": "00:30:50",
+   "agent": "SCANNER",
+   "coin": "ERMINE",
+   "action": "flag",
+   "text": "snipe · first reading 3.5 s after the create · 3.5 SOL in · +23% since the create · mcap 39 SOL",
+   "n": 120
+  },
+  {
+   "t": "2026-11-28T23:30:53Z",
+   "time": "00:30:53",
+   "agent": "SCANNER",
+   "coin": "PNP",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 121
+  },
+  {
+   "t": "2026-11-28T23:31:20Z",
+   "time": "00:31:20",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 7, mayhem mode 3)",
+   "n": 122
   }
  ],
  "nights": [
@@ -1349,7 +1380,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 12 (7 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 12 (7 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -1357,24 +1388,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 875,
-    "last_event_age_s": 1.4,
+    "events": 876,
+    "last_event_age_s": 27.8,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12083,
-    "last_event_age_s": 2.0,
+    "events": 12151,
+    "last_event_age_s": 1.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 492,
-    "last_event_age_s": 1.2,
+    "events": 493,
+    "last_event_age_s": 27.1,
     "errors": 41,
     "last_error": "rings.run: timeout after 2 s"
    }
@@ -1387,8 +1418,8 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
-  "watching": 1,
+  "creates_per_min": 3.4,
+  "watching": 0,
   "followed": 7,
   "odd_readings": 12,
   "odd_coins": 7
@@ -1438,41 +1469,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7359,
+   "sent": 7394,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7368,
+   "sent": 7403,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PNP",
+   "name": "P = NP",
+   "mint": "ED2jWNpeFo4BhBzBGU34V95L8EU4RUD5kjDEJ7QUpump",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.19,
+   "x": "https://x.com/i/status/2126820959286116727",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "ERMINE",
    "name": "The Nietzchean Ermine",
    "mint": "b9dp6NJswCFcpGEfynCbZA4mFYAoa63TPVQo1o2pump",
-   "age_s": 1,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.8,
+   "age_s": 34,
+   "sol_in": 3.45,
+   "buys": 8,
+   "sells": 2,
+   "rise_pct": 22.7,
+   "mcap_sol": 39.0,
    "dev_pct": 6.6,
-   "big_sell": 0.0,
+   "big_sell": 1.4,
    "x": "https://x.com/trackmeasJULY/status/2126821105008841000",
    "tg": false,
    "web": "https://x.com/Rainmaker1973/status/2126107485572301267",
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
   },
   {
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "D2VzngL2G9e3fa9boy3befpqiKMUvxs5F5e1BFn4pump",
-   "age_s": 16,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1490,7 +1539,7 @@
    "symbol": "Bully",
    "name": "Bully",
    "mint": "B2nj2i9Wi1RayiZkgn73tt51qyEm5WVJTAvfWYRvpump",
-   "age_s": 30,
+   "age_s": 63,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1508,7 +1557,7 @@
    "symbol": "SLIME",
    "name": "Slime Guy",
    "mint": "29amiMPTwUnawRaEzwrsaF7KymJqfZEAoLwtkjeCVzfp",
-   "age_s": 70,
+   "age_s": 103,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -1526,7 +1575,7 @@
    "symbol": "TAKEOVER",
    "name": "X Takeover",
    "mint": "AhHhVSAqiB7cXHw2G49A1WQZMHDZZo3Djp3B4nB4pump",
-   "age_s": 80,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1544,12 +1593,12 @@
    "symbol": "Cashr",
    "name": "Cashr",
    "mint": "9vZLpHT6oS4jTiPjwxZDecKUiBHiDTeiCnbjwikqs5S5",
-   "age_s": 100,
-   "sol_in": 4.46,
+   "age_s": 133,
+   "sol_in": 2.65,
    "buys": 4,
-   "sells": 9,
-   "rise_pct": 31.9,
-   "mcap_sol": 36.9,
+   "sells": 10,
+   "rise_pct": 18.4,
+   "mcap_sol": 33.1,
    "dev_pct": 0.0,
    "big_sell": 2.34,
    "x": false,
@@ -1562,7 +1611,7 @@
    "symbol": "SAMSUNG",
    "name": "SAMSUNG",
    "mint": "DrVRxrviV1JNZokWFys6nb32GiJ2aeBmYBWxrsuBpump",
-   "age_s": 112,
+   "age_s": 145,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 1,
@@ -1580,12 +1629,12 @@
    "symbol": "Shrim",
    "name": "Shrim",
    "mint": "AVJpL6FJkYNvYJuHPkDskYQ4P3ZMTLmq4aBUry6Ppump",
-   "age_s": 130,
-   "sol_in": -4.63,
-   "buys": 5,
+   "age_s": 163,
+   "sol_in": -4.62,
+   "buys": 6,
    "sells": 10,
    "rise_pct": -24.7,
-   "mcap_sol": 28.6,
+   "mcap_sol": 28.7,
    "dev_pct": 15.3,
    "big_sell": 1.64,
    "x": "https://x.com/shrimonsol/status/2126820544729559294?a=7TdiCtG-v2jRSPO7s6U&s=20",
@@ -1598,7 +1647,7 @@
    "symbol": "Bully",
    "name": "Bully",
    "mint": "ERf2Y6mDKkKn7Ea3QSj8QqcWryNsouNSf9uzr5zapump",
-   "age_s": 131,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1611,42 +1660,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Frosty",
-   "name": "Frosty",
-   "mint": "4r5pV5pXJK2udKWLrjdz1HN2gkAGNAEaDsLkBN5ipump",
-   "age_s": 171,
-   "sol_in": -3.16,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": -18.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 10.2,
-   "big_sell": 2.67,
-   "x": "https://x.com/buitengebieden/status/2126764094225260829",
-   "tg": false,
-   "web": "https://t.co/lcTxsIZCBL",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "APoLMLvfYCp8KcmZ5WnwTmGDeL1n9hLDrWbPLcnNa81B",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.0,
-   "dev_pct": 1.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
