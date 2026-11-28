@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T17:18:45Z",
+ "updated": "2026-11-28T17:19:13Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,21 +21,16 @@
   "start_equity": 59.14,
   "started": "2026-11-27T23:00:00Z",
   "scans": 0,
-  "flagged": 2201,
+  "flagged": 2202,
   "checked": 49,
   "filtered": 1,
-  "lines": 4368,
+  "lines": 4370,
   "last_rug": {
    "coin": "PVE",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "WOKE3",
-   "why": "snipe",
-   "t": "2026-11-28T17:15:32Z"
-  },
   {
    "coin": "TRIBE",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "ACTOFGOD",
    "why": "snipe",
    "t": "2026-11-28T17:18:41Z"
+  },
+  {
+   "coin": "GoonBoy",
+   "why": "snipe",
+   "t": "2026-11-28T17:18:49Z"
   }
  ],
  "curve": [
-  [
-   1795850340,
-   47.79
-  ],
   [
    1795850400,
    47.79
@@ -2472,6 +2468,10 @@
   [
    1795886282,
    47.79
+  ],
+  [
+   1795886342,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -4625,24 +4625,6 @@
  ],
  "log": [
   {
-   "t": "2026-11-28T16:38:50Z",
-   "time": "17:38:50",
-   "agent": "SCANNER",
-   "coin": "BTC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.025 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1461 odd readings from 379 coins tonight",
-   "n": 4169
-  },
-  {
-   "t": "2026-11-28T16:38:56Z",
-   "time": "17:38:56",
-   "agent": "SCANNER",
-   "coin": "SNOWSHAR",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 1.6 SOL in · +11% since the create · mcap 31 SOL",
-   "n": 4170
-  },
-  {
    "t": "2026-11-28T16:39:07Z",
    "time": "17:39:07",
    "agent": "SCANNER",
@@ -6423,6 +6405,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 3.7 SOL in · +25% since the create · mcap 38 SOL",
    "n": 4368
+  },
+  {
+   "t": "2026-11-28T17:18:49Z",
+   "time": "18:18:49",
+   "agent": "SCANNER",
+   "coin": "GoonBoy",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 4369
+  },
+  {
+   "t": "2026-11-28T17:19:04Z",
+   "time": "18:19:04",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.2 a minute · 0 watched · 14 rejected (snipe not bought: only to size 7, serial launcher 3, no symbol or name 2)",
+   "n": 4370
   }
  ],
  "nights": [
@@ -6500,15 +6500,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 602,
-    "last_event_age_s": 4.6,
+    "events": 604,
+    "last_event_age_s": 24.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10532,
+    "events": 10584,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -6516,8 +6516,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 359,
-    "last_event_age_s": 4.4,
+    "events": 360,
+    "last_event_age_s": 24.5,
     "errors": 33,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6530,9 +6530,9 @@
   "exit_ms": 122.5,
   "exit_last_ms": 113,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 7.4,
+  "creates_per_min": 7.0,
   "watching": 0,
-  "followed": 10,
+  "followed": 9,
   "odd_readings": 1616,
   "odd_coins": 400
  },
@@ -6581,30 +6581,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5346,
+   "sent": 5376,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5339,
+   "sent": 5369,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GoonBoy",
+   "name": "GoonBoy",
+   "mint": "82QhM2S4rBv2puCxpNyU9pVBpfH9Cn4FkquuEB1kpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "ACTOFGOD",
    "name": "Act of God",
    "mint": "Apu4eU2KrWtUz1A8UZmChkppAU9r7LmBxJ7vAGMipump",
-   "age_s": 4,
-   "sol_in": 3.71,
+   "age_s": 32,
+   "sol_in": -1.16,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 25.3,
-   "mcap_sol": 37.8,
+   "sells": 1,
+   "rise_pct": -7.3,
+   "mcap_sol": 28.0,
    "dev_pct": 4.0,
-   "big_sell": 0.0,
+   "big_sell": 4.88,
    "x": "https://x.com/DailyMail/status/2126727259721490863",
    "tg": false,
    "web": false,
@@ -6615,12 +6633,12 @@
    "symbol": "ZUNIX",
    "name": "ZUNIX FINANCE",
    "mint": "ErC171wAz3MdmGyt23BwNiC2CHX4YKsNvrTHoSspump",
-   "age_s": 8,
-   "sol_in": 5.06,
-   "buys": 2,
-   "sells": 7,
-   "rise_pct": 35.7,
-   "mcap_sol": 39.6,
+   "age_s": 36,
+   "sol_in": 3.47,
+   "buys": 7,
+   "sells": 13,
+   "rise_pct": 23.9,
+   "mcap_sol": 36.1,
    "dev_pct": 2.2,
    "big_sell": 1.46,
    "x": "https://x.com/zunixdefi",
@@ -6633,7 +6651,7 @@
    "symbol": "HOME",
    "name": "Bring Them Home",
    "mint": "7YRqHfUUinXjPAkT1CrTgaRqP3c575xq9eJvEHqqpump",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": -0.69,
    "buys": 0,
    "sells": 1,
@@ -6651,7 +6669,7 @@
    "symbol": "PIXE3C66",
    "name": "Pixel Ferret",
    "mint": "4cSahERhY1FUb8g9aUAeATB5CwiDSgDsAEDJEZC9KsBz",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6669,7 +6687,7 @@
    "symbol": "ESSKARLOS",
    "name": "ESSENCE OF KARLOS",
    "mint": "5VPTHuBrAKFRp9pnYpXooXU94PgdPURar8VP3mQBpump",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6687,7 +6705,7 @@
    "symbol": "?",
    "name": "",
    "mint": "ACLUm1Y8cYKkfpHeg4AjMCUCzLc79Z27PqNM7BCepump",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6705,7 +6723,7 @@
    "symbol": "PORNCOIN",
    "name": "Porncoin",
    "mint": "6FWahKMD1eAfQKz8ZyEGnr7QK5HSpJiUyu8GsNGvhATm",
-   "age_s": 52,
+   "age_s": 80,
    "sol_in": -9.17,
    "buys": 0,
    "sells": 10,
@@ -6723,7 +6741,7 @@
    "symbol": "FomoLabs69",
    "name": "Fomo Labs 69",
    "mint": "6icxj71gCr9mvssTpxiHAk533oxvMwRSgecNYTEqpump",
-   "age_s": 67,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6741,7 +6759,7 @@
    "symbol": "?",
    "name": "",
    "mint": "7ru9pncRywnD89Lv18jynxvh1MSby2V8BpDUK5oxpeUR",
-   "age_s": 72,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6759,12 +6777,12 @@
    "symbol": "Goyslop",
    "name": "Goyslop",
    "mint": "CnbCqcpj1b3ARcCtgP4ijUrZM9APaoTaSyAN7MWbpump",
-   "age_s": 93,
-   "sol_in": -1.4,
+   "age_s": 121,
+   "sol_in": -1.98,
    "buys": 4,
-   "sells": 10,
-   "rise_pct": -8.5,
-   "mcap_sol": 29.0,
+   "sells": 11,
+   "rise_pct": -12.0,
+   "mcap_sol": 28.0,
    "dev_pct": 6.6,
    "big_sell": 1.12,
    "x": "https://x.com/endodev444/status/2126726616290406450?a=t1bSWBVgHAbf2obN3Xc&s=20",
@@ -6777,12 +6795,12 @@
    "symbol": "PIXE60E8",
    "name": "Pixel Parade",
    "mint": "2ZHFaREQDsfZr3y4zFhpw97vXQYbHjQ7iHuxhuGF8cYh",
-   "age_s": 104,
-   "sol_in": 0.13,
-   "buys": 3,
+   "age_s": 132,
+   "sol_in": 0.23,
+   "buys": 5,
    "sells": 0,
-   "rise_pct": 0.8,
-   "mcap_sol": 28.2,
+   "rise_pct": 1.6,
+   "mcap_sol": 28.4,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -6795,53 +6813,17 @@
    "symbol": "WLSI",
    "name": "World Liberty Short Investment",
    "mint": "BJQKMcd4LHyBxkbyo5HHQUZ5NBtMZBmNP8Ma44JEpump",
-   "age_s": 119,
-   "sol_in": 12.89,
-   "buys": 19,
-   "sells": 21,
-   "rise_pct": 103.2,
-   "mcap_sol": 57.9,
+   "age_s": 147,
+   "sol_in": 13.2,
+   "buys": 21,
+   "sells": 24,
+   "rise_pct": 106.1,
+   "mcap_sol": 58.8,
    "dev_pct": 1.0,
    "big_sell": 4.88,
    "x": "https://x.com/WLSISOL/status/2126726959421944010",
    "tg": false,
    "web": "https://worldlibertyshortinginvestment.trade/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "OrbitalMrr",
-   "name": "Orbital Mrr",
-   "mint": "6VwMYHLasorYJgwrpmRmkLpofYbqNA5bMCRv71JTpump",
-   "age_s": 158,
-   "sol_in": 0.37,
-   "buys": 6,
-   "sells": 1,
-   "rise_pct": 1.6,
-   "mcap_sol": 73.8,
-   "dev_pct": 40.8,
-   "big_sell": 0.0,
-   "x": "https://x.com/orbitalmrr",
-   "tg": false,
-   "web": "https://orbitalmrr.space",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "TRIBE",
-   "name": "Tribe",
-   "mint": "C3FxP2NpNPLKUD1yhaXojoNuXzp72Rmw3fqwDhRTpump",
-   "age_s": 165,
-   "sol_in": -4.14,
-   "buys": 9,
-   "sells": 13,
-   "rise_pct": -22.8,
-   "mcap_sol": 28.0,
-   "dev_pct": 13.0,
-   "big_sell": 11.65,
-   "x": "https://x.com/tribeterminalpf",
-   "tg": false,
-   "web": "https://tradewithtribe.com",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
