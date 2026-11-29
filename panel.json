@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T11:21:03Z",
+ "updated": "2026-11-29T11:21:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1530,
+  "flagged": 1531,
   "checked": 0,
   "filtered": 0,
-  "lines": 2598,
+  "lines": 2599,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ZONKED",
-   "why": "snipe",
-   "t": "2026-11-29T11:16:12Z"
-  },
   {
    "coin": "ZOL",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "CHUD",
    "why": "snipe",
    "t": "2026-11-29T11:19:56Z"
+  },
+  {
+   "coin": "BJOB",
+   "why": "snipe",
+   "t": "2026-11-29T11:21:10Z"
   }
  ],
  "curve": [
-  [
-   1795915260,
-   47.79
-  ],
   [
    1795915320,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795951215,
    47.79
+  ],
+  [
+   1795951275,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T10:25:22Z",
-   "time": "11:25:22",
-   "agent": "SIZER",
-   "coin": "KAIDOR",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 2399
-  },
   {
    "t": "2026-11-29T10:25:25Z",
    "time": "11:25:25",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.6 a minute · 0 watched · 12 rejected (mayhem mode 6, snipe not bought: only to size 5, dev bought 1)",
    "n": 2598
+  },
+  {
+   "t": "2026-11-29T11:21:10Z",
+   "time": "12:21:10",
+   "agent": "SCANNER",
+   "coin": "BJOB",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 2599
   }
  ],
  "nights": [
@@ -4360,7 +4360,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1029 (150 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1029 (150 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4368,24 +4368,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 929,
-    "last_event_age_s": 23.0,
+    "events": 932,
+    "last_event_age_s": 0.1,
     "errors": 5,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14534,
-    "last_event_age_s": 0.6,
+    "events": 14566,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 497,
-    "last_event_age_s": 66.5,
+    "events": 498,
+    "last_event_age_s": 19.0,
     "errors": 32,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4398,9 +4398,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 1029,
   "odd_coins": 150
  },
@@ -4449,23 +4449,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9246,
+   "sent": 9275,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9246,
+   "sent": 9275,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Six seven",
+   "name": "Six seven",
+   "mint": "G8QQvaFDJgPRns4ta5uiFxhTChciNxyQEjChSTbapump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "BJOB",
+   "name": "Baby Job",
+   "mint": "HCVbUbNViq9PZ7gdBkpgwTuw6ayTnzaSoVEzyaLFgFUJ",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/Solajid1a",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "Casinu",
    "name": "Casinu",
    "mint": "jWKef1owzrzDmHhkMQkX8841ApoSjgcGqEpm9Tppump",
-   "age_s": 31,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4483,7 +4519,7 @@
    "symbol": "PFTR",
    "name": "PumpFun Trader",
    "mint": "FWpkuKYUJ8Cg4ZBd9pHXRBEBSjiyyGocvRG7gA6Zpump",
-   "age_s": 63,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4501,7 +4537,7 @@
    "symbol": "CHUD",
    "name": "Chudjak",
    "mint": "JBPXsszo87q7HTx9oXz7hzD49mToGQXSnMsbizEqwRg7",
-   "age_s": 67,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4519,14 +4555,14 @@
    "symbol": "PUS",
    "name": "PU$$Y",
    "mint": "AB4BXGZAiDRB8CjHiVb18aWmL7oUWdeZR38VWVstpump",
-   "age_s": 73,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
+   "age_s": 100,
+   "sol_in": -0.18,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -1.2,
+   "mcap_sol": 28.0,
    "dev_pct": 0.7,
-   "big_sell": 0.0,
+   "big_sell": 0.2,
    "x": false,
    "tg": false,
    "web": false,
@@ -4537,7 +4573,7 @@
    "symbol": "No fant",
    "name": "No fant",
    "mint": "EUhYnUen7qfChxzmU5JovBS7BkKuopsfFjDSiRLgpump",
-   "age_s": 87,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4555,12 +4591,12 @@
    "symbol": "LATTICE",
    "name": "Lattice PQS",
    "mint": "ABrJbNVfGJZvzcqNk7ZinFg1L4fFGMmBejUKur4Qpump",
-   "age_s": 91,
-   "sol_in": 11.71,
-   "buys": 33,
-   "sells": 15,
-   "rise_pct": 89.4,
-   "mcap_sol": 57.0,
+   "age_s": 118,
+   "sol_in": 21.57,
+   "buys": 46,
+   "sells": 20,
+   "rise_pct": 186.7,
+   "mcap_sol": 86.2,
    "dev_pct": 3.8,
    "big_sell": 2.93,
    "x": "https://x.com/Lattice_PQS",
@@ -4573,7 +4609,7 @@
    "symbol": "M>T",
    "name": "Minecraft > Terraria",
    "mint": "Fy3gpnqbqvxbrczrttbnLhXg7NNY76iBHGq2mVdjpump",
-   "age_s": 123,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4591,7 +4627,7 @@
    "symbol": "SPEAK",
    "name": "Speaker for Speakers",
    "mint": "wfxiMexsiuymwCPbVmXHsTE9gRvTwwjjTW7YzeNpDaT",
-   "age_s": 138,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,7 +4645,7 @@
    "symbol": "PFTR",
    "name": "PumpFun Trader",
    "mint": "C2qeoDt2pe4VRiDEjUCH3psrJpCgPbsiA8hpMmD4pump",
-   "age_s": 139,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,12 +4663,12 @@
    "symbol": "WOLF21",
    "name": "The Alpha",
    "mint": "3SwVWzvaXa7Pure7PdjRAncQrNrej4srVvySpwXHpump",
-   "age_s": 144,
-   "sol_in": 3.09,
-   "buys": 8,
+   "age_s": 171,
+   "sol_in": 4.26,
+   "buys": 11,
    "sells": 3,
-   "rise_pct": 6.5,
-   "mcap_sol": 312.2,
+   "rise_pct": 9.0,
+   "mcap_sol": 319.5,
    "dev_pct": 74.2,
    "big_sell": 0.36,
    "x": "https://x.com/i/trending/2126667396475924882",
