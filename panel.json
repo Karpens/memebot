@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T03:15:25Z",
+ "updated": "2026-11-29T03:16:00Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 609,
+  "flagged": 610,
   "checked": 0,
   "filtered": 0,
-  "lines": 994,
+  "lines": 999,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "AIRFORCE",
-   "why": "snipe",
-   "t": "2026-11-29T03:07:07Z"
-  },
   {
    "coin": "ZENCAT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "2",
    "why": "snipe",
    "t": "2026-11-29T03:09:18Z"
+  },
+  {
+   "coin": "DAY2",
+   "why": "snipe",
+   "t": "2026-11-29T03:15:55Z"
   }
  ],
  "curve": [
@@ -1093,6 +1093,10 @@
   [
    1795922100,
    47.79
+  ],
+  [
+   1795922160,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -1101,51 +1105,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T02:15:45Z",
-   "time": "03:15:45",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.4 a minute · 0 watched · 15 rejected (snipe not bought: only to size 8, mayhem mode 5, serial launcher 1)",
-   "n": 795
-  },
-  {
-   "t": "2026-11-29T02:16:46Z",
-   "time": "03:16:46",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.6 a minute · 0 watched · 25 rejected (serial launcher 15, snipe not bought: only to size 5, mayhem mode 4)",
-   "n": 796
-  },
-  {
-   "t": "2026-11-29T02:17:04Z",
-   "time": "03:17:04",
-   "agent": "SCANNER",
-   "coin": "BOB",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 797
-  },
-  {
-   "t": "2026-11-29T02:17:08Z",
-   "time": "03:17:08",
-   "agent": "SCANNER",
-   "coin": "HERMESCONDUIT",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.6 SOL in · +4% since the create · mcap 29 SOL",
-   "n": 798
-  },
-  {
-   "t": "2026-11-29T02:17:46Z",
-   "time": "03:17:46",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.2 a minute · 0 watched · 24 rejected (serial launcher 17, snipe not bought: only to size 4, mayhem mode 3)",
-   "n": 799
-  },
   {
    "t": "2026-11-29T02:18:27Z",
    "time": "03:18:27",
@@ -2900,6 +2859,51 @@
    "action": "scan",
    "text": "new pairs · 5.8 a minute · 0 watched · 17 rejected (mayhem mode 10, snipe not bought: last min of th 5, serial launcher 1)",
    "n": 994
+  },
+  {
+   "t": "2026-11-29T03:15:45Z",
+   "time": "04:15:45",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 995
+  },
+  {
+   "t": "2026-11-29T03:15:45Z",
+   "time": "04:15:45",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 996
+  },
+  {
+   "t": "2026-11-29T03:15:55Z",
+   "time": "04:15:55",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 997
+  },
+  {
+   "t": "2026-11-29T03:15:55Z",
+   "time": "04:15:55",
+   "agent": "SCANNER",
+   "coin": "DAY2",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 998
+  },
+  {
+   "t": "2026-11-29T03:15:55Z",
+   "time": "04:15:55",
+   "agent": "SIZER",
+   "coin": "DAY2",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 999
   }
  ],
  "nights": [
@@ -2964,13 +2968,7 @@
    "scans": 0
   }
  ],
- "errors": [
-  "https://api.rugcheck.xyz/v1/tokens/AZKUP9PHXGvLeHdqCzytwSd3jWWJVsVBLLW5dYv2TQ3V/report: HTTP 504",
-  "https://api.rugcheck.xyz/v1/tokens/Cyu1nDGwke2NMUpR6F2oB7jbJq6dCaKoLLBVMmdhpump/report: HTTP 400",
-  "https://api.rugcheck.xyz/v1/tokens/CxavMBbisxJSLaQE3ajYnfwaUaSL49gtK96Y5fnb9irL/report: HTTP 400",
-  "https://api.rugcheck.xyz/v1/tokens/C5KqYvLZVxfixJVUjJEACybxmav7RinaJLERYqC9X7tJ/report: HTTP 400",
-  "https://api.rugcheck.xyz/v1/tokens/CScWsUK7ns7XTSNz73fc51HVkb5WREoSr2KTDmfnpump/report: HTTP 400"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -2984,34 +2982,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 26 watched · ws off · odd curve readings 344 (69 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 344 (69 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 2449,
-    "last_event_age_s": 21.6,
-    "errors": 7,
-    "last_error": "closed: no close frame received or sent"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 5.6,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 35200,
-    "last_event_age_s": 0.0,
+    "connected": true,
+    "events": 3,
+    "last_event_age_s": 2.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1361,
-    "last_event_age_s": 23.9,
-    "errors": 74,
-    "last_error": "turbo-gateway.com: too slow (over 2 s)"
+    "events": 1,
+    "last_event_age_s": 5.5,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -3022,9 +3020,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 1,
   "odd_readings": 344,
   "odd_coins": 69
  },
@@ -3073,305 +3071,35 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21702,
+   "sent": 12,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21711,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "GIGACAT",
-   "name": "GIGACAT",
-   "mint": "AL1tonwKbPWGJkjxDADyfWGrjJXKnFsw6kyaiS2Hpump",
-   "age_s": 21,
+   "symbol": "DAY2",
+   "name": "Day 2",
+   "mint": "H3er4GRqt8gG5mVGaDukUJ3EtpJkUqfVgNXiEnoqpump",
+   "age_s": 5,
    "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Moon",
-   "name": "Little einsteins",
-   "mint": "2Qf5CZJrrnZXGqHouPWMvPgw7YuraGZ2ZRccnViLpump",
-   "age_s": 24,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.3,
-   "dev_pct": 2.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: odd curve reading: virtual SOL 2301 is not 30 + real SOL 52.5 (off +2219 SOL)",
-   "why": "odd curve reading: virtual SOL 2301 is not 30 + real SOL 52.5 (off +2219 SOL)"
-  },
-  {
-   "symbol": "VIRGIN",
-   "name": "VIRGIN",
-   "mint": "CJQcE1JQwULfivUbbMZuPs55uXyu6m7TCqozWZjupump",
-   "age_s": 36,
-   "sol_in": 7.33,
-   "buys": 4,
-   "sells": 15,
-   "rise_pct": 54.7,
-   "mcap_sol": 43.4,
-   "dev_pct": 0.2,
-   "big_sell": 0.93,
-   "x": "https://x.com/virgin_thememe/status/2126877137294750051",
-   "tg": false,
-   "web": "https://x.com/virgin_thememe",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "ZUNIX COIN",
-   "name": "ZUNIX FINANCE",
-   "mint": "7gmKJoHFYUnj2rqPQvB5LfWUyTHsKgQLSmxfNah8pump",
-   "age_s": 41,
-   "sol_in": 1.29,
-   "buys": 8,
-   "sells": 4,
-   "rise_pct": 8.6,
-   "mcap_sol": 31.6,
-   "dev_pct": 2.1,
-   "big_sell": 2.07,
-   "x": "https://x.com/zunixdefi/status/2126875219281486009?a=j_gt-k9C7ehnbV28Je8&s=20",
-   "tg": false,
-   "web": "https://zunix.site/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "GIGACAT",
-   "name": "GIGACAT",
-   "mint": "CNkzfmi9tQe9QCKo8svKnLc9tNvcq9HK73ZNSerLpump",
-   "age_s": 49,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.3,
-   "dev_pct": 2.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "FIN",
-   "name": "FINISH STRONG",
-   "mint": "E1aNW363cmqScYokNNZKePaj3WWLkR9sH2krN1ZMpump",
-   "age_s": 59,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GIGACAT",
-   "name": "GIGACAT",
-   "mint": "APqWhZKySpdeTp6HnYE2ummrYQeWy8PPKvtYqQgkpump",
-   "age_s": 80,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.3,
-   "dev_pct": 2.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "LLS",
-   "name": "Lls",
-   "mint": "Cwr9AoGMVHRmY13UqWskSesf7A6MxYzuRw7VxZSapump",
-   "age_s": 93,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GIGACAT",
-   "name": "GIGACAT",
-   "mint": "BPCy8gLenZkHCxecht67Mq7ZsYT8A5MYEMPgid3Jpump",
-   "age_s": 124,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Comeandsee",
-   "name": "The Chosen",
-   "mint": "7ZGvGFXD1zJZkAKehpXChWJyn5Qbv2sRawQTHoWopump",
-   "age_s": 135,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GOAT",
-   "name": "GOATED DOG",
-   "mint": "9VLkffDJ5pQUHF8qzjzPiMVthjfwZrqNgkRhT8FBpump",
-   "age_s": 143,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "COMM",
-   "name": "Commodities",
-   "mint": "CScWsUK7ns7XTSNz73fc51HVkb5WREoSr2KTDmfnpump",
-   "age_s": 150,
-   "sol_in": 0.01,
-   "buys": 7,
-   "sells": 4,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 10.3,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "RNG",
-   "name": "Roblox",
-   "mint": "5kGW9Cw9XfrynsYrPeTtTd5vJZ1J97HvDx3pYHZMpump",
-   "age_s": 152,
-   "sol_in": 0.11,
-   "buys": 2,
+   "buys": 1,
    "sells": 1,
-   "rise_pct": 0.7,
-   "mcap_sol": 30.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.04,
-   "x": "https://x.com/Roblox/status/2126492155527266617?a=G5vMp61kvEC3PRVd2PM&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "BTC",
-   "name": "Buy The Clown",
-   "mint": "3MZENU7EsWeSv2gbPFeip5bkZsRuNuXWpQR9AXX8pump",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 32.0,
-   "dev_pct": 6.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Aura",
-   "name": "Aura Cat",
-   "mint": "76FEGQwDoLQtrZNRicfySh3GDJFJp5q5ScSbByNppump",
-   "age_s": 166,
-   "sol_in": -0.99,
-   "buys": 5,
-   "sells": 8,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 2.23,
-   "x": "https://x.com/onchainmidas_/status/2126876965550297460",
-   "tg": false,
-   "web": "https://x.com/jwwcyl/status/2126536323163209853",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "FNPH",
-   "name": "FORTNITE POWER HOUR 2X-10X-15X",
-   "mint": "6psHag5t64bDVuEB7yT9aTS1GDCKK5jWRLS6aVASpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
-   "dev_pct": 0.2,
+   "dev_pct": 0.4,
    "big_sell": 0.0,
-   "x": false,
+   "x": "https://x.com/binancezh/status/2126877714099630484",
    "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
+   "web": "https://www.binance.com/en/square/audio?id=48953747903097",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
