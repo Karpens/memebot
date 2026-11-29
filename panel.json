@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T05:01:05Z",
+ "updated": "2026-11-29T05:01:38Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 837,
+  "flagged": 838,
   "checked": 0,
   "filtered": 0,
-  "lines": 1369,
+  "lines": 1371,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BTEST",
-   "why": "snipe",
-   "t": "2026-11-29T04:55:09Z"
-  },
   {
    "coin": "CDIVA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "CHUD",
    "why": "snipe",
    "t": "2026-11-29T05:00:01Z"
+  },
+  {
+   "coin": "Lean",
+   "why": "snipe",
+   "t": "2026-11-29T05:01:35Z"
   }
  ],
  "curve": [
@@ -1525,24 +1525,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T04:03:00Z",
-   "time": "05:03:00",
-   "agent": "SCANNER",
-   "coin": "JELLY",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.7 SOL in · +5% since the create · mcap 30 SOL",
-   "n": 1170
-  },
-  {
-   "t": "2026-11-29T04:03:19Z",
-   "time": "05:03:19",
-   "agent": "SCANNER",
-   "coin": "ASSMAS",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 12.2 SOL in · +95% since the create · mcap 57 SOL",
-   "n": 1171
-  },
   {
    "t": "2026-11-29T04:03:19Z",
    "time": "05:03:19",
@@ -3324,6 +3306,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.446 is not 30 + real SOL 0 (off -29.55 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 426 odd readings from 86 coins tonight",
    "n": 1369
+  },
+  {
+   "t": "2026-11-29T05:01:16Z",
+   "time": "06:01:16",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 1)",
+   "n": 1370
+  },
+  {
+   "t": "2026-11-29T05:01:35Z",
+   "time": "06:01:35",
+   "agent": "SCANNER",
+   "coin": "Lean",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 3.5 SOL in · +19% since the create · mcap 56 SOL",
+   "n": 1371
   }
  ],
  "nights": [
@@ -3414,15 +3414,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 466,
-    "last_event_age_s": 23.2,
+    "events": 468,
+    "last_event_age_s": 3.3,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9661,
+    "events": 9669,
     "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
@@ -3430,8 +3430,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 292,
-    "last_event_age_s": 23.1,
+    "events": 293,
+    "last_event_age_s": 3.0,
     "errors": 8,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3444,9 +3444,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 426,
   "odd_coins": 86
  },
@@ -3495,28 +3495,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6723,
+   "sent": 6758,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6727,
+   "sent": 6762,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Lean",
+   "name": "Lean",
+   "mint": "FBD1jM1wToNpQqHG1nMcuFJbpaD1T8UNPrVKTzNyNFsz",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 47.0,
+   "dev_pct": 24.5,
+   "big_sell": 3.46,
+   "x": "https://x.com/toly/status/2126904371141325112",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "GCttKKYbcHyy6AFFYgJMD2HbPzdnSdCYFTVTzQ6Qpump",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "Mirumi",
    "name": "Mirumi",
    "mint": "8h8ybCvBa3psLts4c1xeqVeVTzXJhcPKKGozTehQbW1F",
-   "age_s": 23,
-   "sol_in": 2.31,
-   "buys": 6,
-   "sells": 10,
-   "rise_pct": 13.7,
-   "mcap_sol": 43.1,
+   "age_s": 56,
+   "sol_in": 1.34,
+   "buys": 7,
+   "sells": 14,
+   "rise_pct": 7.8,
+   "mcap_sol": 40.9,
    "dev_pct": 15.2,
    "big_sell": 2.14,
    "x": "https://x.com/MarioPrezldente/status/2126904158339113081",
@@ -3529,7 +3565,7 @@
    "symbol": "DEGEN",
    "name": "The Degenerate",
    "mint": "7fxnpRLPL7ymz1Box87GcfRp24V8bqaDbB7gvcV9sXU6",
-   "age_s": 29,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3547,7 +3583,7 @@
    "symbol": "CHUD",
    "name": "The Life of a Chud",
    "mint": "9YBEFmZLE5DYudAhuHL56nNhAUTWFsef2SbMFSFppump",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": -0.06,
    "buys": 2,
    "sells": 5,
@@ -3565,7 +3601,7 @@
    "symbol": "testinu",
    "name": "testinu",
    "mint": "4jLQ42zoemDXmAhcr5AYhU8DwK7NFwUqiaUdaNxHsvDP",
-   "age_s": 73,
+   "age_s": 106,
    "sol_in": -3.08,
    "buys": 0,
    "sells": 3,
@@ -3583,7 +3619,7 @@
    "symbol": "ALBEMARLE",
    "name": "Albemarle City",
    "mint": "kk7W6euHab3vYvNtTcvS7Ygyr1zX57rhEErhYvgRWi2",
-   "age_s": 138,
+   "age_s": 171,
    "sol_in": 0.04,
    "buys": 2,
    "sells": 1,
@@ -3601,7 +3637,7 @@
    "symbol": "COMM",
    "name": "Commodities",
    "mint": "HFC6ahQnafBJ185nJ79Kp2PtZzH3hYiPCbWRyiEeJsPz",
-   "age_s": 141,
+   "age_s": 174,
    "sol_in": 0.08,
    "buys": 3,
    "sells": 1,
@@ -3619,7 +3655,7 @@
    "symbol": "WSS",
    "name": "WildSleetSteel",
    "mint": "EeE7ELYyTvSTzzuSfDqjwFEBD4XcVbrNwLTj1dopump",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
