@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:35:30Z",
+ "updated": "2026-11-29T04:35:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 795,
+  "flagged": 796,
   "checked": 0,
   "filtered": 0,
-  "lines": 1294,
+  "lines": 1295,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "STASHD",
-   "why": "snipe",
-   "t": "2026-11-29T04:31:54Z"
-  },
   {
    "coin": "SHIPS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Tipd",
    "why": "snipe",
    "t": "2026-11-29T04:35:10Z"
+  },
+  {
+   "coin": "LATINU",
+   "why": "snipe",
+   "t": "2026-11-29T04:35:44Z"
   }
  ],
  "curve": [
@@ -1421,15 +1421,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T03:41:31Z",
-   "time": "04:41:31",
-   "agent": "SCANNER",
-   "coin": "SpaceX",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 17.9 SOL in · +134% since the create · mcap 83 SOL",
-   "n": 1095
-  },
   {
    "t": "2026-11-29T03:41:34Z",
    "time": "04:41:34",
@@ -3220,6 +3211,15 @@
    "action": "skip",
    "text": "only $4.78 left to size",
    "n": 1294
+  },
+  {
+   "t": "2026-11-29T04:35:44Z",
+   "time": "05:35:44",
+   "agent": "SCANNER",
+   "coin": "LATINU",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 3.8 SOL in · +27% since the create · mcap 37 SOL",
+   "n": 1295
   }
  ],
  "nights": [
@@ -3302,7 +3302,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 380 (83 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 380 (83 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3310,24 +3310,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 388,
-    "last_event_age_s": 21.0,
+    "events": 390,
+    "last_event_age_s": 8.0,
     "errors": 3,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7990,
-    "last_event_age_s": 2.3,
+    "events": 8026,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 232,
-    "last_event_age_s": 20.6,
+    "events": 234,
+    "last_event_age_s": 7.7,
     "errors": 7,
     "last_error": "rentry.co: HTTP 404"
    }
@@ -3342,7 +3342,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 8,
+  "followed": 7,
   "odd_readings": 380,
   "odd_coins": 83
  },
@@ -3391,28 +3391,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5089,
+   "sent": 5120,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5093,
+   "sent": 5124,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "clenkur",
+   "name": "clenkur",
+   "mint": "4K3PngBWfvr5oLaSdEXsYkjJ6kxgnLsrxppSMfmppump",
+   "age_s": 7,
+   "sol_in": 2.82,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 19.1,
+   "mcap_sol": 35.5,
+   "dev_pct": 3.4,
+   "big_sell": 1.63,
+   "x": "https://x.com/onchainmidas_/status/2126897904048619578",
+   "tg": false,
+   "web": "https://x.com/pubity/status/2126888892682981522",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "LATINU",
+   "name": "LATINU",
+   "mint": "26XgLTtzuwjVvTjNdPE4DM3EYTKKSvmjwwp9e9zHpump",
+   "age_s": 15,
+   "sol_in": 2.45,
+   "buys": 3,
+   "sells": 6,
+   "rise_pct": 16.6,
+   "mcap_sol": 33.9,
+   "dev_pct": 2.0,
+   "big_sell": 0.77,
+   "x": "https://x.com/Diaphanous21360/status/2125262880987824205",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "Tipd",
    "name": "Tipdfun",
    "mint": "6yZSPDYRwUpr2LX7DJMFqE2Qgf1AzSB77kXLSi4qpump",
-   "age_s": 21,
-   "sol_in": 1.32,
+   "age_s": 50,
+   "sol_in": -0.25,
    "buys": 1,
-   "sells": 2,
-   "rise_pct": 8.9,
-   "mcap_sol": 31.0,
+   "sells": 5,
+   "rise_pct": -1.6,
+   "mcap_sol": 28.0,
    "dev_pct": 0.9,
    "big_sell": 0.86,
    "x": "https://x.com/tipdfun",
@@ -3425,7 +3461,7 @@
    "symbol": "Pilly",
    "name": "Pilly",
    "mint": "2eNEwJCMfz1rTSS6fJSpDDUaPr1uYhvHi1AGmRy4hxnx",
-   "age_s": 53,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3443,7 +3479,7 @@
    "symbol": "COLONIZE",
    "name": "Earth Colonization Notice",
    "mint": "8U9xrnCY9DvKNLoSWDRhWX8kMcyUkgQhByxV1SNpump",
-   "age_s": 110,
+   "age_s": 139,
    "sol_in": -0.99,
    "buys": 1,
    "sells": 8,
@@ -3461,12 +3497,12 @@
    "symbol": "KOMODO",
    "name": "DRAGON",
    "mint": "tn4UxoQV9c5Pz4LqMdws1W2gdsEXV8sU4idq9eQpump",
-   "age_s": 121,
-   "sol_in": 0.01,
+   "age_s": 150,
+   "sol_in": 0.0,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.2,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
    "dev_pct": 0.4,
    "big_sell": 0.04,
    "x": "https://x.com/heniunique/status/2125489520225497331?a=xkaGhCDkiJYlB81AHhM&s=19",
@@ -3479,7 +3515,7 @@
    "symbol": "inu",
    "name": "inu",
    "mint": "4oh7zRdQoqkaETnwZrj2xwZHgfpf9k5DWNtkUrB1pump",
-   "age_s": 130,
+   "age_s": 159,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3488,60 +3524,6 @@
    "dev_pct": 0.4,
    "big_sell": 0.04,
    "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "CAT",
-   "name": "Doomed Cat",
-   "mint": "2bWhECFvu7MDMMHJy9GK8PCcm6MZiQZrQrmaRmpKpump",
-   "age_s": 153,
-   "sol_in": 1.55,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 10.6,
-   "mcap_sol": 30.9,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Brekfres/status/2126885234406805875",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "STEP",
-   "name": "Moonstep",
-   "mint": "7FFHBVDWcJE2SCcWtW8PVazBSCRfh9gn5rcXSftepump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.9,
-   "big_sell": 0.0,
-   "x": "https://x.com/elonmusk/status/2126893489006797243",
-   "tg": false,
-   "web": "https://x.com/elonmusk",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "SHIPS",
-   "name": "Most Beautiful Machine",
-   "mint": "G3c5bJTHGPCxdiyV19zw4d5L9PuScxo8DhwFiwQLpump",
-   "age_s": 176,
-   "sol_in": -0.78,
-   "buys": 0,
-   "sells": 2,
-   "rise_pct": -5.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.7,
-   "big_sell": 0.72,
-   "x": "https://x.com/i/status/2126896899521454348",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
