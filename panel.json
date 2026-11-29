@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:10:54Z",
+ "updated": "2026-11-29T04:11:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 734,
+  "flagged": 736,
   "checked": 0,
   "filtered": 0,
-  "lines": 1194,
+  "lines": 1197,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Milo",
-   "why": "snipe",
-   "t": "2026-11-29T04:05:36Z"
-  },
-  {
-   "coin": "Pumpwife",
-   "why": "snipe",
-   "t": "2026-11-29T04:07:38Z"
-  },
   {
    "coin": "MUFFIN",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "comp",
    "why": "snipe",
    "t": "2026-11-29T04:10:40Z"
+  },
+  {
+   "coin": "STLH",
+   "why": "snipe",
+   "t": "2026-11-29T04:11:01Z"
+  },
+  {
+   "coin": "BURN",
+   "why": "snipe",
+   "t": "2026-11-29T04:11:10Z"
   }
  ],
  "curve": [
@@ -1313,6 +1313,10 @@
   [
    1795925400,
    47.79
+  ],
+  [
+   1795925460,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -1321,33 +1325,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T03:15:45Z",
-   "time": "04:15:45",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 995
-  },
-  {
-   "t": "2026-11-29T03:15:45Z",
-   "time": "04:15:45",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 996
-  },
-  {
-   "t": "2026-11-29T03:15:55Z",
-   "time": "04:15:55",
-   "agent": "LEARNER",
-   "coin": null,
-   "action": "snipe",
-   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
-   "n": 997
-  },
   {
    "t": "2026-11-29T03:15:55Z",
    "time": "04:15:55",
@@ -3120,6 +3097,33 @@
    "action": "scan",
    "text": "new pairs · 2.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, mayhem mode 2)",
    "n": 1194
+  },
+  {
+   "t": "2026-11-29T04:11:01Z",
+   "time": "05:11:01",
+   "agent": "SCANNER",
+   "coin": "STLH",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1195
+  },
+  {
+   "t": "2026-11-29T04:11:10Z",
+   "time": "05:11:10",
+   "agent": "SCANNER",
+   "coin": "BURN",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 9.7 SOL in · +48% since the create · mcap 92 SOL",
+   "n": 1196
+  },
+  {
+   "t": "2026-11-29T04:11:19Z",
+   "time": "05:11:19",
+   "agent": "SCANNER",
+   "coin": "AI",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1.194 is not 30 + real SOL 0 (off -28.81 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 350 odd readings from 75 coins tonight",
+   "n": 1197
   }
  ],
  "nights": [
@@ -3200,7 +3204,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 349 (74 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 350 (75 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3208,24 +3212,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 285,
-    "last_event_age_s": 14.7,
+    "events": 288,
+    "last_event_age_s": 8.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5106,
-    "last_event_age_s": 2.4,
+    "events": 5141,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 148,
-    "last_event_age_s": 14.5,
+    "events": 151,
+    "last_event_age_s": 8.2,
     "errors": 2,
     "last_error": "usecastai.xyz: timeout after 2 s"
    }
@@ -3238,11 +3242,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 349,
-  "odd_coins": 74
+  "followed": 8,
+  "odd_readings": 350,
+  "odd_coins": 75
  },
  "learner": {
   "samples": 84,
@@ -3289,27 +3293,81 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3518,
+   "sent": 3552,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3522,
+   "sent": 3556,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "AI",
+   "name": "Alphabet Inu",
+   "mint": "4sMqseKg1nBUkHbPFaLGYPc6yowKwiWH7he3u8W7CGMA",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/AxTrades32/status/2126891660931903736?a=SJRsvnnlnN00tN8nufI&s=20",
+   "tg": false,
+   "web": "https://polymarket.com/event/which-company-has-best-ai-model-end-of-2026",
+   "status": "rejected: odd curve reading: virtual SOL 1.194 is not 30 + real SOL 0 (off -28.81 SOL)",
+   "why": "odd curve reading: virtual SOL 1.194 is not 30 + real SOL 0 (off -28.81 SOL)"
+  },
+  {
+   "symbol": "BURN",
+   "name": "experiment burn",
+   "mint": "AAS6SdjD2dGmqJEtTuZvpzsd3uXDgm1Tg2T2MtjmBURN",
+   "age_s": 16,
+   "sol_in": 4.83,
+   "buys": 5,
+   "sells": 5,
+   "rise_pct": 22.9,
+   "mcap_sol": 75.9,
+   "dev_pct": 35.1,
+   "big_sell": 4.23,
+   "x": "https://x.com/allhaildonkey/status/2126891591742664848",
+   "tg": false,
+   "web": "https://www.experimentburn.fun/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "STLH",
+   "name": "Stealth Sim",
+   "mint": "2AyeD5H7qSrN6tQ7HHfDXMHpXU79dv1Ufih4rTYUpump",
+   "age_s": 25,
+   "sol_in": -0.25,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": -1.6,
+   "mcap_sol": 28.0,
+   "dev_pct": 1.0,
+   "big_sell": 0.44,
+   "x": "https://x.com/DramaAlert/status/2126891460066718002",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "comp",
    "name": "comp",
    "mint": "Czsahn3R1Cx9TKSFyXV5fJoP2QEjJcvLY8Z8PXeWpump",
-   "age_s": 14,
-   "sol_in": -0.95,
+   "age_s": 46,
+   "sol_in": -0.99,
    "buys": 2,
-   "sells": 5,
-   "rise_pct": -6.1,
+   "sells": 6,
+   "rise_pct": -6.3,
    "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 8.97,
@@ -3323,14 +3381,14 @@
    "symbol": "PUMPMAN",
    "name": "Pumpman",
    "mint": "2VvDEhDCcCDNkkeFWzhGjKgR5bHRh4VvNGXk4emEpump",
-   "age_s": 22,
-   "sol_in": 0.14,
+   "age_s": 54,
+   "sol_in": 0.1,
    "buys": 2,
-   "sells": 0,
-   "rise_pct": 1.0,
-   "mcap_sol": 28.2,
+   "sells": 1,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.1,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.05,
    "x": false,
    "tg": false,
    "web": false,
@@ -3341,14 +3399,14 @@
    "symbol": "hati",
    "name": "The Survivor",
    "mint": "4zeQCSkCGKtg7toy1bstRjENbdzigjqmKgqw8TeVpump",
-   "age_s": 38,
-   "sol_in": 3.78,
-   "buys": 9,
-   "sells": 9,
-   "rise_pct": 24.1,
-   "mcap_sol": 42.4,
+   "age_s": 70,
+   "sol_in": -1.58,
+   "buys": 10,
+   "sells": 18,
+   "rise_pct": -9.3,
+   "mcap_sol": 31.0,
    "dev_pct": 10.2,
-   "big_sell": 1.18,
+   "big_sell": 2.58,
    "x": "https://x.com/SpringDeploys/status/2126891415896465771?a=WjryfvjAb7PcpwQYhiA&s=20",
    "tg": false,
    "web": "https://es.asiadaily.org/news/21326/",
@@ -3359,12 +3417,12 @@
    "symbol": "Pika",
    "name": "pikathedailyfoodthief",
    "mint": "EGSXoVpHBhPKTb5VHkgGCdA5G1CcHe1amDkMqfjypump",
-   "age_s": 78,
-   "sol_in": 0.02,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 0.2,
-   "mcap_sol": 28.0,
+   "age_s": 110,
+   "sol_in": 0.06,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 0.4,
+   "mcap_sol": 28.1,
    "dev_pct": 0.0,
    "big_sell": 0.04,
    "x": "https://x.com/VCastform/status/2126890184616685624",
@@ -3377,7 +3435,7 @@
    "symbol": "GTA5BLONDE",
    "name": "GTA5 BLONDE",
    "mint": "2Z7U5TU6nEmLPHmdXUAzgTMct5j3TiC1yWRKME6Mpump",
-   "age_s": 96,
+   "age_s": 128,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -3395,49 +3453,13 @@
    "symbol": "TPG",
    "name": "TOPG",
    "mint": "GyZeh9gbPptGjNEcfQXvpPLJqidUBnr2oe9EYXY9pump",
-   "age_s": 109,
+   "age_s": 141,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "MUFFIN",
-   "name": "Lucky Muffin",
-   "mint": "7o5a6WZj6otXc8S3P6tCwpcHfehj7Z9Pa5wefGubaw1n",
-   "age_s": 152,
-   "sol_in": 0.07,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.6,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "$LV1",
-   "name": "Level 1 Slime",
-   "mint": "6d9hL2z8z3RfjVMegYuJB6X3bzp7RD8XGxZJNv3Lpump",
-   "age_s": 155,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.5,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
