@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:07:15Z",
+ "updated": "2026-11-29T04:07:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 727,
+  "flagged": 728,
   "checked": 0,
   "filtered": 0,
-  "lines": 1182,
+  "lines": 1184,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CA",
-   "why": "snipe",
-   "t": "2026-11-29T04:02:11Z"
-  },
   {
    "coin": "JELLY",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Milo",
    "why": "snipe",
    "t": "2026-11-29T04:05:36Z"
+  },
+  {
+   "coin": "Pumpwife",
+   "why": "snipe",
+   "t": "2026-11-29T04:07:38Z"
   }
  ],
  "curve": [
@@ -1309,24 +1309,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T03:09:15Z",
-   "time": "04:09:15",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.2 a minute · 0 watched · 18 rejected (snipe not bought: only to size 8, mayhem mode 8, serial launcher 1)",
-   "n": 983
-  },
-  {
-   "t": "2026-11-29T03:09:18Z",
-   "time": "04:09:18",
-   "agent": "SCANNER",
-   "coin": "2",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 984
-  },
   {
    "t": "2026-11-29T03:09:21Z",
    "time": "04:09:21",
@@ -3108,6 +3090,24 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, serial launcher 2)",
    "n": 1182
+  },
+  {
+   "t": "2026-11-29T04:07:38Z",
+   "time": "05:07:38",
+   "agent": "SCANNER",
+   "coin": "Pumpwife",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1183
+  },
+  {
+   "t": "2026-11-29T04:07:47Z",
+   "time": "05:07:47",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, serial launcher 1, no symbol or name 1)",
+   "n": 1184
   }
  ],
  "nights": [
@@ -3188,32 +3188,32 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll 1 s · 36 watched · ws off · odd curve readings 349 (74 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 349 (74 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 275,
-    "last_event_age_s": 27.9,
+    "connected": true,
+    "events": 277,
+    "last_event_age_s": 5.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4917,
-    "last_event_age_s": 1.4,
+    "events": 4954,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 141,
-    "last_event_age_s": 100.0,
+    "events": 142,
+    "last_event_age_s": 11.0,
     "errors": 2,
     "last_error": "usecastai.xyz: timeout after 2 s"
    }
@@ -3226,7 +3226,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 3.0,
   "watching": 0,
   "followed": 7,
   "odd_readings": 349,
@@ -3277,23 +3277,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3285,
+   "sent": 3320,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3289,
+   "sent": 3324,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "?",
+   "name": "",
+   "mint": "CPcfaLeeBCGEgzMJmVev6vHHM7FeLdXqAryox7f8pump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "Pumpwife",
+   "name": "PUMPWIFE",
+   "mint": "Hq3kEZTJr64X5uqKtZB6oebG2FFkPum78MZhcV2kpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/KRUDKAI/status/2126890230032851211",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "Milo",
    "name": "Milo the dog",
    "mint": "4a6SRL6bVv3D7HEHk8R1Jqr7CbGppJhKvVJReoxDpump",
-   "age_s": 100,
+   "age_s": 133,
    "sol_in": 2.08,
    "buys": 12,
    "sells": 13,
@@ -3311,7 +3347,7 @@
    "symbol": "SC",
    "name": "sex coin",
    "mint": "F9PFDaostDHpuT7cz3HnF41FfG9WQSpFji22xNfppump",
-   "age_s": 104,
+   "age_s": 137,
    "sol_in": 0.12,
    "buys": 3,
    "sells": 1,
@@ -3329,12 +3365,12 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "B2ky2ZsTJXDNmvvvxoifZev787XuKQcYfRinWNZ3pump",
-   "age_s": 107,
-   "sol_in": -3.56,
-   "buys": 8,
+   "age_s": 140,
+   "sol_in": -3.54,
+   "buys": 10,
    "sells": 13,
-   "rise_pct": -20.0,
-   "mcap_sol": 28.3,
+   "rise_pct": -19.9,
+   "mcap_sol": 28.4,
    "dev_pct": 11.9,
    "big_sell": 3.84,
    "x": "https://x.com/SpaceX",
@@ -3347,12 +3383,12 @@
    "symbol": "BLOCK",
    "name": "Block Earth",
    "mint": "2NSR3Q8Cnv3NAgB6W3skEeHFFKRi8Q7aVnNb5DcNpump",
-   "age_s": 111,
-   "sol_in": 1.33,
+   "age_s": 144,
+   "sol_in": -0.28,
    "buys": 5,
-   "sells": 7,
-   "rise_pct": 9.0,
-   "mcap_sol": 31.0,
+   "sells": 8,
+   "rise_pct": -1.8,
+   "mcap_sol": 28.0,
    "dev_pct": 1.0,
    "big_sell": 2.26,
    "x": "https://x.com/i/status/2126890055709098028",
@@ -3365,7 +3401,7 @@
    "symbol": "CRYPTOGRAPHY",
    "name": "CRYPTOGRAPHY",
    "mint": "Ak4iNjq7ALCwT7pr9fn1rQAii6RURuiSSPvcmE7Dpump",
-   "age_s": 117,
+   "age_s": 150,
    "sol_in": -1.48,
    "buys": 1,
    "sells": 2,
@@ -3383,7 +3419,7 @@
    "symbol": "PLOOB",
    "name": "PLOOB",
    "mint": "3LLiP43xWVTb2LBKQZXouRHZHhqUBELEJ8eRT5es6ykZ",
-   "age_s": 129,
+   "age_s": 162,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -3396,24 +3432,6 @@
    "web": "https://www.ploob.com",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "PI",
-   "name": "Positive Inu",
-   "mint": "2nSw8SM3NDC32bFvdLkkdggEvdewV7i5LGiQazzYpump",
-   "age_s": 150,
-   "sol_in": -0.99,
-   "buys": 34,
-   "sells": 34,
-   "rise_pct": -5.6,
-   "mcap_sol": 35.8,
-   "dev_pct": 15.2,
-   "big_sell": 6.03,
-   "x": "https://x.com/CoachPatNFT/status/2126890074541326338",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
