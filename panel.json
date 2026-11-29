@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T15:33:30Z",
+ "updated": "2026-11-29T15:33:58Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 2268,
+  "flagged": 2269,
   "checked": 0,
   "filtered": 0,
-  "lines": 3708,
+  "lines": 3710,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "OVILA",
-   "why": "snipe",
-   "t": "2026-11-29T15:30:05Z"
-  },
   {
    "coin": "TYCOON",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "BOPZOP",
    "why": "snipe",
    "t": "2026-11-29T15:33:00Z"
+  },
+  {
+   "coin": "VAGUEPOST",
+   "why": "snipe",
+   "t": "2026-11-29T15:33:51Z"
   }
  ],
  "curve": [
-  [
-   1795930380,
-   47.79
-  ],
   [
    1795930440,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795966361,
    47.79
+  ],
+  [
+   1795966421,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T14:58:07Z",
-   "time": "15:58:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 14 rejected (snipe not bought: only to size 9, mayhem mode 2, serial launcher 1)",
-   "n": 3509
-  },
-  {
-   "t": "2026-11-29T14:58:21Z",
-   "time": "15:58:21",
-   "agent": "SCANNER",
-   "coin": "KATZIVO",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 65 SOL",
-   "n": 3510
-  },
   {
    "t": "2026-11-29T14:58:34Z",
    "time": "15:58:34",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 2, mayhem mode 2)",
    "n": 3708
+  },
+  {
+   "t": "2026-11-29T15:33:51Z",
+   "time": "16:33:51",
+   "agent": "SCANNER",
+   "coin": "VAGUEPOST",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3709
+  },
+  {
+   "t": "2026-11-29T15:33:51Z",
+   "time": "16:33:51",
+   "agent": "SCANNER",
+   "coin": "scam",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.02473 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1764 odd readings from 201 coins tonight",
+   "n": 3710
   }
  ],
  "nights": [
@@ -4357,7 +4357,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 61 watched · ws off · odd curve readings 1761 (200 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 61 watched · ws off · odd curve readings 1768 (201 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4365,26 +4365,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 453,
-    "last_event_age_s": 9.3,
+    "events": 455,
+    "last_event_age_s": 7.9,
     "errors": 2,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6567,
-    "last_event_age_s": 0.3,
+    "events": 6592,
+    "last_event_age_s": 0.4,
     "errors": 1620,
     "last_error": "FRAvVbnQ: not a curve account (0 bytes)"
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 312,
-    "last_event_age_s": 8.6,
-    "errors": 22,
-    "last_error": "pumpsquad.local: gaierror: [Errno -2] Name or service not known"
+    "connected": false,
+    "events": 314,
+    "last_event_age_s": 3.7,
+    "errors": 23,
+    "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
   ],
   "strategies": [
@@ -4395,11 +4395,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.6,
   "watching": 0,
   "followed": 8,
-  "odd_readings": 1761,
-  "odd_coins": 200
+  "odd_readings": 1768,
+  "odd_coins": 201
  },
  "learner": {
   "samples": 84,
@@ -4446,23 +4446,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3620,
+   "sent": 3650,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3629,
+   "sent": 3659,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "scam",
+   "name": "scamcoin",
+   "mint": "93LmBRcFSheKteaQ8fuL3Twz9h5R42f8E9uy5s93XmBM",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/elonmusk/status/2127063472081109385",
+   "tg": false,
+   "web": "https://reportingtime.com/article/mosaic-first-viable-canine-feline-chimera",
+   "status": "rejected: serial launcher: 6 more coins in 60 min",
+   "why": "serial launcher: 6 more coins in 60 min"
+  },
+  {
+   "symbol": "VAGUEPOST",
+   "name": "vagueposting",
+   "mint": "5LZ1gkiDcnGxb1X2Q8uRTJhupcGjN9mZV3ebtZbcpump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "ZEN",
    "name": "ZEN",
    "mint": "EYL4QCaJyQZBd8FHWqgAtbPLbggWSzoxa9CurK7S8uvo",
-   "age_s": 9,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4480,10 +4516,10 @@
    "symbol": "BOPZOP",
    "name": "bopzop",
    "mint": "A5wgSdfxKW6jekT6JDSX3Y2akVjVyzGrJBN3CmYuWh92",
-   "age_s": 31,
+   "age_s": 59,
    "sol_in": 0.02,
-   "buys": 1,
-   "sells": 1,
+   "buys": 2,
+   "sells": 3,
    "rise_pct": 0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
@@ -4498,12 +4534,12 @@
    "symbol": "Hock",
    "name": "Hock.fun",
    "mint": "4aLK68DVBZiCEz5V84tr8CofMUC15PLAvXm3nBzopump",
-   "age_s": 39,
-   "sol_in": 5.27,
-   "buys": 9,
-   "sells": 4,
-   "rise_pct": 36.3,
-   "mcap_sol": 42.0,
+   "age_s": 67,
+   "sol_in": 6.14,
+   "buys": 10,
+   "sells": 6,
+   "rise_pct": 42.8,
+   "mcap_sol": 44.0,
    "dev_pct": 5.1,
    "big_sell": 2.43,
    "x": false,
@@ -4516,7 +4552,7 @@
    "symbol": "MIKUVS",
    "name": "MIKU MINT VS MIKU STRAWBERRY",
    "mint": "7Gt3u9aEDKQWPwJdZzJuKookckDsnchDH7MC5XYBpump",
-   "age_s": 55,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4534,12 +4570,12 @@
    "symbol": "MOSAIC",
    "name": "MOSAICcoin",
    "mint": "A4KVr7ZVNnvwR1Wy2TzEK78UA1XPm4Ju4u61rwVEpump",
-   "age_s": 67,
-   "sol_in": -0.49,
+   "age_s": 95,
+   "sol_in": -0.98,
    "buys": 6,
-   "sells": 7,
-   "rise_pct": -3.1,
-   "mcap_sol": 28.9,
+   "sells": 8,
+   "rise_pct": -6.2,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 3.73,
    "x": "https://x.com/trackmeasJULY/status/2127063112687751407",
@@ -4552,7 +4588,7 @@
    "symbol": "Fortnite2",
    "name": "Fortnite2",
    "mint": "DWSrBPieehLyLELFDrYGu7otniXB6XctPXLChpyMpump",
-   "age_s": 104,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4570,7 +4606,7 @@
    "symbol": "BREZ",
    "name": "BREZ SCALEZS coin",
    "mint": "7apu7AhLYsoXRc7QyNY1ENC81dTM3a8yDUrJ7Nempump",
-   "age_s": 118,
+   "age_s": 146,
    "sol_in": 0.05,
    "buys": 5,
    "sells": 0,
@@ -4588,7 +4624,7 @@
    "symbol": "HEKNEW",
    "name": "He Knew And Said Nothing",
    "mint": "3B2dsxCxJiSt25wLYPAM3NXtqXPnWk3ZBi6YwX4mZfpq",
-   "age_s": 129,
+   "age_s": 157,
    "sol_in": 0.14,
    "buys": 1,
    "sells": 1,
@@ -4599,42 +4635,6 @@
    "x": "https://x.com/WatcherGuru/status/2126836763213889993",
    "tg": false,
    "web": "https://honored-caravan-nkou0.ship.place/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "PSQ",
-   "name": "PumpSquad Giro",
-   "mint": "8dNfCmkeDThBpBxD9sGWTucp1ncqz9BGZ5XX559KBW5x",
-   "age_s": 152,
-   "sol_in": 1.08,
-   "buys": 7,
-   "sells": 11,
-   "rise_pct": 7.4,
-   "mcap_sol": 30.0,
-   "dev_pct": 0.0,
-   "big_sell": 6.49,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "GOSIP",
-   "name": "GOSIP",
-   "mint": "F32DdkeaEfWzrzqCVTH7N519Xh2i4R3EZz1VEqadpump",
-   "age_s": 174,
-   "sol_in": 0.04,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.2,
-   "x": false,
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
