@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T12:01:31Z",
+ "updated": "2026-11-29T12:02:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1601,
+  "flagged": 1602,
   "checked": 0,
   "filtered": 0,
-  "lines": 2728,
+  "lines": 2729,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Sukiliar",
-   "why": "snipe",
-   "t": "2026-11-29T11:57:16Z"
-  },
   {
    "coin": "Feels",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DINNER CZ",
    "why": "snipe",
    "t": "2026-11-29T12:01:08Z"
+  },
+  {
+   "coin": "CHUD",
+   "why": "snipe",
+   "t": "2026-11-29T12:01:51Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-29T11:00:00Z",
-   "time": "12:00:00",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape 2026-11-29T10 · 8778 lines (6700 curve readings) · 1.5 MB · 357 coins",
-   "n": 2529
-  },
-  {
    "t": "2026-11-29T11:00:08Z",
    "time": "12:00:08",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 18 rejected (serial launcher 10, snipe not bought: only to size 4, mayhem mode 4)",
    "n": 2728
+  },
+  {
+   "t": "2026-11-29T12:01:51Z",
+   "time": "13:01:51",
+   "agent": "SCANNER",
+   "coin": "CHUD",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · -0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2729
   }
  ],
  "nights": [
@@ -4360,7 +4360,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1279 (159 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1279 (159 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4368,24 +4368,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1245,
-    "last_event_age_s": 24.1,
+    "events": 1247,
+    "last_event_age_s": 5.4,
     "errors": 6,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17853,
-    "last_event_age_s": 1.1,
+    "events": 17879,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 624,
-    "last_event_age_s": 23.6,
+    "events": 625,
+    "last_event_age_s": 13.2,
     "errors": 46,
     "last_error": "i.imgur.com: not JSON"
    }
@@ -4398,9 +4398,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.8,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1279,
   "odd_coins": 159
  },
@@ -4449,23 +4449,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11830,
+   "sent": 11866,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11830,
+   "sent": 11866,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "P=NP",
+   "name": "P=NP",
+   "mint": "HqbSVqFqKsZYQchAEc1SG6VBMJcpyKkKPXVyfdzzpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.4,
+   "dev_pct": 4.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CHUD",
+   "name": "Chudjak",
+   "mint": "ZJMq7eUR3XcPxhgsEJhpPU5ZKsR8pB4nisLrcfxwzEL",
+   "age_s": 13,
+   "sol_in": -0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://clonepump.fun",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "DINNER CZ",
    "name": "CZ DINNER",
    "mint": "FSWSenjf4TjiJJiWxZ6351JoM5voouFMgVt6Dbfrpump",
-   "age_s": 24,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4483,12 +4519,12 @@
    "symbol": "VYRON",
    "name": "Vyron",
    "mint": "DXR1n2rxHTN2Tac5iLc631CZrxJKbXQRd3VVZNTCpump",
-   "age_s": 33,
-   "sol_in": 2.22,
-   "buys": 3,
+   "age_s": 66,
+   "sol_in": 2.69,
+   "buys": 5,
    "sells": 1,
-   "rise_pct": 15.1,
-   "mcap_sol": 33.1,
+   "rise_pct": 18.5,
+   "mcap_sol": 34.1,
    "dev_pct": 1.5,
    "big_sell": 0.72,
    "x": "https://x.com/usevyrongpu",
@@ -4501,7 +4537,7 @@
    "symbol": "NPC",
    "name": "NPC",
    "mint": "9BiRR1cZjkmwdGJcS4eLqPrDhoHRPsP6rT59GssrvLtz",
-   "age_s": 43,
+   "age_s": 76,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 0,
@@ -4519,7 +4555,7 @@
    "symbol": "SUMMERFINDOM",
    "name": "summer • findom",
    "mint": "AkSopDNYJhaKxfukwByPh1Q8yBpUgzoVesGtHmVZdiBA",
-   "age_s": 44,
+   "age_s": 77,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4537,7 +4573,7 @@
    "symbol": "BLP",
    "name": "Poland",
    "mint": "92qoCWFyDJhf6ScgntUKjaotL76tZvF3pdgQWJJzpump",
-   "age_s": 87,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4555,7 +4591,7 @@
    "symbol": "Halihush",
    "name": "Halihush",
    "mint": "BnukiLJGQDcja3BzCemoDH5nkkgVWugF5GfYGgmSpump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4573,7 +4609,7 @@
    "symbol": "babies",
    "name": "new babies",
    "mint": "3PGosWn7phefnDfvFi5t87zpY6Y4dNCCpcHy9Zowpump",
-   "age_s": 104,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4591,11 +4627,11 @@
    "symbol": "HUSSY",
    "name": "Hussy Hamster",
    "mint": "9kTXcqmawV87wDnBkpog4pDeMtWrxoWZBJM9sudGCLDt",
-   "age_s": 104,
-   "sol_in": 0.51,
-   "buys": 7,
+   "age_s": 137,
+   "sol_in": 0.52,
+   "buys": 8,
    "sells": 0,
-   "rise_pct": 3.4,
+   "rise_pct": 3.5,
    "mcap_sol": 28.9,
    "dev_pct": 0.0,
    "big_sell": 0.0,
@@ -4604,24 +4640,6 @@
    "web": false,
    "status": "rejected: serial launcher: 9 more coins in 60 min",
    "why": "serial launcher: 9 more coins in 60 min"
-  },
-  {
-   "symbol": "Tungmas",
-   "name": "TRIPPLE TMAS",
-   "mint": "FyhaTmjGue76WRE5p34Ct2ZjwB3a9KS6phQPnKR6pump",
-   "age_s": 155,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
