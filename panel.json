@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T14:36:15Z",
+ "updated": "2026-11-29T14:36:56Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -24,7 +24,7 @@
   "flagged": 2036,
   "checked": 0,
   "filtered": 0,
-  "lines": 3388,
+  "lines": 3391,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1795926960,
-   47.79
-  ],
   [
    1795927020,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795962915,
    47.79
+  ],
+  [
+   1795963001,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T13:47:51Z",
-   "time": "14:47:51",
-   "agent": "SCANNER",
-   "coin": "REVCOIN",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.1 SOL in · +1% since the create · mcap 30 SOL",
-   "n": 3189
-  },
-  {
-   "t": "2026-11-29T13:48:00Z",
-   "time": "14:48:00",
-   "agent": "SCANNER",
-   "coin": "LAREFE",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 0.9 SOL in · +6% since the create · mcap 33 SOL",
-   "n": 3190
-  },
-  {
-   "t": "2026-11-29T13:48:07Z",
-   "time": "14:48:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.4 a minute · 0 watched · 16 rejected (snipe not bought: only to size 8, serial launcher 6, mayhem mode 2)",
-   "n": 3191
-  },
   {
    "t": "2026-11-29T13:48:59Z",
    "time": "14:48:59",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 14 rejected (snipe not bought: last min of th 9, serial launcher 3, mayhem mode 2)",
    "n": 3388
+  },
+  {
+   "t": "2026-11-29T14:36:41Z",
+   "time": "15:36:41",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 3389
+  },
+  {
+   "t": "2026-11-29T14:36:42Z",
+   "time": "15:36:42",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 3390
+  },
+  {
+   "t": "2026-11-29T14:36:56Z",
+   "time": "15:36:56",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
+   "n": 3391
   }
  ],
  "nights": [
@@ -4340,13 +4340,7 @@
    "scans": 0
   }
  ],
- "errors": [
-  "https://api.rugcheck.xyz/v1/tokens/5LMgyeA5w5GA5L4Y1npAfeXFWFPk9tFmfNchAUm7pump/report: The read operation timed out",
-  "https://api.rugcheck.xyz/v1/tokens/3bbJ2YYKVLyZSgN74YbHXndLpL1qArpzE3LHLcC2RBTW/report: The read operation timed out",
-  "https://api.rugcheck.xyz/v1/tokens/9kTXcqmawV87wDnBkpog4pDeMtWrxoWZBJM9sudGCLDt/report: The read operation timed out",
-  "https://api.rugcheck.xyz/v1/tokens/AkijK1E8a6SJSt1LTDHfdcrVJMr4tzkNRaPhaCV5f33u/report: HTTP 502",
-  "https://api.rugcheck.xyz/v1/tokens/8UVjTpu63RuLLZVLRwVk2LVNrPSpDKPcfSXtMUScDbjT/report: HTTP 502"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -4360,34 +4354,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 52 watched · ws off · odd curve readings 1627 (191 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 1627 (191 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 2169,
-    "last_event_age_s": 2.6,
-    "errors": 8,
-    "last_error": "silent for 90 s · reconnecting"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 0.7,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": false,
-    "events": 34176,
-    "last_event_age_s": 0.2,
+    "events": 0,
+    "last_event_age_s": null,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1249,
-    "last_event_age_s": 7.5,
-    "errors": 88,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4398,9 +4392,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 11,
+  "followed": 0,
   "odd_readings": 1627,
   "odd_coins": 191
  },
@@ -4449,269 +4443,35 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21710,
+   "sent": 7,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21710,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "ferari",
-   "name": "ferarri",
-   "mint": "3BFENCa8tQbCBLyBT3CwKdzJn8sh7jzdpmzuDgkwpump",
-   "age_s": 2,
+   "symbol": "BFRI",
+   "name": "black friday",
+   "mint": "5xABqQS6XMdSD6KiCL4Ks9gzSfQKmLyRECJ2yMBUpump",
+   "age_s": 0,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 30.8,
-   "dev_pct": 5.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Apple",
-   "name": "Apple official",
-   "mint": "HjE4uEwrQHejd2p77LVXJBJ1AwMsekVCLvwGhU9Ypump",
-   "age_s": 7,
-   "sol_in": 2.44,
-   "buys": 4,
-   "sells": 1,
-   "rise_pct": 17.0,
-   "mcap_sol": 32.7,
-   "dev_pct": 0.0,
-   "big_sell": 0.05,
-   "x": "https://x.com/Apple",
-   "tg": false,
-   "web": "https://www.apple.com/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "Shhh",
-   "name": "shh",
-   "mint": "CyFhRQZadEVUr5YTv1JP6X5jADiFPtohQTjKX4PDpump",
-   "age_s": 16,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "casinu",
-   "name": "casinu",
-   "mint": "BNWDwdg1mWF6uCdC3dLypGxBHczZYj2vbti97ey6AMfS",
-   "age_s": 26,
-   "sol_in": 3.84,
-   "buys": 6,
-   "sells": 6,
-   "rise_pct": 24.6,
-   "mcap_sol": 42.3,
-   "dev_pct": 9.9,
-   "big_sell": 2.41,
-   "x": "https://x.com/StepCoinsol8/status/2127048819200135653",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 14 more coins in 60 min",
-   "why": "serial launcher: 14 more coins in 60 min"
-  },
-  {
-   "symbol": "IBRL",
-   "name": "I'll Be Rich Later",
-   "mint": "8UKjh483pB15TaWmKqkCVBfZFJ6XVsnkC99wpypMpump",
-   "age_s": 37,
-   "sol_in": 5.15,
-   "buys": 9,
-   "sells": 2,
-   "rise_pct": 10.9,
-   "mcap_sol": 324.4,
-   "dev_pct": 74.1,
-   "big_sell": 0.12,
-   "x": "https://x.com/Sir_Kyosuke/status/2127044866689716309",
-   "tg": false,
-   "web": false,
-   "status": "rejected: dev bought 74.1% (max 70%)",
-   "why": "dev bought 74.1% (max 70%)"
-  },
-  {
-   "symbol": "ADA",
-   "name": "Ada",
-   "mint": "Bw4nKNGDHYE82pqUryTtYBcGNXA9t1K3zWhkrLwEpump",
-   "age_s": 58,
-   "sol_in": -2.72,
-   "buys": 14,
-   "sells": 27,
-   "rise_pct": -15.4,
-   "mcap_sol": 30.3,
-   "dev_pct": 12.5,
-   "big_sell": 9.06,
-   "x": "https://x.com/boolishdeployor/status/2127048727621996608",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "ferari",
-   "name": "ferarri",
-   "mint": "37QxTgCZTy1fGaUDmGWHztP8E6DDBPBh46tnFqtHpump",
-   "age_s": 59,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 30.8,
-   "dev_pct": 5.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Apple",
-   "name": "Apple official",
-   "mint": "9qH2Krh16Md6hxFx6n2HmwCkNxxRC8DRtxXDiqfPpump",
-   "age_s": 70,
-   "sol_in": 0.12,
-   "buys": 3,
-   "sells": 4,
-   "rise_pct": 0.8,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 1.89,
-   "x": "https://x.com/Apple",
-   "tg": false,
-   "web": "https://www.apple.com/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "lung",
-   "name": "lung",
-   "mint": "AwJyLxEy9UyDk8Ef9ASS3pWSgdDVKqGhDew452d6pump",
-   "age_s": 94,
-   "sol_in": 1.12,
-   "buys": 35,
-   "sells": 50,
-   "rise_pct": 6.3,
-   "mcap_sol": 42.8,
-   "dev_pct": 17.9,
-   "big_sell": 11.47,
-   "x": "https://x.com/devilsiopf/status/2127048552425705866",
-   "tg": false,
-   "web": "https://www.luuung.com/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "PSD",
-   "name": "PDS",
-   "mint": "GPrBTK9RzmwY2hBL3ExZNYaQSxyj5HN6Aif1QiJcpump",
-   "age_s": 131,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 30.8,
-   "dev_pct": 5.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Hoshi",
-   "name": "Inu Tape Wall",
-   "mint": "JB3qQPBvSADT3jr3UahjnFGLp6bDbrzqCLPtj1aY7MEn",
-   "age_s": 146,
-   "sol_in": -2.96,
-   "buys": 1,
-   "sells": 5,
-   "rise_pct": -17.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 9.6,
-   "big_sell": 3.54,
-   "x": "https://x.com/arlenellaban/status/2127048378957656130",
-   "tg": false,
-   "web": "https://www.instagram.com/p/DCzTX4Oizl4/",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Apple",
-   "name": "Apple official",
-   "mint": "37i1YEoSLZa59P9FzsL7CAQbQgNFBpxiFJKCY6pKpump",
-   "age_s": 147,
-   "sol_in": 0.11,
-   "buys": 4,
-   "sells": 4,
-   "rise_pct": 0.8,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 1.89,
-   "x": "https://x.com/Apple",
-   "tg": false,
-   "web": "https://www.apple.com/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "SUNLAG",
-   "name": "Sun Lag",
-   "mint": "5euNkLZS5GssiSP4Ykd9aidTYPkYtuKK2n5qoAjkpump",
-   "age_s": 166,
-   "sol_in": 0.29,
-   "buys": 8,
-   "sells": 5,
-   "rise_pct": 1.5,
-   "mcap_sol": 44.5,
-   "dev_pct": 21.6,
-   "big_sell": 0.27,
-   "x": "https://x.com/sunlagcoin",
-   "tg": false,
-   "web": "https://memedropped.com",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "MM",
-   "name": "Marcat Maker",
-   "mint": "HYnA3cSEN8G9kWxY1aLefRt5we2sTJQkdHnUXNeZpump",
-   "age_s": 179,
-   "sol_in": -2.82,
-   "buys": 2,
-   "sells": 7,
-   "rise_pct": -16.4,
-   "mcap_sol": 28.2,
-   "dev_pct": 9.6,
-   "big_sell": 1.99,
-   "x": "https://x.com/Zeeko__Dev/status/2127048228629602756",
-   "tg": false,
-   "web": "https://x.com/i/trending/2126988830901239891",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
   }
  ],
  "strategies": [
