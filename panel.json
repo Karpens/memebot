@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T09:14:44Z",
+ "updated": "2026-11-29T09:15:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1254,
+  "flagged": 1255,
   "checked": 0,
   "filtered": 0,
-  "lines": 2146,
+  "lines": 2147,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Pitty",
-   "why": "snipe",
-   "t": "2026-11-29T09:09:15Z"
-  },
   {
    "coin": "Selfvalue",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "BICO",
    "why": "snipe",
    "t": "2026-11-29T09:14:17Z"
+  },
+  {
+   "coin": "REARMA",
+   "why": "snipe",
+   "t": "2026-11-29T09:15:14Z"
   }
  ],
  "curve": [
-  [
-   1795907700,
-   47.79
-  ],
   [
    1795907760,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795943655,
    47.79
+  ],
+  [
+   1795943715,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T08:06:05Z",
-   "time": "09:06:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "pumpportal down for 60 s (ConnectionRefusedError: [Errno 111] Connection refused) · no new pairs until it is back; the exits go on",
-   "n": 1947
-  },
   {
    "t": "2026-11-29T08:06:17Z",
    "time": "09:06:17",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 2.6 a minute · 0 watched · 10 rejected (mayhem mode 5, snipe not bought: only to size 4, no symbol or name 1)",
    "n": 2146
+  },
+  {
+   "t": "2026-11-29T09:15:14Z",
+   "time": "10:15:14",
+   "agent": "SCANNER",
+   "coin": "REARMA",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.3 SOL in · +2% since the create · mcap 30 SOL",
+   "n": 2147
   }
  ],
  "nights": [
@@ -4364,24 +4364,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 79,
-    "last_event_age_s": 26.8,
+    "events": 82,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1151,
-    "last_event_age_s": 1.0,
+    "events": 1167,
+    "last_event_age_s": 1.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 48,
-    "last_event_age_s": 27.8,
+    "events": 49,
+    "last_event_age_s": 2.8,
     "errors": 2,
     "last_error": "api.equilis.run: timeout after 2 s"
    }
@@ -4394,9 +4394,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 3,
+  "followed": 2,
   "odd_readings": 580,
   "odd_coins": 129
  },
@@ -4445,30 +4445,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1181,
+   "sent": 1216,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1181,
+   "sent": 1216,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fg",
+   "name": "falling guy",
+   "mint": "3P2GH8U6v88p2uui3MFeUbto3kgCyEZ4KFGbqTvzpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "REARMA",
+   "name": "Return to Atlanta",
+   "mint": "E6Xwiq5gFs1CqkCLgVLzKzcG2rtu69BNXSq5bCf1pump",
+   "age_s": 3,
+   "sol_in": 0.35,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 2.3,
+   "mcap_sol": 30.4,
+   "dev_pct": 3.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://sports.yahoo.com/mlb/articles/braves-reportedly-sign-1-99-170433394.html?mint=",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "T>M",
+   "name": "Terraria > Minecraft",
+   "mint": "Dt18gHNz9zJWwruCtdmzWXX8z5sUzBorzBsL3Nuwpump",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "BICO",
    "name": "Bitchcoin",
    "mint": "Af24fMtW6j1vnukdvVXZwvybHntKHFxkhHenjrMJpump",
-   "age_s": 27,
-   "sol_in": 8.99,
-   "buys": 10,
-   "sells": 12,
-   "rise_pct": 61.6,
-   "mcap_sol": 55.2,
+   "age_s": 60,
+   "sol_in": 2.16,
+   "buys": 11,
+   "sells": 23,
+   "rise_pct": 13.5,
+   "mcap_sol": 38.8,
    "dev_pct": 10.2,
-   "big_sell": 1.89,
+   "big_sell": 2.54,
    "x": "https://x.com/ZzzzzSol/status/2126967968185614543",
    "tg": false,
    "web": false,
@@ -4479,7 +4533,7 @@
    "symbol": "SUBCOIN",
    "name": "Inhuman",
    "mint": "GjxPP5T26BXPaALLRTAR9933ty2NKrz95y8duojgpump",
-   "age_s": 47,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4497,7 +4551,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "EdmmhgPjDcADvRqWV5GiVSUT3eCHcJzNhvSraevApump",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4515,7 +4569,7 @@
    "symbol": "T>M",
    "name": "Terraria > Minecraft",
    "mint": "DSQzwsgpPvnjzefjEEm1GGZbgmEMdA4Ymb7499TBpump",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4533,7 +4587,7 @@
    "symbol": "M>T",
    "name": "Minecraft > Terraria",
    "mint": "2UKqeaVb1ngaxomrtpt85NTSmqaBKQRLksge64NVpump",
-   "age_s": 111,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4551,7 +4605,7 @@
    "symbol": "?",
    "name": "",
    "mint": "D87JboBkv5iwPTztDPPBwc4acoNTzTftRHryMGA3pump",
-   "age_s": 134,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4564,60 +4618,6 @@
    "web": false,
    "status": "rejected: no symbol or name",
    "why": "no symbol or name"
-  },
-  {
-   "symbol": "SpaceX",
-   "name": "SpaceX",
-   "mint": "EjYhCoZrr647Dv9HotMLZfHuWyzhEnQ3RmMXGg1mpump",
-   "age_s": 158,
-   "sol_in": 0.23,
-   "buys": 2,
-   "sells": 6,
-   "rise_pct": 1.5,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 3.67,
-   "x": "https://x.com/SpaceX",
-   "tg": false,
-   "web": "https://www.spacex.com/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "fg",
-   "name": "falling guy",
-   "mint": "CUmpqJ9C3aoxgyE7zyGRHtwSg2PrhmUSkNzBL5Wdpump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "TEST",
-   "name": "Equilis Agent TEST",
-   "mint": "EqPSghE1cZ1CgCWDYzeYzyJpS5Yfustq5RMwE7baJJq2",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.41,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
