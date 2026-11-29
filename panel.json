@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T14:46:22Z",
+ "updated": "2026-11-29T14:46:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 2082,
+  "flagged": 2083,
   "checked": 0,
   "filtered": 0,
-  "lines": 3451,
+  "lines": 3452,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "WITH",
-   "why": "snipe",
-   "t": "2026-11-29T14:43:05Z"
-  },
   {
    "coin": "GEORGI",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Apple",
    "why": "snipe",
    "t": "2026-11-29T14:46:14Z"
+  },
+  {
+   "coin": "BLIP",
+   "why": "snipe",
+   "t": "2026-11-29T14:46:51Z"
   }
  ],
  "curve": [
-  [
-   1795927560,
-   47.79
-  ],
   [
    1795927620,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795963541,
    47.79
+  ],
+  [
+   1795963601,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T14:02:40Z",
-   "time": "15:02:40",
-   "agent": "SCANNER",
-   "coin": "Vicewire",
-   "action": "flag",
-   "text": "snipe · first reading 1.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3252
-  },
   {
    "t": "2026-11-29T14:02:45Z",
    "time": "15:02:45",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 1.0 s after the create · 1.9 SOL in · +13% since the create · mcap 32 SOL",
    "n": 3451
+  },
+  {
+   "t": "2026-11-29T14:46:51Z",
+   "time": "15:46:51",
+   "agent": "SCANNER",
+   "coin": "BLIP",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 2.6 SOL in · +11% since the create · mcap 79 SOL",
+   "n": 3452
   }
  ],
  "nights": [
@@ -4354,7 +4354,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1628 (192 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 1628 (192 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4362,24 +4362,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 78,
-    "last_event_age_s": 9.7,
+    "events": 79,
+    "last_event_age_s": 7.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 677,
-    "last_event_age_s": 0.7,
-    "errors": 28,
+    "events": 715,
+    "last_event_age_s": 0.8,
+    "errors": 63,
     "last_error": "7m8JHLaa: not a curve account (0 bytes)"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 53,
-    "last_event_age_s": 9.6,
+    "events": 54,
+    "last_event_age_s": 7.3,
     "errors": 3,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4392,7 +4392,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 8.0,
+  "creates_per_min": 6.6,
   "watching": 1,
   "followed": 12,
   "odd_readings": 1628,
@@ -4443,30 +4443,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 610,
+   "sent": 647,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 619,
+   "sent": 656,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BLIP",
+   "name": "BLIP",
+   "mint": "DoiLfyxpQCc7pS7rnor1xEdvtvLZYT7pje9ieXt5pump",
+   "age_s": 7,
+   "sol_in": 3.44,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 14.9,
+   "mcap_sol": 81.5,
+   "dev_pct": 39.9,
+   "big_sell": 0.0,
+   "x": "https://x.com/Blip_Dev",
+   "tg": false,
+   "web": "https://blipsol.fun/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "Apple",
    "name": "Apple official",
    "mint": "DZY2vPfnrMZ2QMKJrwfJNou2XfLGBtLE9hkqRLXzpump",
-   "age_s": 9,
-   "sol_in": 1.99,
-   "buys": 4,
-   "sells": 0,
-   "rise_pct": 13.7,
-   "mcap_sol": 31.8,
+   "age_s": 44,
+   "sol_in": 0.11,
+   "buys": 6,
+   "sells": 4,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 1.89,
    "x": "https://x.com/Apple",
    "tg": false,
    "web": "https://www.apple.com/",
@@ -4477,14 +4495,14 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "7Q8B9TeWjhZVHtwSqf8uZEWVfpMq6YNiLhiW5EuTpump",
-   "age_s": 10,
-   "sol_in": 5.1,
+   "age_s": 45,
+   "sol_in": 0.13,
    "buys": 4,
-   "sells": 1,
-   "rise_pct": 36.9,
-   "mcap_sol": 38.3,
+   "sells": 2,
+   "rise_pct": 0.9,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
-   "big_sell": 0.04,
+   "big_sell": 4.98,
    "x": "https://x.com/MrBeast",
    "tg": false,
    "web": "https://gateway.pinata.cloud/ipfs/bafkreiara7qlzv27d23jsofp33alksa4qv23dxivustavbqy32qiztpcka",
@@ -4495,7 +4513,7 @@
    "symbol": "UC69",
    "name": "Universe Coin",
    "mint": "DR1d9snh9NLi9N8RRPsRCXnzxy47mdXZG5RfSwVEpump",
-   "age_s": 11,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4513,14 +4531,14 @@
    "symbol": "OLPI",
    "name": "oulipoly",
    "mint": "54B5kAWbyM8BA1LY9e7uJ6HHySQYRdRJMJp4GxqBpump",
-   "age_s": 25,
-   "sol_in": 0.0,
+   "age_s": 60,
+   "sol_in": -1.68,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.2,
+   "sells": 2,
+   "rise_pct": -10.3,
+   "mcap_sol": 28.0,
    "dev_pct": 5.7,
-   "big_sell": 0.2,
+   "big_sell": 1.68,
    "x": "https://x.com/nestharus",
    "tg": "https://t.me/oulipolyai",
    "web": "https://oulipoly.ai/",
@@ -4531,7 +4549,7 @@
    "symbol": "RUGT",
    "name": "Rugbot Test",
    "mint": "7m8JHLaarjLoTjRqSCmSm9tSTrM1N7t5TqdEucm5LCV4",
-   "age_s": 28,
+   "age_s": 63,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4549,7 +4567,7 @@
    "symbol": "DODGE CASH",
    "name": "DODGE CASH",
    "mint": "9yQQM9NYr5dZYaA49uwdmCWvLQJSCbDRQyYeErpjpump",
-   "age_s": 35,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4567,7 +4585,7 @@
    "symbol": "Apple",
    "name": "Apple official",
    "mint": "9UgCawuJAM9NyuP8nPPAZsYtjekyoYUdLGRTmY81QLq4",
-   "age_s": 58,
+   "age_s": 93,
    "sol_in": -3.95,
    "buys": 0,
    "sells": 2,
@@ -4585,7 +4603,7 @@
    "symbol": "Fartcoin",
    "name": "Fartcoin",
    "mint": "AwzKQidLneqMYSRma482RKX46B5kGAUhRimjcMSzpump",
-   "age_s": 83,
+   "age_s": 118,
    "sol_in": -1.98,
    "buys": 1,
    "sells": 2,
@@ -4603,7 +4621,7 @@
    "symbol": "Apple",
    "name": "Apple official",
    "mint": "A1VtmogAenFULCutfZF1ybzATUvNnu2WiDn4KqLVpump",
-   "age_s": 86,
+   "age_s": 121,
    "sol_in": 0.13,
    "buys": 6,
    "sells": 2,
@@ -4621,7 +4639,7 @@
    "symbol": "CIRG",
    "name": "anth team member cant claim",
    "mint": "C1LraGfjMMeKPgiN5yFEkTRhyPGFQWdgyYENsUWWmWbE",
-   "age_s": 86,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4639,7 +4657,7 @@
    "symbol": "UC69",
    "name": "Universe Coin",
    "mint": "4pw6DGpjkPCERGUBdf5FHHYS55EmKJynQK7R6UhVpump",
-   "age_s": 94,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4657,7 +4675,7 @@
    "symbol": "ROGER",
    "name": "Roger The Buff Kangaroo",
    "mint": "65UCpE6FqCkgpMS8y3VeiT84fxAdFR8X99H6yZDJpump",
-   "age_s": 99,
+   "age_s": 134,
    "sol_in": 0.98,
    "buys": 2,
    "sells": 2,
@@ -4675,7 +4693,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "CdopWGqo322N58VQ1mxtGqpogZNrfwVvmZ53ypxLpump",
-   "age_s": 100,
+   "age_s": 135,
    "sol_in": 0.11,
    "buys": 4,
    "sells": 1,
@@ -4693,7 +4711,7 @@
    "symbol": "GEORGI",
    "name": "Georgie",
    "mint": "E34BfdmHBpkSmA6G1XWyXqpACY3kPXDLrie77XFpp36j",
-   "age_s": 117,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4711,7 +4729,7 @@
    "symbol": "ferari",
    "name": "ferarri",
    "mint": "GQgXouiMaaFTkYXuV5JLX5D68t6KtvyZQBJ98Ny6pump",
-   "age_s": 123,
+   "age_s": 158,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,24 +4742,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Apple",
-   "name": "Apple official",
-   "mint": "HjHsiAxrcx75GGjBzQA1WRXsuEn7F18atrRB2r4kpump",
-   "age_s": 156,
-   "sol_in": 0.13,
-   "buys": 6,
-   "sells": 2,
-   "rise_pct": 0.9,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 1.88,
-   "x": "https://x.com/Apple",
-   "tg": false,
-   "web": "https://www.apple.com/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
