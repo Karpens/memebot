@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T19:52:14Z",
+ "updated": "2026-11-29T19:52:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 3213,
+  "flagged": 3215,
   "checked": 0,
   "filtered": 0,
-  "lines": 5062,
+  "lines": 5065,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "xball",
-   "why": "snipe",
-   "t": "2026-11-29T19:47:47Z"
-  },
-  {
-   "coin": "Chaos",
-   "why": "snipe",
-   "t": "2026-11-29T19:47:57Z"
-  },
   {
    "coin": "KIMCHIMAS",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "BCLUB",
    "why": "snipe",
    "t": "2026-11-29T19:52:06Z"
+  },
+  {
+   "coin": "aura",
+   "why": "snipe",
+   "t": "2026-11-29T19:52:33Z"
+  },
+  {
+   "coin": "ERH",
+   "why": "snipe",
+   "t": "2026-11-29T19:52:45Z"
   }
  ],
  "curve": [
-  [
-   1795945935,
-   47.79
-  ],
   [
    1795945995,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795981901,
    47.79
+  ],
+  [
+   1795981961,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T19:17:05Z",
-   "time": "20:17:05",
-   "agent": "SCANNER",
-   "coin": "Mercedes",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 4863
-  },
-  {
-   "t": "2026-11-29T19:17:14Z",
-   "time": "20:17:14",
-   "agent": "SCANNER",
-   "coin": "DDD",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 4864
-  },
-  {
-   "t": "2026-11-29T19:17:14Z",
-   "time": "20:17:14",
-   "agent": "SIZER",
-   "coin": "DDD",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 4865
-  },
   {
    "t": "2026-11-29T19:17:29Z",
    "time": "20:17:29",
@@ -4276,6 +4249,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 0.3 SOL in · +2% since the create · mcap 30 SOL",
    "n": 5062
+  },
+  {
+   "t": "2026-11-29T19:52:33Z",
+   "time": "20:52:33",
+   "agent": "SCANNER",
+   "coin": "aura",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.7 SOL in · +3% since the create · mcap 50 SOL",
+   "n": 5063
+  },
+  {
+   "t": "2026-11-29T19:52:45Z",
+   "time": "20:52:45",
+   "agent": "SCANNER",
+   "coin": "ERH",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 5064
+  },
+  {
+   "t": "2026-11-29T19:52:46Z",
+   "time": "20:52:46",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 11 rejected (snipe not bought: only to size 7, mayhem mode 2, serial launcher 1)",
+   "n": 5065
   }
  ],
  "nights": [
@@ -4368,26 +4368,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2528,
-    "last_event_age_s": 8.5,
+    "events": 2531,
+    "last_event_age_s": 9.7,
     "errors": 11,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 35017,
-    "last_event_age_s": 2.1,
+    "events": 35045,
+    "last_event_age_s": 3.0,
     "errors": 2524,
     "last_error": "5BMAVC2e: not a curve account (0 bytes)"
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1862,
-    "last_event_age_s": 8.3,
-    "errors": 190,
-    "last_error": "rings.run: timeout after 2 s"
+    "connected": false,
+    "events": 1864,
+    "last_event_age_s": 5.9,
+    "errors": 191,
+    "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
   ],
   "strategies": [
@@ -4398,9 +4398,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 8,
   "odd_readings": 2202,
   "odd_coins": 281
  },
@@ -4449,30 +4449,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20140,
+   "sent": 20183,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20149,
+   "sent": 20192,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ERH",
+   "name": "Extended Riemann Hypothesis",
+   "mint": "829bmtP8NoXCXowug8UPYLqmazJ3x1ZsEwNn3gX1pump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "aura",
+   "name": "aura",
+   "mint": "EpDr5PWKM14k9BJdgcFs4bAdSMWej7kjCki4RpoYYcbB",
+   "age_s": 21,
+   "sol_in": 0.49,
+   "buys": 1,
+   "sells": 4,
+   "rise_pct": 2.5,
+   "mcap_sol": 49.4,
+   "dev_pct": 25.6,
+   "big_sell": 0.1,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "BCLUB",
    "name": "BEACH CLUB",
    "mint": "HZEPvTZGjgFx3eGyBzrifDdWbH4VgREoAHkcxyr4pump",
-   "age_s": 8,
-   "sol_in": 0.47,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 3.1,
-   "mcap_sol": 30.1,
+   "age_s": 48,
+   "sol_in": 0.25,
+   "buys": 6,
+   "sells": 3,
+   "rise_pct": 1.6,
+   "mcap_sol": 29.6,
    "dev_pct": 2.2,
-   "big_sell": 0.03,
+   "big_sell": 0.18,
    "x": "https://x.com/SIKAOFFICIAL1/status/2105984706919739874",
    "tg": false,
    "web": false,
@@ -4483,7 +4519,7 @@
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "8GydZ3pdt31n6oRYjNK3hKGqYFBed8zPxbnTRf5kpump",
-   "age_s": 48,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4501,7 +4537,7 @@
    "symbol": "TADQUEUE",
    "name": "Tadqueue",
    "mint": "E7d5pcZYCYEPUFinbTi4d5NXoSdQEKqvt6giEAEZpump",
-   "age_s": 50,
+   "age_s": 90,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 2,
@@ -4519,12 +4555,12 @@
    "symbol": "tcat",
    "name": "Tabby cat",
    "mint": "EbNVoeqbuYrEfY7G6vDmaeRCkXZthTvogqyUuKgapump",
-   "age_s": 61,
-   "sol_in": 1.2,
-   "buys": 5,
-   "sells": 6,
-   "rise_pct": 8.1,
-   "mcap_sol": 30.5,
+   "age_s": 101,
+   "sol_in": 0.3,
+   "buys": 14,
+   "sells": 8,
+   "rise_pct": 2.0,
+   "mcap_sol": 28.8,
    "dev_pct": 0.5,
    "big_sell": 1.1,
    "x": "https://x.com/nyoruki/status/2127093906139410750",
@@ -4537,7 +4573,7 @@
    "symbol": "ELON",
    "name": "Project Elon",
    "mint": "J4hiCKuFLJutas2bLgLvTUZj2hCHx9eVbNUjfYsKpump",
-   "age_s": 70,
+   "age_s": 110,
    "sol_in": -0.99,
    "buys": 1,
    "sells": 4,
@@ -4555,7 +4591,7 @@
    "symbol": "RICE",
    "name": "rice",
    "mint": "DMaJmGxcCUG3ZavAgvQcap46wfemTF5JWQq3L7WakM4Y",
-   "age_s": 87,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4573,7 +4609,7 @@
    "symbol": "ALON",
    "name": "Official Alon",
    "mint": "AVRCEDjkxZ1Ry1Lx12xcAc2xrXxExvVnUL9WzyTzuzLi",
-   "age_s": 92,
+   "age_s": 132,
    "sol_in": 0.2,
    "buys": 1,
    "sells": 5,
@@ -4591,7 +4627,7 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "2ppQzs2MyLteYpLEqmzDBpdWkYtpqc3bEL3TYT1Cpump",
-   "age_s": 93,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,12 +4645,12 @@
    "symbol": "PI",
    "name": "Psyop Inu",
    "mint": "97racFMwDK5FfWpcLPU4Fn2X8GAHYCtUFw15E2EqP2CF",
-   "age_s": 99,
-   "sol_in": 1.47,
+   "age_s": 139,
+   "sol_in": -0.08,
    "buys": 6,
-   "sells": 8,
-   "rise_pct": 9.3,
-   "mcap_sol": 35.8,
+   "sells": 10,
+   "rise_pct": -0.5,
+   "mcap_sol": 32.6,
    "dev_pct": 8.2,
    "big_sell": 3.12,
    "x": "https://x.com/Bud41_/status/2127128082121130228",
