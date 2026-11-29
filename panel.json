@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T08:59:42Z",
+ "updated": "2026-11-29T09:00:09Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1221,
+  "flagged": 1222,
   "checked": 0,
   "filtered": 0,
-  "lines": 2093,
+  "lines": 2095,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CAMELF",
-   "why": "snipe",
-   "t": "2026-11-29T08:48:52Z"
-  },
   {
    "coin": "REVENY",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Epstein",
    "why": "snipe",
    "t": "2026-11-29T08:59:32Z"
+  },
+  {
+   "coin": "cut",
+   "why": "snipe",
+   "t": "2026-11-29T08:59:56Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-29T07:48:43Z",
-   "time": "08:48:43",
-   "agent": "SIZER",
-   "coin": "FLOORD",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 1894
-  },
-  {
-   "t": "2026-11-29T07:48:47Z",
-   "time": "08:48:47",
-   "agent": "SCANNER",
-   "coin": "FIFTYX",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1895
-  },
-  {
    "t": "2026-11-29T07:48:52Z",
    "time": "08:48:52",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 2.2 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, mayhem mode 3, odd curve reading: virtual SOL i 1)",
    "n": 2093
+  },
+  {
+   "t": "2026-11-29T08:59:56Z",
+   "time": "09:59:56",
+   "agent": "SCANNER",
+   "coin": "cut",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 10.6 SOL in · +62% since the create · mcap 76 SOL",
+   "n": 2094
+  },
+  {
+   "t": "2026-11-29T09:00:00Z",
+   "time": "10:00:00",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape 2026-11-29T08 · 134 lines (53 curve readings) · 0.0 MB · 13 coins",
+   "n": 2095
   }
  ],
  "nights": [
@@ -4362,24 +4362,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 12,
-    "last_event_age_s": 10.1,
+    "events": 14,
+    "last_event_age_s": 13.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 46,
-    "last_event_age_s": 5.9,
+    "events": 62,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 7,
-    "last_event_age_s": 9.4,
+    "events": 8,
+    "last_event_age_s": 13.1,
     "errors": 0,
     "last_error": null
    }
@@ -4392,7 +4392,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.6,
   "watching": 0,
   "followed": 5,
   "odd_readings": 579,
@@ -4443,23 +4443,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 221,
+   "sent": 250,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 221,
+   "sent": 250,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "cut",
+   "name": "cut",
+   "mint": "7kuWgWnryPnR1FYb8uvCuwoj3e88UpMx5K521iPPpump",
+   "age_s": 13,
+   "sol_in": -2.86,
+   "buys": 2,
+   "sells": 10,
+   "rise_pct": -14.2,
+   "mcap_sol": 40.3,
+   "dev_pct": 24.5,
+   "big_sell": 3.29,
+   "x": "https://x.com/cutdotapp",
+   "tg": false,
+   "web": "http://cutapp.fun/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "fg",
+   "name": "falling guy",
+   "mint": "91mST36cpH6SjE55Bk19bA44woSPK1rwBXwH6fUEpump",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Epstein",
    "name": "The Rape Pill",
    "mint": "BNJfAyU7HABSKCJK56MNeCzPK5MNvsTPhCu2WmVYtHR1",
-   "age_s": 10,
+   "age_s": 37,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 0,
@@ -4477,12 +4513,12 @@
    "symbol": "Joe",
    "name": "catwifhat",
    "mint": "DGQ5578H1wqGmbtvmGVrRjNNiHf5kUyi96T98jrZyQGt",
-   "age_s": 30,
-   "sol_in": 0.19,
+   "age_s": 57,
+   "sol_in": -2.45,
    "buys": 3,
-   "sells": 7,
-   "rise_pct": 1.1,
-   "mcap_sol": 34.3,
+   "sells": 10,
+   "rise_pct": -14.3,
+   "mcap_sol": 29.1,
    "dev_pct": 9.9,
    "big_sell": 2.39,
    "x": "https://x.com/nonanon124/status/2126963643241918514",
@@ -4495,7 +4531,7 @@
    "symbol": "ITSELF",
    "name": "Itself",
    "mint": "5NYX7YPXBDc1M2oZDKX5M5YMXTzNwxrZX8aZ9gYTpump",
-   "age_s": 72,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4513,7 +4549,7 @@
    "symbol": "AGS",
    "name": "AGIUS",
    "mint": "5dJg4pL62MjKxBQy1MR8wFqNqYA9orxRG9puDm7jpump",
-   "age_s": 79,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4531,7 +4567,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FocjSCwU4FVuZtrmQsQUvw5roFsMNhHnzt69GkZKMxKZ",
-   "age_s": 118,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4549,7 +4585,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "2hoq2DyvKMYuaSjq9aaQ9ZBBVs2VgPg6V7EQcYkVpump",
-   "age_s": 138,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4567,12 +4603,12 @@
    "symbol": "Joe",
    "name": "Joe",
    "mint": "F42wq7TqZEioiUCbReytMa2ypzeNUuDhxDL35R7ygo6T",
-   "age_s": 151,
-   "sol_in": -1.66,
+   "age_s": 178,
+   "sol_in": -1.98,
    "buys": 10,
-   "sells": 12,
-   "rise_pct": -9.8,
-   "mcap_sol": 30.6,
+   "sells": 13,
+   "rise_pct": -11.6,
+   "mcap_sol": 30.0,
    "dev_pct": 9.9,
    "big_sell": 4.6,
    "x": "https://x.com/nonanon124/status/2126963643241918514",
@@ -4580,42 +4616,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "fg",
-   "name": "falling guy",
-   "mint": "JDRiNyyAQZtxr8g5b7LYSqJwAUbtdM6vTrix6uyapump",
-   "age_s": 170,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "CRACK",
-   "name": "Crackcoin",
-   "mint": "ECTYqfHo1dboqqpyNRW7KfuB3NGX98VrTuTiCfr9jhny",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/i/web/status/2126963543501365388",
-   "tg": false,
-   "web": "https://x.com/search?q=crack&src=typed_query&f=top",
-   "status": "rejected: odd curve reading: virtual SOL 0.02473 is not 30 + real SOL 0 (off -29.98 SOL)",
-   "why": "odd curve reading: virtual SOL 0.02473 is not 30 + real SOL 0 (off -29.98 SOL)"
   }
  ],
  "strategies": [
