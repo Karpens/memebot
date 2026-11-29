@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T01:10:41Z",
+ "updated": "2026-11-29T01:11:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 338,
+  "flagged": 339,
   "checked": 0,
   "filtered": 0,
-  "lines": 538,
+  "lines": 541,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FIX6900",
-   "why": "snipe",
-   "t": "2026-11-29T01:03:54Z"
-  },
   {
    "coin": "DEARELON",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DECADE",
    "why": "snipe",
    "t": "2026-11-29T01:09:03Z"
+  },
+  {
+   "coin": "GrokCity",
+   "why": "snipe",
+   "t": "2026-11-29T01:11:12Z"
   }
  ],
  "curve": [
@@ -593,6 +593,10 @@
   [
    1795914600,
    47.79
+  ],
+  [
+   1795914660,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -601,33 +605,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T00:21:10Z",
-   "time": "01:21:10",
-   "agent": "SCANNER",
-   "coin": "AGI",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 339
-  },
-  {
-   "t": "2026-11-29T00:21:38Z",
-   "time": "01:21:38",
-   "agent": "SCANNER",
-   "coin": "AGI",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 340
-  },
-  {
-   "t": "2026-11-29T00:21:46Z",
-   "time": "01:21:46",
-   "agent": "SCANNER",
-   "coin": "Artcoin",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 341
-  },
   {
    "t": "2026-11-29T00:21:46Z",
    "time": "01:21:46",
@@ -2400,6 +2377,33 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 9 rejected (mayhem mode 4, snipe not bought: only to size 3, serial launcher 2)",
    "n": 538
+  },
+  {
+   "t": "2026-11-29T01:11:12Z",
+   "time": "02:11:12",
+   "agent": "SCANNER",
+   "coin": "GrokCity",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.1 SOL in · +0% since the create · mcap 93 SOL",
+   "n": 539
+  },
+  {
+   "t": "2026-11-29T01:11:12Z",
+   "time": "02:11:12",
+   "agent": "SIZER",
+   "coin": "GrokCity",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 540
+  },
+  {
+   "t": "2026-11-29T01:11:13Z",
+   "time": "02:11:13",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 10 rejected (mayhem mode 5, snipe not bought: only to size 3, serial launcher 2)",
+   "n": 541
   }
  ],
  "nights": [
@@ -2481,7 +2485,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 281 (34 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 281 (34 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2489,24 +2493,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1577,
-    "last_event_age_s": 14.5,
+    "events": 1578,
+    "last_event_age_s": 3.1,
     "errors": 5,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21574,
-    "last_event_age_s": 1.0,
+    "events": 21628,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 849,
-    "last_event_age_s": 88.6,
+    "events": 850,
+    "last_event_age_s": 2.9,
     "errors": 62,
     "last_error": "8178dffa5fdbb3a2-146-70-142-19.serveousercontent.com: ConnectionResetError: [Errno 104] Connection reset by peer"
    }
@@ -2519,7 +2523,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 5,
   "odd_readings": 281,
@@ -2570,23 +2574,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13738,
+   "sent": 13773,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13747,
+   "sent": 13782,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GrokCity",
+   "name": "GrokCity",
+   "mint": "31uWcvL68PqYrjMLZsUkYhJ7JFiXZ359Tqn5EsTMpump",
+   "age_s": 3,
+   "sol_in": 0.03,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.1,
+   "mcap_sol": 93.0,
+   "dev_pct": 48.4,
+   "big_sell": 0.08,
+   "x": "https://x.com/OfficialMior/status/2126846353259332041?a=ssPPB8869dU5oK-1_wE&s=20",
+   "tg": false,
+   "web": "https://viceai.city/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "att",
    "name": "attention",
    "mint": "242yquKvnfL9quFAr3Uh1zXcoehT5ZuVx1w7bVhupump",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2604,7 +2626,7 @@
    "symbol": "ROCKY",
    "name": "Rocky Horror Show",
    "mint": "4quvFU29nJytWZrCz6YgGACE5DHT1gV6TnSHUWJzpump",
-   "age_s": 30,
+   "age_s": 63,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2622,7 +2644,7 @@
    "symbol": "MATH",
    "name": "MATH IS MONEY",
    "mint": "Dfb8efUGbMGxcQfCVBTFqHxrcfihk1D42HXUKwUypump",
-   "age_s": 54,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2640,7 +2662,7 @@
    "symbol": "USDP",
    "name": "Universal Stable Dollar Pairing",
    "mint": "BDSVQBVZy4tUjDDNJ9vA7P7S2LCvpnwuykiCHZisnxJf",
-   "age_s": 88,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2658,7 +2680,7 @@
    "symbol": "GIGACAT",
    "name": "GIGACAT",
    "mint": "9unWTpMvdwzDoTr9UewGnWKGRyW5eCBGRoiTJmFvpump",
-   "age_s": 94,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2676,14 +2698,14 @@
    "symbol": "JIZZMAS",
    "name": "JIZZMAS",
    "mint": "5XtLPUYYcyH1q5BFPbQTqgwAj5xVx2yrPKyM1bh7pump",
-   "age_s": 98,
-   "sol_in": 0.57,
+   "age_s": 131,
+   "sol_in": 0.36,
    "buys": 9,
-   "sells": 0,
-   "rise_pct": 3.8,
-   "mcap_sol": 29.1,
+   "sells": 2,
+   "rise_pct": 2.4,
+   "mcap_sol": 28.7,
    "dev_pct": 0.1,
-   "big_sell": 0.0,
+   "big_sell": 0.2,
    "x": false,
    "tg": false,
    "web": false,
@@ -2694,12 +2716,12 @@
    "symbol": "DECADE",
    "name": "A Decade as Lucia",
    "mint": "B3MYa65hKzkxH4A44WumZzSbuY7LWRHKssczWW52pump",
-   "age_s": 102,
-   "sol_in": 0.72,
+   "age_s": 135,
+   "sol_in": 0.59,
    "buys": 26,
-   "sells": 4,
-   "rise_pct": 4.8,
-   "mcap_sol": 29.5,
+   "sells": 5,
+   "rise_pct": 3.9,
+   "mcap_sol": 29.3,
    "dev_pct": 0.4,
    "big_sell": 8.51,
    "x": "https://x.com/Dexerto/status/2126047130712215822",
@@ -2712,7 +2734,7 @@
    "symbol": "att",
    "name": "attention",
    "mint": "ESWCuQM8Zwt3bSKBoqqrR9Uv9YqzDtPx3otBXDuepump",
-   "age_s": 127,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2730,35 +2752,17 @@
    "symbol": "USD1",
    "name": "United Strong Dick 1",
    "mint": "3KpwbSJh8sh6cHEVrJxsZikuCbU5SFyQ8yx9XT5Npump",
-   "age_s": 138,
-   "sol_in": 0.36,
+   "age_s": 171,
+   "sol_in": 0.26,
    "buys": 12,
-   "sells": 16,
-   "rise_pct": 2.4,
-   "mcap_sol": 28.9,
+   "sells": 17,
+   "rise_pct": 1.8,
+   "mcap_sol": 28.7,
    "dev_pct": 0.5,
    "big_sell": 2.83,
    "x": false,
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "CLAUDEMAS",
-   "name": "Santa Claude",
-   "mint": "8iJLsyTCfEiJjareRFXARNiy2HcQG1b5jFytAbW4pump",
-   "age_s": 174,
-   "sol_in": 21.84,
-   "buys": 61,
-   "sells": 54,
-   "rise_pct": 198.0,
-   "mcap_sol": 83.7,
-   "dev_pct": 0.2,
-   "big_sell": 2.78,
-   "x": "https://x.com/darkbrewdev/status/2126842459779149941",
-   "tg": false,
-   "web": "https://claudemasraffle.fun/",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
