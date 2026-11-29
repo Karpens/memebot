@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T05:02:07Z",
+ "updated": "2026-11-29T05:02:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 838,
+  "flagged": 839,
   "checked": 0,
   "filtered": 0,
-  "lines": 1371,
+  "lines": 1373,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CDIVA",
-   "why": "snipe",
-   "t": "2026-11-29T04:55:58Z"
-  },
   {
    "coin": "bitgoon",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Lean",
    "why": "snipe",
    "t": "2026-11-29T05:01:35Z"
+  },
+  {
+   "coin": "KarenBench",
+   "why": "snipe",
+   "t": "2026-11-29T05:02:20Z"
   }
  ],
  "curve": [
@@ -1529,24 +1529,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T04:03:19Z",
-   "time": "05:03:19",
-   "agent": "SIZER",
-   "coin": "ASSMAS",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 1172
-  },
-  {
-   "t": "2026-11-29T04:03:46Z",
-   "time": "05:03:46",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 15 rejected (snipe not bought: only to size 8, mayhem mode 5, serial launcher 2)",
-   "n": 1173
-  },
   {
    "t": "2026-11-29T04:03:59Z",
    "time": "05:03:59",
@@ -3328,6 +3310,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.2 s after the create · 3.5 SOL in · +19% since the create · mcap 56 SOL",
    "n": 1371
+  },
+  {
+   "t": "2026-11-29T05:02:17Z",
+   "time": "06:02:17",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.2 a minute · 0 watched · 7 rejected (snipe not bought: only to size 3, serial launcher 3, no symbol or name 1)",
+   "n": 1372
+  },
+  {
+   "t": "2026-11-29T05:02:20Z",
+   "time": "06:02:20",
+   "agent": "SCANNER",
+   "coin": "KarenBench",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1373
   }
  ],
  "nights": [
@@ -3418,24 +3418,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 469,
-    "last_event_age_s": 5.4,
+    "events": 471,
+    "last_event_age_s": 12.6,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9680,
-    "last_event_age_s": 0.0,
+    "events": 9695,
+    "last_event_age_s": 2.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 294,
-    "last_event_age_s": 5.4,
+    "events": 295,
+    "last_event_age_s": 17.4,
     "errors": 8,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3448,9 +3448,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 426,
   "odd_coins": 86
  },
@@ -3499,30 +3499,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6789,
+   "sent": 6820,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6793,
+   "sent": 6824,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "KarenBench",
+   "name": "KarenBench.com",
+   "mint": "7FAZ8gRLaDLdNUApGjX3Kp1etX3orz2VBnG4BGdgNief",
+   "age_s": 17,
+   "sol_in": 0.04,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/karenbenchcom/status/2126835135404232974",
+   "tg": false,
+   "web": "https://karenbench.com",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "WOLF21",
    "name": "The Alpha",
    "mint": "B3Rkh3HJfhW3JXDefvg7dAbgsSwwvRwJPjUMRdyT1mxP",
-   "age_s": 5,
-   "sol_in": 3.06,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": 18.3,
-   "mcap_sol": 44.9,
+   "age_s": 35,
+   "sol_in": -1.4,
+   "buys": 3,
+   "sells": 6,
+   "rise_pct": -7.9,
+   "mcap_sol": 34.9,
    "dev_pct": 15.2,
-   "big_sell": 1.78,
+   "big_sell": 2.94,
    "x": "https://x.com/MarioPrezldente/status/2126904493615063366",
    "tg": false,
    "web": "https://x.com/dihveleployer/status/2126903986787647767",
@@ -3533,12 +3551,12 @@
    "symbol": "Lean",
    "name": "Lean",
    "mint": "FBD1jM1wToNpQqHG1nMcuFJbpaD1T8UNPrVKTzNyNFsz",
-   "age_s": 32,
-   "sol_in": -7.61,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -35.3,
-   "mcap_sol": 30.4,
+   "age_s": 62,
+   "sol_in": -8.05,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": -37.1,
+   "mcap_sol": 29.5,
    "dev_pct": 24.5,
    "big_sell": 7.61,
    "x": "https://x.com/toly/status/2126904371141325112",
@@ -3551,7 +3569,7 @@
    "symbol": "?",
    "name": "",
    "mint": "GCttKKYbcHyy6AFFYgJMD2HbPzdnSdCYFTVTzQ6Qpump",
-   "age_s": 57,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3569,14 +3587,14 @@
    "symbol": "Mirumi",
    "name": "Mirumi",
    "mint": "8h8ybCvBa3psLts4c1xeqVeVTzXJhcPKKGozTehQbW1F",
-   "age_s": 85,
-   "sol_in": 1.22,
-   "buys": 7,
-   "sells": 15,
-   "rise_pct": 7.1,
-   "mcap_sol": 40.6,
+   "age_s": 115,
+   "sol_in": -0.8,
+   "buys": 10,
+   "sells": 16,
+   "rise_pct": -4.5,
+   "mcap_sol": 36.2,
    "dev_pct": 15.2,
-   "big_sell": 2.14,
+   "big_sell": 2.76,
    "x": "https://x.com/MarioPrezldente/status/2126904158339113081",
    "tg": false,
    "web": false,
@@ -3587,7 +3605,7 @@
    "symbol": "DEGEN",
    "name": "The Degenerate",
    "mint": "7fxnpRLPL7ymz1Box87GcfRp24V8bqaDbB7gvcV9sXU6",
-   "age_s": 91,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3605,7 +3623,7 @@
    "symbol": "CHUD",
    "name": "The Life of a Chud",
    "mint": "9YBEFmZLE5DYudAhuHL56nNhAUTWFsef2SbMFSFppump",
-   "age_s": 126,
+   "age_s": 156,
    "sol_in": -0.06,
    "buys": 2,
    "sells": 5,
@@ -3623,7 +3641,7 @@
    "symbol": "testinu",
    "name": "testinu",
    "mint": "4jLQ42zoemDXmAhcr5AYhU8DwK7NFwUqiaUdaNxHsvDP",
-   "age_s": 135,
+   "age_s": 165,
    "sol_in": -3.08,
    "buys": 0,
    "sells": 3,
