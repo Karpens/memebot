@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T09:39:09Z",
+ "updated": "2026-11-29T09:39:41Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1313,
+  "flagged": 1314,
   "checked": 0,
   "filtered": 0,
-  "lines": 2235,
+  "lines": 2236,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "NATE",
-   "why": "snipe",
-   "t": "2026-11-29T09:35:25Z"
-  },
   {
    "coin": "TRENBOLON",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "QUAKEA",
    "why": "snipe",
    "t": "2026-11-29T09:38:37Z"
+  },
+  {
+   "coin": "KICKOFFA",
+   "why": "snipe",
+   "t": "2026-11-29T09:39:19Z"
   }
  ],
  "curve": [
-  [
-   1795909140,
-   47.79
-  ],
   [
    1795909200,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795945095,
    47.79
+  ],
+  [
+   1795945155,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T08:42:20Z",
-   "time": "09:42:20",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 3, no symbol or name 1)",
-   "n": 2036
-  },
   {
    "t": "2026-11-29T08:43:15Z",
    "time": "09:43:15",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 7.2 a minute · 0 watched · 23 rejected (serial launcher 9, snipe not bought: only to size 9, mayhem mode 5)",
    "n": 2235
+  },
+  {
+   "t": "2026-11-29T09:39:19Z",
+   "time": "10:39:19",
+   "agent": "SCANNER",
+   "coin": "KICKOFFA",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.4 SOL in · +3% since the create · mcap 32 SOL",
+   "n": 2236
   }
  ],
  "nights": [
@@ -4344,7 +4344,8 @@
   "https://api.rugcheck.xyz/v1/tokens/5Zqd2vA7Zy3ALnFiS46RTsyDjHG3Yax8pbVSoAfqgVPT/report: HTTP 400",
   "https://api.rugcheck.xyz/v1/tokens/FWF2G3k9uiwHMViuDPU6yL3iZhHGycGuvoeNPpjEmpYi/report: HTTP 400",
   "https://api.rugcheck.xyz/v1/tokens/9Q7c9WFgkjExkadHfS2qR5EzsBSTCNVuwACAhbtUpump/report: HTTP 400",
-  "https://api.rugcheck.xyz/v1/tokens/9uhJepvADtif2h7xpS53DwSucyixnPZCPMq3TFUQpump/report: HTTP 400"
+  "https://api.rugcheck.xyz/v1/tokens/9uhJepvADtif2h7xpS53DwSucyixnPZCPMq3TFUQpump/report: HTTP 400",
+  "https://api.rugcheck.xyz/v1/tokens/6aGfW7G7fy4bj3oKM4ek7Lh39E1yWz5U5WztZ4vXpump/report: HTTP 400"
  ],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
@@ -4367,25 +4368,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 234,
-    "last_event_age_s": 13.9,
+    "events": 236,
+    "last_event_age_s": 5.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4260,
+    "events": 4340,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 140,
-    "last_event_age_s": 16.8,
-    "errors": 6,
+    "connected": false,
+    "events": 141,
+    "last_event_age_s": 18.7,
+    "errors": 7,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -4397,9 +4398,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.2,
+  "creates_per_min": 7.0,
   "watching": 0,
-  "followed": 18,
+  "followed": 19,
   "odd_readings": 581,
   "odd_coins": 130
  },
@@ -4448,23 +4449,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2740,
+   "sent": 2774,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2740,
+   "sent": 2774,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fg",
+   "name": "falling guy",
+   "mint": "9W7WhggtrMQGPsoejvpfm5aaYvASz4kHnawAfsWdpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "KICKOFFA",
+   "name": "5 PM Kickoff",
+   "mint": "6aGfW7G7fy4bj3oKM4ek7Lh39E1yWz5U5WztZ4vXpump",
+   "age_s": 22,
+   "sol_in": -0.98,
+   "buys": 5,
+   "sells": 4,
+   "rise_pct": -6.1,
+   "mcap_sol": 28.9,
+   "dev_pct": 5.0,
+   "big_sell": 4.22,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "T>M",
    "name": "Terraria > Minecraft",
    "mint": "2sPfo82dN9H2oWwTomJnAztMo1VcMkW1aDSpUq2Hpump",
-   "age_s": 13,
+   "age_s": 45,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4482,12 +4519,12 @@
    "symbol": "dumps",
    "name": "the dumps family",
    "mint": "FKqnpgV99JqcQSi9dnUyYaH3qfpQyJB7qJtJmxAQrJp2",
-   "age_s": 16,
-   "sol_in": -1.14,
+   "age_s": 48,
+   "sol_in": -1.44,
    "buys": 3,
-   "sells": 6,
-   "rise_pct": -6.4,
-   "mcap_sol": 35.5,
+   "sells": 8,
+   "rise_pct": -8.1,
+   "mcap_sol": 34.9,
    "dev_pct": 15.2,
    "big_sell": 3.73,
    "x": "https://x.com/MarioPrezldente/status/2126974160094278114",
@@ -4500,7 +4537,7 @@
    "symbol": "SUBCOIN",
    "name": "Inhuman",
    "mint": "C3odvBMkajFGq5HwoR3YUVMGAdfxGU9muGyAvRCvpump",
-   "age_s": 17,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4518,7 +4555,7 @@
    "symbol": "traders",
    "name": "the small traders",
    "mint": "DngJpE9syaKow7fcjeCQGwcCdR56fLGkfCfT3KDcpump",
-   "age_s": 32,
+   "age_s": 64,
    "sol_in": -1.98,
    "buys": 1,
    "sells": 5,
@@ -4536,7 +4573,7 @@
    "symbol": "QUAKEA",
    "name": "Manhattan Beach Quake",
    "mint": "9uhJepvADtif2h7xpS53DwSucyixnPZCPMq3TFUQpump",
-   "age_s": 32,
+   "age_s": 64,
    "sol_in": -1.15,
    "buys": 4,
    "sells": 4,
@@ -4554,12 +4591,12 @@
    "symbol": "Pavel",
    "name": "Pavel the Leopard",
    "mint": "2FSSHQvbvEGHd7ZzQDrxQ11E1Zx4fF7NYFysj7zcpump",
-   "age_s": 53,
-   "sol_in": 35.77,
-   "buys": 35,
-   "sells": 16,
-   "rise_pct": 249.2,
-   "mcap_sol": 183.9,
+   "age_s": 85,
+   "sol_in": 43.51,
+   "buys": 53,
+   "sells": 29,
+   "rise_pct": 323.0,
+   "mcap_sol": 222.8,
    "dev_pct": 29.1,
    "big_sell": 7.69,
    "x": "https://x.com/PaveltheLeo/status/2126973451294437751",
@@ -4572,7 +4609,7 @@
    "symbol": "Hapidanbui",
    "name": "はぴだんぶい",
    "mint": "EoVHeVua2QBZkrRYs75cKC2F5eo4sWeBDvTonJefpump",
-   "age_s": 62,
+   "age_s": 94,
    "sol_in": -9.25,
    "buys": 4,
    "sells": 5,
@@ -4590,7 +4627,7 @@
    "symbol": "PEBPEN",
    "name": "Pebble Penguin",
    "mint": "8R8UTw9wSuSi3h1RCjbjUhnjKFRoXQftf4trbyqr5W7M",
-   "age_s": 71,
+   "age_s": 103,
    "sol_in": 0.3,
    "buys": 1,
    "sells": 0,
@@ -4608,7 +4645,7 @@
    "symbol": "TARTERSAUCE",
    "name": "TARTERSAUCE",
    "mint": "DCRG5M7PFYLvBoSAvqsYyD12e2TjXTHC1qPcag4ipump",
-   "age_s": 73,
+   "age_s": 105,
    "sol_in": -10.21,
    "buys": 9,
    "sells": 13,
@@ -4626,7 +4663,7 @@
    "symbol": "凌龙",
    "name": "Linglong",
    "mint": "33GcSR316DgZYKDmk8WimXMFrpW8ErMcvtQ22LF6pump",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -4644,7 +4681,7 @@
    "symbol": "Pituco",
    "name": "The Superhero",
    "mint": "4iE6L8rbvg3uFFW9fECdYe6AqP2giBPBusDHTCzZpump",
-   "age_s": 82,
+   "age_s": 114,
    "sol_in": -10.96,
    "buys": 4,
    "sells": 9,
@@ -4662,7 +4699,7 @@
    "symbol": "Dump",
    "name": "Donald Dump",
    "mint": "EAM3Xa56htqKPFUqWYwMANeYv2oUv2zZidRJPGjwpump",
-   "age_s": 90,
+   "age_s": 122,
    "sol_in": -11.52,
    "buys": 2,
    "sells": 3,
@@ -4680,7 +4717,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "63mtwZ55h3ZB5EM5JAzwmHVuzLbQzuJQkzKD7pS9pump",
-   "age_s": 90,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4698,7 +4735,7 @@
    "symbol": "BUDDY",
    "name": "yess dogs have last names 😂",
    "mint": "AV4Nyrjk1JMvR3tXR6EXV238o8BY2HKE4XBhhrHkAhzj",
-   "age_s": 94,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4716,7 +4753,7 @@
    "symbol": "BUDDY",
    "name": "yess dogs have last names 😂",
    "mint": "EdbNnEB2XPvWcvWx1Wz8cAjqVd4SzkdBBWX1VukvhW6B",
-   "age_s": 94,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4734,7 +4771,7 @@
    "symbol": "BUDDY",
    "name": "yess dogs have last names 😂",
    "mint": "3AyRJ8qKazjpbxmT95zy93ACafNRWjk8AQMvYxZyEKTt",
-   "age_s": 95,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4752,7 +4789,7 @@
    "symbol": "M>T",
    "name": "Minecraft > Terraria",
    "mint": "Cy1TAvRz71RjTvehGcheNpT3mRsPrKYiGyinp4topump",
-   "age_s": 96,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4770,12 +4807,12 @@
    "symbol": "Dump",
    "name": "Donald Dump",
    "mint": "KMcSzuEsU48wrrGfcEcrAFmKFSgTG6owVqVWb6CXd9t",
-   "age_s": 102,
-   "sol_in": -4.54,
+   "age_s": 134,
+   "sol_in": -4.84,
    "buys": 1,
-   "sells": 7,
-   "rise_pct": -24.3,
-   "mcap_sol": 28.7,
+   "sells": 8,
+   "rise_pct": -25.8,
+   "mcap_sol": 28.1,
    "dev_pct": 15.2,
    "big_sell": 2.94,
    "x": "https://x.com/MarioPrezldente/status/2126973802643108014",
@@ -4783,42 +4820,6 @@
    "web": false,
    "status": "rejected: serial launcher: 6 more coins in 60 min",
    "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "AMD",
-   "name": "A Micro Dih",
-   "mint": "DmYqsqn1kR8uZQfJjTDpCZcQ5kxTua4Q7yctqye8pump",
-   "age_s": 102,
-   "sol_in": -10.16,
-   "buys": 4,
-   "sells": 7,
-   "rise_pct": -44.1,
-   "mcap_sol": 28.2,
-   "dev_pct": 27.4,
-   "big_sell": 13.82,
-   "x": "https://x.com/AMicroDihsol",
-   "tg": false,
-   "web": "https://amicrodih.live",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "epstein",
-   "name": "The Rape Pill",
-   "mint": "G5utRZkx4UDHCYyGpZmmXCYXcLBESvmbpVWfLdEZpump",
-   "age_s": 109,
-   "sol_in": -8.68,
-   "buys": 2,
-   "sells": 6,
-   "rise_pct": -39.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 24.5,
-   "big_sell": 9.75,
-   "x": "https://x.com/Epicurusx4/status/2126973662616010919",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
