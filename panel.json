@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T10:26:31Z",
+ "updated": "2026-11-29T10:26:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1416,
+  "flagged": 1417,
   "checked": 0,
   "filtered": 0,
-  "lines": 2405,
+  "lines": 2406,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SMIHAO",
-   "why": "snipe",
-   "t": "2026-11-29T10:22:23Z"
-  },
   {
    "coin": "oAlgo",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "KYC",
    "why": "snipe",
    "t": "2026-11-29T10:26:28Z"
+  },
+  {
+   "coin": "PROXY",
+   "why": "snipe",
+   "t": "2026-11-29T10:26:42Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-29T09:31:42Z",
-   "time": "10:31:42",
-   "agent": "SCANNER",
-   "coin": "Banana",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2206
-  },
-  {
    "t": "2026-11-29T09:31:43Z",
    "time": "10:31:43",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 3.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2405
+  },
+  {
+   "t": "2026-11-29T10:26:42Z",
+   "time": "11:26:42",
+   "agent": "SCANNER",
+   "coin": "PROXY",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 25.3 SOL in · +231% since the create · mcap 98 SOL",
+   "n": 2406
   }
  ],
  "nights": [
@@ -4360,7 +4360,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 713 (137 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 714 (137 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4368,24 +4368,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 619,
-    "last_event_age_s": 5.9,
+    "events": 621,
+    "last_event_age_s": 17.4,
     "errors": 3,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9049,
-    "last_event_age_s": 0.7,
+    "events": 9124,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 299,
-    "last_event_age_s": 5.8,
+    "events": 301,
+    "last_event_age_s": 16.8,
     "errors": 18,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4398,10 +4398,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 713,
+  "followed": 9,
+  "odd_readings": 714,
   "odd_coins": 137
  },
  "learner": {
@@ -4449,23 +4449,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5764,
+   "sent": 5794,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5764,
+   "sent": 5794,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PROXY",
+   "name": "PROXY",
+   "mint": "6kTMnHfYxvY7JENr9wgP2WiyM5BqxU962XCTpGg2pump",
+   "age_s": 17,
+   "sol_in": 30.89,
+   "buys": 11,
+   "sells": 7,
+   "rise_pct": 300.4,
+   "mcap_sol": 118.5,
+   "dev_pct": 3.0,
+   "big_sell": 2.19,
+   "x": "https://x.com/proxylaunch",
+   "tg": false,
+   "web": "https://proxylaunch.fun",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "Switch",
+   "name": "The Kill Switch",
+   "mint": "cszbZzRor9GtM6iJchzbZg93ES3jyZG5coKuN5JxVrn",
+   "age_s": 23,
+   "sol_in": -1.44,
+   "buys": 3,
+   "sells": 5,
+   "rise_pct": -8.1,
+   "mcap_sol": 34.9,
+   "dev_pct": 15.2,
+   "big_sell": 3.01,
+   "x": "https://x.com/Polymarket/status/2126986023741587464",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 21 more coins in 60 min",
+   "why": "serial launcher: 21 more coins in 60 min"
+  },
+  {
    "symbol": "KYC",
    "name": "OG 28 DAYS OLD",
    "mint": "F9ZG1Gu8XwtEM5T72ie1HYAJzC8PTqPNADsbnvCk7Ao3",
-   "age_s": 5,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4483,7 +4519,7 @@
    "symbol": "KYC",
    "name": "OG 28 DAYS OLD",
    "mint": "EsseiVKQEUPg9cdVKwG9PVPxg3LPuvgLnACUrtj76tPr",
-   "age_s": 16,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4501,7 +4537,7 @@
    "symbol": "PK",
    "name": "Public Key",
    "mint": "7heivpnm576XcZW3LncgYDtFJuyoc5Y2XGFS6T2zffAa",
-   "age_s": 40,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4519,7 +4555,7 @@
    "symbol": "Know Inu D",
    "name": "Know Inu Dog",
    "mint": "A5FF1qUgJ1xeYpabTgBL6zHnpet8p7tYyiQaTDFLpump",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4537,7 +4573,7 @@
    "symbol": "PUMPPILL",
    "name": "The PUMP Pill",
    "mint": "HevTcLAsJCRVTZQjCbQRhvLz3YACmDCn6JEsE3UMpump",
-   "age_s": 60,
+   "age_s": 88,
    "sol_in": 0.01,
    "buys": 3,
    "sells": 3,
@@ -4555,14 +4591,14 @@
    "symbol": "UD",
    "name": "Undead",
    "mint": "AERoT2Sb7Zofh2ByB1Lbnhdv41rjS86QAeVjeQFTpump",
-   "age_s": 65,
-   "sol_in": 3.28,
-   "buys": 11,
-   "sells": 2,
-   "rise_pct": 15.2,
-   "mcap_sol": 71.8,
+   "age_s": 93,
+   "sol_in": -14.66,
+   "buys": 13,
+   "sells": 5,
+   "rise_pct": -54.7,
+   "mcap_sol": 28.2,
    "dev_pct": 35.5,
-   "big_sell": 0.02,
+   "big_sell": 18.25,
    "x": "https://x.com/undeadsoldev",
    "tg": false,
    "web": "https://undeadsol.fun/",
@@ -4573,12 +4609,12 @@
    "symbol": "KAIDOR",
    "name": "Kaidor",
    "mint": "4X6g5kuf2XtMznxD8TxNqThSiLHV1LZYV7K77T6Hpump",
-   "age_s": 69,
-   "sol_in": 15.29,
-   "buys": 29,
-   "sells": 30,
-   "rise_pct": 74.2,
-   "mcap_sol": 123.5,
+   "age_s": 97,
+   "sol_in": 17.3,
+   "buys": 44,
+   "sells": 41,
+   "rise_pct": 85.5,
+   "mcap_sol": 131.6,
    "dev_pct": 39.9,
    "big_sell": 4.94,
    "x": "https://x.com/Kaidorfun/status/2126985712767742049?a=eafd9UhpjijlIgU--H4&s=20",
@@ -4591,7 +4627,7 @@
    "symbol": "HALH",
    "name": "Haaland Hair",
    "mint": "8Sr11cpc5d4hocJkmYmobErHhMZRWq8oexcoW8jcpump",
-   "age_s": 101,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,7 +4645,7 @@
    "symbol": "M>T",
    "name": "Minecraft > Terraria",
    "mint": "GZPaLb1BDL5pJivVz1rtAPi9gTQoPrPByQ6cdXnspump",
-   "age_s": 111,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,7 +4663,7 @@
    "symbol": "Bearmas",
    "name": "Bearmas",
    "mint": "Bb4aD1ocpnuh3EbrF42uZZ5XHQuFe1VREvi48czSeiqq",
-   "age_s": 118,
+   "age_s": 146,
    "sol_in": -4.94,
    "buys": 10,
    "sells": 15,
@@ -4645,7 +4681,7 @@
    "symbol": "?",
    "name": "",
    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4663,7 +4699,7 @@
    "symbol": "Glean",
    "name": "Glean",
    "mint": "ArijWrpibCNJuEaCw1y53kzhBzbGrtfK2DjsAoGWpump",
-   "age_s": 149,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4676,24 +4712,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "A47",
-   "name": "AGENDA 47",
-   "mint": "Fyq4wWkas5LBz2wvjuyjeKKXzpXfvwixTtHu6G43Pa3B",
-   "age_s": 173,
-   "sol_in": 2.17,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 15.0,
-   "mcap_sol": 32.1,
-   "dev_pct": 0.0,
-   "big_sell": 11.1,
-   "x": "https://x.com/A47network",
-   "tg": "https://t.me/Agenda47Official",
-   "web": "https://a47news.ai/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
