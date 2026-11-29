@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T07:27:25Z",
+ "updated": "2026-11-29T07:27:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1086,
+  "flagged": 1087,
   "checked": 0,
   "filtered": 0,
-  "lines": 1824,
+  "lines": 1826,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SQUEEZE",
-   "why": "snipe",
-   "t": "2026-11-29T07:22:44Z"
-  },
   {
    "coin": "Mogmas",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "TST",
    "why": "snipe",
    "t": "2026-11-29T07:27:15Z"
+  },
+  {
+   "coin": "Ageis",
+   "why": "snipe",
+   "t": "2026-11-29T07:27:46Z"
   }
  ],
  "curve": [
@@ -2110,24 +2110,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-29T06:27:45Z",
-   "time": "07:27:45",
-   "agent": "SCANNER",
-   "coin": "obt5u",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.294 is not 30 + real SOL 0.001687 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 445 odd readings from 99 coins tonight",
-   "n": 1625
-  },
-  {
-   "t": "2026-11-29T06:28:09Z",
-   "time": "07:28:09",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 11 rejected (mayhem mode 6, snipe not bought: only to size 3, serial launcher 1)",
-   "n": 1626
-  },
-  {
    "t": "2026-11-29T06:28:27Z",
    "time": "07:28:27",
    "agent": "SCANNER",
@@ -3908,6 +3890,24 @@
    "action": "skip",
    "text": "only $4.78 left to size",
    "n": 1824
+  },
+  {
+   "t": "2026-11-29T07:27:41Z",
+   "time": "08:27:41",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.0 a minute · 0 watched · 10 rejected (mayhem mode 5, serial launcher 3, snipe not bought: only to size 2)",
+   "n": 1825
+  },
+  {
+   "t": "2026-11-29T07:27:46Z",
+   "time": "08:27:46",
+   "agent": "SCANNER",
+   "coin": "Ageis",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 2.5 SOL in · +17% since the create · mcap 35 SOL",
+   "n": 1826
   }
  ],
  "nights": [
@@ -4000,15 +4000,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1112,
-    "last_event_age_s": 8.7,
+    "events": 1114,
+    "last_event_age_s": 8.2,
     "errors": 8,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26546,
+    "events": 26607,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -4016,8 +4016,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 718,
-    "last_event_age_s": 10.8,
+    "events": 719,
+    "last_event_age_s": 7.6,
     "errors": 27,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4030,9 +4030,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 505,
   "odd_coins": 113
  },
@@ -4081,23 +4081,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16067,
+   "sent": 16097,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16071,
+   "sent": 16101,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Ageis",
+   "name": "Aegis Compute",
+   "mint": "6J6t5nBrccWiQvGpdw7qT96qyFbyFcvn7jih8g1Zpump",
+   "age_s": 8,
+   "sol_in": 15.44,
+   "buys": 4,
+   "sells": 4,
+   "rise_pct": 124.4,
+   "mcap_sol": 66.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.7,
+   "x": "https://x.com/AegisCompute",
+   "tg": false,
+   "web": "https://aegislayerprotocol.com/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "mdngn",
+   "name": "midnight goon",
+   "mint": "FNV7bXxTHsPYMsfMQZ3hMd1fhidWDcwbLNTqMS1Mpump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Lenny",
    "name": "JustLennyGta6",
    "mint": "4LTpodCifvYHGPTcYCKDZsAMtmZM8eewvB5kCkNBpump",
-   "age_s": 8,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4115,7 +4151,7 @@
    "symbol": "TST",
    "name": "tst",
    "mint": "RS1ePhhEbxT1aKfNm6YRqFBF5ere6ZM7mAC8Tk4JuqN",
-   "age_s": 11,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4133,7 +4169,7 @@
    "symbol": "BLP",
    "name": "Poland",
    "mint": "BY6G7igfQ6wR2ERJ4UGqW9UvgcU4Z6ThxZFH5Mrnpump",
-   "age_s": 38,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4151,7 +4187,7 @@
    "symbol": "FREYA",
    "name": "Freya小王",
    "mint": "h6Wtag3rACGV1dbapGyyVdHvYcBTVqR6GvWHmHSQg8w",
-   "age_s": 70,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4169,7 +4205,7 @@
    "symbol": "KLM",
    "name": "Kim Language Model",
    "mint": "Dhh3UzPDCbH9ksN5p474pLox3m4F6xoeE9GsTPDjA7mw",
-   "age_s": 74,
+   "age_s": 102,
    "sol_in": -4.94,
    "buys": 1,
    "sells": 6,
@@ -4187,7 +4223,7 @@
    "symbol": "SAVPIR",
    "name": "Savage Piranha",
    "mint": "z7eVQHs2dskBtWRWQSanH5oqdAwSm2co6YyiYZ7pump",
-   "age_s": 82,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4205,7 +4241,7 @@
    "symbol": "KLM",
    "name": "Kim Language Model",
    "mint": "H6PDTrEj2wjQ1DqxXpqExafCH22daEV91bYPdtuAdVBm",
-   "age_s": 99,
+   "age_s": 127,
    "sol_in": -4.94,
    "buys": 2,
    "sells": 12,
@@ -4223,7 +4259,7 @@
    "symbol": "PFTR",
    "name": "PumpFun Trader",
    "mint": "5YpjKMPZR1N6XpyGK7un2oGTj84uE9ChdTPcVgX7pump",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4241,7 +4277,7 @@
    "symbol": "TBC",
    "name": "The Boring Coin",
    "mint": "FfFrAApxCo6gUaKU8VfqS4tC2xrCcHx6htNwt5DBNMQH",
-   "age_s": 132,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
