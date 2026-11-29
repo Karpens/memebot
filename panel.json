@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T01:14:52Z",
+ "updated": "2026-11-29T01:15:25Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 346,
+  "flagged": 347,
   "checked": 0,
   "filtered": 0,
-  "lines": 551,
+  "lines": 553,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GrokCity",
-   "why": "snipe",
-   "t": "2026-11-29T01:11:12Z"
-  },
   {
    "coin": "LUH",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "LATENTYCF26",
    "why": "snipe",
    "t": "2026-11-29T01:14:41Z"
+  },
+  {
+   "coin": "Trader",
+   "why": "snipe",
+   "t": "2026-11-29T01:15:21Z"
   }
  ],
  "curve": [
@@ -609,6 +609,10 @@
   [
    1795914840,
    47.79
+  ],
+  [
+   1795914900,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -617,24 +621,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T00:24:38Z",
-   "time": "01:24:38",
-   "agent": "SCANNER",
-   "coin": "smile",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 20.5 SOL in · +177% since the create · mcap 82 SOL",
-   "n": 352
-  },
-  {
-   "t": "2026-11-29T00:24:48Z",
-   "time": "01:24:48",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 16 rejected (snipe not bought: only to size 8, mayhem mode 6, serial launcher 1)",
-   "n": 353
-  },
   {
    "t": "2026-11-29T00:24:53Z",
    "time": "01:24:53",
@@ -2416,6 +2402,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
    "n": 551
+  },
+  {
+   "t": "2026-11-29T01:15:15Z",
+   "time": "02:15:15",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 13 rejected (mayhem mode 6, snipe not bought: only to size 4, serial launcher 3)",
+   "n": 552
+  },
+  {
+   "t": "2026-11-29T01:15:21Z",
+   "time": "02:15:21",
+   "agent": "SCANNER",
+   "coin": "Trader",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 14.7 SOL in · +117% since the create · mcap 65 SOL",
+   "n": 553
   }
  ],
  "nights": [
@@ -2497,7 +2501,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 281 (34 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 281 (34 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2505,15 +2509,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1596,
-    "last_event_age_s": 12.7,
+    "events": 1599,
+    "last_event_age_s": 5.4,
     "errors": 5,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21976,
+    "events": 22010,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -2521,8 +2525,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 859,
-    "last_event_age_s": 12.4,
+    "events": 861,
+    "last_event_age_s": 5.2,
     "errors": 62,
     "last_error": "8178dffa5fdbb3a2-146-70-142-19.serveousercontent.com: ConnectionResetError: [Errno 104] Connection reset by peer"
    }
@@ -2535,9 +2539,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 6,
+  "followed": 8,
   "odd_readings": 281,
   "odd_coins": 34
  },
@@ -2586,30 +2590,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14005,
+   "sent": 14040,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 14014,
+   "sent": 14049,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Trader",
+   "name": "Retard",
+   "mint": "6sXbXK3bZR585LYK58JmpEdFEkMAz6DaF96YLkVHpump",
+   "age_s": 5,
+   "sol_in": 12.28,
+   "buys": 1,
+   "sells": 4,
+   "rise_pct": 94.9,
+   "mcap_sol": 58.1,
+   "dev_pct": 3.4,
+   "big_sell": 0.77,
+   "x": "https://x.com/EXRDEV/status/2126847315629478120",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "SBAE",
+   "name": "Salt Bae For The People",
+   "mint": "4htmuz5LxneuL82DnwE3SHk9Qek1MEU4W8Abvdpwpump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/people/status/2126846635523080231",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "GIGACAT",
+   "name": "GIGACAT",
+   "mint": "EnqZAVUh6xuJQD6Xzpn9j2soJzNvWKtBoQFPW6rWpump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.6,
+   "dev_pct": 3.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "LATENTYCF26",
    "name": "Latent (YC F26)",
    "mint": "HNMe68xJhkvaJbBX3LLTF5FN8hLkLvf9Xc6qzNv6ibS1",
-   "age_s": 12,
-   "sol_in": 0.67,
-   "buys": 4,
-   "sells": 1,
-   "rise_pct": 4.5,
-   "mcap_sol": 29.7,
+   "age_s": 45,
+   "sol_in": 0.32,
+   "buys": 9,
+   "sells": 5,
+   "rise_pct": 2.1,
+   "mcap_sol": 29.1,
    "dev_pct": 0.9,
-   "big_sell": 0.03,
+   "big_sell": 2.21,
    "x": "https://x.com/runlatentai",
    "tg": false,
    "web": "https://runlatent.ai/",
@@ -2620,7 +2678,7 @@
    "symbol": "BTC",
    "name": "Buy The Clown",
    "mint": "4sAJTCfbbLKgsvDqHpPvtDo332r2JBoMCSWCdK8spump",
-   "age_s": 27,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2638,7 +2696,7 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "JCQTYrbB8ckaxtCERv3CQd3Z3WgBjLrSEmNj76X8pump",
-   "age_s": 48,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2656,7 +2714,7 @@
    "symbol": "CAPTX",
    "name": "Captain X",
    "mint": "DpmpH7P1QTt6RUR7GfreqcU5nqNixDhxsvkPaDE6Bui1",
-   "age_s": 54,
+   "age_s": 87,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 2,
@@ -2674,7 +2732,7 @@
    "symbol": "MEMEDEX",
    "name": "Meme Index",
    "mint": "HoFRKeAjgfe9J2iceJuKc62E1H3HcdCD4ugR1kxbpump",
-   "age_s": 66,
+   "age_s": 99,
    "sol_in": 1.48,
    "buys": 5,
    "sells": 8,
@@ -2692,7 +2750,7 @@
    "symbol": "GIGACAT",
    "name": "GIGACAT",
    "mint": "4w26jzyrWWuQEYohgLvxWZw86X3DGK9nnMKExUgypump",
-   "age_s": 81,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2710,7 +2768,7 @@
    "symbol": "HALO",
    "name": "The Halo Effect",
    "mint": "8hgFnJ3ZcyT6xyF3JaYhRwXYW6JSFfJ4dmedvee4NHs3",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": -0.99,
    "buys": 1,
    "sells": 3,
@@ -2728,7 +2786,7 @@
    "symbol": "GIGACAT",
    "name": "GIGACAT",
    "mint": "VqDdAAdrF4anrGbmog4XXiQT7HzMpVnY6NCKShNpump",
-   "age_s": 111,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2746,7 +2804,7 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "HUNNac3xtc5Zt95mZqunpNGARR7pCVA6SgCPQu4pump",
-   "age_s": 124,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2764,12 +2822,12 @@
    "symbol": "test",
    "name": "test",
    "mint": "7m74ZscNiDMvL6fhnhzWPbZekFzGRDGhwFjJsdLwpump",
-   "age_s": 124,
-   "sol_in": 0.17,
-   "buys": 3,
+   "age_s": 157,
+   "sol_in": 0.52,
+   "buys": 5,
    "sells": 0,
-   "rise_pct": 1.2,
-   "mcap_sol": 28.3,
+   "rise_pct": 3.5,
+   "mcap_sol": 29.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -2782,7 +2840,7 @@
    "symbol": "HALO",
    "name": "The Halo Effect",
    "mint": "D7EgiSdBedrqnw2RNHBXcTjtzM8B9CAt5xdjTtS2AWSJ",
-   "age_s": 138,
+   "age_s": 171,
    "sol_in": -0.99,
    "buys": 2,
    "sells": 4,
@@ -2795,42 +2853,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "GIGACAT",
-   "name": "GIGACAT",
-   "mint": "GLpi5SYWBgSZHDsePz6TTT1us5fphXuiDRVGHfyppump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.6,
-   "dev_pct": 3.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BTC",
-   "name": "Buy The Clown",
-   "mint": "Em9aF6Xue6hJLtn5BJZ2CjgPFSP69xiW9MepYsg8pump",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
