@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:40:12Z",
+ "updated": "2026-11-29T04:40:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 803,
+  "flagged": 804,
   "checked": 0,
   "filtered": 0,
-  "lines": 1308,
+  "lines": 1310,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LATINU",
-   "why": "snipe",
-   "t": "2026-11-29T04:35:44Z"
-  },
   {
    "coin": "PLSH",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DERPO",
    "why": "snipe",
    "t": "2026-11-29T04:40:00Z"
+  },
+  {
+   "coin": "WUKONG",
+   "why": "snipe",
+   "t": "2026-11-29T04:40:27Z"
   }
  ],
  "curve": [
@@ -1441,24 +1441,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T03:44:34Z",
-   "time": "04:44:34",
-   "agent": "SCANNER",
-   "coin": "BURNMUSK",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1109
-  },
-  {
-   "t": "2026-11-29T03:44:36Z",
-   "time": "04:44:36",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 18 rejected (snipe not bought: only to size 9, mayhem mode 6, serial launcher 2)",
-   "n": 1110
-  },
   {
    "t": "2026-11-29T03:45:07Z",
    "time": "04:45:07",
@@ -3240,6 +3222,24 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 2, odd curve reading: virtual SOL i 1)",
    "n": 1308
+  },
+  {
+   "t": "2026-11-29T04:40:27Z",
+   "time": "05:40:27",
+   "agent": "SCANNER",
+   "coin": "WUKONG",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 18.0 SOL in · +151% since the create · mcap 74 SOL",
+   "n": 1309
+  },
+  {
+   "t": "2026-11-29T04:40:27Z",
+   "time": "05:40:27",
+   "agent": "SIZER",
+   "coin": "WUKONG",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 1310
   }
  ],
  "nights": [
@@ -3322,7 +3322,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 385 (84 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 386 (84 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3330,24 +3330,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 404,
-    "last_event_age_s": 13.3,
+    "events": 406,
+    "last_event_age_s": 14.2,
     "errors": 3,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8375,
-    "last_event_age_s": 2.2,
+    "events": 8397,
+    "last_event_age_s": 1.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 245,
-    "last_event_age_s": 12.7,
+    "events": 246,
+    "last_event_age_s": 14.1,
     "errors": 7,
     "last_error": "rentry.co: HTTP 404"
    }
@@ -3360,10 +3360,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 7,
-  "odd_readings": 385,
+  "odd_readings": 386,
   "odd_coins": 84
  },
  "learner": {
@@ -3411,28 +3411,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5389,
+   "sent": 5419,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5393,
+   "sent": 5423,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WUKONG",
+   "name": "Wukong SI",
+   "mint": "w9BWtNkANqKmbcQtzgXXsjRdEFaEt8meznPBfg5pump",
+   "age_s": 14,
+   "sol_in": 18.48,
+   "buys": 4,
+   "sells": 7,
+   "rise_pct": 155.6,
+   "mcap_sol": 75.6,
+   "dev_pct": 3.0,
+   "big_sell": 0.62,
+   "x": "https://x.com/wukongsisol/status/2126894569409392766?a=h0xdCcTtWr-Cy294SIs&s=20",
+   "tg": false,
+   "web": "https://www.wukongsi.fun",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "DERPO",
    "name": "Derpophant",
    "mint": "EGP1u5fmshuQuJBc9dsvzXwqCTQScC9kpWn8cumNpump",
-   "age_s": 13,
-   "sol_in": 0.03,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.2,
-   "mcap_sol": 39.1,
+   "age_s": 41,
+   "sol_in": 1.41,
+   "buys": 6,
+   "sells": 2,
+   "rise_pct": 8.1,
+   "mcap_sol": 42.2,
    "dev_pct": 16.5,
    "big_sell": 0.0,
    "x": "https://x.com/Derpophant",
@@ -3445,7 +3463,7 @@
    "symbol": "OPENAI",
    "name": "anthropicAI",
    "mint": "9aZjG6RXuzNAQdfrRKUQRrVvjicTDyvejs4NZL9Zpump",
-   "age_s": 22,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3463,7 +3481,7 @@
    "symbol": "?",
    "name": "",
    "mint": "zG9w282ihHAXsjRzi6f41MVJJoVfobsVAUdQnnypump",
-   "age_s": 73,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3481,7 +3499,7 @@
    "symbol": "190x",
    "name": "190x",
    "mint": "29Knxk3tsXgQwSkqChnurD9FjTzhpkYsqBLhzAjvpump",
-   "age_s": 78,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3499,7 +3517,7 @@
    "symbol": "XCOIN",
    "name": "XCoin",
    "mint": "4aJTXGNN9W2mYohFnpMauYR5GvznKzXKyMyFnZTWF6Aw",
-   "age_s": 84,
+   "age_s": 112,
    "sol_in": 0.25,
    "buys": 2,
    "sells": 1,
@@ -3517,11 +3535,11 @@
    "symbol": "RECUR",
    "name": "Recur",
    "mint": "RECRQyHMvuBQGRhjDZRreUfzRZin3ET191hgUFhNktT",
-   "age_s": 122,
-   "sol_in": -0.95,
+   "age_s": 150,
+   "sol_in": -0.99,
    "buys": 20,
-   "sells": 21,
-   "rise_pct": -6.0,
+   "sells": 22,
+   "rise_pct": -6.3,
    "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 2.86,
@@ -3535,7 +3553,7 @@
    "symbol": "MCAFEE",
    "name": "The Monero Bull",
    "mint": "EUY6gY2yvTu6EFHBooF2hFMFd3HTw9GSFuJesQHKtJiS",
-   "age_s": 133,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3553,7 +3571,7 @@
    "symbol": "TYLER",
    "name": "TYLER DURDEN",
    "mint": "4DDCAsvyfwrmuTv36Pasa1qWdYtpMpvCEfLLYHUopump",
-   "age_s": 141,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3566,24 +3584,6 @@
    "web": "https://share.google/ZxpVfHzckoyROJdRx",
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Boob",
-   "name": "Boob Heart",
-   "mint": "QiXGZhSQ226xN8CXyYg8RhE2H5182Z84Rfxa4FSpump",
-   "age_s": 158,
-   "sol_in": -4.91,
-   "buys": 34,
-   "sells": 40,
-   "rise_pct": -26.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 15.2,
-   "big_sell": 4.64,
-   "x": "https://x.com/CoachPatNFT/status/2126898332375101947",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
   }
  ],
  "strategies": [
