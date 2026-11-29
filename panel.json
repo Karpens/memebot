@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T09:16:46Z",
+ "updated": "2026-11-29T09:17:20Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1258,
+  "flagged": 1260,
   "checked": 0,
   "filtered": 0,
-  "lines": 2152,
+  "lines": 2154,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "$WISHFROG",
-   "why": "snipe",
-   "t": "2026-11-29T09:09:36Z"
-  },
-  {
-   "coin": "HAKIMI",
-   "why": "snipe",
-   "t": "2026-11-29T09:09:37Z"
-  },
   {
    "coin": "EPSTEIN",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "BICO",
    "why": "snipe",
    "t": "2026-11-29T09:16:38Z"
+  },
+  {
+   "coin": "HAKIMI",
+   "why": "snipe",
+   "t": "2026-11-29T09:16:51Z"
+  },
+  {
+   "coin": "Work",
+   "why": "snipe",
+   "t": "2026-11-29T09:16:56Z"
   }
  ],
  "curve": [
-  [
-   1795907820,
-   47.79
-  ],
   [
    1795907880,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795943775,
    47.79
+  ],
+  [
+   1795943835,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T08:07:34Z",
-   "time": "09:07:34",
-   "agent": "SCANNER",
-   "coin": "COIN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1.435e+05 is not 30 + real SOL 0 (off +1.434e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 512 odd readings from 117 coins tonight",
-   "n": 1953
-  },
-  {
-   "t": "2026-11-29T08:07:44Z",
-   "time": "09:07:44",
-   "agent": "SCANNER",
-   "coin": "FLYWHEEL",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 6.62e+04 is not 30 + real SOL 0 (off +6.617e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 515 odd readings from 118 coins tonight",
-   "n": 1954
-  },
   {
    "t": "2026-11-29T08:07:54Z",
    "time": "09:07:54",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, mayhem mode 3)",
    "n": 2152
+  },
+  {
+   "t": "2026-11-29T09:16:51Z",
+   "time": "10:16:51",
+   "agent": "SCANNER",
+   "coin": "HAKIMI",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.4 SOL in · +3% since the create · mcap 29 SOL",
+   "n": 2153
+  },
+  {
+   "t": "2026-11-29T09:16:56Z",
+   "time": "10:16:56",
+   "agent": "SCANNER",
+   "coin": "Work",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 12.0 SOL in · +95% since the create · mcap 56 SOL",
+   "n": 2154
   }
  ],
  "nights": [
@@ -4364,24 +4364,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 86,
-    "last_event_age_s": 8.2,
+    "events": 88,
+    "last_event_age_s": 24.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1191,
-    "last_event_age_s": 5.0,
+    "events": 1221,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 52,
-    "last_event_age_s": 8.1,
+    "events": 54,
+    "last_event_age_s": 24.6,
     "errors": 2,
     "last_error": "api.equilis.run: timeout after 2 s"
    }
@@ -4394,9 +4394,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 580,
   "odd_coins": 129
  },
@@ -4445,28 +4445,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1311,
+   "sent": 1347,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1311,
+   "sent": 1347,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Work",
+   "name": "Work Coin",
+   "mint": "3K1j5aMShjMyXDsWbP8K6yxyWsL9aJrAsqVwSCZspump",
+   "age_s": 24,
+   "sol_in": 21.46,
+   "buys": 11,
+   "sells": 10,
+   "rise_pct": 192.0,
+   "mcap_sol": 83.2,
+   "dev_pct": 1.0,
+   "big_sell": 1.84,
+   "x": "https://x.com/WorkOnPumpX/status/2126968510496616959",
+   "tg": false,
+   "web": "https://www.workcoinonpump.fun/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "HAKIMI",
+   "name": "The Greedy Cat",
+   "mint": "DsXb5ukc8VkkQSGdmz6SrcwVkgwYAPyMJpUkRcA8pump",
+   "age_s": 29,
+   "sol_in": 0.44,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 3.0,
+   "mcap_sol": 28.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/TheSisypheanDev/status/2126964812752290304",
+   "tg": false,
+   "web": "https://www.instagram.com/reels/DgSMS35SLJW/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "BICO",
    "name": "Bitchcoin",
    "mint": "8AnKyMC9or1fjQgfD3ERpPbwFhkgHJ9mVRitBBuLpump",
-   "age_s": 8,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 42,
+   "sol_in": 0.05,
+   "buys": 1,
    "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.7,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.8,
    "dev_pct": 1.4,
    "big_sell": 0.0,
    "x": "https://x.com/sarahmeyohas",
@@ -4479,7 +4515,7 @@
    "symbol": "song",
    "name": "song coin",
    "mint": "AJv6UPDWpaYGUSFLf76CeZCzhdr5DMHQgtQoWpNxTKty",
-   "age_s": 57,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4497,7 +4533,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "6jdDa9Dj8Uj8aeWkHyu5PUP7qotkaHNsCSNWvmNEpump",
-   "age_s": 78,
+   "age_s": 112,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 6,
@@ -4515,7 +4551,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "3P2GH8U6v88p2uui3MFeUbto3kgCyEZ4KFGbqTvzpump",
-   "age_s": 89,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4533,14 +4569,14 @@
    "symbol": "REARMA",
    "name": "Return to Atlanta",
    "mint": "E6Xwiq5gFs1CqkCLgVLzKzcG2rtu69BNXSq5bCf1pump",
-   "age_s": 92,
-   "sol_in": 0.42,
+   "age_s": 126,
+   "sol_in": 0.0,
    "buys": 3,
-   "sells": 1,
-   "rise_pct": 2.7,
-   "mcap_sol": 30.6,
+   "sells": 3,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
    "dev_pct": 3.3,
-   "big_sell": 0.01,
+   "big_sell": 0.32,
    "x": false,
    "tg": false,
    "web": "https://sports.yahoo.com/mlb/articles/braves-reportedly-sign-1-99-170433394.html?mint=",
@@ -4551,49 +4587,13 @@
    "symbol": "T>M",
    "name": "Terraria > Minecraft",
    "mint": "Dt18gHNz9zJWwruCtdmzWXX8z5sUzBorzBsL3Nuwpump",
-   "age_s": 104,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.3,
    "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BICO",
-   "name": "Bitchcoin",
-   "mint": "Af24fMtW6j1vnukdvVXZwvybHntKHFxkhHenjrMJpump",
-   "age_s": 149,
-   "sol_in": 0.01,
-   "buys": 14,
-   "sells": 28,
-   "rise_pct": 0.1,
-   "mcap_sol": 34.2,
-   "dev_pct": 10.2,
-   "big_sell": 2.54,
-   "x": "https://x.com/ZzzzzSol/status/2126967968185614543",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "SUBCOIN",
-   "name": "Inhuman",
-   "mint": "GjxPP5T26BXPaALLRTAR9933ty2NKrz95y8duojgpump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
