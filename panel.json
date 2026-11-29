@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T14:17:49Z",
+ "updated": "2026-11-29T14:18:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1999,
+  "flagged": 2001,
   "checked": 0,
   "filtered": 0,
-  "lines": 3321,
+  "lines": 3323,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "NOVOLUME",
-   "why": "snipe",
-   "t": "2026-11-29T14:15:43Z"
-  },
-  {
-   "coin": "HUANG",
-   "why": "snipe",
-   "t": "2026-11-29T14:15:52Z"
-  },
   {
    "coin": "$JOE",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "KOLS",
    "why": "snipe",
    "t": "2026-11-29T14:17:03Z"
+  },
+  {
+   "coin": "POE2",
+   "why": "snipe",
+   "t": "2026-11-29T14:18:05Z"
+  },
+  {
+   "coin": "iosb",
+   "why": "snipe",
+   "t": "2026-11-29T14:18:11Z"
   }
  ],
  "curve": [
-  [
-   1795925880,
-   47.79
-  ],
   [
    1795925940,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795961835,
    47.79
+  ],
+  [
+   1795961895,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T13:31:53Z",
-   "time": "14:31:53",
-   "agent": "SCANNER",
-   "coin": "shet",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 36 SOL",
-   "n": 3122
-  },
-  {
-   "t": "2026-11-29T13:31:54Z",
-   "time": "14:31:54",
-   "agent": "SCANNER",
-   "coin": "DOOB",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3123
-  },
   {
    "t": "2026-11-29T13:31:57Z",
    "time": "14:31:57",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 8, mayhem mode 2, serial launcher 1)",
    "n": 3321
+  },
+  {
+   "t": "2026-11-29T14:18:05Z",
+   "time": "15:18:05",
+   "agent": "SCANNER",
+   "coin": "POE2",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3322
+  },
+  {
+   "t": "2026-11-29T14:18:11Z",
+   "time": "15:18:11",
+   "agent": "SCANNER",
+   "coin": "iosb",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3323
   }
  ],
  "nights": [
@@ -4360,7 +4360,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 1566 (185 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 50 watched · ws off · odd curve readings 1569 (185 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4368,24 +4368,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2073,
-    "last_event_age_s": 39.8,
+    "events": 2077,
+    "last_event_age_s": 0.7,
     "errors": 7,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 31715,
-    "last_event_age_s": 3.0,
+    "events": 31729,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1175,
-    "last_event_age_s": 39.5,
+    "events": 1178,
+    "last_event_age_s": 0.7,
     "errors": 82,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4398,10 +4398,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
-  "watching": 0,
-  "followed": 9,
-  "odd_readings": 1566,
+  "creates_per_min": 4.0,
+  "watching": 1,
+  "followed": 12,
+  "odd_readings": 1569,
   "odd_coins": 185
  },
  "learner": {
@@ -4449,23 +4449,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20533,
+   "sent": 20563,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20533,
+   "sent": 20563,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DOVIM",
+   "name": "Dovim",
+   "mint": "GqeHxZMLjQnRDtTHBuyRgEJKedt3FkvuRz4MC8GTpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.8,
+   "dev_pct": 6.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/Dovim_sol",
+   "tg": false,
+   "web": "https://dovim.site",
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "iosb",
+   "name": "invest or stay broke",
+   "mint": "6SwyRDyMvFKPeotMxLPnVmk8EFjRn7RfWLUcAL4Xpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "POE2",
+   "name": "PATH OF EXILE 2",
+   "mint": "4VttsSz25HXQfF8vAijHgPjNUbqqs6J788YaSCWcpump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "GI",
    "name": "Galactic Inu",
    "mint": "ByG7yKhMomLHaDT26Zs955G2kon2FhQYJgBfs5qwjUgy",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4483,12 +4537,12 @@
    "symbol": "KOLS",
    "name": "KOL Season",
    "mint": "FwGV35PAMhkFKUcoDKt4fSWBQKBiJTsMuY5aj8iWpump",
-   "age_s": 46,
-   "sol_in": 1.2,
+   "age_s": 74,
+   "sol_in": -0.5,
    "buys": 2,
-   "sells": 6,
-   "rise_pct": 8.1,
-   "mcap_sol": 31.2,
+   "sells": 8,
+   "rise_pct": -3.3,
+   "mcap_sol": 28.0,
    "dev_pct": 1.8,
    "big_sell": 2.25,
    "x": "https://x.com/i/status/2127043387991961771",
@@ -4501,7 +4555,7 @@
    "symbol": "joy2",
    "name": "joy2",
    "mint": "3LGcgpfodJuds6SUhhQeQqFk82UuxTmM5QEZWiG1pump",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4519,7 +4573,7 @@
    "symbol": "$SPHX",
    "name": "SpaceHoodX",
    "mint": "GcJddsGHqAToye3Z6QkTcXpdyhixT7ffE4jBooPJpump",
-   "age_s": 62,
+   "age_s": 90,
    "sol_in": 0.69,
    "buys": 3,
    "sells": 2,
@@ -4537,7 +4591,7 @@
    "symbol": "POLLY",
    "name": "Pudgy Polly",
    "mint": "v2bFuXVfdBZXQSs912Fcy8iE2Gnr5tqeMj1x4nK6zzH",
-   "age_s": 86,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4555,7 +4609,7 @@
    "symbol": "PICKS",
    "name": "Picks",
    "mint": "4SoMWwA6teoXwzsuEETzdACyh5jAFGF5dpo1YQot1vKG",
-   "age_s": 88,
+   "age_s": 116,
    "sol_in": -0.41,
    "buys": 6,
    "sells": 10,
@@ -4573,7 +4627,7 @@
    "symbol": "town",
    "name": "in this town",
    "mint": "4MWXiPnChPUjGjKVbfa9NAoz9CR1kuXDekTPTe8kpump",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4591,7 +4645,7 @@
    "symbol": "ISITTHO",
    "name": "Is It Tho?",
    "mint": "9mt8JnWmPymzwTV3zrJFNNmzVSDzQ95gpFUVqKPfpump",
-   "age_s": 111,
+   "age_s": 139,
    "sol_in": 1.17,
    "buys": 2,
    "sells": 6,
@@ -4609,14 +4663,14 @@
    "symbol": "$JOE",
    "name": "$JOE",
    "mint": "7djsnMBa7mgoB3M3TPdtB5ncGGbGcV7ZwcbckbHhpump",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
+   "buys": 1,
+   "sells": 1,
    "rise_pct": 0.0,
    "mcap_sol": 28.7,
    "dev_pct": 1.4,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/Joecoinamerican",
    "tg": "https://t.me/joecoinmeme",
    "web": "https://t.me/joecoinmeme",
@@ -4627,12 +4681,12 @@
    "symbol": "HUANG",
    "name": "Huang Senate Hearing",
    "mint": "HVZm6iUfY2uVjd49JTRLoaAGwqa5PDcgFJ5Fi7tqiUc5",
-   "age_s": 118,
-   "sol_in": 0.08,
+   "age_s": 146,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.5,
-   "mcap_sol": 28.1,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.2,
    "x": "https://x.com/unusual_whales/status/2125265235225567653",
@@ -4645,7 +4699,7 @@
    "symbol": "?",
    "name": "",
    "mint": "GPYRiv1Qem9q9NikLNPmTRLT4JCBhBgkbQt6BmvEsyAG",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4663,12 +4717,12 @@
    "symbol": "NOVOLUME",
    "name": "NO VOLUME COIN",
    "mint": "8A2zcwkLeevCcwDfNFNXo9g6L4HgB9Fh2grh1Wykpump",
-   "age_s": 126,
-   "sol_in": 2.92,
+   "age_s": 154,
+   "sol_in": 2.38,
    "buys": 7,
-   "sells": 10,
-   "rise_pct": 20.4,
-   "mcap_sol": 33.9,
+   "sells": 12,
+   "rise_pct": 16.4,
+   "mcap_sol": 32.8,
    "dev_pct": 0.3,
    "big_sell": 0.59,
    "x": false,
