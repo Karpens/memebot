@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T05:29:18Z",
+ "updated": "2026-11-29T05:29:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 877,
+  "flagged": 878,
   "checked": 0,
   "filtered": 0,
-  "lines": 1448,
+  "lines": 1450,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PAWSE",
-   "why": "snipe",
-   "t": "2026-11-29T05:21:32Z"
-  },
   {
    "coin": "DPRK",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "GSNOW",
    "why": "snipe",
    "t": "2026-11-29T05:27:10Z"
+  },
+  {
+   "coin": "BLUEHIPPO",
+   "why": "snipe",
+   "t": "2026-11-29T05:29:28Z"
   }
  ],
  "curve": [
@@ -1637,24 +1637,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T04:23:55Z",
-   "time": "05:23:55",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, serial launcher 3, mayhem mode 3)",
-   "n": 1249
-  },
-  {
-   "t": "2026-11-29T04:23:59Z",
-   "time": "05:23:59",
-   "agent": "SCANNER",
-   "coin": "CAMEBACK",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1250
-  },
   {
    "t": "2026-11-29T04:24:00Z",
    "time": "05:24:00",
@@ -3436,6 +3418,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 5.104e+04 is not 30 + real SOL 0 (off +5.101e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 431 odd readings from 91 coins tonight",
    "n": 1448
+  },
+  {
+   "t": "2026-11-29T05:29:28Z",
+   "time": "06:29:28",
+   "agent": "SCANNER",
+   "coin": "BLUEHIPPO",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1449
+  },
+  {
+   "t": "2026-11-29T05:29:35Z",
+   "time": "06:29:35",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 11 rejected (serial launcher 5, mayhem mode 4, snipe not bought: only to size 2)",
+   "n": 1450
   }
  ],
  "nights": [
@@ -3518,7 +3518,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 431 (91 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 432 (91 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3526,26 +3526,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 567,
-    "last_event_age_s": 6.2,
+    "events": 569,
+    "last_event_age_s": 1.0,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12387,
-    "last_event_age_s": 1.8,
+    "events": 12410,
+    "last_event_age_s": 1.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 365,
-    "last_event_age_s": 3.6,
-    "errors": 9,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 366,
+    "last_event_age_s": 18.3,
+    "errors": 10,
+    "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
   ],
   "strategies": [
@@ -3557,9 +3557,9 @@
   "exit_last_ms": null,
   "launch_to_entry_s": null,
   "creates_per_min": 2.6,
-  "watching": 0,
+  "watching": 1,
   "followed": 7,
-  "odd_readings": 431,
+  "odd_readings": 432,
   "odd_coins": 91
  },
  "learner": {
@@ -3607,23 +3607,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8524,
+   "sent": 8558,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8528,
+   "sent": 8562,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RIZZMAS3",
+   "name": "RIZZMAS3",
+   "mint": "46NHE7Mv466tvfe4aMAxaKG1rkxpfYyK7X9kSUdSpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 33.8,
+   "dev_pct": 9.8,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "BLUEHIPPO",
+   "name": "Blue Hippo",
+   "mint": "3BYK3wZ3Yv7jW6RPQuCehbRnWJEzeeZPmHkWh867pump",
+   "age_s": 22,
+   "sol_in": 0.11,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "allneko",
    "name": "allneko",
    "mint": "AzGjMqgUNz1LN4GBgQjCk5NpVaiUV6fGtPaEPbE6NWru",
-   "age_s": 6,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3641,7 +3677,7 @@
    "symbol": "CRONG",
    "name": "Crong Bowl",
    "mint": "4Z8j9yBjzaC6Vr5LnVGSLoRKq2TyrVK6R1HaLT5vpump",
-   "age_s": 17,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3659,7 +3695,7 @@
    "symbol": "peanooh",
    "name": "peanooh",
    "mint": "GtR3x1xoeUv3GVu3HKPbi1hFcpZv99S9kQPCPnbapump",
-   "age_s": 66,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3677,11 +3713,11 @@
    "symbol": "BUZZ",
    "name": "BUZZ THE DEV",
    "mint": "5Y6uZhfv25PF4tiDZHVtRcw7LqEuy1G117CmLR6mpump",
-   "age_s": 69,
-   "sol_in": 0.01,
+   "age_s": 101,
+   "sol_in": 0.0,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.1,
+   "sells": 2,
+   "rise_pct": 0.0,
    "mcap_sol": 32.8,
    "dev_pct": 8.2,
    "big_sell": 0.08,
@@ -3695,7 +3731,7 @@
    "symbol": ":)",
    "name": "tokenized happiness",
    "mint": "Gx7dwEbEtYSnTA1yCA37ShpzEvNgWaUh2riHpdLUpump",
-   "age_s": 78,
+   "age_s": 110,
    "sol_in": -0.99,
    "buys": 2,
    "sells": 5,
@@ -3713,7 +3749,7 @@
    "symbol": "CRONG",
    "name": "Crong Bowl",
    "mint": "GweHPtxn442ySg4XhK59fWojAwYUCi3ycs7HvyjBpump",
-   "age_s": 86,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3731,7 +3767,7 @@
    "symbol": "GTA",
    "name": "GTAVI",
    "mint": "HsvAXbx3gDhivVt2we32Q1mqkVjWhLXukWXZrBfppump",
-   "age_s": 98,
+   "age_s": 130,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3749,12 +3785,12 @@
    "symbol": "Phrog",
    "name": "The Blackout Savior",
    "mint": "FqfMdHDwYBc4y3LJFzEJFmAPMeqsZ1f8PucFaAyyrQvN",
-   "age_s": 108,
-   "sol_in": -1.85,
+   "age_s": 140,
+   "sol_in": -1.98,
    "buys": 1,
-   "sells": 2,
-   "rise_pct": -11.3,
-   "mcap_sol": 28.2,
+   "sells": 5,
+   "rise_pct": -12.0,
+   "mcap_sol": 28.0,
    "dev_pct": 6.6,
    "big_sell": 1.48,
    "x": "https://x.com/MarioPrezldente/status/2126910899554562491",
@@ -3767,7 +3803,7 @@
    "symbol": "GSNOW",
    "name": "Gangshika Snow Lakes",
    "mint": "FL6Ef7yGEPoWbLxtfkHTQsZiRqBF5jWoTHc8uiH4pump",
-   "age_s": 128,
+   "age_s": 160,
    "sol_in": -0.01,
    "buys": 1,
    "sells": 4,
@@ -3778,42 +3814,6 @@
    "x": "https://x.com/PDChina/status/2126896433630445627",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "BONZI",
-   "name": "Bonzi Buddy",
-   "mint": "3NCrvbyEeX1frDc19J6dZEAHmWeagtdoc8ccU9Fopump",
-   "age_s": 154,
-   "sol_in": -0.99,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.99,
-   "x": "https://x.com/BillyM2k/status/2126910606376910854",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 9 more coins in 60 min",
-   "why": "serial launcher: 9 more coins in 60 min"
-  },
-  {
-   "symbol": "CHRISTMAS",
-   "name": "Christmas",
-   "mint": "2sgfP1YwZA884JKuUxkw6LCZh2nUVj1h1NU1qFLeHfQ5",
-   "age_s": 171,
-   "sol_in": 0.0,
-   "buys": 3,
-   "sells": 5,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.04,
-   "x": "https://x.com/TRobinsonNewEra/status/2125278715114324278?a=Ld2JJz1AtTfXUcKx6dA&s=20",
-   "tg": false,
-   "web": "https://christbackintochristmas.com/",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
