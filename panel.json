@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T17:11:20Z",
+ "updated": "2026-11-29T17:11:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 2577,
+  "flagged": 2578,
   "checked": 0,
   "filtered": 0,
-  "lines": 4183,
+  "lines": 4185,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LAUNCH",
-   "why": "snipe",
-   "t": "2026-11-29T17:08:57Z"
-  },
   {
    "coin": "Shields",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Nemotron",
    "why": "snipe",
    "t": "2026-11-29T17:11:14Z"
+  },
+  {
+   "coin": "WIF",
+   "why": "snipe",
+   "t": "2026-11-29T17:11:48Z"
   }
  ],
  "curve": [
-  [
-   1795936260,
-   47.79
-  ],
   [
    1795936320,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1795972241,
    47.79
+  ],
+  [
+   1795972301,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T16:30:37Z",
-   "time": "17:30:37",
-   "agent": "SCANNER",
-   "coin": "GTH",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.8 SOL in · +3% since the create · mcap 103 SOL",
-   "n": 3984
-  },
-  {
-   "t": "2026-11-29T16:30:40Z",
-   "time": "17:30:40",
-   "agent": "SCANNER",
-   "coin": "Bobby",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 4.9 SOL in · +32% since the create · mcap 45 SOL",
-   "n": 3985
-  },
   {
    "t": "2026-11-29T16:31:01Z",
    "time": "17:31:01",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 4183
+  },
+  {
+   "t": "2026-11-29T17:11:23Z",
+   "time": "18:11:23",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 9, no symbol or name 2, serial launcher 1)",
+   "n": 4184
+  },
+  {
+   "t": "2026-11-29T17:11:48Z",
+   "time": "18:11:48",
+   "agent": "SCANNER",
+   "coin": "WIF",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 20.0 SOL in · +167% since the create · mcap 82 SOL",
+   "n": 4185
   }
  ],
  "nights": [
@@ -4360,7 +4360,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 2071 (241 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 2071 (241 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4368,15 +4368,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1314,
-    "last_event_age_s": 7.7,
+    "events": 1317,
+    "last_event_age_s": 7.2,
     "errors": 4,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15201,
+    "events": 15214,
     "last_event_age_s": 0.5,
     "errors": 1801,
     "last_error": "EscTxKGB: not a curve account (0 bytes)"
@@ -4384,8 +4384,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 952,
-    "last_event_age_s": 7.5,
+    "events": 953,
+    "last_event_age_s": 7.0,
     "errors": 135,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4398,9 +4398,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 10,
+  "followed": 9,
   "odd_readings": 2071,
   "odd_coins": 241
  },
@@ -4449,23 +4449,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9866,
+   "sent": 9902,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9875,
+   "sent": 9911,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WIF",
+   "name": "what if wif",
+   "mint": "CBeKm78RX2AdNhLgcVQ5wEkz6u29GV1kar6hpRK9pump",
+   "age_s": 7,
+   "sol_in": 20.09,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 168.3,
+   "mcap_sol": 82.6,
+   "dev_pct": 5.1,
+   "big_sell": 0.0,
+   "x": "https://twitter.com/dogwifcoin/status/2127088048781262892",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "pup",
+   "name": "pup",
+   "mint": "ApbWKBATE8CiXM17uzVchBcp6Uxxqis3Vxvg2wmhQPoJ",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 33.3,
+   "dev_pct": 9.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "Nemotron",
    "name": "Nemotron",
    "mint": "6x8sGVbXGoJnuxGTQqa38GiscBhcoBGo3cMBoJqspump",
-   "age_s": 7,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4483,7 +4519,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8Z8hPAGgZ3FSLQcJbtSvZtk7QGqLuNTcoervJQdA1XDk",
-   "age_s": 19,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4501,7 +4537,7 @@
    "symbol": "WLFI",
    "name": "We Love Fucking Investors",
    "mint": "Cc41wzf1gG8a6B92gWvJe7XyJsbVgbyCbFjakybG68Km",
-   "age_s": 36,
+   "age_s": 70,
    "sol_in": -7.9,
    "buys": 1,
    "sells": 2,
@@ -4519,7 +4555,7 @@
    "symbol": "Protocol",
    "name": "Protocol",
    "mint": "3b6vMiun5pkiNejcqFH7LEEafpKpepjX9M8kTQRmpump",
-   "age_s": 41,
+   "age_s": 75,
    "sol_in": -3.47,
    "buys": 3,
    "sells": 8,
@@ -4537,7 +4573,7 @@
    "symbol": "Shrek",
    "name": "SHREK",
    "mint": "EvfCyaUrMm1gERCDuZzkkM3rsESeTdYtdYtogpyipump",
-   "age_s": 51,
+   "age_s": 85,
    "sol_in": 0.2,
    "buys": 2,
    "sells": 0,
@@ -4555,7 +4591,7 @@
    "symbol": "SHEWS",
    "name": "Air Israel's",
    "mint": "5dazUthnEHWuHgGUzoACjJNdCMYjirWMhNjrdgtqpump",
-   "age_s": 80,
+   "age_s": 114,
    "sol_in": 0.27,
    "buys": 2,
    "sells": 3,
@@ -4573,14 +4609,14 @@
    "symbol": "Pepmas",
    "name": "PepeXmas",
    "mint": "4RGp2x9dqB2FabNLUMJptuknupVck6WkgLJjsCEnpump",
-   "age_s": 112,
-   "sol_in": 0.13,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.9,
-   "mcap_sol": 29.3,
+   "age_s": 146,
+   "sol_in": -0.43,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": -2.8,
+   "mcap_sol": 28.3,
    "dev_pct": 2.1,
-   "big_sell": 0.27,
+   "big_sell": 0.6,
    "x": false,
    "tg": false,
    "web": false,
@@ -4591,7 +4627,7 @@
    "symbol": "Shields",
    "name": "SHIELD CHAIN BLOCKER",
    "mint": "7meJfVxAKnviCTWAeADwxRAHqjcJQZRwmR2eXyk5pump",
-   "age_s": 135,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,7 +4645,7 @@
    "symbol": "LAUNCH",
    "name": "Rocket Launch Today",
    "mint": "BboC7T4Z9Xh7SizRhj89twwj5LMqFgvXyegspfanpump",
-   "age_s": 144,
+   "age_s": 178,
    "sol_in": 0.08,
    "buys": 3,
    "sells": 0,
@@ -4622,60 +4658,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Wif",
-   "name": "BabyDogWifHat",
-   "mint": "AWw18eiYbP1TAyPPttDW3PqqS21p77mS3qPZvgob6VcG",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "GINGER",
-   "name": "Ginger The Elephant",
-   "mint": "3VNEMeoF9a3EsGf58ckDymvH5hGrCyBXY8JddPeapump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 8,
-   "sells": 5,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 10.17,
-   "x": "https://x.com/WildlifeSOS/status/2127079804407320745",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "BMreasYxiEsmgX5Y7m4wTE9BWQm1QgdieA2cDoB5UU5M",
-   "age_s": 175,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 37.0,
-   "dev_pct": 14.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
