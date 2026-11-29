@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T09:11:36Z",
+ "updated": "2026-11-29T09:12:05Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1250,
+  "flagged": 1252,
   "checked": 0,
   "filtered": 0,
-  "lines": 2137,
+  "lines": 2141,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "$666",
-   "why": "snipe",
-   "t": "2026-11-29T09:06:19Z"
-  },
-  {
-   "coin": "Epstein",
-   "why": "snipe",
-   "t": "2026-11-29T09:06:54Z"
-  },
   {
    "coin": "OMBUDSMAN",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "HAKIMI",
    "why": "snipe",
    "t": "2026-11-29T09:09:37Z"
+  },
+  {
+   "coin": "EPSTEIN",
+   "why": "snipe",
+   "t": "2026-11-29T09:11:41Z"
+  },
+  {
+   "coin": "TEST",
+   "why": "snipe",
+   "t": "2026-11-29T09:11:59Z"
   }
  ],
  "curve": [
@@ -2478,42 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-29T08:03:32Z",
-   "time": "09:03:32",
-   "agent": "SCANNER",
-   "coin": "FOW",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 11.5 SOL in · +89% since the create · mcap 55 SOL",
-   "n": 1938
-  },
-  {
-   "t": "2026-11-29T08:03:58Z",
-   "time": "09:03:58",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 12 rejected (serial launcher 6, snipe not bought: only to size 5, mayhem mode 1)",
-   "n": 1939
-  },
-  {
-   "t": "2026-11-29T08:04:06Z",
-   "time": "09:04:06",
-   "agent": "SCANNER",
-   "coin": "7SOL",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1940
-  },
-  {
-   "t": "2026-11-29T08:04:12Z",
-   "time": "09:04:12",
-   "agent": "SCANNER",
-   "coin": "$PUMPFROG",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.1 SOL in · +1% since the create · mcap 31 SOL",
-   "n": 1941
-  },
-  {
    "t": "2026-11-29T08:04:21Z",
    "time": "09:04:21",
    "agent": "SCANNER",
@@ -4276,6 +4240,42 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, mayhem mode 3, serial launcher 2)",
    "n": 2137
+  },
+  {
+   "t": "2026-11-29T09:11:39Z",
+   "time": "10:11:39",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, mayhem mode 3, serial launcher 2)",
+   "n": 2138
+  },
+  {
+   "t": "2026-11-29T09:11:41Z",
+   "time": "10:11:41",
+   "agent": "SCANNER",
+   "coin": "EPSTEIN",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2139
+  },
+  {
+   "t": "2026-11-29T09:11:59Z",
+   "time": "10:11:59",
+   "agent": "SCANNER",
+   "coin": "TEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.4 SOL in · +3% since the create · mcap 29 SOL",
+   "n": 2140
+  },
+  {
+   "t": "2026-11-29T09:11:59Z",
+   "time": "10:11:59",
+   "agent": "SIZER",
+   "coin": "TEST",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 2141
   }
  ],
  "nights": [
@@ -4364,26 +4364,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 66,
-    "last_event_age_s": 49.7,
+    "events": 69,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1034,
+    "events": 1072,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 44,
-    "last_event_age_s": 112.2,
-    "errors": 1,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 46,
+    "last_event_age_s": 4.0,
+    "errors": 2,
+    "last_error": "api.equilis.run: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4445,23 +4445,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 981,
+   "sent": 1012,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 981,
+   "sent": 1012,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fg",
+   "name": "falling guy",
+   "mint": "CUmpqJ9C3aoxgyE7zyGRHtwSg2PrhmUSkNzBL5Wdpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "TEST",
+   "name": "Equilis Agent TEST",
+   "mint": "EqPSghE1cZ1CgCWDYzeYzyJpS5Yfustq5RMwE7baJJq2",
+   "age_s": 6,
+   "sol_in": 0.41,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 2.8,
+   "mcap_sol": 28.7,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "EPSTEIN",
+   "name": "Jeffrey Epstein",
+   "mint": "4Jqqfo82AuHkCh4LD3hixySvUQ6gt4jEyPHkcwokpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/HamiltonMorris/status/2126913467873370442",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "SUBCOIN",
    "name": "Inhuman",
    "mint": "B7GJeUj69Bm6Yy8vGefavkDo7pR4W8diQZjfQZfpump",
-   "age_s": 49,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4479,7 +4533,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "2VEWFbpn4jfcwvB4mQFBf42oa2hjcqKoGUfwgzbApump",
-   "age_s": 72,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4497,7 +4551,7 @@
    "symbol": "Model Y",
    "name": "Best Selling Tesla",
    "mint": "E3StEz7v6ko14cv2XYP7To1G6i216LAyiGVSWVxupump",
-   "age_s": 112,
+   "age_s": 141,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -4515,12 +4569,12 @@
    "symbol": "HAKIMI",
    "name": "The Greedy Cat",
    "mint": "CFKCqNAh3UBAHmRBRoDSkXVYiWn8AVHGSvEf3Fuepump",
-   "age_s": 119,
-   "sol_in": 51.61,
-   "buys": 71,
-   "sells": 48,
-   "rise_pct": 421.3,
-   "mcap_sol": 261.9,
+   "age_s": 148,
+   "sol_in": 61.72,
+   "buys": 89,
+   "sells": 59,
+   "rise_pct": 542.5,
+   "mcap_sol": 322.8,
    "dev_pct": 27.3,
    "big_sell": 9.24,
    "x": "https://x.com/TheSisypheanDev/status/2126964812752290304",
@@ -4533,7 +4587,7 @@
    "symbol": "$WISHFROG",
    "name": "Keegan's Wish Frog",
    "mint": "7Fnu7phozPbXKEma5ZX3Qdg7D5N2smZjNFdT1MkTpump",
-   "age_s": 119,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4551,12 +4605,12 @@
    "symbol": "Selfvalue",
    "name": "Selfvalue",
    "mint": "D5JucZocnQjzfg82oR2gm6rQR3DoQaw4qfznSacHpump",
-   "age_s": 126,
-   "sol_in": 7.17,
+   "age_s": 155,
+   "sol_in": 6.98,
    "buys": 5,
-   "sells": 11,
-   "rise_pct": 52.4,
-   "mcap_sol": 44.2,
+   "sells": 13,
+   "rise_pct": 50.9,
+   "mcap_sol": 43.8,
    "dev_pct": 2.0,
    "big_sell": 2.46,
    "x": "https://x.com/selfvaluefun",
@@ -4569,7 +4623,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "6R5fKkbNM6XqZaW7ZCC3xTnY2wTKzuBVfmujHpEDpump",
-   "age_s": 132,
+   "age_s": 161,
    "sol_in": 0.71,
    "buys": 1,
    "sells": 7,
@@ -4587,7 +4641,7 @@
    "symbol": "Pitty",
    "name": "Pitty Dog",
    "mint": "C8CgyAEdR1wXQLoxu1thkFKGYBXQYNsDYaowiyUXpump",
-   "age_s": 140,
+   "age_s": 169,
    "sol_in": 1.07,
    "buys": 2,
    "sells": 7,
@@ -4605,7 +4659,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "GmCtFm41fgdiyZoki2Jy6QDbxtHr3b6k7Ch3dLcypump",
-   "age_s": 146,
+   "age_s": 175,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4623,7 +4677,7 @@
    "symbol": "BTC",
    "name": "Bitchcoin",
    "mint": "5bGUCShiRK2fXqnp3b9ioNwYMrpDCPcoej8abzRwKDLX",
-   "age_s": 150,
+   "age_s": 179,
    "sol_in": -4.94,
    "buys": 1,
    "sells": 5,
@@ -4636,42 +4690,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "HAKIMI",
-   "name": "The Greedy Cat",
-   "mint": "GaVnqmhu3JefkPktdhLbkiUrzL3zVuSxL9DoDpuLpump",
-   "age_s": 164,
-   "sol_in": -11.0,
-   "buys": 1,
-   "sells": 6,
-   "rise_pct": -46.5,
-   "mcap_sol": 28.0,
-   "dev_pct": 28.8,
-   "big_sell": 10.29,
-   "x": "https://x.com/TheSisypheanDev/status/2126964812752290304",
-   "tg": false,
-   "web": "https://www.instagram.com/reels/DgSMS35SLJW/",
-   "status": "rejected: dump: 10.3 SOL sold",
-   "why": "dump: 10.3 SOL sold"
-  },
-  {
-   "symbol": "HAKIMI",
-   "name": "The Greedy Cat",
-   "mint": "6bX1N13yrdND569Cvwe8Pcr6FEpb1zyyyWMog6Nwpump",
-   "age_s": 176,
-   "sol_in": -9.66,
-   "buys": 17,
-   "sells": 18,
-   "rise_pct": -41.6,
-   "mcap_sol": 30.5,
-   "dev_pct": 28.7,
-   "big_sell": 14.48,
-   "x": "https://x.com/TheSisypheanDev/status/2126964812752290304",
-   "tg": false,
-   "web": "https://www.instagram.com/reels/DgSMS35SLJW/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
