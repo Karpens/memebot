@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T08:06:04Z",
+ "updated": "2026-11-29T08:06:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 1158,
+  "flagged": 1159,
   "checked": 0,
   "filtered": 0,
-  "lines": 1946,
+  "lines": 1950,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Scat",
-   "why": "snipe",
-   "t": "2026-11-29T08:01:25Z"
-  },
   {
    "coin": "Hawkduge",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "RELAYONGAMES",
    "why": "snipe",
    "t": "2026-11-29T08:05:03Z"
+  },
+  {
+   "coin": "SPAD",
+   "why": "snipe",
+   "t": "2026-11-29T08:06:36Z"
   }
  ],
  "curve": [
@@ -2266,42 +2266,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-29T07:01:54Z",
-   "time": "08:01:54",
-   "agent": "SCANNER",
-   "coin": "CEO",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 1747
-  },
-  {
-   "t": "2026-11-29T07:01:56Z",
-   "time": "08:01:56",
-   "agent": "SCANNER",
-   "coin": "RURIT",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 2.2 SOL in · +14% since the create · mcap 36 SOL",
-   "n": 1748
-  },
-  {
-   "t": "2026-11-29T07:02:28Z",
-   "time": "08:02:28",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 6 rejected (snipe not bought: only to size 5, mayhem mode 1)",
-   "n": 1749
-  },
-  {
-   "t": "2026-11-29T07:02:34Z",
-   "time": "08:02:34",
-   "agent": "SCANNER",
-   "coin": "SCAM",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 1.2 SOL in · +7% since the create · mcap 36 SOL",
-   "n": 1750
-  },
-  {
    "t": "2026-11-29T07:02:40Z",
    "time": "08:02:40",
    "agent": "SCANNER",
@@ -4064,6 +4028,42 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, serial launcher 3, mayhem mode 2)",
    "n": 1946
+  },
+  {
+   "t": "2026-11-29T08:06:05Z",
+   "time": "09:06:05",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "pumpportal down for 60 s (ConnectionRefusedError: [Errno 111] Connection refused) · no new pairs until it is back; the exits go on",
+   "n": 1947
+  },
+  {
+   "t": "2026-11-29T08:06:17Z",
+   "time": "09:06:17",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "pumpportal live again · pumpportal live · curve poll 1 s · 28 watched · ws off",
+   "n": 1948
+  },
+  {
+   "t": "2026-11-29T08:06:26Z",
+   "time": "09:06:26",
+   "agent": "SCANNER",
+   "coin": "VI",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.1814 is not 30 + real SOL 0 (off -29.82 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 511 odd readings from 116 coins tonight",
+   "n": 1949
+  },
+  {
+   "t": "2026-11-29T08:06:36Z",
+   "time": "09:06:36",
+   "agent": "SCANNER",
+   "coin": "SPAD",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 4.3 SOL in · +14% since the create · mcap 147 SOL",
+   "n": 1950
   }
  ],
  "nights": [
@@ -4148,32 +4148,32 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll 1 s · 28 watched · ws off · odd curve readings 510 (115 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 511 (116 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 1280,
-    "last_event_age_s": 61.8,
+    "connected": true,
+    "events": 1282,
+    "last_event_age_s": 0.8,
     "errors": 13,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 30770,
-    "last_event_age_s": 0.4,
+    "events": 30799,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 827,
-    "last_event_age_s": 61.5,
+    "events": 829,
+    "last_event_age_s": 0.5,
     "errors": 30,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4188,9 +4188,9 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 9,
-  "odd_readings": 510,
-  "odd_coins": 115
+  "followed": 8,
+  "odd_readings": 511,
+  "odd_coins": 116
  },
  "learner": {
   "samples": 84,
@@ -4237,28 +4237,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18535,
+   "sent": 18569,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18539,
+   "sent": 18573,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SPAD",
+   "name": "Singularitypad",
+   "mint": "3A9mWtE5x55dQBaQQ7etmr8jnMHuK8Ur9Zgt64W4pump",
+   "age_s": 0,
+   "sol_in": 4.32,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 13.8,
+   "mcap_sol": 147.4,
+   "dev_pct": 57.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/singularitypad_/status/2126950837423669663?s=20",
+   "tg": false,
+   "web": "https://trysingularitypad.fun/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "VI",
+   "name": "Vaccine Inu",
+   "mint": "DXiF5aapnq7ScLNw7nM9skXvgjLveSGPrPHx5n8avRQ9",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/Jamesbonderr67/status/2126950811980742703",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "RELAYONGAMES",
    "name": "RelayonGames",
    "mint": "GaADWkXzKVzGV7Bu4bUnwyRGFkzfQ4JeggotWRhDKjvJ",
-   "age_s": 61,
-   "sol_in": 0.13,
+   "age_s": 93,
+   "sol_in": 0.03,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.9,
-   "mcap_sol": 28.6,
+   "sells": 2,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.4,
    "dev_pct": 0.8,
    "big_sell": 0.23,
    "x": "https://x.com/RelayonGames",
@@ -4271,7 +4307,7 @@
    "symbol": "ROYALE",
    "name": "Victory Royale",
    "mint": "BRUvTtSz1gVfpuS6W9W6eosgJgSFkQSVFxnGMK3SrDjJ",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": -4.94,
    "buys": 2,
    "sells": 6,
@@ -4289,7 +4325,7 @@
    "symbol": "geeked",
    "name": "geeked",
    "mint": "DaGxEsLg1VxDuQmZNacmsSNxRsCycXSTZ6Mfh48ipump",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4307,7 +4343,7 @@
    "symbol": "MoonBoy",
    "name": "MoonBoy",
    "mint": "3abk6szqEBa4SRQqxcAvCzLBAH87hodumBfZ1ei3pump",
-   "age_s": 104,
+   "age_s": 136,
    "sol_in": 0.19,
    "buys": 1,
    "sells": 3,
@@ -4325,7 +4361,7 @@
    "symbol": "$PUMPFROG",
    "name": "PumpFrog",
    "mint": "VqeF8sTLDbR9BGdFmBirFRsR3jQHdMQWqpBGrSepump",
-   "age_s": 113,
+   "age_s": 145,
    "sol_in": 0.03,
    "buys": 3,
    "sells": 1,
@@ -4343,7 +4379,7 @@
    "symbol": "7SOL",
    "name": "7SOL",
    "mint": "5Nme1TEZ1PBstDBurdF1LCAGxE31GfxXQu7B6x4rACaJ",
-   "age_s": 118,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4361,7 +4397,7 @@
    "symbol": "geeked",
    "name": "geeked",
    "mint": "AgPAmMH4BmLLD2i4jnngvSc1uZ49MVgEfjMwCvDVpump",
-   "age_s": 131,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4379,12 +4415,12 @@
    "symbol": "survive",
    "name": "survive",
    "mint": "6nZKW9tp1cAzi4m7mwwCFXitYtNv7Xjpw5kfNvg3pTGo",
-   "age_s": 134,
-   "sol_in": 19.47,
-   "buys": 46,
-   "sells": 42,
-   "rise_pct": 142.5,
-   "mcap_sol": 91.9,
+   "age_s": 166,
+   "sol_in": 20.51,
+   "buys": 61,
+   "sells": 52,
+   "rise_pct": 151.8,
+   "mcap_sol": 95.5,
    "dev_pct": 15.2,
    "big_sell": 3.01,
    "x": "https://x.com/MarioPrezldente/status/2126950243199840291",
@@ -4392,60 +4428,6 @@
    "web": "https://x.com/solana/status/2126926312245969227",
    "status": "rejected: serial launcher: 14 more coins in 60 min",
    "why": "serial launcher: 14 more coins in 60 min"
-  },
-  {
-   "symbol": "FOW",
-   "name": "Fountain of Wisdom",
-   "mint": "Fp31bF1Z6qCjpjjN1Yp7eMDLJemG4FGAfdQUG4NUpump",
-   "age_s": 153,
-   "sol_in": 4.13,
-   "buys": 23,
-   "sells": 23,
-   "rise_pct": 28.9,
-   "mcap_sol": 37.4,
-   "dev_pct": 2.0,
-   "big_sell": 4.64,
-   "x": "https://x.com/Sizebids/status/2126949749307928924",
-   "tg": false,
-   "web": "https://jointheworkersparty.online",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "ENDGAME",
-   "name": "The Endgame",
-   "mint": "AjKQwk9MLeJs72ABmuVciVrddfevvm1M8dV9TdRcpump",
-   "age_s": 159,
-   "sol_in": -1.73,
-   "buys": 5,
-   "sells": 10,
-   "rise_pct": -10.5,
-   "mcap_sol": 28.4,
-   "dev_pct": 6.6,
-   "big_sell": 0.91,
-   "x": "https://x.com/munnyonly/status/2126950110508761147",
-   "tg": false,
-   "web": "https://x.com/solana/status/2126926312245969227",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "HORSES",
-   "name": "The Icelandic Horses",
-   "mint": "Hib6aciyDUFVeSgxub1Q5b5vfUxNqXdbU7CuEQE9PBXG",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": "https://x.com/JustaMOGGuy/status/2126949324936688014",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
