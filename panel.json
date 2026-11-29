@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T00:22:18Z",
+ "updated": "2026-11-29T00:22:46Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-28T23:00:00Z",
   "scans": 0,
-  "flagged": 219,
+  "flagged": 220,
   "checked": 0,
   "filtered": 0,
-  "lines": 343,
+  "lines": 344,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "STOKAST",
-   "why": "snipe",
-   "t": "2026-11-29T00:18:42Z"
-  },
   {
    "coin": "Alien Inu",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "EARLY",
    "why": "snipe",
    "t": "2026-11-29T00:22:07Z"
+  },
+  {
+   "coin": "TUSD",
+   "why": "snipe",
+   "t": "2026-11-29T00:22:19Z"
   }
  ],
  "curve": [
@@ -409,15 +409,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-28T23:35:22Z",
-   "time": "00:35:22",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.4 a minute · 0 watched · 24 rejected (snipe not bought: only to size 12, mayhem mode 6, serial launcher 3)",
-   "n": 144
-  },
   {
    "t": "2026-11-28T23:35:49Z",
    "time": "00:35:49",
@@ -2208,6 +2199,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 1.1 SOL in · +7% since the create · mcap 30 SOL",
    "n": 343
+  },
+  {
+   "t": "2026-11-29T00:22:19Z",
+   "time": "01:22:19",
+   "agent": "SCANNER",
+   "coin": "TUSD",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 344
   }
  ],
  "nights": [
@@ -2297,15 +2297,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1279,
-    "last_event_age_s": 5.2,
+    "events": 1281,
+    "last_event_age_s": 27.0,
     "errors": 5,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16957,
+    "events": 16991,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -2313,8 +2313,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 682,
-    "last_event_age_s": 12.1,
+    "events": 684,
+    "last_event_age_s": 26.8,
     "errors": 54,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -2327,9 +2327,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 6.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 126,
   "odd_coins": 17
  },
@@ -2378,23 +2378,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10648,
+   "sent": 10678,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10657,
+   "sent": 10687,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DOOMER",
+   "name": "doomer",
+   "mint": "DmqTRvBwdnNuPMgZb6Fu8F4FvpWBys9FoKXpjLwLAhVw",
+   "age_s": 27,
+   "sol_in": -5.94,
+   "buys": 3,
+   "sells": 6,
+   "rise_pct": -30.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 17.7,
+   "big_sell": 3.48,
+   "x": "https://x.com/seyong/status/2126834056566382982",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "TUSD",
+   "name": "Trump Usd",
+   "mint": "A9CjaY4Rt8jPTWpmugcmhVHXeWASmWjRxcsjEfEkpump",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "AGI",
    "name": "Alien Genius Inu",
    "mint": "D7dzWZRvLpR5rQBtkQ6pPnyNdsDDsfNYpCQVZ5XRpump",
-   "age_s": 5,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2412,7 +2448,7 @@
    "symbol": "EARLY",
    "name": "We Are Early",
    "mint": "DXj8XSqtmrtbbDvdXVJStPha4vTHhJip3UDsbseyTLSZ",
-   "age_s": 12,
+   "age_s": 40,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 2,
@@ -2430,7 +2466,7 @@
    "symbol": "Artcoin",
    "name": "Artcoin",
    "mint": "Cv7tum14zRqHuUbBwdg9F63yfrViugEyTDuAeT39pump",
-   "age_s": 33,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2448,14 +2484,14 @@
    "symbol": "Bully",
    "name": "Bully",
    "mint": "7gLRqXC8dq4DkTUGALypC7bab8XLyCD9M9Q1t9bMpump",
-   "age_s": 52,
-   "sol_in": 0.15,
-   "buys": 7,
-   "sells": 1,
-   "rise_pct": 1.0,
-   "mcap_sol": 28.3,
+   "age_s": 80,
+   "sol_in": 0.25,
+   "buys": 17,
+   "sells": 4,
+   "rise_pct": 1.6,
+   "mcap_sol": 28.4,
    "dev_pct": 0.0,
-   "big_sell": 0.02,
+   "big_sell": 0.04,
    "x": false,
    "tg": false,
    "web": "https://abullycoin.com",
@@ -2466,7 +2502,7 @@
    "symbol": "LTROLL",
    "name": "LIBERTY TROLL",
    "mint": "GRh26a9qnRcyg7hq4VxSwXNEovHXZtkCvXeSENSFpump",
-   "age_s": 58,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2484,7 +2520,7 @@
    "symbol": "FNPH",
    "name": "FORTNITE POWER HOUR 2X-10X-15X",
    "mint": "G4G3MFvcbsZcWcf3FMpvmQ22A2YGUJJvXunjELzxpump",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2502,7 +2538,7 @@
    "symbol": "jensenmny",
    "name": "letherjen",
    "mint": "CtF6gDadmBVDhLKAoCp2W6sGwQNPQPLJQuVxk35ypump",
-   "age_s": 85,
+   "age_s": 113,
    "sol_in": 0.3,
    "buys": 4,
    "sells": 1,
@@ -2520,7 +2556,7 @@
    "symbol": "?",
    "name": "",
    "mint": "GHqhqKynevWbEypEX2qoE2bE6Um9CnNiCGmRkCjSPVPu",
-   "age_s": 87,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2538,7 +2574,7 @@
    "symbol": "FIXTHEPIGS",
    "name": "New Design of the Pigs",
    "mint": "7BdNFnGu19v9yukQeeaEX4iXULnXAR2dUnrWfZmRuuPp",
-   "age_s": 100,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2549,24 +2585,6 @@
    "x": "https://x.com/CultureCrave/status/2126831819211551137",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "XEMR",
-   "name": "xemr",
-   "mint": "Fk8d9mNVP3ooSKTp6vFFLSNSjRDR1Vv6xxS2LrRipump",
-   "age_s": 178,
-   "sol_in": 20.81,
-   "buys": 55,
-   "sells": 62,
-   "rise_pct": 183.6,
-   "mcap_sol": 81.6,
-   "dev_pct": 1.5,
-   "big_sell": 2.92,
-   "x": "https://x.com/xemr/status/2126833161862545706",
-   "tg": false,
-   "web": "https://xemr.fun",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
