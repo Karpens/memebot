@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T05:11:39Z",
+ "updated": "2026-11-30T05:12:13Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1025,
+  "flagged": 1026,
   "checked": 0,
   "filtered": 0,
-  "lines": 1578,
+  "lines": 1579,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "STRONG",
-   "why": "snipe",
-   "t": "2026-11-30T05:06:29Z"
-  },
   {
    "coin": "ALICE",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "mas",
    "why": "snipe",
    "t": "2026-11-30T05:10:40Z"
+  },
+  {
+   "coin": "FOMODOG",
+   "why": "snipe",
+   "t": "2026-11-30T05:12:01Z"
   }
  ],
  "curve": [
@@ -1557,6 +1557,10 @@
   [
    1796015460,
    47.79
+  ],
+  [
+   1796015520,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -1565,15 +1569,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T04:16:01Z",
-   "time": "05:16:01",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 11.6 a minute · 0 watched · 35 rejected (serial launcher 22, snipe not bought: only to size 8, mayhem mode 4)",
-   "n": 1379
-  },
   {
    "t": "2026-11-30T04:16:26Z",
    "time": "05:16:26",
@@ -3364,6 +3359,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, mayhem mode 2, serial launcher 1)",
    "n": 1578
+  },
+  {
+   "t": "2026-11-30T05:12:01Z",
+   "time": "06:12:01",
+   "agent": "SCANNER",
+   "coin": "FOMODOG",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1579
   }
  ],
  "nights": [
@@ -3460,7 +3464,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 935 (87 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 935 (87 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3468,15 +3472,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1196,
-    "last_event_age_s": 7.3,
+    "events": 1197,
+    "last_event_age_s": 12.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 18842,
+    "events": 18886,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -3484,8 +3488,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 868,
-    "last_event_age_s": 6.7,
+    "events": 869,
+    "last_event_age_s": 11.7,
     "errors": 27,
     "last_error": "paidnymous.fun: timeout after 2 s"
    }
@@ -3498,7 +3502,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.8,
   "watching": 0,
   "followed": 7,
   "odd_readings": 935,
@@ -3549,23 +3553,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12392,
+   "sent": 12428,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12392,
+   "sent": 12428,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FOMODOG",
+   "name": "FOMOdog",
+   "mint": "2LRZv21skgDB7A7oT7hiTkq5NYntrhzmF1FdgHqmnaMD",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "$FARTCAT",
    "name": "$FARTCAT",
    "mint": "AE9pYwaFsKtMCCE2N5bpEvMEcrmZvD4eVPAqz1v5pump",
-   "age_s": 7,
+   "age_s": 41,
    "sol_in": 0.04,
    "buys": 1,
    "sells": 0,
@@ -3583,14 +3605,14 @@
    "symbol": "mas",
    "name": "mas",
    "mint": "FfcGt6b6PGmzLkT1xRmP1YayBTw92uhvr1K9ZNo1pump",
-   "age_s": 59,
-   "sol_in": 0.27,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 1.8,
-   "mcap_sol": 28.6,
+   "age_s": 93,
+   "sol_in": 0.03,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.27,
    "x": "https://x.com/mystiquexbt/status/2127261971678445733",
    "tg": false,
    "web": false,
@@ -3601,7 +3623,7 @@
    "symbol": "mas",
    "name": "mas",
    "mint": "4uuXAfHNmR5MB72pCWpEpxeiFJADM5zZMfinfZQfQwF5",
-   "age_s": 77,
+   "age_s": 111,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 0,
@@ -3619,7 +3641,7 @@
    "symbol": "TENDY",
    "name": "Tendies",
    "mint": "8qBD4FXuUvq1Kihhic8qqMitoeeVkxPyDN1zrH5pAERH",
-   "age_s": 94,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3637,11 +3659,11 @@
    "symbol": "RECEIPT",
    "name": "Token Receipt",
    "mint": "4MFVSGouWm7NEZGJBMj3sm1X8pSbbAYs1RYBt49Mpump",
-   "age_s": 104,
-   "sol_in": 0.47,
+   "age_s": 138,
+   "sol_in": 0.46,
    "buys": 15,
-   "sells": 24,
-   "rise_pct": 3.2,
+   "sells": 25,
+   "rise_pct": 3.1,
    "mcap_sol": 29.0,
    "dev_pct": 0.3,
    "big_sell": 5.69,
@@ -3655,7 +3677,7 @@
    "symbol": "hfhf",
    "name": "hfffh",
    "mint": "83FXXPPtqvx48RxRcogLRbHUny5w3BDvzE5U4sbzpump",
-   "age_s": 110,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3673,7 +3695,7 @@
    "symbol": "BAT",
    "name": "Bat Coin",
    "mint": "3JUvZqaqZ8Smctmhj4EwGDBeYwVgmtit2B4t8HPLpump",
-   "age_s": 114,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3691,7 +3713,7 @@
    "symbol": "FOMODOG",
    "name": "FOMOdog",
    "mint": "HddArbHPyEVWa2fi1xVWe2UeGWdgZE7bia5rwjAqpump",
-   "age_s": 132,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3709,7 +3731,7 @@
    "symbol": "MBENCH",
    "name": "Manager Bench",
    "mint": "29dJShyqJZiXrtNFtagwN2eb5tbi2TxzoxWM5xcKKWEU",
-   "age_s": 139,
+   "age_s": 173,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 0,
@@ -3720,24 +3742,6 @@
    "x": false,
    "tg": false,
    "web": "https://clonepump.fun",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "RETOADED",
-   "name": "RETOADED",
-   "mint": "E8VJMRqQDa7xHDNB1Meeb9YijYALpzPsvkHCtzyzpump",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": "https://x.com/retoadedfun/status/2127265576708100264?a=Ve1SICHMo59LWM_ynDM&s=20",
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
