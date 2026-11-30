@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T09:58:56Z",
+ "updated": "2026-11-30T09:59:29Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,10 +21,10 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1649,
+  "flagged": 1650,
   "checked": 0,
   "filtered": 0,
-  "lines": 2603,
+  "lines": 2604,
   "last_rug": null
  },
  "flags": [
@@ -66,14 +66,10 @@
   {
    "coin": "FLOAT",
    "why": "snipe",
-   "t": "2026-11-30T09:58:06Z"
+   "t": "2026-11-30T09:59:04Z"
   }
  ],
  "curve": [
-  [
-   1795996740,
-   47.79
-  ],
   [
    1795996800,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796032683,
    47.79
+  ],
+  [
+   1796032743,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T09:03:36Z",
-   "time": "10:03:36",
-   "agent": "SCANNER",
-   "coin": "おもち",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2404
-  },
   {
    "t": "2026-11-30T09:03:49Z",
    "time": "10:03:49",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, mayhem mode 4, serial launcher 1)",
    "n": 2603
+  },
+  {
+   "t": "2026-11-30T09:59:04Z",
+   "time": "10:59:04",
+   "agent": "SCANNER",
+   "coin": "FLOAT",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 2.7 SOL in · +18% since the create · mcap 33 SOL",
+   "n": 2604
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 1433 (138 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 1433 (138 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,15 +4374,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 712,
-    "last_event_age_s": 25.8,
+    "events": 714,
+    "last_event_age_s": 20.1,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12447,
+    "events": 12519,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4390,8 +4390,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 522,
-    "last_event_age_s": 51.4,
+    "events": 523,
+    "last_event_age_s": 25.6,
     "errors": 23,
     "last_error": "example.com: HTTP 404"
    }
@@ -4404,9 +4404,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 1433,
   "odd_coins": 138
  },
@@ -4455,23 +4455,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8997,
+   "sent": 9032,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8997,
+   "sent": 9032,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Mayhem",
+   "name": "Mayhem",
+   "mint": "BRoLYYTVpJ6pRmMUrxJe4YtGPtxMAuKB9UcDJ7Apump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.2,
+   "dev_pct": 2.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "FLOAT",
+   "name": "FLOAT",
+   "mint": "GJMmVbGK66enqQWQHoudywm9PV4LNBydPFv824kaaYe9",
+   "age_s": 25,
+   "sol_in": 2.75,
+   "buys": 4,
+   "sells": 0,
+   "rise_pct": 19.2,
+   "mcap_sol": 33.3,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/floatdotxyz",
+   "tg": false,
+   "web": "https://www.floatlaunch.xyz/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "3nvhuTfSWMEKBvGjQ6qZ9esPtgKXwzF8ETBM1HksgEEu",
-   "age_s": 25,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,11 +4525,11 @@
    "symbol": "FLOAT",
    "name": "FLOAT",
    "mint": "J9ZdXdV69Y4f6WyuGM2vMXeWZuScpms9giZiMPpGDzF1",
-   "age_s": 51,
-   "sol_in": 0.62,
+   "age_s": 84,
+   "sol_in": 0.6,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": 4.2,
+   "sells": 2,
+   "rise_pct": 4.0,
    "mcap_sol": 29.1,
    "dev_pct": 0.0,
    "big_sell": 2.08,
@@ -4507,7 +4543,7 @@
    "symbol": "Larp",
    "name": "Larp Coin",
    "mint": "Cj2sqq8Ed7XJWJA26LEQa2VNajsxYw8YNFj1eLJxpump",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4525,7 +4561,7 @@
    "symbol": "PussyCoin",
    "name": "PUSSY",
    "mint": "2XZrVUDMPkC6PnLrTQtjxCrQm5Qtv1UK2VZuZGqPpump",
-   "age_s": 81,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 4,
@@ -4543,7 +4579,7 @@
    "symbol": "Mayhem",
    "name": "Mayhem",
    "mint": "9ZuHGTQCc1wSPKPssrCkvvM2EtFYShEWkDWKnhwtpump",
-   "age_s": 83,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,7 +4597,7 @@
    "symbol": "FLOAT",
    "name": "FLOAT",
    "mint": "Av6eDgYLNCinT1N9baaEwT8EvYQf113TpPbyCwdXzZcJ",
-   "age_s": 111,
+   "age_s": 144,
    "sol_in": 0.66,
    "buys": 4,
    "sells": 3,
@@ -4579,12 +4615,12 @@
    "symbol": "NEEMA",
    "name": "Neema The Giraffe",
    "mint": "3k7r2HeCojt8vjUsdZUGvfrMDMyPp4d3ZXbWXSEhpump",
-   "age_s": 118,
-   "sol_in": 2.08,
-   "buys": 42,
-   "sells": 50,
-   "rise_pct": 12.9,
-   "mcap_sol": 38.6,
+   "age_s": 151,
+   "sol_in": 0.09,
+   "buys": 50,
+   "sells": 66,
+   "rise_pct": 0.5,
+   "mcap_sol": 34.3,
    "dev_pct": 10.2,
    "big_sell": 5.94,
    "x": "https://x.com/ZzzzzSol/status/2127341101312852129",
@@ -4597,7 +4633,7 @@
    "symbol": "Mayhem",
    "name": "Mayhem",
    "mint": "7xUjfV64PLEX1Mxpb9BnCv6e4VaHb2qPNyqajAW6pump",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4610,60 +4646,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "SOLBYSOL",
-   "name": "Sol By Sol",
-   "mint": "CKcFqY8QafSes2dAuuteN1jZx3U4RY84JRH6TRWsnAAY",
-   "age_s": 160,
-   "sol_in": 0.27,
-   "buys": 5,
-   "sells": 5,
-   "rise_pct": 1.7,
-   "mcap_sol": 32.4,
-   "dev_pct": 6.9,
-   "big_sell": 0.2,
-   "x": "https://x.com/D3vAaron/status/2127340649603031190",
-   "tg": false,
-   "web": "https://solbysol.xyz",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Mayhem",
-   "name": "Mayhem",
-   "mint": "9m2fG8cDoXKrzSMc4bXoe8Wtd7oeoytRDcXkWy3Spump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.1,
-   "dev_pct": 2.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "MAXIS",
-   "name": "Axis",
-   "mint": "6RECzdy3aCprf9HR1iaueXBYimyV1sMU2Xoi48c63iqW",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.29,
-   "x": "https://x.com/Axis_pizza",
-   "tg": false,
-   "web": "https://linktr.ee/axis_sol",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
