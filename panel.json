@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:02:32Z",
+ "updated": "2026-11-30T11:03:05Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1783,
+  "flagged": 1784,
   "checked": 0,
   "filtered": 0,
-  "lines": 2829,
+  "lines": 2830,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TEST",
-   "why": "snipe",
-   "t": "2026-11-30T10:59:27Z"
-  },
   {
    "coin": "HYPERP",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "MIRRBNDT",
    "why": "snipe",
    "t": "2026-11-30T11:02:30Z"
+  },
+  {
+   "coin": "GTA 6",
+   "why": "snipe",
+   "t": "2026-11-30T11:02:40Z"
   }
  ],
  "curve": [
-  [
-   1796000580,
-   47.79
-  ],
   [
    1796000640,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796036523,
    47.79
+  ],
+  [
+   1796036583,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T10:06:59Z",
-   "time": "11:06:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, serial launcher 4, mayhem mode 3)",
-   "n": 2630
-  },
   {
    "t": "2026-11-30T10:07:29Z",
    "time": "11:07:29",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 8.6 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, mayhem mode 3, serial launcher 2)",
    "n": 2829
+  },
+  {
+   "t": "2026-11-30T11:02:40Z",
+   "time": "12:02:40",
+   "agent": "SCANNER",
+   "coin": "GTA 6",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.1 SOL in · +1% since the create · mcap 30 SOL",
+   "n": 2830
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1738 (151 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 1738 (151 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,15 +4374,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1211,
-    "last_event_age_s": 2.9,
+    "events": 1212,
+    "last_event_age_s": 26.1,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 18771,
+    "events": 18876,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4390,8 +4390,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 718,
-    "last_event_age_s": 1.8,
+    "events": 719,
+    "last_event_age_s": 26.0,
     "errors": 37,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4404,7 +4404,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 8.6,
+  "creates_per_min": 5.4,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1738,
@@ -4455,23 +4455,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13058,
+   "sent": 13093,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13058,
+   "sent": 13093,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GTA 6",
+   "name": "GTA 6",
+   "mint": "DzZs4SuNMEcrHtHGxUwa8eTJzukEYfJcTKi9DjTbpump",
+   "age_s": 26,
+   "sol_in": 0.24,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 1.6,
+   "mcap_sol": 30.3,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/GTAlphaintel",
+   "tg": false,
+   "web": "https://www.dexerto.com/wikis/gta-6/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "MIRRBNDT",
    "name": "Mirror Mirror Bandit",
    "mint": "8uFoC62hE2vQ3N2nWMuUjj1a2CSKAN9wnZWdUPfeiEmS",
-   "age_s": 2,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,7 +4507,7 @@
    "symbol": "GRND",
    "name": "Grindr - Backpack Securities",
    "mint": "HtrhH7kU3J7UVSeESXXHnBToDYv971xBusdTZWrSm7wK",
-   "age_s": 7,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4507,7 +4525,7 @@
    "symbol": "ZLD",
    "name": "ZELDA",
    "mint": "5rkbgmgaukja9WTpPg4L6ZsHsGnfbHMWfRN3Nvq9pump",
-   "age_s": 26,
+   "age_s": 59,
    "sol_in": 0.25,
    "buys": 1,
    "sells": 0,
@@ -4525,7 +4543,7 @@
    "symbol": "WANTRICH",
    "name": "Santa I Want Rich",
    "mint": "kDAtUnpmJMvwZEyDCM9yActNJmnUcDk9D5ce4hMpump",
-   "age_s": 47,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4543,7 +4561,7 @@
    "symbol": "MOON",
    "name": "MOONCAT",
    "mint": "6RKqnGJZmeDYg7m2VzgccVwzCZKzj96CrNwn6jA8pump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,12 +4579,12 @@
    "symbol": "Claude AI",
    "name": "Claude | Official",
    "mint": "AmKuzyHpdPUdtJUDn31nyqyGMd8QCNeHG1BTUjkpump",
-   "age_s": 90,
-   "sol_in": 0.18,
+   "age_s": 123,
+   "sol_in": 0.13,
    "buys": 4,
-   "sells": 1,
-   "rise_pct": 1.2,
-   "mcap_sol": 28.3,
+   "sells": 2,
+   "rise_pct": 0.8,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
    "big_sell": 0.05,
    "x": "https://x.com/claudeai",
@@ -4579,14 +4597,14 @@
    "symbol": "PET",
    "name": "Petcoin",
    "mint": "D1PYLjfmTKLTaJcrBZcTrBVKvsdCJ2Pk1TJM5jVvRPPB",
-   "age_s": 102,
-   "sol_in": 35.58,
-   "buys": 41,
-   "sells": 40,
-   "rise_pct": 331.0,
-   "mcap_sol": 146.4,
+   "age_s": 135,
+   "sol_in": 48.39,
+   "buys": 66,
+   "sells": 48,
+   "rise_pct": 506.9,
+   "mcap_sol": 206.1,
    "dev_pct": 9.9,
-   "big_sell": 4.98,
+   "big_sell": 7.06,
    "x": "https://x.com/StepCoinsol8/status/2127357150595019022",
    "tg": false,
    "web": false,
@@ -4597,14 +4615,14 @@
    "symbol": "TIPPD",
    "name": "tipped",
    "mint": "2jHhFfdiBVg9cxoHuDGAQHE2p5TeNFhCakP28z8Jpump",
-   "age_s": 116,
-   "sol_in": 9.57,
-   "buys": 24,
-   "sells": 22,
-   "rise_pct": 72.6,
-   "mcap_sol": 49.9,
+   "age_s": 149,
+   "sol_in": 0.64,
+   "buys": 26,
+   "sells": 32,
+   "rise_pct": 4.2,
+   "mcap_sol": 30.1,
    "dev_pct": 1.7,
-   "big_sell": 1.79,
+   "big_sell": 4.18,
    "x": "https://x.com/tippedlol/status/2127356897036812779?a=oVAKc-Es7dhnDxFntLE&s=20",
    "tg": false,
    "web": "https://tippd.lol/",
@@ -4615,7 +4633,7 @@
    "symbol": "PUMPSTOCKS",
    "name": "Pumpstocks",
    "mint": "FqUBSJwwFroVDxDD94dBvNtFCyBZwj8CYvgXmDT9pump",
-   "age_s": 142,
+   "age_s": 175,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4628,24 +4646,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "HOLDERS",
-   "name": "World Record Holders",
-   "mint": "Enr3PFdgSUTvR8DJh6Ym7nwfb5qKfQt9aB9DNvzopump",
-   "age_s": 166,
-   "sol_in": -0.69,
-   "buys": 12,
-   "sells": 9,
-   "rise_pct": -4.4,
-   "mcap_sol": 28.5,
-   "dev_pct": 3.4,
-   "big_sell": 3.09,
-   "x": "https://x.com/closed020v/status/2127356889189015712",
-   "tg": false,
-   "web": "https://phemex.com/news/article/solana-memecoin-hold-time-plummets-to-58-seconds-in-2026-70043",
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
