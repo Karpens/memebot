@@ -11,18 +11,29 @@ name: Wallets
 #      (kept 30 days): the coins fetched before are not fetched again, the trades accumulate run after run.
 #   3. memebot/wallets.py fetch picks `max_coins` coins UNIFORMLY AT RANDOM (seed `seed`) from the tapes' watched
 #      coins, never by outcome, and reads each one's trades of its first `window_s` seconds from Solana's public RPC
-#      (api.mainnet-beta.solana.com, under its published limits: one connection, 30 calls / 10 s per method, Retry-After
-#      on 429, a stop on 403 or on 429 after 429), for at most `max_minutes` minutes (300 at most: the job has 355).
-#      probe K > 0: K coins only, every transaction in the log, the first raw ones in the artifact, no study.
+#      (api.mainnet-beta.solana.com, under its published limits: one connection, 36 calls / 10 s per method spread
+#      evenly, Retry-After on 429, a stop on 403 or on 429 after 429; a node whose limit is under ours is met there
+#      with a 429 every few minutes, never climbed over again and again; maxSupportedTransactionVersion 1: v1, v0 and
+#      legacy transactions), for at most `max_minutes` minutes (300 at most: the job has 355).
+#      probe K > 0: K coins only, every transaction in the log (and the structure of the first two of each
+#      transaction version), the first raw ones in the artifact, no study. The artifacts cannot be read from every
+#      place the results are judged: everything a probe has to tell is in the job's log (unbuffered: its timestamps
+#      are the lines' own), each 429 with its headers, the first errors of each JSON-RPC code in full, an "rpc ·" line
+#      a minute with the calls a second, the latency mean / p50 / p90, the limiter's limits and its ceiling, the
+#      time on the wire / waiting for the limiter / in backoff, and each coin's line (its first hole too).
 #   4. The run's new trades are the artifact trades-<run id> (30 days); then memebot/copystudy.py on every run's
 #      trades: the summary into the log and the job's summary page, copystudy.json in the artifact copystudy-<run id>.
 #      The earlier runs' copystudy-<run id> reports are pulled into looks/ first: each was a look at held-out data,
 #      and the study's Bonferroni bound covers them all (copystudy.py --looks).
-# THE PACE: the public node allows about 3 getTransaction a second (36 calls / 10 s per method), so the time budget
-# binds, never --max-calls: a 300-minute run reads about 54 000 transactions, a few hundred coins (the log's "pace"
-# lines and wallets.json's "pace" say how many coins an hour and where the run will end). 1200 coins take several
-# runs: dispatch it again after each one (the coins fetched before are skipped, the trades accumulate for 30 days).
-# Probe first with 20-30 coins: 3 is too few to measure the mean transactions a coin (a heavy tail).
+# THE PACE: the limiter allows 3.6 getTransaction a second (36 calls / 10 s per method), fewer when one connection's
+# latency binds (the "rpc ·" lines say which: LATENCY-BOUND when one connection, at its mean latency under the
+# limiter's spacing, does under 90 % of what the limiter allows now; a heavy tail costs, the p50 hides it), so the
+# time budget binds, never --max-calls: a 300-minute run reads up to about 60 000 transactions; at the first
+# probe's guess of about 415 calls a coin (very uncertain: 10 to 1400) that is about 140 coins (the log's "pace"
+# lines and wallets.json's "pace" say how many coins an hour and where the run will end). 1200 coins take several runs:
+# dispatch it again after each one (the coins fetched before are skipped, the trades accumulate for 30 days).
+# Probe first with 20-30 coins and max_minutes long enough for them (about 2 minutes a coin): 3 is too few to measure
+# the mean transactions a coin (a heavy tail).
 # Read-only: it never pushes (contents: read), never fetches or writes the meme-data branch, never runs the live bot
 # or its recorder, never publishes on the live channel (MEMEBOT_LIVE=0) and never changes config.json; it has its own
 # concurrency group (never the bot's). No wallet, no key, no order: the RPC calls only read the public chain. A copy
@@ -74,6 +85,8 @@ jobs:
       MEMEBOT_REC: "0"                     # never a new tape
       MEMEBOT_FEEDS: "0"                   # never a live feed
       PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"                # the log's timestamps are the lines' own (the first probe's came in 8 KB
+                                           # blocks: all lines of a coin had one time, no latency could be read)
     steps:
       - uses: actions/checkout@v5
         with:

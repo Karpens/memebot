@@ -1,8 +1,11 @@
 """memebot/wallets.py, the chain's trades for the copy-trading study: the TradeEvent decoder on synthetic transactions
 built from the documented layout (the log path, the event-CPI path in both encodings and both tag byte orders, a
 bundle of two trades, a failed transaction, a foreign program's fake event, garbage, a longer newer event, the same
-event both ways), the balances fallback, the RPC client's manners (the rate limiter, 429 with and without Retry-After,
-403, retries, the budgets) on a FAKE clock and a FAKE transport, the pagination back to the create on a made-up
+event both ways; v1 transactions (SIMD-0385) and shapes the decoder does not know: undecodable, never a guess; the
+probe's structure prints), the balances fallback, the RPC client's manners (the rate limiter spread evenly, its cuts
+and its recovery timeline, 429 with and without Retry-After and its log line, 403, retries, the budgets, the latency
+and the "rpc ·" lines) on a FAKE clock and a FAKE transport, -32015 (a version switch once, the node's full message),
+nulls asked again and counted, JSON-RPC errors never taken for nulls, the pagination back to the create on a made-up
 ledger, resumability, the uniform sampling (never by outcome), pull, the command line and .github/workflows/wallets.yml.
 Offline: nothing here talks to Solana or GitHub; every key, coin and trade is made up."""
 
@@ -107,6 +110,33 @@ def tx(events=(), mode="cpi", signer=None, slot=100, bt=T0, err=None, extra_keys
 
 
 MINT = key("mint")
+
+
+def v1(t, parsed=False):
+    """The same answer as getTransaction gives for a v1 transaction (SIMD-0385; Agave's UiRawMessage from a v1
+    message, the research of the first probe): "version": 1, every key inline in accountKeys, a header, top-level
+    instructions with stackHeight, a transactionConfig (each field a number or null), no addressTableLookups, and in the
+    json encoding empty meta.loadedAddresses (jsonParsed has none)."""
+    t = copy.deepcopy(t)
+    t["version"] = 1
+    m = t["transaction"]["message"]
+    m["header"] = {"numRequiredSignatures": 1, "numReadonlySignedAccounts": 0, "numReadonlyUnsignedAccounts": 1}
+    m["recentBlockhash"] = key("blockhash")
+    m["instructions"] = [{"programId": PUMP, "accounts": [key("signer"), key("curve")], "data": "3Bxs4Bc3VYuGVB19",
+                          "stackHeight": 1} if parsed else
+                         {"programIdIndex": 2, "accounts": [0, 1], "data": "3Bxs4Bc3VYuGVB19", "stackHeight": 1}]
+    m["transactionConfig"] = {"priorityFee": 12345, "computeUnitLimit": 200000, "loadedAccountsDataSizeLimit": None,
+                              "heapSize": None}
+    m.pop("addressTableLookups", None)
+    for g in t["meta"]["innerInstructions"]:
+        for ins in g["instructions"]:
+            ins["accounts"] = [key("curve")] if parsed else [1]         # an index within the keys (tx()'s 5 is not)
+    if not parsed:
+        t["meta"]["loadedAddresses"] = {"writable": [], "readonly": []}
+    return t
+
+
+BLOB = __import__("re").compile(r"[1-9A-HJ-NP-Za-km-z]{32,}")     # a base58 key or signature in a log line
 
 
 class Decoder(unittest.TestCase):
@@ -239,6 +269,102 @@ class Decoder(unittest.TestCase):
             self.assertIn("does not parse", d["why"])
         self.assertIsNone(w.parse_trade_event(ev[:128]))
         self.assertIsNotNone(w.parse_trade_event(ev[:129]))
+        # the review's decoder F4: one of the mint's events does not parse beside one that does: undecodable (a hole),
+        # never a trade with the other one silently dropped
+        s2, t2 = c.buy(10 ** 9)
+        bad = bytearray(event(MINT, key("b"), True, s2, t2, c))
+        bad[56] = 2
+        for mode in ("cpi", "log"):
+            d = w.decode_tx(v1(tx([ev, bytes(bad)], mode=mode)), MINT, key("curve"))
+            self.assertEqual((d["kind"], d["trades"]), ("undecodable", []), mode)
+            self.assertEqual(d["why"], "a TradeEvent of the mint that does not parse (1, besides 1 that do)")
+        # ... and with the signer's balances moved, still undecodable: never a guessed fallback
+        t = tx([bytes(bad)], signer=key("s"))
+        t["meta"]["postTokenBalances"] = [{"accountIndex": 0, "mint": MINT, "owner": key("s"),
+                                           "uiTokenAmount": {"amount": "5000000", "decimals": 6}}]
+        self.assertEqual(w.decode_tx(t, MINT, key("curve"))["kind"], "undecodable")
+
+    def test_event_cpis_that_cannot_be_read_are_a_hole_when_the_mint_moved(self):
+        """The review's decoder F2: pump.fun emits its events as CPIs only now. When the decoder cannot read them (no
+        innerInstructions, or the program's inner data not base58: an encoding it does not know) and the mint's token
+        balances moved, a trade can hide there: undecodable, never "no_trade" (a trader that is not the fee payer)
+        nor a guessed balances fallback (one that is); nothing moved: no_trade as before."""
+        c = Curve()
+        sol, tok = c.buy(10 ** 9)
+        user, curve = key("real-trader"), key("curve")
+        base = v1(tx([event(MINT, user, True, sol, tok, c)], mode="cpi"))
+        base["meta"]["preTokenBalances"] = [{"accountIndex": 1, "mint": MINT, "owner": curve,
+                                             "uiTokenAmount": {"amount": str(10 ** 15), "decimals": 6}}]
+        base["meta"]["postTokenBalances"] = [{"accountIndex": 1, "mint": MINT, "owner": curve,
+                                              "uiTokenAmount": {"amount": str(c.rtok + 2069 * 10 ** 11),
+                                                                "decimals": 6}},
+                                             {"accountIndex": 2, "mint": MINT, "owner": user,
+                                              "uiTokenAmount": {"amount": str(tok), "decimals": 6}}]
+        self.assertEqual(w.decode_tx(base, MINT, curve)["kind"], "trade")
+        cases = []
+        t = copy.deepcopy(base)
+        del t["meta"]["innerInstructions"]
+        cases.append((t, "the event CPIs cannot be read: no innerInstructions, and the mint's token balances moved"))
+        t = copy.deepcopy(base)
+        t["meta"]["innerInstructions"] = None
+        t["meta"]["postTokenBalances"][1]["owner"] = key("signer")         # the trader is the fee payer: no fallback
+        cases.append((t, "the event CPIs cannot be read: no innerInstructions"))
+        t = copy.deepcopy(base)
+        ins = t["meta"]["innerInstructions"][0]["instructions"][0]
+        ins["data"] = base64.b64encode(w.b58decode(ins["data"])).decode()  # the same bytes as base64 text
+        cases.append((t, "the event CPIs cannot be read: 1 pump.fun inner instructions whose data is not base58 (str)"))
+        t = copy.deepcopy(base)
+        t["meta"]["innerInstructions"][0]["instructions"].append({"programIdIndex": 2, "data": ["x"]})
+        cases.append((t, "the event CPIs cannot be read: 1 pump.fun inner instructions whose data is not base58 "
+                         "(list)"))                                     # beside a readable event: still a hole
+        t = copy.deepcopy(base)
+        del t["meta"]["innerInstructions"]
+        t["meta"]["postTokenBalances"] = "x"                            # balances not known: they may have moved
+        cases.append((t, "the event CPIs cannot be read: no innerInstructions"))
+        for t, why in cases:
+            d = w.decode_tx(t, MINT, curve)
+            self.assertEqual((d["kind"], d["trades"]), ("undecodable", []), why)
+            self.assertTrue(d["why"].startswith(why), (why, d["why"]))
+        # nothing of the mint moved: no trade can hide there
+        t = copy.deepcopy(base)
+        del t["meta"]["innerInstructions"]
+        t["meta"]["preTokenBalances"] = t["meta"]["postTokenBalances"] = []
+        self.assertEqual(w.decode_tx(t, MINT, curve)["kind"], "no_trade")
+        # the log still has the event (event_log): read from there, as before
+        t = copy.deepcopy(v1(tx([event(MINT, user, True, sol, tok, c)], mode="log")))
+        del t["meta"]["innerInstructions"]
+        t["meta"]["postTokenBalances"] = base["meta"]["postTokenBalances"]
+        self.assertEqual([x["path"] for x in w.decode_tx(t, MINT, curve)["trades"]], ["event_log"])
+        # in a fetch: the coin is cut there (never complete with the trade gone)
+        led = Ledger()
+        mint, cv = led.coin(300, T0, [(3.0 + i, key("bw%d" % i), True, 10 ** 8) for i in range(4)])
+        sigs = [e["signature"] for e in led.sigs[cv]]
+        led.txs[sigs[2]]["meta"]["innerInstructions"] = None
+        led.txs[sigs[2]]["meta"]["postTokenBalances"] = [{"accountIndex": 1, "mint": mint, "owner": cv,
+                                                          "uiTokenAmount": {"amount": "1", "decimals": 6}}]
+        lines, s = w.fetch_coin(rpc_with(led, Clock()), coin_dict(mint, cv, T0), window_s=600)
+        self.assertEqual((s["complete"], s["why"], len(lines)), (False, "undecodable 1", 4))
+        self.assertEqual(s["covered_to"], led.sigs[cv][2]["blockTime"])
+
+    def test_the_fallback_reads_the_curve_lamports_only_when_the_balances_match_the_keys(self):
+        """The review's integrity F4 (an untested guard): balance lists that do not match the keys say nothing about
+        which lamports are the curve's: the fallback's SOL is the signer's then (less the fee), never the lamports
+        at the curve's key index of a list that does not line up."""
+        c = Curve()
+        sol, tok = c.buy(15 * 10 ** 8)
+        signer = key("fb2")
+        t = tx([], mode="log", signer=signer, logs_extra=["Log truncated"])
+        t["meta"]["preBalances"] = [10 ** 10, 2 * 10 ** 6, 10 ** 10]
+        t["meta"]["postBalances"] = [10 ** 10 - sol - 5000, 2 * 10 ** 6 + sol, 10 ** 10]
+        t["meta"]["postTokenBalances"] = [{"accountIndex": 5, "mint": MINT, "owner": signer,
+                                           "uiTokenAmount": {"amount": str(tok), "decimals": 6}}]
+        (f,) = w.decode_tx(t, MINT, key("curve"))["trades"]
+        self.assertAlmostEqual(f["sol"], sol / 1e9)                       # the curve's lamports (keys and lists match)
+        t["meta"]["preBalances"] = [10 ** 10, 7, 2 * 10 ** 6, 10 ** 10]     # one more entry than keys: no curve index
+        t["meta"]["postBalances"] = [10 ** 10 - sol - 5000 - 18750000, 7 + 10 ** 9, 2 * 10 ** 6 + sol, 10 ** 10]
+        d = w.decode_tx(t, MINT, key("curve"))
+        self.assertIn("balances do not match the keys", d["notes"])
+        self.assertAlmostEqual(d["trades"][0]["sol"], (sol + 18750000) / 1e9)    # the signer's, never 1.0 SOL
 
     def test_garbage_never_raises(self):
         c = Curve()
@@ -266,6 +392,90 @@ class Decoder(unittest.TestCase):
         self.assertEqual(w.b58decode("1"), b"\x00")
         for b in (b"", b"\x00", b"\x00\x00\xff", os.urandom(64)):
             self.assertEqual(w.b58decode(w.b58encode(b)), b)
+
+    def test_a_v1_transaction_decodes_like_the_others(self):
+        """The first probe: 76 % of the pump.fun transactions were v1 (SIMD-0385). Their json / jsonParsed answer has
+        the shape the decoder reads (every key inline, the same inner instructions and meta): the same trade as the
+        v0 answer, in both encodings, and the version counted."""
+        c = Curve()
+        sol, tok = c.buy(10 ** 9)
+        ev = event(MINT, key("v1"), True, sol, tok, c)
+        for parsed in (False, True):
+            base = w.decode_tx(tx([ev], mode="cpi", parsed=parsed), MINT, key("curve"))
+            d = w.decode_tx(v1(tx([ev], mode="cpi", parsed=parsed), parsed), MINT, key("curve"))
+            self.assertEqual((d["kind"], d["version"], d["notes"]), ("trade", "1", []), (parsed, d["why"]))
+            self.assertEqual(d["trades"], base["trades"])
+            self.assertEqual([t["path"] for t in d["trades"]], ["event_cpi"])
+            self.assertEqual(base["version"], "0")
+        legacy = tx([ev], mode="cpi")
+        legacy["version"] = "legacy"
+        self.assertEqual(w.decode_tx(legacy, MINT)["version"], "legacy")
+        self.assertEqual(w.decode_tx(legacy, MINT)["kind"], "trade")
+
+    def test_a_shape_the_decoder_does_not_know_is_undecodable_never_a_guess(self):
+        """Where the format is not the one documented: undecodable with its why (a hole, never a guessed trade)."""
+        c = Curve()
+        sol, tok = c.buy(10 ** 9)
+        ev = event(MINT, key("u"), True, sol, tok, c)
+        cases = []
+        t = v1(tx([ev]))
+        t["meta"]["loadedAddresses"]["readonly"] = [key("lut")]            # a v1 has no lookup tables
+        cases.append((t, "a v1 transaction with address lookups"))
+        t = v1(tx([ev]))
+        t["transaction"]["message"]["addressTableLookups"] = [{"accountKey": key("t"), "writableIndexes": [0],
+                                                               "readonlyIndexes": []}]
+        cases.append((t, "a v1 transaction with address lookups"))
+        t = tx([ev])
+        t["version"] = "legacy"
+        t["meta"]["loadedAddresses"] = {"writable": [key("w")], "readonly": []}
+        cases.append((t, "a legacy transaction with address lookups"))
+        t = v1(tx([ev]))
+        t["version"] = 2
+        cases.append((t, "transaction version 2 (unknown to the decoder)"))
+        t = tx([ev])
+        t["version"] = "v1"
+        cases.append((t, "transaction version 'v1' (unknown to the decoder)"))
+        t = tx([ev])
+        t["transaction"]["message"]["accountKeys"] = []
+        cases.append((t, "no account keys"))
+        t = tx([ev], mode="cpi")                                          # the program's index past the keys, and no
+        t["meta"]["innerInstructions"][0]["instructions"][0]["programIdIndex"] = 9     # log line has the event
+        cases.append((t, "an event CPI of the mint whose program is not resolved (1, an index past the 3 keys)"))
+        for t, why in cases:
+            d = w.decode_tx(t, MINT, key("curve"))
+            self.assertEqual((d["kind"], d["trades"]), ("undecodable", []), why)
+            self.assertTrue(d["why"].startswith(why), (why, d["why"]))
+            self.assertIn(d["kind"], w.TX_KINDS)
+        # another program's event CPI of the mint with a resolved program is still a fake (never believed, counted)
+        t = tx([ev], mode="cpi", extra_keys=["So1anaFakeProgram1111111111111111111111111"])
+        t["meta"]["innerInstructions"][0]["instructions"][0]["programIdIndex"] = 3
+        d = w.decode_tx(t, MINT, key("curve"))
+        self.assertEqual((d["kind"], d["foreign"]), ("no_trade", 1))
+        t = v1(tx([ev]))
+        t["transaction"]["message"]["addressTableLookups"] = []
+        self.assertEqual(w.decode_tx(t, MINT)["notes"], ["v1 with an empty addressTableLookups"])
+        # an index past the keys elsewhere (a top-level instruction) is only a note
+        t = v1(tx([ev]))
+        t["transaction"]["message"]["instructions"][0]["accounts"] = [0, 40]
+        d = w.decode_tx(t, MINT, key("curve"))
+        self.assertEqual((d["kind"], d["notes"]), ("trade", ["index past the keys"]))
+
+    def test_the_skeleton_shows_the_structure_never_a_blob(self):
+        c = Curve()
+        sol, tok = c.buy(10 ** 9)
+        t = v1(tx([event(MINT, key("sk"), True, sol, tok, c)]))
+        d = w.decode_tx(t, MINT)
+        sk = w.skeleton(t, d)
+        for part in ("skeleton · version 1", "message {accountKeys [3 str], header {numReadonlySignedAccounts:0,",
+                     "transactionConfig {computeUnitLimit:200000,heapSize:null,loadedAccountsDataSizeLimit:null,"
+                     "priorityFee:12345}", "loadedAddresses writable 0 readonly 0",
+                     "innerInstructions 1 groups, 1 instructions", "largest account index 2 of 3 keys",
+                     "pump.fun inner heads e445a52e51cb9a1d+bddb7fd34ee661ee x1", "decoded trade, 1 trades"):
+            self.assertIn(part, sk)
+        self.assertIsNone(BLOB.search(sk), sk)
+        self.assertNotIn("addressTableLookups", sk)
+        for junk in (None, "x", {}, {"transaction": "x", "meta": 5}):
+            self.assertIsNone(BLOB.search(w.skeleton(junk)))
 
     def test_the_fallback_from_the_balances(self):
         """No event decodes (a truncated log, an older program): the signer's own change in the mint's balances is
@@ -390,9 +600,36 @@ class Limits(unittest.TestCase):
         lim.slow()
         self.assertEqual((lim.per_ip, lim.per_method), (42, 21))
         for _ in range(20):
-            clk.sleep(10.0)                                     # one cut a window at most
+            clk.sleep(30.0)                                     # one cut in 30 s at most
+            lim.slow()
+        self.assertEqual((lim.per_ip, lim.per_method), (8, 8))  # never under 8 calls in 10 s
+        lim = w.RateLimiter(per_ip=60, per_method=30, clock=clk, sleep=lambda s: None, floor=2)
+        for _ in range(20):
+            clk.sleep(30.0)
             lim.slow()
         self.assertEqual((lim.per_ip, lim.per_method), (2, 2))
+        lim = w.RateLimiter(per_ip=5, per_method=3, clock=clk, sleep=lambda s: None)
+        lim.slow()
+        self.assertEqual((lim.per_ip, lim.per_method), (3, 2))  # tiny limits: a floor of half of them
+
+    def test_calls_are_spread_evenly_never_a_burst(self):
+        """The first probe's 36 calls went out in 3.6 s (min_gap 0.1 s), then waited: a burst. Now one call of a
+        method every 10 s / its limit (0.28 s at 36), one of any every 10 s / per_ip."""
+        clk = Clock()
+        lim = w.RateLimiter(per_ip=60, per_method=36, clock=clk, sleep=clk.sleep)
+        times = []
+        for i in range(80):
+            m = "getSignaturesForAddress" if i % 10 == 0 else "getTransaction"
+            lim.wait(m)
+            times.append((clk.t, m))
+        tx = [t for t, m in times if m == "getTransaction"]
+        self.assertGreaterEqual(min(b - a for a, b in zip(tx, tx[1:])), 10.0 / 36 - 1e-9)
+        self.assertGreaterEqual(min(b[0] - a[0] for a, b in zip(times, times[1:])), 10.0 / 60 - 1e-9)
+        for t, _ in times:
+            inside = [x for x in times if t - 10.0 < x[0] <= t]
+            self.assertLessEqual(sum(1 for x in inside if x[1] == "getTransaction"), 36)
+        rate = (len(tx) - 1) / (tx[-1] - tx[0])
+        self.assertTrue(3.4 < rate <= 3.6 + 1e-9, rate)                                 # 3.6 a second at most
 
     def test_the_public_defaults_are_under_the_published_limits(self):
         self.assertLess(w.DEFAULTS["per_ip"], 100)
@@ -401,36 +638,132 @@ class Limits(unittest.TestCase):
         self.assertEqual((lim.per_ip, lim.per_method, lim.window), (60, 36, 10.0))
 
     def test_a_burst_of_429_is_one_cut_and_the_limits_come_back(self):
-        """The review's p3: nine 429 answers in a row (one overload) used to cut the limits nine times, for the rest
-        of the run (2 calls in 10 s after six: a fifteenth of the speed). Now a burst is one cut (one a window), and
-        100 successes in a row raise them a step, back to the configured limits, never past them."""
+        """The review's p3: nine 429 answers in a row (one overload) are one cut (one in 30 s at most), and the limits
+        come back once the node stops throttling: a step (a sixth of the configured limits) each 10 s without a 429
+        up to 85 % of the ceiling (the limits the last cut came from), then +1 a method every 30 s (congestion
+        avoidance), and once past the ceiling without a 429 it is forgotten: fast again, never past the configured
+        limits. The first probe's limiter raised a step a 100 real results only: five cuts in its first minute left it
+        at 4 calls in 10 s for 38 minutes; the next one's fast rise alone climbed straight back over a lower node
+        limit every cycle (the review's ratelimit F1)."""
         clk = Clock()
         lim = w.RateLimiter(per_ip=60, per_method=36, clock=clk, sleep=clk.sleep)
         for _ in range(9):
             lim.slow()
             clk.sleep(1.0)
-        self.assertEqual((lim.per_ip, lim.per_method, lim.slowed), (42, 25, 1))
-        clk.sleep(10.0)
-        lim.slow()                                                  # a new window: a second cut
+        self.assertEqual((lim.per_ip, lim.per_method, lim.slowed, lim.n429), (42, 25, 1, 9))
+        self.assertEqual(lim.limits()["ceiling"], [36, 60])
+        clk.sleep(30.0)
+        self.assertTrue(lim.slow())                                 # 30 s on: a second cut
         self.assertEqual((lim.per_ip, lim.per_method, lim.slowed), (29, 17, 2))
-        for _ in range(3000):
-            lim.ok()
-        self.assertEqual((lim.per_ip, lim.per_method), (60, 36))
-        self.assertEqual((lim.low_ip, lim.low_method), (29, 17))
-        for _ in range(500):
-            lim.ok()
-        self.assertEqual((lim.per_ip, lim.per_method), (60, 36))   # never past the configured ones
-        # through the client: 9 x 429 then OK answers: one cut, the limits back after a few hundred calls
-        script = [(429, {"retry-after": "1"}, b"")] * 9 + [answer(1)] * 2000
-        rpc = rpc_with(Scripted(script), clk, per_ip=60, per_method=36, tries=12)
-        for _ in range(400):
+        self.assertEqual(lim.limits()["ceiling"], [25, 42])        # where the node throttled this time
+        t429 = clk.t
+        timeline = []
+        for _ in range(200):                                        # an answer every second, none a 429
+            clk.sleep(1.0)
+            if lim.ok():
+                timeline.append((round(clk.t - t429), lim.per_method, lim.per_ip, lim.mode))
+        self.assertEqual(timeline, [(10, 21, 35, "fast"),                       # to 85 % of the ceiling 25/42
+                                    (40, 22, 37, "slow"), (70, 23, 39, "slow"), (100, 24, 41, "slow"),
+                                    (130, 25, 43, "slow"), (160, 26, 45, "slow"),   # past the ceiling, no 429:
+                                    (170, 32, 55, "fast"), (180, 36, 60, "fast")])  # it was a passing one
+        self.assertEqual((lim.per_ip, lim.per_method, lim.raised), (60, 36, 8))     # never past the configured ones
+        self.assertEqual((lim.low_ip, lim.low_method, lim.limits()["ceiling"]), (29, 17, None))
+        # every 429 restarts the quiet time, cut or not
+        lim.slow()
+        clk.sleep(9.0)
+        lim.slow()                                                  # the same burst: no second cut ...
+        clk.sleep(9.0)
+        self.assertFalse(lim.ok())                                  # ... but no raise 9 s after it
+        clk.sleep(1.0)
+        self.assertTrue(lim.ok())
+        self.assertEqual(lim.limits()["cuts"], 3)
+        clk.sleep(1.0)
+        self.assertTrue(lim.slow())                                 # a 429 after a raise is a new signal: cut,
+        self.assertEqual(lim.limits()["cuts"], 4)                   # 11 s after the last cut
+
+    def test_a_node_limit_under_ours_is_met_with_few_429_and_never_stops_the_run(self):
+        """The review's ratelimit F1: a fake node that allows 20 (or 15, 30) getTransaction in any 10 s, a 429 counted
+        in its window too, 0.2 s an answer, for an hour of the CLI's default limiter (60 / 36): never Blocked (the
+        "60 x 429 in 300 s" stop), under one 429 a minute (the fast rise alone made 7 to 12 a minute and stopped the
+        run in 5 minutes), and nearly the node's own rate. A node over our limits never answers 429; the first
+        probe's passing burst (a 429 every 5 s for 31 s) costs a few minutes."""
+        def run(limit, minutes=60, burst=False):
+            clk = Clock()
+            seen = collections.deque()
+            sent = []
+
+            def node(body):
+                now = clk()
+                while seen and seen[0] <= now - 10.0:
+                    seen.popleft()
+                over = len(seen) >= limit or (burst and now - 1000.0 < 31.0 and int(now - 1000.0) % 5 == 0)
+                seen.append(now)
+                clk.t += 0.2
+                sent.append((now, over))
+                return (429, {}, b"") if over else answer({"slot": 1})
+            lim = w.RateLimiter(per_ip=60, per_method=36, clock=clk, sleep=clk.sleep)
+            rpc = w.Rpc("https://rpc.example", transport=node, limiter=lim, clock=clk, sleep=clk.sleep,
+                        max_s=minutes * 60.0)
+            back = None
+            with self.assertRaises(w.Budget):
+                while True:
+                    try:
+                        rpc.call("getTransaction", ["s"])
+                    except w.RpcError:
+                        pass
+                    if back is None and lim.slowed and lim.per_method == 36:
+                        back = clk.t - 1000.0
+            t429 = [t for t, over in sent if over]
+            worst = max([sum(1 for u in t429 if t - 300.0 < u <= t) for t in t429] or [0])
+            return rpc.ok / (minutes * 60.0), 60.0 * len(t429) / (minutes * 60.0), worst, back
+        for limit in (15, 20, 30):
+            rate, per_min, worst, _ = run(limit)
+            self.assertLess(per_min, 1.0, limit)
+            self.assertLess(worst, 25, limit)                           # 60 in 300 s would stop the run
+            self.assertGreater(rate, 0.85 * limit / 10.0, limit)       # nearly the node's own rate
+        rate, per_min, worst, _ = run(40, minutes=10)
+        self.assertEqual(per_min, 0.0)
+        self.assertAlmostEqual(rate, 3.6, delta=0.05)
+        rate, per_min, worst, back = run(40, minutes=20, burst=True)
+        self.assertLess(back, 240.0)                                    # back to 36 / 10 s within 4 minutes
+
+    def test_the_client_recovers_counting_every_answer_that_is_not_a_429(self):
+        """Through the client: three 429 then answers that are JSON-RPC errors (the probe's -32015s: 80 % of its
+        answers): the node did not throttle, the limits are back to 85 % of the ceiling 10 s after the last 429 and
+        at the configured ones about three minutes later (+1 every 30 s); the 429 streak is reset by them (429,
+        error, 429, error ... never stops the run as "429 after 429")."""
+        clk = Clock()
+        err = json.dumps({"jsonrpc": "2.0", "id": 1, "error": {"code": -32602, "message": "Invalid params"}}).encode()
+        script = [(429, {"retry-after": "1"}, b"")] * 3 + [(200, {}, err)] * 2000
+        rpc = rpc_with(Scripted(script), clk, per_ip=60, per_method=36)
+        t0 = clk.t
+        with self.assertRaises(w.RpcError):
             rpc.call("getTransaction", ["x"])
-        st = rpc.stats()
-        self.assertEqual((st["slowed"], st["lowest_per_method"]), (1, 25))
-        self.assertGreater(st["per_method"], 25)
-        for _ in range(1100):
-            rpc.call("getTransaction", ["x"])
-        self.assertEqual((rpc.stats()["per_ip"], rpc.stats()["per_method"]), (60, 36))
+        self.assertEqual((rpc.limiter.per_method, rpc.limiter.slowed), (25, 1))
+        while rpc.limiter.per_method < 30:
+            with self.assertRaises(w.RpcError):
+                rpc.call("getTransaction", ["x"])
+        self.assertLess(clk.t - t0, 20.0)                           # fast to 85 % of the ceiling 36
+        while rpc.limiter.per_method < 36:
+            with self.assertRaises(w.RpcError):
+                rpc.call("getTransaction", ["x"])
+        self.assertTrue(150.0 < clk.t - t0 < 200.0, clk.t - t0)     # then +1 every 30 s
+        self.assertEqual((rpc.limiter.per_ip, rpc.ok, rpc.errors[-32602]), (60, 0, rpc.calls - 3))
+        clk = Clock()
+        rpc = rpc_with(Scripted([(429, {"retry-after": "1"}, b""), (200, {}, err)] * 20), clk, max_429=4)
+        for _ in range(20):
+            with self.assertRaises(w.RpcError):                     # never Blocked: each 429 is followed by an answer
+                rpc.call("getTransaction", ["x"])
+        self.assertEqual(rpc.streak_429, 0)
+
+    def test_many_429_in_five_minutes_stop_the_run_too(self):
+        clk = Clock()
+        rpc = rpc_with(Scripted([(429, {"retry-after": "1"}, b""), answer(1)] * 100), clk)
+        with self.assertRaises(w.Blocked) as cm:
+            for _ in range(100):
+                rpc.call("getTransaction", ["x"])
+        self.assertIn("60 answers were 429", str(cm.exception))
+        self.assertEqual(rpc.limiter.n429, 60)
 
 
 class Client(unittest.TestCase):
@@ -477,6 +810,47 @@ class Client(unittest.TestCase):
         self.assertIn("403", str(cm.exception))
         self.assertEqual(rpc.calls, 1)
 
+    def test_a_refusal_in_the_body_stops_at_once_too(self):
+        """The review's ratelimit F3: a front end that answers HTTP 200 with a JSON-RPC error 403 / 401 ("Your IP or
+        provider is blocked") refuses this client as the HTTP status does: Blocked at the first, never a
+        per-signature "missing" at full speed, and never an answer that raises the limits or resets the 429 streak."""
+        for code in (403, 401):
+            clk = Clock()
+            rpc = rpc_with(Scripted([(429, {"retry-after": "1"}, b""),
+                                     rpc_error(code, "Your IP or provider is blocked from this endpoint")] * 5), clk)
+            with self.assertRaises(w.Blocked) as cm:
+                rpc.call("getTransaction", ["s"])
+            self.assertIn("JSON-RPC %d" % code, str(cm.exception))
+            self.assertIn("blocked from this endpoint", str(cm.exception))
+            self.assertEqual((rpc.calls, rpc.streak_429, rpc.limiter.raised, rpc.limiter.oks), (2, 1, 0, 0))
+
+    def test_a_transient_error_out_of_tries_keeps_its_code(self):
+        """The review's decoder F3: a signature the node answers -32603 every time is tried 6 times, then raised WITH
+        its code (the node's answer for it, not a lost call): in a fetch it is "missing", counted under its code,
+        never asked again as a null (18 calls and three backoff ladders before). Out of tries on 5xx / network errors
+        / 429 there was no JSON-RPC answer: no code (asked again like a null)."""
+        clk = Clock()
+        rpc = rpc_with(Scripted([rpc_error(-32603, "Internal error")] * 6), clk)
+        with self.assertRaises(w.RpcError) as cm:
+            rpc.call("getTransaction", ["s"])
+        self.assertEqual((cm.exception.code, cm.exception.message, rpc.calls), (-32603, "Internal error", 6))
+        self.assertIn("gave up after 6 tries", str(cm.exception))
+        rpc = rpc_with(Scripted([rpc_error(-32603, "Internal error")] * 5 + [(503, {}, b"")]), clk)
+        with self.assertRaises(w.RpcError) as cm:
+            rpc.call("getTransaction", ["s"])
+        self.assertIsNone(cm.exception.code)                    # the last try had no JSON-RPC answer
+        led = ScriptedLedger()
+        mint, curve = led.coin(400, T0, [(3.0 + i, key("tw%d" % i), True, 10 ** 8) for i in range(3)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.script[sigs[2]] = [rpc_error(-32603, "Internal error")] * 100
+        rpc = rpc_with(led, Clock())
+        lines, s = w.fetch_coin(rpc, coin_dict(mint, curve, T0), window_s=600)
+        self.assertEqual(sum(1 for m, p in led.calls if m == "getTransaction" and p[0] == sigs[2]), 6)
+        self.assertEqual((s["complete"], s["why"], s["errors"]), (False, "missing 1", {"-32603": 1}))
+        self.assertEqual(s["nulls"], {"asked_again": 0, "recovered": 0, "still_missing": 0, "not_asked": 0})
+        self.assertEqual((s["covered_to"], s["hole"]["sig"], s["hole"]["kind"]),
+                         (led.sigs[curve][2]["blockTime"], sigs[2], "missing"))
+
     def test_network_errors_5xx_and_transient_errors_are_tried_again(self):
         clk = Clock()
         behind = json.dumps({"jsonrpc": "2.0", "id": 1,
@@ -496,6 +870,118 @@ class Client(unittest.TestCase):
         with self.assertRaises(w.RpcError) as cm:
             rpc.call("getTransaction", ["s"])
         self.assertIn("3 tries", str(cm.exception))
+
+    def test_each_429_is_in_the_log_with_what_we_did_before_it(self):
+        """The first probe's six 429 said nothing (no Retry-After, no body, not our own pace): each one is a line."""
+        clk = Clock()
+        said = []
+        hd = {"retry-after": "2", "x-ratelimit-method-remaining": "0", "content-type": "application/json"}
+        body = b'{"jsonrpc":"2.0","error":{"code":429,"message":"Too many requests for a specific RPC call"}}'
+        rpc = rpc_with(Scripted([answer(1)] * 5 + [(429, hd, body), answer(2)]), clk, per_ip=60, per_method=36,
+                       say=said.append)
+        for _ in range(6):
+            rpc.call("getTransaction", ["x"])
+        (line,) = [x for x in said if "429 #" in x]
+        for part in ("rpc · 429 #1 at +", "getTransaction 429",
+                     "our calls in the 10 s before: 6 of this method, 6 in all",
+                     "limits 36/60 -> 25/42 per 10 s (cut)", "Retry-After 2 s", "x-ratelimit-method-remaining: 0",
+                     "Too many requests for a specific RPC call", "streak 1"):
+            self.assertIn(part, line)
+        self.assertEqual(rpc.stats()["first_429"][0]["retry_after"], 2.0)
+        self.assertEqual(rpc.stats()["n429"], 1)
+
+    def test_the_first_errors_of_a_code_are_said_in_full(self):
+        clk = Clock()
+        said = []
+        long_msg = "x" * 400 + ' "maxSupportedTransactionVersion": 1'
+        rpc = rpc_with(Scripted([rpc_error(-32602, long_msg)] * 5), clk, say=said.append)
+        for _ in range(5):
+            with self.assertRaises(w.RpcError) as cm:
+                rpc.call("getTransaction", ["x"])
+        self.assertEqual((cm.exception.code, cm.exception.message), (-32602, long_msg))
+        lines = [x for x in said if "JSON-RPC error -32602" in x]
+        self.assertEqual(len(lines), 3)                                 # the first three of a code, never more
+        self.assertTrue(lines[0].endswith(long_msg))                    # never cut at 160 characters
+        self.assertEqual(rpc.stats()["errors"], {"-32602": 5})
+
+    def test_the_latency_and_a_pace_line_every_minute(self):
+        """Every call's time on the wire (the transport's, never the limiter's wait), p50 / p90 / max, the limits now
+        and lowest, and whether one connection's latency or the limiter binds: an "rpc ·" line a minute."""
+        clk = Clock()
+        said = []
+
+        def slow(body, n=[0]):
+            n[0] += 1
+            clk.t += 0.6 if n[0] % 5 == 0 else 0.2                     # a fifth of the answers take 0.6 s
+            return answer({"slot": n[0]})
+        rpc = rpc_with(slow, clk, per_ip=60, per_method=36, say=said.append)
+        for _ in range(300):
+            rpc.call("getTransaction", ["x"])
+        la = rpc.latency("getTransaction")
+        self.assertEqual((la["n"], la["mean"], la["p50"], la["p90"], la["max"]), (300, 0.28, 0.2, 0.6, 0.6))
+        ticks = [x for x in said if x.startswith("rpc · +")]
+        self.assertGreaterEqual(len(ticks), 1)
+        # a fifth of the answers over the limiter's 0.28 s spacing: one connection does 2.9/s of the 3.6/s allowed,
+        # LATENCY-BOUND although the p50 (0.2 s) is under the spacing: the mean decides (the review's ratelimit F2)
+        for part in ("calls (", "/s lately", "/s overall", "limits 36/60 per 10 s of 36/60 (lowest 36/60",
+                     "getTransaction mean 0.28 s p50 0.20 s p90 0.60 s", "MB in",
+                     "time on the wire 8", "waiting for the limiter 1",
+                     "getTransaction on one connection does 2.9/s at its latencies, the limiter allows 3.6/s now "
+                     "(3.6/s configured): LATENCY-BOUND (a second connection would gain up to 23 %)"):
+            self.assertIn(part, ticks[-1])
+        self.assertAlmostEqual(300 / (clk.t - 1000.0), 2.9, delta=0.1)     # what it did indeed
+
+        def pace(lat, script429=0, n=30):
+            c = Clock()
+            k = [0]
+
+            def tr(body):
+                k[0] += 1
+                if k[0] <= script429:
+                    return 429, {"retry-after": "1"}, b""               # fast: never a latency sample
+                c.t += lat(k[0])
+                return answer(1)
+            r = rpc_with(tr, c, per_ip=60, per_method=36)
+            for _ in range(n):
+                r.call("getTransaction", ["x"])
+            return r
+        # one connection at 0.5 s an answer does 2 a second: the limiter's 3.6 is not what binds
+        rpc2 = pace(lambda i: 0.5)
+        self.assertIn("getTransaction on one connection does 2.0/s at its latencies, the limiter allows 3.6/s now "
+                      "(3.6/s configured): LATENCY-BOUND", rpc2.pace_line())
+        st = rpc2.stats()
+        self.assertEqual((st["latency"]["getTransaction"]["p50"], st["tx_version"]), (0.5, 1))
+        self.assertEqual((st["bound"]["verdict"], st["bound"]["one"]), ("LATENCY-BOUND", 2.0))
+        self.assertAlmostEqual(st["calls_per_s"], 2.0, delta=0.05)
+        # a fast node: the limiter binds
+        self.assertEqual(pace(lambda i: 0.1).bound()["verdict"], "limiter-bound")
+        # the review's case (a): a heavy tail (4 of 5 at 0.15 s, 1 at 1.5 s; p50 0.15 s): LATENCY-BOUND, about 1.9/s
+        b = pace(lambda i: 1.5 if i % 5 == 0 else 0.15, n=500).bound()
+        self.assertEqual(b["verdict"], "LATENCY-BOUND")
+        self.assertAlmostEqual(b["one"], 1.9, delta=0.05)
+        # (b): after one 429 cut (25/42: 2.5/s now), 0.33 s an answer: the limiter's CURRENT 2.5/s binds, never the
+        # configured 3.6/s; the 429 (0 s) is no latency sample
+        r = pace(lambda i: 0.33, script429=1, n=21)
+        b = r.bound()
+        self.assertEqual((b["verdict"], b["allowed"], b["configured"], b["one"]), ("limiter-bound", 2.5, 3.6, 2.5))
+        self.assertEqual((r.latency("getTransaction")["n"], r.latency("getTransaction")["p50"]), (21, 0.33))
+        self.assertIn("the limiter allows 2.5/s now (3.6/s configured): limiter-bound", r.pace_line())
+        # a time-out is in the tail; a JSON-RPC 429 in a 200 is not a sample either
+        c = Clock()
+
+        def flaky(body, n=[0]):
+            n[0] += 1
+            c.t += 30.0 if n[0] == 1 else 0.2
+            if n[0] == 1:
+                raise OSError("timed out")
+            if n[0] == 2:
+                return 200, {}, json.dumps({"jsonrpc": "2.0", "id": 1, "error": {"code": 429,
+                                                                                 "message": "slow down"}}).encode()
+            return answer(1)
+        r = rpc_with(flaky, c)
+        r.call("getTransaction", ["x"])
+        self.assertEqual((r.latency("getTransaction")["n"], r.latency("getTransaction")["max"]), (2, 30.0))
+        self.assertAlmostEqual(r.wire_s, 30.4)
 
     def test_the_budgets(self):
         clk = Clock()
@@ -590,8 +1076,44 @@ class Ledger(object):
 
     @staticmethod
     def assertions(opts):
-        assert opts["maxSupportedTransactionVersion"] == 0 and opts["commitment"] == "confirmed", opts
+        assert opts["maxSupportedTransactionVersion"] == 1 and opts["commitment"] in ("confirmed", "finalized"), opts
         assert opts["encoding"] in ("json", "jsonParsed"), opts
+
+
+def rpc_error(code, message, id_=1):
+    return 200, {}, json.dumps({"jsonrpc": "2.0", "id": id_, "error": {"code": code, "message": message}}).encode()
+
+
+AGAVE_32015 = ("Transaction version (%d) is not supported by the requesting client. Please try the request again "
+               "with the following configuration parameter: \"maxSupportedTransactionVersion\": %d")
+
+
+class ScriptedLedger(Ledger):
+    """The Ledger with scripted answers for some signatures' first getTransaction calls (script: sig -> answers),
+    and an Agave node's manners after txv1: a transaction whose version is above the request's
+    maxSupportedTransactionVersion is answered -32015 with the node's own text, never the transaction."""
+
+    def __init__(self):
+        Ledger.__init__(self)
+        self.script = {}
+
+    def __call__(self, body):
+        req = json.loads(body)
+        m, p = req["method"], req["params"]
+        if m == "getTransaction":
+            if self.script.get(p[0]):
+                self.calls.append((m, p))
+                return self.script[p[0]].pop(0)
+            t = self.txs.get(p[0])
+            v = t.get("version") if isinstance(t, dict) else None
+            mx = p[1].get("maxSupportedTransactionVersion")
+            if isinstance(v, int) and (mx is None or v > mx):
+                self.calls.append((m, p))
+                return rpc_error(-32015, AGAVE_32015 % (v, v), req["id"])
+            if not self.null.get(p[0]):
+                self.calls.append((m, p))
+                return answer(t, req["id"])
+        return Ledger.__call__(self, body)
 
 
 def coin_dict(mint, curve, t0, creator=None):
@@ -704,6 +1226,202 @@ class Fetching(unittest.TestCase):
         self.assertEqual(s["covered_to"], led.sigs[curve][4]["blockTime"])   # every trade before the hole is there
         self.assertEqual(len(lines), 6)
         self.assertEqual(sum(1 for m, p in led.calls if m == "getTransaction" and p[0] == sigs[2]), 2)
+        # null twice more at most, after the coin's other transactions, the last one "finalized"; counted
+        asks = [p[1]["commitment"] for m, p in led.calls if m == "getTransaction" and p[0] == sigs[4]]
+        self.assertEqual(asks, ["confirmed", "confirmed", "finalized"])
+        order = [p[0] for m, p in led.calls if m == "getTransaction"]
+        self.assertEqual(order[:7], sigs)                               # every first ask before any ask again
+        self.assertEqual(s["nulls"], {"asked_again": 2, "recovered": 1, "still_missing": 1, "not_asked": 0})
+        self.assertEqual(s["tx_kinds"]["missing"], 1)
+        self.assertEqual([x["sig"] for x in lines], [sg for sg in sigs if sg != sigs[4]])   # the recovered one in its
+        self.assertEqual(s["chain"], [4, 5])                    # place: it chains; only the real hole (sig 4) breaks
+        self.assertEqual(s["hole"], {"sig": sigs[4], "pos": 4, "kind": "missing"})
+
+    def test_a_recovered_null_is_read_never_a_cut(self):
+        """The review's integrity F1 and F2: a null that comes back on the ask again is read: covered_to is the first
+        transaction NOT read (the hole after it, an undecodable one or a JSON-RPC error), never the recovered one's
+        time (the study dropped every trade between them), and the reserves chain counts it in its place (three
+        recovered nulls were three breaks: "2 of 5", the first probe's symptom of real holes)."""
+        for hole in ("undecodable", "json-rpc"):
+            led = ScriptedLedger()
+            mint, curve = led.coin(77, T0, [(5.0 + 10 * i, key("q%d" % i), True, 10 ** 8) for i in range(6)])
+            sigs = [e["signature"] for e in led.sigs[curve]]
+            led.null[sigs[1]] = 1
+            if hole == "undecodable":
+                led.txs[sigs[5]]["meta"] = None
+            else:
+                led.script[sigs[5]] = [rpc_error(-32009, "Slot 1 was skipped, or missing in long-term storage")]
+            lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600)
+            self.assertEqual(s["nulls"], {"asked_again": 1, "recovered": 1, "still_missing": 0, "not_asked": 0})
+            self.assertEqual(s["covered_to"], led.sigs[curve][5]["blockTime"], hole)       # +45 s, never +5 s
+            self.assertEqual(sum(1 for x in lines if x["t"] < s["covered_to"]), 5)         # what the study keeps
+            self.assertEqual(s["hole"]["sig"], sigs[5])
+        led = Ledger()
+        mint, curve = led.coin(88, T0, [(5.0 + 10 * i, key("c%d" % i), True, 10 ** 8) for i in range(8)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        for i in (2, 4, 6):
+            led.null[sigs[i]] = 1
+        said = []
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, show=said.append)
+        self.assertEqual((s["complete"], len(lines), s["chain"], s["hole"]), (True, 9, [8, 8], None))
+        self.assertEqual(w.chain_count(lines), [8, 8])
+        text = "\n".join(said)                          # the probe's live hint never calls a recovered null a break
+        self.assertNotIn("DOES NOT CHAIN", text)
+        self.assertEqual(text.count("one before it is asked again: the chain is checked at the end"), 3)
+
+    def test_a_null_still_waiting_when_the_budget_ends_cuts_the_coin(self):
+        """The review's integrity F4 (the safety half of covered_to had no test): a null queued to be asked again when
+        the budget ends was never read: covered_to is its blockTime (+15 s), not the budget's place (+45 s): the
+        study would take a transaction never read for one without a trade."""
+        led = Ledger()
+        mint, curve = led.coin(7, T0, [(5.0 + 10 * i, key("e%d" % i), True, 10 ** 8) for i in range(8)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.null[sigs[2]] = "always"
+        lines, s = w.fetch_coin(self.rpc(led, max_calls=6), coin_dict(mint, curve, T0), window_s=600)
+        self.assertEqual((s["complete"], s["why"]), (False, "budget: calls"))
+        self.assertEqual(s["covered_to"], led.sigs[curve][2]["blockTime"])
+        self.assertEqual(s["nulls"], {"asked_again": 1, "recovered": 0, "still_missing": 0, "not_asked": 1})
+        self.assertNotIn(sigs[2], {x["sig"] for x in lines})
+        self.assertEqual(sum(1 for x in lines if x["t"] < s["covered_to"]), 2)       # the dev buy and sig 1 only
+
+    def test_the_run_totals_add_up_the_coins_nulls(self):
+        """The review's integrity F4: the coins' nulls are summed into the run's totals and its summary line (dropping
+        them from the sum left every test green and the log at zeros)."""
+        led = Ledger()
+        coins = []
+        for i in range(2):
+            mint, curve = led.coin(120 + i, T0 + 1000 * i, [(3.0 + j, key("n%d" % j), True, 10 ** 7) for j in range(5)])
+            sigs = [e["signature"] for e in led.sigs[curve]]
+            led.null[sigs[1]] = 1
+            led.null[sigs[3]] = "always" if i else 1
+            coins.append((mint, curve, T0 + 1000 * i))
+        tapes = os.path.join(self.dir, "tapes")
+        self.write_tapes(tapes, coins)
+        rep = w.fetch(tapes, os.path.join(self.dir, "t"), window_s=600, rpc=self.rpc(led), tag="n", now=T0 + 10 ** 5,
+                      say=lambda s: None)
+        self.assertEqual(rep["totals"]["nulls"], {"asked_again": 4, "recovered": 3, "still_missing": 1,
+                                                  "not_asked": 0})
+        self.assertIn("nulls: 4 asked again, 3 recovered, 1 still missing, 0 not asked again", w.summary_text(rep))
+
+    def test_the_cap_still_asks_the_waiting_nulls_again(self):
+        """The review's integrity F3: at the per-coin cap the first asks stop, but a null waiting to be asked again is
+        still asked (the cap is final: a null never asked again stayed a cut forever); and a cap reached after a hole
+        still says "cap" (final: the review's decoder F1, 5000 calls a run on a coin that could never finish)."""
+        led = Ledger()
+        mint, curve = led.coin(99, T0, [(2.0 + 10 * i, key("k%d" % i), True, 10 ** 7) for i in range(30)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.null[sigs[2]] = 1
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=10)
+        self.assertEqual(sum(1 for m, p in led.calls if m == "getTransaction" and p[0] == sigs[2]), 2)
+        self.assertEqual((s["why"], s["covered_to"]), ("cap: 10 transactions", led.sigs[curve][10]["blockTime"]))
+        self.assertEqual(s["nulls"], {"asked_again": 1, "recovered": 1, "still_missing": 0, "not_asked": 0})
+        self.assertEqual((len(lines), sum(1 for x in lines if x["t"] < s["covered_to"])), (10, 10))
+        self.assertTrue(w.is_done(s, 600, 120))
+        led.null[sigs[2]] = 0
+        led.txs[sigs[4]]["meta"] = None                                  # a hole before the cap
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=10)
+        self.assertEqual((s["why"], s["covered_to"]), ("cap: 10 transactions; undecodable 1",
+                                                      led.sigs[curve][4]["blockTime"]))
+        self.assertTrue(w.is_done(s, 600, 120))
+
+    def test_an_rpc_error_is_never_a_null_and_never_asked_again_in_a_loop(self):
+        """The first probe: an RpcError was taken for a null (asked again, then "missing (null)"): 259 "nulls" were
+        all -32015. Now a JSON-RPC error with a code is the node's answer (asked once, counted by its code); a call
+        out of tries (no answer at all) is asked again like a null; a budget that ends before the ask again leaves it
+        "not asked" and the coin covered up to it."""
+        led = ScriptedLedger()
+        trades = [(5.0 + i, key("e%d" % i), True, 10 ** 8) for i in range(6)]
+        mint, curve = led.coin(6, T0, trades)
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.script[sigs[1]] = [rpc_error(-32009, "Slot 123 was skipped, or missing in long-term storage")]
+        led.script[sigs[3]] = [(503, {}, b"")] * 2                     # out of tries once (tries=2), then the tx
+        lines, s = w.fetch_coin(self.rpc(led, tries=2), coin_dict(mint, curve, T0), window_s=600)
+        self.assertEqual(sum(1 for m, p in led.calls if m == "getTransaction" and p[0] == sigs[1]), 1)
+        self.assertEqual(sum(1 for m, p in led.calls if m == "getTransaction" and p[0] == sigs[3]), 3)
+        self.assertEqual((s["complete"], s["why"], s["errors"]), (False, "missing 1", {"-32009": 1}))
+        self.assertEqual(s["nulls"], {"asked_again": 1, "recovered": 1, "still_missing": 0, "not_asked": 0})
+        self.assertEqual(s["covered_to"], led.sigs[curve][1]["blockTime"])
+        self.assertEqual(len(lines), 6)
+        # a budget that ends before the ask again: not asked, covered up to it, "budget"
+        led = Ledger()
+        mint, curve = led.coin(7, T0, trades)
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.null[sigs[2]] = "always"
+        lines, s = w.fetch_coin(self.rpc(led, max_calls=8), coin_dict(mint, curve, T0), window_s=600)
+        self.assertEqual((s["complete"], s["why"]), (False, "budget: calls"))
+        self.assertEqual(s["nulls"], {"asked_again": 1, "recovered": 0, "still_missing": 0, "not_asked": 1})
+        self.assertEqual(s["covered_to"], led.sigs[curve][2]["blockTime"])
+        self.assertEqual(s["_stop"].__class__, w.Budget)
+
+    def test_an_undecodable_transaction_is_a_hole(self):
+        """An undecodable transaction (no meta, a shape not understood) could hold a trade: the coin is cut there
+        (covered_to, not complete, fetched again next run), never "complete" with a hole."""
+        led = Ledger()
+        mint, curve = led.coin(8, T0, [(5.0 + i, key("h%d" % i), True, 10 ** 8) for i in range(4)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.txs[sigs[3]]["meta"] = None
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600)
+        self.assertEqual((s["complete"], s["why"], s["undecodable"]), (False, "undecodable 1", {"no meta": 1}))
+        self.assertEqual(s["covered_to"], led.sigs[curve][3]["blockTime"])
+        self.assertFalse(w.is_done(s))
+        self.assertEqual(len(lines), 4)
+        self.assertEqual((s["hole"], s["decoder"]), ({"sig": sigs[3], "pos": 3, "kind": "undecodable"},
+                                                     w.DECODER_REV))
+
+    def test_a_coin_with_the_same_hole_again_is_final(self):
+        """The review's decoder F1: a coin whose hole is the chain's (a transaction the decoder never reads) came first
+        again in every run's seeded order and was read from scratch before any new coin, forever. Now its fetches
+        that read the whole window but that hole: the same first hole twice (or holes three times) and it is final,
+        used by the study up to that hole; never a probe's, a budget's, another decoder's or a shorter window's."""
+        led = ScriptedLedger()
+        coins = []
+        for i in range(4):
+            mint, curve = led.coin(100 + i, T0 + 1000 * i, [(3.0 + j, key("p1w%d" % j), True, 10 ** 7)
+                                                              for j in range(20)])
+            coins.append((mint, curve, T0 + 1000 * i))
+        first = w.sample([c[0] for c in coins], 10, 7)[0]
+        curve1 = [c[1] for c in coins if c[0] == first][0]
+        sigs = [e["signature"] for e in led.sigs[curve1]]
+        t2 = v1(led.txs[sigs[5]])
+        t2["version"] = 2                                               # undecodable on every run
+        t2["transaction"]["message"]["accountKeys"][1] = curve1
+        led.txs[sigs[5]] = t2
+        tapes = os.path.join(self.dir, "tapes")
+        self.write_tapes(tapes, coins)
+        out = os.path.join(self.dir, "trades")
+        got, said = [], []
+        for run in range(1, 6):                     # a budget of about 1.5 coins a run, the last one without
+            rep = w.fetch(tapes, out, window_s=600, max_coins=10, seed=7,
+                          rpc=self.rpc(led, max_calls=35 if run < 5 else None), tag="run%d" % run, now=T0 + 10 ** 5,
+                          say=said.append)
+            got.append([(c["mint"] == first, c["why"]) for c in rep["coins"]])
+        self.assertEqual([g[0] for g in got[:2]], [(True, "undecodable 1")] * 2)      # twice, the same hole ...
+        self.assertFalse(any(is_first for g in got[2:] for is_first, _ in g))        # ... then never again
+        self.assertEqual(rep["final_with_holes"], 1)
+        self.assertTrue(any("1 of them final with a hole" in x for x in said), said[-1])
+        self.assertTrue(any(x.startswith("wallets · 1/") and "first hole: undecodable at place 5 of 21" in x
+                            for x in said))
+        summaries, _ = w.read_trades(out)
+        self.assertEqual(sorted(m for m, ss in summaries.items() if any(s["complete"] for s in ss)),
+                         sorted(c[0] for c in coins if c[0] != first))   # the others are finished
+        self.assertTrue(w.holes_final(summaries[first], 600, 120))
+        # the rule itself
+        base = {"k": "coin", "complete": False, "window_s": 600.0, "t0": T0, "lo": T0 - 120.0,
+                "decoder": w.DECODER_REV}
+
+        def s_(why, sig="A", **kw):
+            d = dict(base, why=why, hole={"sig": sig, "pos": 3, "kind": "missing"} if sig else None)
+            d.update(kw)
+            return d
+        self.assertTrue(w.holes_final([s_("missing 1"), s_("undecodable 2")], 600, 120))      # the same first hole
+        self.assertFalse(w.holes_final([s_("missing 1"), s_("missing 1", "B")], 600, 120))  # two different ones
+        self.assertTrue(w.holes_final([s_("missing 1"), s_("missing 1", "B"), s_("missing 1", "C")], 600, 120))
+        for other in (s_("missing 1", probe=True), s_("budget: calls (after missing 1)"),
+                      s_("blocked: x (after missing 1)"), s_("missing 1", decoder=1), s_("missing 1", window_s=300.0),
+                      s_("error: x"), s_("missing 1", complete=True)):
+            self.assertFalse(w.holes_final([s_("missing 1"), other], 600, 120), other)
+        self.assertFalse(w.holes_final([s_("missing 1"), s_("missing 1")], 900, 120))      # a longer window: again
+        self.assertFalse(w.holes_final([], 600, 120))
 
     def test_the_per_coin_cap(self):
         led = Ledger()
@@ -803,6 +1521,103 @@ class Fetching(unittest.TestCase):
         self.assertEqual([c["mint"] for c in rep2["coins"]], [mint])    # ... the full run fetches it again
         summaries, _ = w.read_trades(out)
         self.assertEqual(sorted(bool(x.get("probe")) for x in summaries[mint]), [False, True])
+
+
+class Versions(unittest.TestCase):
+    """The first probe (run 46480564565): 942 of its 1173 calls were JSON-RPC -32015 (a v1 transaction, asked with
+    maxSupportedTransactionVersion 0), each asked twice and lost; no coin came out complete."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="wallets-test-")
+
+    def tearDown(self):
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def test_a_32015_switches_the_version_once_and_says_so_in_full(self):
+        led = ScriptedLedger()
+        mint, curve = led.coin(70, T0, [(3.0 + i, key("v%d" % i), True, 10 ** 8) for i in range(6)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        for sg in sigs[2:5]:
+            led.txs[sg] = v1(led.txs[sg])
+            led.txs[sg]["transaction"]["message"]["accountKeys"][1] = curve
+        said = []
+        rpc = rpc_with(led, Clock(), tx_version=0, say=said.append)
+        lines, s = w.fetch_coin(rpc, coin_dict(mint, curve, T0), window_s=600, note=said.append)
+        self.assertTrue(s["complete"], s["why"])
+        self.assertEqual((len(lines), s["versions"], s["errors"]), (7, {"0": 4, "1": 3}, {"-32015": 1}))
+        self.assertEqual((rpc.tx_version, rpc.version_switch[:2]), (1, (0, 1)))
+        gets = [p for m, p in led.calls if m == "getTransaction"]
+        self.assertEqual([p[1]["maxSupportedTransactionVersion"] for p in gets], [0, 0, 0, 1, 1, 1, 1, 1])
+        self.assertEqual([p[0] for p in gets], sigs[:3] + sigs[2:])    # the -32015 one asked again once, at once
+        text = "\n".join(said)
+        self.assertIn(AGAVE_32015 % (1, 1), text)                      # the node's whole message, never cut
+        self.assertEqual(text.count("maxSupportedTransactionVersion 1 for the rest of the run (was 0"), 1)
+        self.assertEqual(text.count("rpc · JSON-RPC error -32015 from getTransaction (1st of this code)"), 1)
+        self.assertEqual(s["chain"][0], s["chain"][1])                 # the v1 trades chain with the v0 ones
+        # the switch is spent: a later -32015 is undecodable, asked once, a hole (fetched again next run)
+        led.txs[sigs[5]] = v1(led.txs[sigs[5]])
+        led.txs[sigs[5]]["version"] = 2
+        led.calls = []
+        lines, s = w.fetch_coin(rpc, coin_dict(mint, curve, T0), window_s=600, note=said.append)
+        self.assertEqual(sum(1 for m, p in led.calls if m == "getTransaction" and p[0] == sigs[5]), 1)
+        self.assertEqual((s["complete"], s["why"], s["errors"]), (False, "undecodable 1", {"-32015": 1}))
+        self.assertEqual(list(s["undecodable"]), ["transaction version 2 not served at maxSupportedTransactionVersion "
+                                                  "1 (-32015)"])
+        self.assertEqual((s["covered_to"], s["versions"]), (led.sigs[curve][5]["blockTime"], {"0": 3, "1": 3, "2": 1}))
+        self.assertFalse(w.is_done(s))
+        self.assertEqual((rpc.tx_version, len(lines)), (1, 6))
+
+    def test_an_unknown_version_in_a_full_run_is_undecodable_and_its_structure_printed(self):
+        """A node that names version 2: the run switches to it (once), the answer's shape is one the decoder does not
+        know: undecodable (never a guessed trade), its structure in the log of a full run too, the summary says so."""
+        led = ScriptedLedger()
+        mint, curve = led.coin(71, T0, [(3.0, key("a"), True, 10 ** 8), (4.0, key("b"), True, 10 ** 8)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        t2 = v1(led.txs[sigs[1]])
+        t2["version"] = 2
+        t2["transaction"]["message"]["somethingNew"] = {"lanes": [1, 2]}
+        led.txs[sigs[1]] = t2
+        tapes = os.path.join(self.dir, "tapes")
+        write_tapes(tapes, [(mint, curve, T0)])
+        said = []
+        rep = w.fetch(tapes, os.path.join(self.dir, "t"), window_s=600, rpc=rpc_with(led, Clock()), tag="v2",
+                      now=T0 + 10 ** 5, say=said.append)
+        text = "\n".join(said)
+        self.assertIn("maxSupportedTransactionVersion 2 for the rest of the run (was 1", text)
+        (c,) = rep["coins"]
+        self.assertEqual((c["complete"], c["why"]), (False, "undecodable 1"))
+        self.assertEqual(c["undecodable"], {"transaction version 2 (unknown to the decoder)": 1})
+        sk = [x for x in said if "skeleton · version 2" in x]
+        self.assertEqual(len(sk), 1)
+        self.assertIn("somethingNew {lanes}", sk[0])
+        self.assertIsNone(BLOB.search(sk[0].split(": ", 1)[1]), sk[0])
+        summ = w.summary_text(rep)
+        for part in ("versions v0 2, v2 1", "undecodable: transaction version 2 (unknown to the decoder) 1",
+                     "maxSupportedTransactionVersion 2 (switched from 1 by the node's -32015)", "rpc -32015 1"):
+            self.assertIn(part, summ)
+
+    def test_the_probe_prints_the_structure_of_the_first_two_of_each_version(self):
+        led = ScriptedLedger()
+        mint, curve = led.coin(72, T0, [(3.0 + i, key("s%d" % i), True, 10 ** 8) for i in range(7)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        for sg in sigs[1:5]:
+            led.txs[sg] = v1(led.txs[sg])
+        tapes = os.path.join(self.dir, "tapes")
+        write_tapes(tapes, [(mint, curve, T0)])
+        said = []
+        rep = w.fetch(tapes, os.path.join(self.dir, "t"), window_s=600, probe=1, rpc=rpc_with(led, Clock()),
+                      tag="p", now=T0 + 10 ** 5, say=said.append)
+        sk = [x for x in said if "skeleton · " in x]
+        self.assertEqual([x.split("skeleton · ")[1].split(" · ")[0] for x in sk],
+                         ["version 0", "version 1", "version 1", "version 0"])
+        for x in sk:
+            self.assertIsNone(BLOB.search(x), x)
+            self.assertIn("accountKeys 3 ([1 str])", x)
+        self.assertTrue(any(" v1 slot " in x and "event_cpi BUY" in x for x in said))
+        self.assertTrue(any("8 transactions (v0 4, v1 4), 8 trades, 1 pages, 9 calls in " in x for x in said), said)
+        self.assertEqual(rep["totals"]["versions"], {"0": 4, "1": 4})
+        self.assertIn("nulls: 0 asked again, 0 recovered, 0 still missing, 0 not asked again", w.summary_text(rep))
+        self.assertEqual(rep["totals"]["complete"], 1)
 
 
 class JumpLedger(Ledger):
@@ -946,6 +1761,10 @@ class History(unittest.TestCase):
         self.assertEqual(p["projected"], 30)                        # done: never more than the ones picked
         self.assertTrue(any("pace " in x and "coins/h" in x for x in said[:-1]), said)    # the 25th coin's line
         self.assertIn("about 30 of 30 coins by the deadline", w.summary_text(rep))
+        for part in ("calls/s, getTransaction mean 0 s p50 0 s p90 0 s (limiter-bound: one connection 3.0/s, the "
+                     "limiter 3.0/s now)", "limits 30/60 (lowest 30/60) per 10 s", "calls a coin"):
+            self.assertIn(part, w.pace_text(p))
+        self.assertTrue(any(x.startswith("rpc · at the end: +") for x in said), said[-3:])
         st = rep["rpc"]
         for k in ("lowest_per_ip", "lowest_per_method", "raised"):
             self.assertIn(k, st)
@@ -1109,6 +1928,8 @@ class CommandLine(unittest.TestCase):
                 self.assertEqual(json.load(fh)["fetched"], 1)
             for bad in (["fetch", "--tapes", "x", "--out", "y", "--window-s", "abc"],
                         ["fetch", "--tapes", "x", "--out", "y", "--max-calls", "0"],
+                        ["fetch", "--tapes", "x", "--out", "y", "--tx-version", "256"],
+                        ["fetch", "--tapes", "x", "--out", "y", "--tx-version", "-1"],
                         ["fetch", "--out", "y"], ["pull", "--out", "y", "--repo", "not a repo"]):
                 with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
                     w.main(bad, say=lambda s: None)
@@ -1150,6 +1971,7 @@ class Workflow(unittest.TestCase):
         self.assertLessEqual(job["timeout-minutes"], 360)
         self.assertGreaterEqual(job["timeout-minutes"], 300 + 30)
         self.assertEqual(job["env"]["MEMEBOT_LIVE"], "0")
+        self.assertEqual(job["env"]["PYTHONUNBUFFERED"], "1")           # the log's timestamps are the lines' own
         ups = [s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/upload-artifact")]
         names = [u["with"]["name"] for u in ups]
         self.assertIn("trades-${{ github.run_id }}", names)
@@ -1164,6 +1986,7 @@ class Workflow(unittest.TestCase):
                      "group: memebot", "memebot/bot.py"):
             self.assertNotIn(word, self.body)
         for word in ("workflow_dispatch:", "contents: read", "actions: read", 'MEMEBOT_LIVE: "0"',
+                     'PYTHONUNBUFFERED: "1"', 'PYTHONDONTWRITEBYTECODE: "1"',
                      "memebot/fetch_tapes.py fetch", "--workflow memebot.yml", "memebot/wallets.py pull",
                      "--workflow wallets.yml", "memebot/wallets.py fetch --tapes tapes --out trades",
                      '--tag "$GITHUB_RUN_ID"', "memebot/copystudy.py --trades trades --tapes tapes",
