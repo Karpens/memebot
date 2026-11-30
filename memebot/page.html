@@ -370,6 +370,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .stc { display: inline-block; max-width: 100%; box-sizing: border-box; font: 700 11.5px/1 var(--mono); border: 1.5px solid currentColor; border-radius: 999px; padding: 4px 9px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); background: #f3f4f6; }
 .stc.watch { color: var(--blue); background: #eff6ff; } .stc.in { color: var(--green); background: #f0fdf4; } .stc.no { color: var(--red); background: #fff1f2; }
+.stc.sh { color: var(--amber); background: #fffbeb; }
 .npst small { display: block; margin-top: 4px; font: 400 11px/1.25 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nprow.st-in { background: linear-gradient(90deg, #f0fdf4, rgba(255, 255, 255, 0) 45%); box-shadow: inset 3px 0 0 var(--green); }
 .nprow.st-no .npname b, .nprow.st-no .npsol b { color: #6b7280; }
@@ -452,7 +453,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
       <div class="titlebar">
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="t">Meme Bot Terminal — overnight · new pairs · first in, first out</div>
-        <div style="display:flex;gap:8px;align-items:center"><button class="back" id="back" type="button">← prompt</button><span class="lpill" id="livePill" role="button" tabindex="0" aria-haspopup="dialog" data-open="live"><i aria-hidden="true"></i><b id="livePillText">OFFLINE</b><span id="livePillAge"></span></span><span class="badge o">paper</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><button class="back" id="back" type="button">← prompt</button><span class="lpill" id="livePill" role="button" tabindex="0" aria-haspopup="dialog" data-open="live"><i aria-hidden="true"></i><b id="livePillText">OFFLINE</b><span id="livePillAge"></span></span><span class="badge o" id="modeBadge">paper</span></div>
       </div>
 
       <div class="hero">
@@ -749,7 +750,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     var s = String(w && w.status != null && typeof w.status !== "object" ? w.status : "watching"), i = s.indexOf(":");
     var k = (i >= 0 ? s.slice(0, i) : s).trim().toLowerCase() || "watching";
     var why = (i >= 0 ? s.slice(i + 1).trim() : "") || (w && (typeof w.why === "string" || typeof w.reason === "string") ? String(w.why || w.reason) : "");
-    var cls = /^(enter|entered|bought|in|holding|open)/.test(k) ? "in" : /^(reject|skip|filter|fail|drop)/.test(k) ? "no" : /^watch/.test(k) ? "watch" : "other";
+    // "shadowed": SHADOW ONLY mode followed it as a shadow trade instead of buying it (its own class, never a rejection)
+    var cls = /^(enter|entered|bought|in|holding|open)/.test(k) ? "in" : /^shadow/.test(k) ? "sh" : /^(reject|skip|filter|fail|drop)/.test(k) ? "no" : /^watch/.test(k) ? "watch" : "other";
     return { k: k, why: why, cls: cls };
   }
   var SOK = { x: ["x", "twitter"], tg: ["tg", "telegram"], web: ["web", "website"] };
@@ -879,6 +881,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     var start = startBal(), eq = nf(D.equity) != null ? Number(D.equity) : start;
     var wins = trades.filter(function (t) { return t.pnl > 0; }).length, losses = trades.filter(function (t) { return t.pnl < 0; }).length;
     var running = RUNNING = isRunning();
+
+    // the book's mode (panel "mode"): "paper", or "paper · shadow only" when every entry is only followed (nothing bought)
+    var mode = typeof D.mode === "string" && D.mode ? D.mode.slice(0, 40) : "paper", mb = $("modeBadge"), shOnly = /shadow/i.test(mode);
+    txt(mb, mode);
+    var mbc = "badge " + (shOnly ? "a" : "o"); if (mb.className !== mbc) mb.className = mbc;
+    var mbt = shOnly ? "shadow only (the owner's setting): every entry the bot would make is followed as a shadow trade, nothing is bought, the paper balance stays" : "paper trading: no wallet, no real money";
+    if (mb.title !== mbt) mb.title = mbt;
 
     // inside claude.ai: the snapshot banner with the data's time
     if (!onWeb) { $("snap").hidden = false; txt($("snapTime"), D.updated && tz(D.updated) ? "SNAPSHOT from " + tz(D.updated) : "SNAPSHOT"); }
@@ -1092,7 +1101,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     ["x", "tg", "web"].forEach(function (k) { c.so[k].classList.toggle("on", !!so[k]); c.so[k].title = SONAME[k] + (so[k] ? "" : ": none"); });
     txt(c.stc, st.k); c.stc.className = "stc " + st.cls;
     txt(c.why, st.why); c.why.hidden = !st.why;
-    ["watch", "in", "no", "other"].forEach(function (k) { r.classList.toggle("st-" + k, st.cls === k); });
+    ["watch", "in", "no", "sh", "other"].forEach(function (k) { r.classList.toggle("st-" + k, st.cls === k); });
     var socs = [so.x ? "X" : "", so.tg ? "Telegram" : "", so.web ? "web" : ""].filter(Boolean).join(" ");
     r.setAttribute("aria-label", tick(sym) + ", " + ageS(w.age_s) + " old, " + sol(w.sol_in) + " in, " + (b == null ? "–" : b) + " buys " + (s == null ? "–" : s) + " sells, " + pctTxt(rise)
       + ", socials: " + (socs || "none") + ", " + st.k + (st.why ? ": " + st.why : ""));
@@ -1203,6 +1212,30 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   function lineTime(r) { return r.time || tz(r.t, true) || ""; }
   function nowMs() { var u = Date.parse(D.updated); return RUNNING || isNaN(u) ? Date.now() : u; }
   function nightStart() { return startBal(); }
+  // the SHADOW trades (panel "shadows" and "shadow_stats", never in the balance): in SHADOW ONLY mode they are all the
+  // bot does, so the EXECUTOR sheet shows them: tonight's counts, the closed ones' result (every entry it followed, and
+  // the ones RISK would have let into the book), the open ones with their marks, then the last closed
+  function shadowBlock() {
+    var rows = (Array.isArray(D.shadows) ? D.shadows : []).filter(function (x) { return x && typeof x === "object"; });
+    var ss = D.shadow_stats && typeof D.shadow_stats === "object" ? D.shadow_stats : {}, so = ss.shadow_only && typeof ss.shadow_only === "object" ? ss.shadow_only : {};
+    var shOnly = /shadow/i.test(String(D.mode || ""));
+    if (!rows.length && !shOnly && !nf(ss.n)) return null;
+    function st(x, label) {
+      x = x && typeof x === "object" ? x : {};
+      var n = nf(x.n) || 0, m = nf(x.mean_pnl_pct);
+      return { k: label, v: n ? (m == null ? "–" : pctTxt(m)) : "–", s: n + " closed" + (nf(x.win_rate) != null ? " · " + fix1(x.win_rate) + "% won" : ""), c: m == null ? "" : m >= 0 ? "g" : "r" };
+    }
+    var t = [st(ss.only, "followed (all)"), st(ss.only_book, "the book's"), st(ss.learner, "LEARNER skips")];
+    if (shOnly) t.unshift({ k: "tonight", v: String(nf(so.followed) || 0) + " followed", s: (nf(so.not_followed) || 0) + " not · " + (nf(so.cap) || 0) + " by the cap · " + (nf(so.risk_would) || 0) + " RISK would not" });
+    var open = rows.filter(function (x) { return x.status === "open"; }), closed = rows.filter(function (x) { return x.status !== "open"; }).slice(0, 10);
+    function row(x) {
+      var kind = String(x.kind || "?"), sub = kind + (x.risk_would ? " · RISK would not: " + String(x.risk_would) : "") + " · " + money(x.cost) + (x.status === "open" ? " in" : " · closed: " + String(x.exit || "").slice(0, 60));
+      var pp = nf(x.pnl_pct);
+      return crow(x.symbol, sub, pp == null ? null : pctTxt(pp), pp != null && pp >= 0 ? "up" : "down", true, null);
+    }
+    return sec("shadow trades", (shOnly ? "shadow only · " : "") + "never in the balance", tiles(t),
+      list(open.map(row), "No shadow open."), closed.length ? list(closed.map(row)) : null);
+  }
   function equityNow() { return nf(D.equity) != null ? Number(D.equity) : nightStart(); }
   function epochIso(x) { x = Number(x); return new Date(x < 1e12 ? x * 1000 : x).toISOString(); }
   function sum(a, f) { return a.reduce(function (s, x) { var v = Number(f(x)); return s + (isFinite(v) ? v : 0); }, 0); }
@@ -1360,6 +1393,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
     var st = p ? ["OPEN", "g", "open position"] : t ? ["CLOSED", "mut", "closed tonight"]
       : ws && ws.cls === "no" ? ["REJECTED", "r", "new pair · " + ws.k + (ws.why ? ": " + ws.why : "")]
       : ws && ws.cls === "in" ? ["ENTERED", "g", "new pair · entered"]
+      : ws && ws.cls === "sh" ? ["SHADOWED", "a", "new pair · followed as a shadow trade, not bought (shadow only)"]
       : ws ? ["WATCHING", "b", "new pair · " + ws.k + " · " + ageS(w.age_s) + " old"]
       : rej ? ["FILTERED", "r", "filtered by the rug check"]
       : skip ? ["SKIPPED", "tl", "skipped by " + String(skip.agent || "the bot").toLowerCase()] : (flag || fl) ? ["FLAGGED", "o", "flagged by the scanner"] : ["SEEN", "mut", "named in the log"];
@@ -1505,6 +1539,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
         return crow(x.symbol, "since " + tz(x.opened) + " · " + money(x.cost) + " in" + (pl ? " · " + ladderOf(pl).map(function (s2, i) { return gainTxt(s2[0]) + (i < stepsDone(pl) ? " ✓" : ""); }).join(" → ") + " · stop " + (stopTxt(pl) || "–") : " · slip " + (x.slip != null ? x.slip + "%" : "–")),
           pctTxt(x.pnl_pct), x.pnl_pct >= 0 ? "up" : "down", true, tierOf(x));
       }), "No open position.")));
+      out.push(shadowBlock());
     }
     if (k === "RUG CHECK") {
       var np = log.filter(function (r) { return r && r.agent === k && r.action === "pass"; }).length, nfl = log.filter(function (r) { return r && r.action === "reject"; }).length;

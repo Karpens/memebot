@@ -950,6 +950,17 @@ class Watchlist(object):
             coin.status, coin.why = "rejected: " + why, why
         return coin
 
+    def shadowed(self, coin, why):
+        """No entry for this coin because it is followed as a SHADOW instead (bot.py's SHADOW ONLY mode: the entry it
+        would book, nothing bought): status "shadowed: why", no entry candidate again, idle for _make_room and expired
+        as usual, as a rejected coin is; never shown as a rejection (the page's own class, no "reject" decision on the
+        tape: the bot's "shadow only" one says it)."""
+        coin = self._coin(coin)
+        if coin is not None and coin.status == WATCHING:
+            why = _text(why, 120) or "shadowed"
+            coin.status, coin.why = "shadowed: " + why, why
+        return coin
+
     def mark_entered(self, coin, now, price=None):
         """After the paper buy: sells from now on are the dump exit's, and the coin stays watched."""
         coin = self._coin(coin)

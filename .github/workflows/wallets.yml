@@ -1,0 +1,157 @@
+name: Wallets
+
+# The copy-trading study on paper: does copying the pump.fun wallets that did well on earlier coins beat the costs on
+# held-out coins, when we can only copy AFTER we see their buy? Run it from the Actions tab (Wallets, Run workflow), or:
+#   gh workflow run wallets.yml -f probe=25                # first: 25 coins, every transaction shown (the decoder)
+#   gh workflow run wallets.yml -f hours=96 -f max_coins=1200   # then this, again after each run, until enough coins
+#   1. memebot/fetch_tapes.py downloads the bot's tapes (the artifacts tapes-<run id>-<attempt> of memebot.yml) of
+#      the jobs that ended in the last `hours` hours into tapes/, exactly as study.yml does (wallets.py streams their
+#      create lines only, so the cap is wider than the study's).
+#   2. memebot/wallets.py pull downloads the earlier runs' trades-<run id> artifacts of this workflow into trades/
+#      (kept 30 days): the coins fetched before are not fetched again, the trades accumulate run after run.
+#   3. memebot/wallets.py fetch picks `max_coins` coins UNIFORMLY AT RANDOM (seed `seed`) from the tapes' watched
+#      coins, never by outcome, and reads each one's trades of its first `window_s` seconds from Solana's public RPC
+#      (api.mainnet-beta.solana.com, under its published limits: one connection, 30 calls / 10 s per method, Retry-After
+#      on 429, a stop on 403 or on 429 after 429), for at most `max_minutes` minutes (300 at most: the job has 355).
+#      probe K > 0: K coins only, every transaction in the log, the first raw ones in the artifact, no study.
+#   4. The run's new trades are the artifact trades-<run id> (30 days); then memebot/copystudy.py on every run's
+#      trades: the summary into the log and the job's summary page, copystudy.json in the artifact copystudy-<run id>.
+#      The earlier runs' copystudy-<run id> reports are pulled into looks/ first: each was a look at held-out data,
+#      and the study's Bonferroni bound covers them all (copystudy.py --looks).
+# THE PACE: the public node allows about 3 getTransaction a second (36 calls / 10 s per method), so the time budget
+# binds, never --max-calls: a 300-minute run reads about 54 000 transactions, a few hundred coins (the log's "pace"
+# lines and wallets.json's "pace" say how many coins an hour and where the run will end). 1200 coins take several
+# runs: dispatch it again after each one (the coins fetched before are skipped, the trades accumulate for 30 days).
+# Probe first with 20-30 coins: 3 is too few to measure the mean transactions a coin (a heavy tail).
+# Read-only: it never pushes (contents: read), never fetches or writes the meme-data branch, never runs the live bot
+# or its recorder, never publishes on the live channel (MEMEBOT_LIVE=0) and never changes config.json; it has its own
+# concurrency group (never the bot's). No wallet, no key, no order: the RPC calls only read the public chain. A copy
+# rule that passes is a hint for a person to judge, paper on paper.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Tapes of the bot's jobs that ended in the last N hours (the coins to sample from)"
+        required: false
+        default: "96"
+      max_coins:
+        description: "Coins to fetch at most this run (picked uniformly at random; the ones fetched before are skipped)"
+        required: false
+        default: "1200"
+      window_s:
+        description: "Seconds of trades after each coin's create"
+        required: false
+        default: "600"
+      seed:
+        description: "The random pick's seed"
+        required: false
+        default: "7"
+      probe:
+        description: "0: the full run; K > 0: K coins only, every transaction shown, no study (check the decoder first)"
+        required: false
+        default: "0"
+      max_minutes:
+        description: "Minutes of RPC fetching at most (300 at most: the job's limit)"
+        required: false
+        default: "300"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: wallets
+  cancel-in-progress: false
+
+jobs:
+  wallets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355                   # the fetch stops itself by max_minutes (at most 300); the rest is for the
+                                           # downloads, the study and the uploads
+    env:
+      MEMEBOT_LIVE: "0"                    # never the live channel
+      MEMEBOT_REC: "0"                     # never a new tape
+      MEMEBOT_FEEDS: "0"                   # never a live feed
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false       # the token is not left in git's config: nothing here pushes
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: The tapes (the artifacts tapes-<run id>-<attempt> of memebot.yml)
+        id: tapes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
+        run: |
+          python3 memebot/fetch_tapes.py fetch --repo "$GITHUB_REPOSITORY" --workflow memebot.yml \
+            --hours "${HOURS:-96}" --max-mb 6000 --out tapes --manifest fetched.json \
+            --md "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
+
+      - name: The earlier runs' trades (the artifacts trades-<run id> of wallets.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 memebot/wallets.py pull --repo "$GITHUB_REPOSITORY" --workflow wallets.yml --out trades \
+            --manifest pulled.json
+
+      - name: The earlier studies (the artifacts copystudy-<run id>, each one a look at held-out data)
+        if: ${{ inputs.probe == '0' || inputs.probe == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 memebot/wallets.py pull --repo "$GITHUB_REPOSITORY" --workflow wallets.yml --prefix copystudy \
+            --out looks --manifest pulled_looks.json
+
+      - name: The wallets (memebot/wallets.py fetch, Solana's public RPC)
+        if: steps.tapes.outputs.count != '0'
+        env:
+          MAX_COINS: ${{ inputs.max_coins }}
+          WINDOW_S: ${{ inputs.window_s }}
+          SEED: ${{ inputs.seed }}
+          PROBE: ${{ inputs.probe }}
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: |
+          M=$(python3 -c 'import sys; print(max(1.0, min(float(sys.argv[1] or 300), 300.0)))' "${MAX_MINUTES:-300}") \
+            || M=300
+          python3 memebot/wallets.py fetch --tapes tapes --out trades --tag "$GITHUB_RUN_ID" \
+            --window-s "${WINDOW_S:-600}" --max-coins "${MAX_COINS:-1200}" --seed "${SEED:-7}" \
+            --max-minutes "$M" --max-calls 150000 --probe "${PROBE:-0}" --report wallets.json \
+            --md "$GITHUB_STEP_SUMMARY"
+
+      - name: This run's trades (artifact trades-<run id>, kept 30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trades-${{ github.run_id }}
+          path: trades/${{ github.run_id }}/
+          retention-days: 30
+          if-no-files-found: ignore
+          overwrite: true                  # a re-run attempt pulled this run's first trades and uploads both
+
+      # the summary goes to the log (stdout) and to the job's summary page (--md); the progress lines to stderr
+      - name: The copy study (memebot/copystudy.py, every run's trades)
+        if: ${{ !cancelled() && (inputs.probe == '0' || inputs.probe == '') }}
+        run: |
+          python3 memebot/copystudy.py --trades trades --tapes tapes --split 0.7 --looks looks --out copystudy.json \
+            --md "$GITHUB_STEP_SUMMARY"
+
+      - name: The reports (artifact copystudy-<run id>, kept 30 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: copystudy-${{ github.run_id }}
+          path: |
+            copystudy.json
+            wallets.json
+            fetched.json
+            pulled.json
+            pulled_looks.json
+          retention-days: 30
+          if-no-files-found: ignore
+          overwrite: true                  # a re-run attempt of the same run id replaces its first attempt's

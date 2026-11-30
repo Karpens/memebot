@@ -73,7 +73,8 @@ on every coin line:
       "entry" is the momentum trigger's).
   {"k":"dec","m","t","d","why"}   a decision: d "skip" (not watched at its create: mayhem mode, no
       symbol, not a pump.fun curve, list full), "reject" (cheap check, RugCheck, sell simulation, ...),
-      "learner" (the LEARNER's skip), "risk" (fired, RISK said no entry now; once per reason in a row).
+      "learner" (the LEARNER's skip), "risk" (fired, RISK said no entry now; once per reason in a row), "shadow
+      only" (SHADOW ONLY mode, np_shadow_only: the entry followed as a shadow, nothing bought, or not followed and why).
       skip / reject / learner come from the coin's status, seen at the end of that loop turn (t).
   {"k":"buy","m","t","usd","raw","tok","px","px_sol","sol","impact","fee_sol","tier","score","size_pct",
    "check","tt","why","learn"[,"entry","fill"]}   the paper entry: usd paid (fees in), raw / tok the tokens got
@@ -99,7 +100,8 @@ on every coin line:
       NOT on the tape until its next "c" line (it may have moved: a replay treats it as not covered, never flat).
   {"k":"gone","m","t"}  the curve account read as null 3 times;  {"k":"migrate","m","t","pool"}
   {"k":"shadow","m","t","act",...}   a SHADOW trade (bot.py: a coin that fired and passed RugCheck but was not bought,
-      followed as if it had been, for the LEARNER; never in the book): act "open" (kind "learner" | "risk", why, usd,
+      followed as if it had been, for the LEARNER; never in the book): act "open" (kind "learner" | "risk" | "only":
+      SHADOW ONLY mode's, every entry the bot would make, its size_pct and a snipe's "entry"/"stop_pct"; why, usd,
       raw, px, px_sol, sol, fill "quote" | "curve", tier, score, learn; a RISK-blocked SNIPE's also "entry": "snipe",
       "snipe": true and its "stop_pct"), "sell" (frac, raw, usd, why, fill, final, px;
       pnl / pnl_pct on the final one) or "drop" (why: it was bought for real). Never a "buy" or "sell" line: those are

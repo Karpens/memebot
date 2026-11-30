@@ -76,9 +76,17 @@ fill goes to DIR/tapes/YYYY-MM-DDTHH.jsonl (one file per UTC hour, written by it
 try other rules on what really happened. The tapes are not git data: the workflow keeps them out of the
 meme-data commits and uploads each job's as an artifact. A replay is still not a real trade.
 
+SHADOW ONLY (config.json np_shadow_only, the _shadow_only note; Night.np_shadow_only_go): the owner's setting after two
+live SNIPE nights lost -28 % and -19 %. Every New Pairs entry the bot would make, after every check that entry makes,
+is followed as a SHADOW instead of bought (the real order's size, the curve fill with every cost, the same exits,
+learned at shadow_weight into that mode's memory): no trade is booked and the balance never moves. RISK's limits that
+guard the booked balance do not stop it, its session and job windows do; the page's badge says "paper · shadow only".
+
     python3 memebot/bot.py run --data DIR                 # the night's session, 23:00 to 07:00
     python3 memebot/bot.py run --data DIR --minutes 15 --anytime     # a short run at any hour
     python3 memebot/bot.py report --data DIR              # the morning report
+    python3 memebot/bot.py reset --data DIR --balance 100 [--once TOKEN] [--dry-run]   # the book starts over
+                                                          # (reset_book; on Actions: the MEMEBOT_RESET variable)
 
 Not financial advice. Most new meme coins lose most of their value within hours.
 """
@@ -95,6 +103,7 @@ import math
 import os
 import queue
 import re
+import shutil
 import socket
 import ssl
 import struct
@@ -229,6 +238,18 @@ DEFAULTS = {
     "shadow_weight": 0.5,               # a shadow's weight in the LEARNER's buckets (a real trade: 1; 0: not learned)
     "shadow_max_open": 20,              # shadows at once; their curves stay polled while open (rec_max_keys: the
                                         # watch list first, then the shadows, then the recorder's follow-up)
+    # SHADOW ONLY (Night.np_shadow_only_go; config.json's _shadow_only note): the owner's switch for the paper book.
+    # Every New Pairs entry the bot would book (a SNIPE's first reading, a momentum fire), once every check that entry
+    # makes has passed (the cheap checks, RugCheck for a momentum one, the LEARNER, RISK's session and job windows), is
+    # followed as a SHADOW ("only") instead: the real order's size, the shadows' curve fill with every cost, the same
+    # exits, learned at shadow_weight into the memory that entry's trade would teach (memory_snipe.json for a snipe,
+    # memory.json for a momentum one). Nothing is booked: no trade, no position, the balance stays. RISK's limits that
+    # guard the booked balance (the night stop and its dump guard, max_open, max_trades_per_night, the losing streak's
+    # pause, the SIZER's under-min_order_usd floor) do not stop it, as nothing it follows can lose that balance. Off
+    # when the key is missing: config.json turns it on
+    "np_shadow_only": False,
+    "shadow_only_max_open": 40,         # shadows at once in SHADOW ONLY mode (shadow_max_open's place), never more
+                                        # than one curve poll call holds beside a full watch list (np_shadow_cap)
     # paper costs
     "network_fee_sol": 0.0005,
     "latency_slip_pct": 1.0,
@@ -426,6 +447,32 @@ def snipe_on(cfg):
     try:
         return np_on(cfg) and bool(newpairs._on(cfg, "np_snipe"))
     except Exception:                                   # noqa: BLE001 - a broken switch is off: the momentum rules
+        return False
+
+
+def book_off(cfg):
+    """The SHADOW ONLY switch itself (config.json np_shadow_only, the owner's setting): nothing is booked, by any
+    strategy. A bool (or 0/1); anything else is off, as a missing key is: the book trades as before. The migrated
+    scanner (scan()) books nothing under it and follows nothing either (it has no shadows); New Pairs follows every
+    entry as a shadow instead (shadow_only()). The page's badge reads this one: "paper · shadow only" is true of the
+    whole book, whichever strategies are on."""
+    try:
+        v = cfg.get("np_shadow_only") if isinstance(cfg, dict) else None
+        if isinstance(v, bool):
+            return v
+        if isinstance(v, (int, float)) and math.isfinite(v):
+            return v != 0
+        return False
+    except Exception:                                   # noqa: BLE001 - a broken switch is off: the book as before
+        return False
+
+
+def shadow_only(cfg):
+    """SHADOW ONLY mode for New Pairs: the switch is on (book_off) and New Pairs trades: every entry it would book is
+    a SHADOW instead (Night.np_shadow_only_go)."""
+    try:
+        return book_off(cfg) and np_on(cfg)
+    except Exception:                                   # noqa: BLE001 - a broken switch is off: the book as before
         return False
 
 
@@ -1034,7 +1081,34 @@ def usd(x):
 # SHADOW TRADES in state.json ("shadow") and on the page (Night.np_shadow_*): counts and the last closed ones only.
 # The open shadows live in memory: a restart drops them (the log says so), and nothing here can break a load.
 SHADOW_ROWS = 20                        # the closed shadows the panel lists and state.json keeps
-SHADOW_KINDS = ("learner", "risk")      # why it was not bought: the LEARNER skipped it, or RISK said no entry
+SHADOW_KINDS = ("learner", "risk", "only")  # why it was not bought: the LEARNER skipped it, RISK said no entry, or
+                                        # SHADOW ONLY mode (np_shadow_only: the owner's setting, nothing is bought)
+SHADOW_ONLY_WHY = "shadow only: the owner's setting"
+# night["shadow_only"]: followed (entries followed as a shadow), not_followed (entries never followed: a stale snipe
+# reading, the shadows off after an error, no price, a snipe at the cap), cap (refusals by the cap: a momentum coin
+# waits for room and may be followed later, a snipe is not followed), dropped (followed shadows that ended without a
+# result: unpriced, the shadows off after an error, a restart; never learned), risk_would (followed entries RISK's
+# booked-balance rules would have blocked on the book SHADOW ONLY follows: Night.np_only_book_why)
+SHADOW_ONLY_KEYS = ("followed", "not_followed", "cap", "dropped", "risk_would")
+SHADOW_BY = SHADOW_KINDS + ("only_book",)   # the stats' rows: by kind, and "only_book": the "only" shadows RISK would
+                                        # have let in (risk_would None), the book SHADOW ONLY stands in for
+ONLY_BOOK_KEYS = ("closed", "pnl", "streak", "cooldown_until")
+
+
+def shadow_only_count(x):
+    """night["shadow_only"] back, repaired (SHADOW_ONLY_KEYS: what each counts). Counts only."""
+    x = x if isinstance(x, dict) else {}
+    return {k: int(max(0.0, min(1e9, f(x.get(k))))) for k in SHADOW_ONLY_KEYS}
+
+
+def only_book(x):
+    """night["only_book"] back, repaired: the book SHADOW ONLY mode follows in the real one's place, as RISK would
+    keep it (Night.np_only_book_why): "closed" its trades closed tonight, "pnl" their $ P&L after every cost, "streak"
+    its losses in a row, "cooldown_until" the pause they started (epoch s). Numbers only; garbage starts at 0."""
+    x = x if isinstance(x, dict) else {}
+    return {"closed": int(max(0.0, min(1e9, f(x.get("closed"))))), "pnl": round(max(-1e9, min(1e9, f(x.get("pnl")))), 4),
+            "streak": int(max(0.0, min(1e6, f(x.get("streak"))))),
+            "cooldown_until": max(0.0, min(1e12, f(x.get("cooldown_until"))))}
 
 
 def shadow_stat(x):
@@ -1057,25 +1131,27 @@ def shadow_cell(v):
 
 def shadow_book(x):
     """state.json's "shadow" back, repaired (a missing, old or hand-edited one starts over: it is a count and a view,
-    never the book): {"n", "wins", "sum", "by": {"learner": {..}, "risk": {..}}, "closed": [the last SHADOW_ROWS
-    rows], "open": [the symbols open at the last save]}."""
+    never the book): {"n", "wins", "sum", "by": {"learner": {..}, "risk": {..}, "only": {..}}, "closed": [the last
+    SHADOW_ROWS rows], "open": [the symbols open at the last save]}. An older one without "only" gets it at 0."""
     x = x if isinstance(x, dict) else {}
     out = shadow_stat(x)
     by = x.get("by") if isinstance(x.get("by"), dict) else {}
-    out["by"] = {k: shadow_stat(by.get(k)) for k in SHADOW_KINDS}
+    out["by"] = {k: shadow_stat(by.get(k)) for k in SHADOW_BY}
     rows = x.get("closed") if isinstance(x.get("closed"), list) else []
     out["closed"] = [{str(k)[:24]: shadow_cell(v) for k, v in list(r.items())[:30]}
                      for r in rows[-SHADOW_ROWS:] if isinstance(r, dict)]
     opened = x.get("open") if isinstance(x.get("open"), list) else []
     out["open"] = [s[:24] for s in opened[:100] if isinstance(s, str)]
+    out["open_only"] = int(max(0.0, min(100.0, f(x.get("open_only")))))   # of those, SHADOW ONLY's ("only")
     return out
 
 
 def shadow_view(book, open_rows=None):
     """(panel "shadows": the open ones (open_rows, the Night's) then the last closed ones, newest first; panel
     "shadow_stats": the closed shadows' n, wins, win rate % and mean P&L % after every cost, all of them and by why
-    they were not bought ("learner", "risk"), and how many are open). The stats count every shadow since state.json
-    has them, not one night's."""
+    they were not bought ("learner", "risk", "only": SHADOW ONLY mode's; "only_book": those of them RISK would have let
+    into the book, Night.np_only_book_why), and how many are open). The stats count every shadow since state.json has
+    them, not one night's."""
     book = shadow_book(book)
 
     def stat(s):
@@ -1084,9 +1160,28 @@ def shadow_view(book, open_rows=None):
                 "mean_pnl_pct": round(s["sum"] / n, 2) if n else None}
     opened = list(open_rows or [])
     stats = dict(stat(book), open=len(opened))
-    for k in SHADOW_KINDS:
+    for k in SHADOW_BY:
         stats[k] = stat(book["by"][k])
     return opened + list(reversed(book["closed"])), stats
+
+
+def night_row(n, end_eq):
+    """A closed night's line in state.json's "nights" (Night.close_night, and reset_book when the owner resets the book
+    mid-night): its start and end equity, the P&L between them, its trades (count, wins, best, worst), flagged and
+    scans; a SHADOW ONLY night (night["shadow_only"]) also "shadow_only": its counts and its "only" shadows' result (n,
+    wins, mean P&L % after every cost), so in that mode a night of no trades is not read as an empty $0 night."""
+    trades = [t for t in (n.get("trades") or []) if isinstance(t, dict)]
+    wins = [t for t in trades if f(t.get("pnl")) > 0]
+    start = f(n.get("start_equity"))
+    row = {"id": n.get("id"), "start": n.get("start_equity"), "end": end_eq, "pnl": round(end_eq - start, 2),
+           "trades": len(trades), "wins": len(wins), "best": max((f(t.get("pnl")) for t in trades), default=0),
+           "worst": min((f(t.get("pnl")) for t in trades), default=0), "flagged": n.get("flagged", 0),
+           "scans": n.get("scans", 0)}
+    if isinstance(n.get("shadow_only"), dict):
+        sh = shadow_stat(n.get("shadow_only_stat"))
+        row["shadow_only"] = dict(shadow_only_count(n.get("shadow_only")), n=sh["n"], wins=sh["wins"],
+                                  mean_pnl_pct=round(sh["sum"] / sh["n"], 2) if sh["n"] else None)
+    return row
 
 
 def skip_wait_min(cfg):
@@ -1162,6 +1257,7 @@ class Night(object):
         self.np_shadowed = {}                           # mint -> when it was shadowed: one shadow a coin a run
         st["shadow"] = shadow_book(st.get("shadow"))
         self.shadow_lost = st["shadow"].pop("open", [])   # open at the last save: dropped (said in begin())
+        self.shadow_lost_only = st["shadow"].pop("open_only", 0)    # of them SHADOW ONLY's: counted in begin()
         self.restored_odd = []                          # held coins whose saved curve state is odd (said in begin())
         if self.wl is not None:
             for mint, pos in st["positions"].items():   # a restart keeps the book: held new pairs are watched again
@@ -1218,6 +1314,9 @@ class Night(object):
             self.log("EXECUTOR", None, "stale", "restored with a curve state no standard pump.fun curve is in: %s · "
                      "priced by Jupiter until a sane curve reading comes, never sold by the curve maths on it" % (
                          "; ".join(odd[:8]) + (" ..." if len(odd) > 8 else "")))
+        if self.shadow_lost_only and isinstance(st.get("night"), dict):     # SHADOW ONLY's among them: counted
+            self.np_shadow_only_count()["dropped"] += self.shadow_lost_only
+            self.shadow_lost_only = 0
         if self.shadow_lost:                            # the shadows a restart dropped (memory only), said once
             lost, self.shadow_lost = self.shadow_lost, []
             self.log("LEARNER", None, "shadow", "SHADOW %d open shadow trade%s dropped by the restart, not learned: %s" % (
@@ -1225,6 +1324,15 @@ class Night(object):
         if self.wl is None and "new_pairs" in strategies(self.cfg) and "np_off" not in self.np_said:
             self.np_said["np_off"] = self.epoch()       # config.json asks for New Pairs, a module is missing
             self.log("LOGGER", None, "off", "new pairs off: %s · the night goes on without them" % np_off_why(self.cfg))
+        if shadow_only(self.cfg) and self.wl is not None:     # the owner's setting, said once a night (24/7: a day)
+            self.np_once(("shadow only", night_id), "RISK", None, "shadow", (
+                "SHADOW ONLY (the owner's setting, np_shadow_only): every entry the bot would make is followed as a "
+                "shadow trade (its real size, the curve fill with every cost, the same exits) and learned at x%g, none "
+                "is bought · the paper balance stays %s · RISK's limits for the booked balance (the night stop, the "
+                "trades and positions a night, the pause, the SIZER's floor) do not stop it, the session's and a job's "
+                "last minutes do · at most %d shadows open" % (
+                    min(1.0, max(0.0, f(self.cfg.get("shadow_weight"), 0.5))), usd(f(st.get("balance"))),
+                    self.np_shadow_cap())))
 
     def log(self, agent, coin, action, text):
         n = self.state.get("night") or {}
@@ -1477,10 +1585,16 @@ class Night(object):
             held += max(0.0, p["tokens_ui"] * px * (1 - cut / 100.0) - (self.fee_usd(sol, p) if sol else 0.0))
         return self.state["balance"] + held, held
 
-    def why_no_entries(self, minutes_left, prices):
+    def why_no_entries(self, minutes_left, prices, book=True):
+        """RISK before an entry: why not, or None. book False (SHADOW ONLY mode: nothing is booked) checks the session's
+        last minutes only: every other rule here guards the booked balance (the trades and positions a night, the night
+        stop and its dump guard, the pause after a losing streak), which an entry that books nothing cannot lose. The
+        job's last minutes are np_job_why's, checked beside this in both modes."""
         n, cfg = self.state["night"], self.cfg
         if minutes_left <= cfg["no_entries_last_min"]:
             return "last %d min: no new entries" % cfg["no_entries_last_min"]
+        if not book:
+            return None
         if len(n["trades"]) + len(self.state["positions"]) >= cfg["max_trades_per_night"]:
             return "%d trades tonight (max)" % cfg["max_trades_per_night"]
         if len(self.state["positions"]) >= cfg["max_open"]:
@@ -1565,6 +1679,12 @@ class Night(object):
             self.log("SCANNER", None, "scan", "scanned %d new coins · %d pairs · %d pass the rules%s" % (
                 len(found.get("mints") or []), len(pairs), inside, "" if inside or not near else
                 " · closest %s liq %s, 5m %s" % (near["symbol"], usd(near["liquidity"]), usd(near["vol5"]))))
+        if ready and book_off(cfg):                     # SHADOW ONLY: nothing is booked, by any strategy
+            self.np_once("shadow only migrated", "RISK", None, "skip",
+                         "SHADOW ONLY (the owner's setting, np_shadow_only): the migrated strategy buys nothing and "
+                         "follows nothing (it has no shadow trades) · %d coin%s passed its rules" % (
+                             len(ready), "" if len(ready) == 1 else "s"))
+            return
         for fx, mint, rep in sorted(ready, key=lambda r: -r[0]["vol5"]):
             why = self.why_no_entries(minutes_left, prices)
             if why:
@@ -1916,8 +2036,14 @@ class Night(object):
         only: the poll rate is every watched coin's, and the entry rules count buy READINGS (np_min_buys, the buy
         share), so an open SHADOW must not change it, or a shadow would change which real coins are bought. A
         shadow's readings come at whatever rate the real book sets (1 s apart while nothing real is held): a fast
-        stop or dump can be decided a reading later than a held coin's would be; shadow_weight discounts that."""
-        self.np_call("set_holding", any(p.get("strategy") == "new_pairs" for p in self.state["positions"].values()))
+        stop or dump can be decided a reading later than a held coin's would be; shadow_weight discounts that.
+        SHADOW ONLY mode (np_shadow_only) books nothing, and its shadows ("only") are the book it would hold: the rate
+        follows them as it would follow those positions (curve_poll_sec while one is open), so their exits read the
+        curve as often as a held coin's and every watched coin's readings come as they would with that book held."""
+        held = any(p.get("strategy") == "new_pairs" for p in self.state["positions"].values())
+        if not held and shadow_only(self.cfg):
+            held = any(isinstance(p, dict) and p.get("shadow") == "only" for p in self.shadows.values())
+        self.np_call("set_holding", held)
 
     def np_once(self, key, agent, coin, action, text):
         if key in self.np_said:
@@ -2392,7 +2518,9 @@ class Night(object):
     def np_fire(self, coin, t, minutes_left):
         """FIRST IN: the trigger fired on reading t. RISK, RUG CHECK (the report the prefetch asked for;
         without one, the buy comes on the turn it lands), NEWS (the hold plan), the LEARNER, the SIZER, then
-        a Jupiter quote and the honeypot sell simulation, and the coin is in the book, all on this loop turn."""
+        a Jupiter quote and the honeypot sell simulation, and the coin is in the book, all on this loop turn.
+        SHADOW ONLY (np_shadow_only): RISK's session and job windows alone, the same RUG CHECK, NEWS and LEARNER, then
+        the entry is followed as a SHADOW at the SIZER's order (np_shadow_only_go), no quote, nothing booked."""
         cfg, n, mint = self.cfg, self.state["night"], coin.mint
         now = self.epoch()
         if mint in self.state["positions"]:             # held already (np_judge says so): never bought twice
@@ -2401,7 +2529,8 @@ class Night(object):
         if self.np_hold.get(mint, 0) > now:             # no route a moment ago: not every reading
             self.wl.retry(coin)
             return
-        why = self.why_no_entries(minutes_left, {}) or self.np_job_why()
+        # SHADOW ONLY: RISK's session window alone (and the job's): its other rules guard a balance nothing here books
+        why = self.why_no_entries(minutes_left, {}, book=not shadow_only(cfg)) or self.np_job_why()
         if why:
             self.say_once("risk_said", why, "RISK", coin.symbol, "skip", "no entry: %s" % why)
             self.rec_call("decide", mint, "risk", why)
@@ -2451,6 +2580,12 @@ class Night(object):
         sol_usd = self.sol_usd()
         if not sol_usd:
             self.wl.retry(coin)
+            return
+        if shadow_only(cfg):                            # the owner's setting: followed as a SHADOW, never bought
+            eq = self.equity({})
+            size = eq * cfg["position_pct"] / 100.0     # the SIZER's order, the LEARNER's size, never cut to the cash
+            self.np_shadow_only_go(coin, plan, labels, eq, mult, size, max(cfg["min_order_usd"], size * mult), explore,
+                                   {"holders": holders})
             return
         # the cash a buy may use: the balance cut to 1/100 of a cent (see scan())
         cash = max(0.0, math.floor(self.state["balance"] * 1e4) / 1e4)
@@ -2528,16 +2663,20 @@ class Night(object):
         np_snipe_stop_pct (pos["stop_pct"], np_pos_cfg) until its first step; its profit exits are the hold plan's, as
         any New Pair's. A RISK block is a SHADOW with shadow_on_risk (np_shadow_snipe). RUG CHECK's counts on the page
         ("checked", "filtered", the last verdict): a coin that reached the buy went through the snipe's checks (the
-        cheap ones, and the sell simulation on a quote)."""
+        cheap ones, and the sell simulation on a quote). SHADOW ONLY (np_shadow_only): RISK's session and job windows
+        alone, the SIZER's order never cut to the cash, and in the buy's place the snipe is followed as a SHADOW
+        (np_shadow_only_go) on this very reading when a curve fill may take it (np_snipe_late), nothing booked."""
         cfg, n, mint = self.cfg, self.state["night"], coin.mint
         now = self.epoch()
         if mint in self.state["positions"]:             # held already (np_judge says so): never bought twice
             self.wl.reject(coin, "held already")
             return
+        so = shadow_only(cfg)                           # SHADOW ONLY: followed, never bought (np_shadow_only_go)
         late = self.np_snipe_late(coin, curve=False)
         if late:                                        # the loop was behind: no snipe, and no shadow on that reading
             return self.np_snipe_drop(coin, late)
-        why = self.why_no_entries(minutes_left, {}) or self.np_job_why()
+        # SHADOW ONLY: RISK's session window alone (and the job's): its other rules guard a balance nothing here books
+        why = self.why_no_entries(minutes_left, {}, book=not so) or self.np_job_why()
         if why:                                         # (before the flag, as np_fire: a full book flags nothing)
             self.say_once("risk_said", why, "RISK", coin.symbol, "skip", "no entry: %s" % why)
             self.rec_call("decide", mint, "risk", why)
@@ -2545,9 +2684,10 @@ class Night(object):
             self.np_shadow_safe("np_shadow_snipe", coin, why, minutes_left)
             return
         self.np_once("snipe mode", "LEARNER", None, "snipe",
-                     "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's "
+                     "snipe mode: every coin that passes the cheap checks is %s on its first reading at the SIZER's "
                      "size, none skipped or resized · it learns from each closed snipe in a memory of its own "
-                     "(memory_snipe.json: the momentum entry's memory.json never sees a snipe)")
+                     "(memory_snipe.json: the momentum entry's memory.json never sees a snipe)" % (
+                         "followed as a shadow (shadow only: none is bought)" if so else "bought"))
         self.np_stats["fired"] += 1
         n["flagged"] = n.get("flagged", 0) + 1
         n["flags"] = ([x for x in n.get("flags", []) if x.get("coin") != coin.symbol]
@@ -2560,14 +2700,30 @@ class Night(object):
             return
         cash = max(0.0, math.floor(self.state["balance"] * 1e4) / 1e4)
         eq = self.equity({})
-        size = min(cash, eq * cfg["position_pct"] / 100.0)
-        if size < cfg["min_order_usd"]:
-            self.say_once("sizer_said", "cash", "SIZER", coin.symbol, "skip", "only %s left to size" % usd(size))
-            self.wl.reject(coin, "snipe not bought: only %s to size" % usd(size))
-            return
-        want = min(cash, max(cfg["min_order_usd"], size))
+        size = eq * cfg["position_pct"] / 100.0
+        if not so:                                      # (SHADOW ONLY: the SIZER's order, never cut to the cash)
+            size = min(cash, size)
+            if size < cfg["min_order_usd"]:
+                self.say_once("sizer_said", "cash", "SIZER", coin.symbol, "skip", "only %s left to size" % usd(size))
+                self.wl.reject(coin, "snipe not bought: only %s to size" % usd(size))
+                return
+        want = max(cfg["min_order_usd"], size) if so else min(cash, max(cfg["min_order_usd"], size))
         stop = snipe_stop(cfg)
         plan, labels = self.np_entry_plan(coin, stop)  # NEWS: the hold plan, with the snipe's stop; the LEARNER's labels
+        if so:
+            # the shadows' fill is the curve maths on this very reading: only a fresh one with no newer one in, as a
+            # real curve fill (np_snipe_late; a real snipe's Jupiter quote with nothing held would price the chain)
+            late = self.np_snipe_late(coin)
+            if late:
+                self.np_shadow_only_count()["not_followed"] += 1
+                return self.np_snipe_drop(coin, late)
+            pos = self.np_shadow_only_go(coin, plan, labels, eq, 1.0, size, want, None,
+                                         {"snipe": True, "stop_pct": stop})
+            if pos is not None:
+                n["checked"] = n.get("checked", 0) + 1  # (as a snipe's buy: it went through the snipe's checks)
+                n["last_rug"] = {"coin": coin.symbol, "pass": True}
+                self.np_snipe_rugs[mint] = coin.t0      # RugCheck for the tape, as for any snipe and snipe shadow
+            return
         fee_sol = f(cfg.get("network_fee_sol"), 0.0005) + f(cfg.get("priority_fee_sol"), 0.0)
         fx = {"symbol": coin.symbol or "?", "name": coin.name, "url": "https://pump.fun/coin/%s" % mint}
         pos, check, bad = self.np_snipe_buy(coin, fx, want - fee_sol * sol_usd, sol_usd, fee_sol)
@@ -3175,7 +3331,13 @@ class Night(object):
             return getattr(self, name)(*args)
         except Exception as e:                          # noqa: BLE001 - paper on paper is never worth a real trade
             mints, self.np_shadow_wl = list(self.shadows), None
+            only = sum(1 for p in self.shadows.values() if isinstance(p, dict) and p.get("shadow") == "only")
             self.shadows.clear()
+            if only and isinstance(self.state.get("night"), dict):
+                try:
+                    self.np_shadow_only_count()["dropped"] += only
+                except Exception:                       # noqa: BLE001 - a count never stops the switch-off
+                    pass
             for m in mints:
                 try:
                     self.np_shadow_release(m)
@@ -3187,20 +3349,167 @@ class Night(object):
             self.log("LEARNER", None, "error", text)
             return None
 
-    def np_shadow_why_not(self, mint):
+    def np_shadow_why_not(self, mint, kind=None):
         """None when a shadow of mint may open now, else why not: "off", "already" (open now, or shadowed once this
-        run: one a coin), or the cap: shadow_max_open, and rec_max_keys less np_max_watch (the curves one poll call
-        still takes beside a full watch list: a shadow keeps its curve polled after the watch list lets it go)."""
+        run: one a coin), or the cap (np_shadow_cap). kind "only" (SHADOW ONLY mode's: the entry the bot would book) is
+        off only when the shadows are (np_shadow_safe switched them off after an error), never by shadow_on, which is
+        the switch for the LEARNER's and RISK's shadows: in SHADOW ONLY mode the shadows are the bot's whole book."""
         cfg = self.cfg
-        if self.np_shadow_wl is None or not cfg.get("shadow_on", True):
+        if self.np_shadow_wl is None or (kind != "only" and not cfg.get("shadow_on", True)):
             return "off"
         if mint in self.shadows or mint in self.np_shadowed:
             return "already"
-        most = min(int(f(cfg.get("shadow_max_open"), 20)),
-                   int(f(cfg.get("rec_max_keys"), 100)) - int(f(cfg.get("np_max_watch"), 40)))
+        most = self.np_shadow_cap()
         if len(self.shadows) >= most:
             return "%d shadows open (max %d)" % (len(self.shadows), max(0, most))
         return None
+
+    def np_shadow_cap(self):
+        """How many SHADOWS may be open at once (all kinds together): shadow_max_open (20), in SHADOW ONLY mode
+        shadow_only_max_open (40) in its place, and in both never more than rec_max_keys less np_max_watch. Why that
+        bound, the poller's budget: every polled curve goes into ONE batched getMultipleAccounts a round (feeds.py's
+        CurvePoller: at most 100 accounts a call; rec_max_keys, 100, is that call), the watch list takes its share
+        first (np_max_watch, 40, the held coins in it), and a shadow keeps its curve polled after the watch list lets
+        the coin go (np_watch_s), as the recorder keeps its follow-ups within the same call (its room is rec_max_keys
+        less the watch list, the kept shadows first). More shadows than the rest of that call would need a second call
+        every round: twice the RPC calls against our 36 in 10 s under the public 40 (at curve_poll_sec 0.5 s one call a
+        round is already 20 in 10 s, two are 40, past it: the poller's budget would cut a round's tail), and later
+        readings for every curve, a held coin's exits among them. SHADOW ONLY mode may follow more at once because its
+        shadows are every entry the bot would make (a snipe night keeps 15-30 open; 20 would drop entries), but only
+        within that call: a config asking more is held to it. Garbage counts as the defaults; never under 0."""
+        cfg = self.cfg
+        mine = f(cfg.get("shadow_only_max_open"), DEFAULTS["shadow_only_max_open"]) if shadow_only(cfg) else \
+            f(cfg.get("shadow_max_open"), DEFAULTS["shadow_max_open"])
+        room = f(cfg.get("rec_max_keys"), DEFAULTS["rec_max_keys"]) - \
+            f(cfg.get("np_max_watch"), DEFAULTS["np_max_watch"])
+        return int(max(0.0, min(mine, room, 1e6)))
+
+    def np_shadow_only_count(self):
+        """Tonight's SHADOW ONLY counts (night["shadow_only"], repaired in place; SHADOW_ONLY_KEYS)."""
+        n = self.state["night"]
+        count = n["shadow_only"] = shadow_only_count(n.get("shadow_only"))
+        return count
+
+    def np_only_book(self):
+        """Tonight's book SHADOW ONLY follows in the real one's place (night["only_book"], repaired in place)."""
+        n = self.state["night"]
+        vb = n["only_book"] = only_book(n.get("only_book"))
+        return vb
+
+    def np_only_book_why(self, want):
+        """SHADOW ONLY: what RISK would say of this entry (an order of `want` dollars) if the book were the one SHADOW
+        ONLY follows: why_no_entries()'s booked-balance rules and the SIZER's floor, on the "only" shadows RISK let in
+        (risk_would None: its positions, at their marks), their closes tonight (its trades, their $ P&L and losing
+        streak, the pause it starts: np_shadow_close) and the night's start (nothing real moves in this mode). -> why
+        that book would not take it now, or None. Never a block: every entry is followed (the LEARNER learns every
+        signal); the verdict goes on the shadow ("risk_would", its tape line, the panel's rows) and the counts
+        (night["shadow_only"]["risk_would"]; the stats' "only_book" row is the rest), so the owner can see both the
+        signals' P&L and the book's."""
+        cfg, n = self.cfg, self.state["night"]
+        vb = self.np_only_book()
+        held = [p for p in self.shadows.values() if p.get("shadow") == "only" and p.get("risk_would") is None]
+        start = f(n.get("start_equity")) or 1.0
+        value = sum(f(p.get("tokens_ui")) * f(p.get("last")) for p in held)
+        unreal = sum(f(p.get("tokens_ui")) * f(p.get("last")) + f(p.get("sold_usd")) - f(p.get("cost")) for p in held)
+        cash = start + vb["pnl"] - sum(f(p.get("cost")) - f(p.get("sold_usd")) for p in held)
+        eq = start + vb["pnl"] + unreal
+        if vb["closed"] + len(held) >= cfg["max_trades_per_night"]:
+            return "%d trades tonight (max)" % cfg["max_trades_per_night"]
+        if len(held) >= cfg["max_open"]:
+            return "%d positions open (max)" % cfg["max_open"]
+        dd = (eq / start - 1) * 100
+        if dd <= cfg["night_stop_pct"]:
+            return "night at %+.0f%%: stopped for the night" % dd
+        w = max(0.0, f(cfg.get("dump_loss_pct"), 30.0)) / 100.0
+        if w > 0 and ((eq - w * (value + want)) / start - 1) * 100 <= cfg["night_stop_pct"]:
+            return "night at %+.0f%%: %d open and one more order could take it past %+.0f%% in one dump wave" % (
+                dd, len(held), cfg["night_stop_pct"])
+        if self.epoch() < vb["cooldown_until"]:
+            return "pause after a losing streak"
+        if min(max(0.0, cash), eq * cfg["position_pct"] / 100.0) < cfg["min_order_usd"]:
+            return "only %s left to size" % usd(max(0.0, cash))
+        return None
+
+    def np_shadow_only_go(self, coin, plan, labels, eq, mult, size, want, explore=None, extra=None):
+        """SHADOW ONLY (np_shadow_only, the owner's setting): the entry np_fire (a momentum fire) or np_snipe_fire (a
+        snipe) would book now, once every check it makes has passed (theirs: the cheap checks, RugCheck for a momentum
+        entry, the LEARNER's skip, RISK's session and job windows; RISK's booked-balance limits are not among them:
+        why_no_entries(book=False)), is followed as a SHADOW ("only") and never booked: no trade, no position, no cash.
+        want: the real order's size, the SIZER's (position_pct of the equity, x the LEARNER's size on a momentum entry,
+        at least min_order_usd: size and mult are its parts, for the log), never cut to the cash, so with the balance
+        fine it is the very order the book would place, and under a $50 book (where the SIZER buys nothing) the $5
+        minimum: the SIZER's floor guards cash a shadow never spends. The shadow is the existing machinery's
+        (np_shadow_open): the curve maths with every cost on the reading that decided it, never a Jupiter quote, so no
+        honeypot sell simulation (the real entry's Jupiter quote and simulation are the one step it leaves out, as
+        every shadow does), the same exits on the same readings (np_exit; a snipe's own stop: extra), learned at
+        shadow_weight into the memory the real trade would teach (np_shadow_learn: memory_snipe.json for a snipe,
+        memory.json for a momentum one). A momentum entry's LEARNER explore is committed as its buy would commit it.
+        RISK's verdict on the book SHADOW ONLY stands for (np_only_book_why) goes on the shadow as "risk_would": the
+        entry is followed either way, the stats tell the book's apart ("only_book").
+        The coin leaves the watch list's candidates (status "shadowed: followed, not bought": its copy is the
+        shadow's; never a rejection on the page or the tape), the log says it once a coin ("SHADOW ONLY: followed, not
+        bought (owner's setting)" and the SIZER's arithmetic), the tape has the decision, and the curves are polled at
+        the held rate while it is open (np_holding).
+        At the cap (np_shadow_cap, every kind together) the entry the bot would make comes first: the oldest LEARNER or
+        RISK shadow (coins the bot would NOT buy) is dropped, not learned, to make room. With none to drop, a momentum
+        entry waits (wl.retry: its next reading that fires again is followed when room comes), a snipe is not followed
+        (its first reading is gone). One it cannot follow (the cap, the shadows off after an error, no price) is
+        counted (night["shadow_only"]) and said once a coin: never silently lost. -> the shadow, or None."""
+        mint = coin.mint
+        snipe = bool((extra or {}).get("snipe"))
+        no = self.np_shadow_why_not(mint, "only")
+        if no == "already":                             # followed once this run already (one shadow a coin)
+            self.wl.reject(coin, "shadow only: followed already")
+            return None
+        if no not in (None, "off"):                     # the cap: an entry the bot would make before a skipped coin
+            other = sorted(((str(p.get("opened")), m) for m, p in self.shadows.items() if p.get("shadow") != "only"))
+            if other:
+                self.np_shadow_safe("np_shadow_drop", other[0][1],
+                                    "room for an entry the bot would make (shadow only, %s)" % no)
+                no = self.np_shadow_why_not(mint, "only")
+        pos, capped = None, no not in (None, "off")
+        count = self.np_shadow_only_count()
+        risk_would = None
+        if no is None:
+            risk_would = self.np_shadow_safe("np_only_book_why", want)
+            x = dict(extra or {}, size_pct=round(want / eq * 100, 1) if eq > 0 else None, risk_would=risk_would)
+            pos = self.np_shadow_safe("np_shadow_open", coin, plan, labels, "only", SHADOW_ONLY_WHY, x, want)
+            count = self.np_shadow_only_count()         # (a shadow error switched them off and counted its drops)
+        if pos is None:
+            if no in (None, "off"):
+                no = ("shadow trades are off for this run (an error: the LEARNER's line says which)"
+                      if self.np_shadow_wl is None else
+                      "no price for it now (no SOL price, or the curve maths gave none)")
+            if capped and not snipe:                    # a momentum entry waits for room: followed when it comes
+                if ("shadow only cap", mint) not in self.np_said:
+                    count["cap"] += 1
+                self.wl.retry(coin)
+                self.np_once(("shadow only cap", mint), "EXECUTOR", coin.symbol, "shadow",
+                             "SHADOW ONLY %s waits: %s · followed on a later fire when a shadow closes · not bought "
+                             "(owner's setting) · %d refused by the cap tonight" % (coin.symbol, no, count["cap"]))
+                return None
+            count["not_followed"] += 1
+            count["cap"] += 1 if capped else 0
+            self.wl.reject(coin, "shadow only: not followed: %s" % no)
+            self.rec_call("decide", mint, "shadow only", "not followed: %s" % no)
+            self.np_once(("shadow only", mint), "EXECUTOR", coin.symbol, "shadow",
+                         "SHADOW ONLY %s not followed: %s · not bought either (owner's setting) · %d not followed "
+                         "tonight%s" % (coin.symbol, no, count["not_followed"],
+                                        " (%d by the cap)" % count["cap"] if count["cap"] else ""))
+            return None
+        count["followed"] += 1
+        count["risk_would"] += 1 if risk_would else 0
+        self.wl.shadowed(coin, "followed, not bought")
+        if explore is not None:
+            self.learn_commit(explore)
+        self.rec_call("decide", mint, "shadow only", "followed, not bought (owner's setting)%s" % (
+            " · the book would not: %s" % risk_would if risk_would else ""))
+        self.np_once(("shadow only", mint), "EXECUTOR", coin.symbol, "shadow",
+                     "SHADOW ONLY: followed, not bought (owner's setting) · %s%s" % (
+                         self.size_text(eq, mult, size, want, pos["cost"]),
+                         " · RISK would not have booked it: %s" % risk_would if risk_would else ""))
+        self.np_holding()
+        return pos
 
     def np_shadow_usd(self):
         """A shadow's nominal order: shadow_usd, or (0) what the SIZER would size now, position_pct of the equity and
@@ -3211,9 +3520,10 @@ class Night(object):
             return fixed
         return max(f(cfg.get("min_order_usd"), 5.0), self.equity({}) * f(cfg.get("position_pct"), 10.0) / 100.0)
 
-    def np_shadow_open(self, coin, plan, labels, kind, why, extra=None):
+    def np_shadow_open(self, coin, plan, labels, kind, why, extra=None, order_usd=None):
         """A SHADOW of a coin np_fire() did not buy after it passed RugCheck (kind "learner": the LEARNER skipped it;
-        "risk": RISK said no entry, why). Priced as a real entry of np_shadow_usd() on the reading that fired, by the
+        "risk": RISK said no entry, why; "only": SHADOW ONLY mode, np_shadow_only_go, with order_usd the real order's
+        size in np_shadow_usd()'s place). Priced as a real entry of np_shadow_usd() on the reading that fired, by the
         curve maths with every cost (np_shadow_curve_buy), never by Jupiter: a shadow's quote would share the real
         book's Jupiter (its free minute, and the rest after a failure: Market.quote_pause, 10-60 s with no quote at
         all, so the next REAL entry would wait) and its loop time. So it gets no honeypot sell simulation either.
@@ -3221,7 +3531,7 @@ class Night(object):
         lines too (a SNIPE's: {"snipe": True, "stop_pct": its stop}; the tape's open line then says "entry": "snipe").
         -> the shadow, or None."""
         mint, cfg = coin.mint, self.cfg
-        no = self.np_shadow_why_not(mint)
+        no = self.np_shadow_why_not(mint, kind)         # (kind "only" is not shadow_on's: np_shadow_why_not)
         if no is not None:
             if no not in ("off", "already"):
                 self.say_once("shadow_said", no, "LEARNER", coin.symbol, "shadow", "SHADOW %s not followed: %s" % (
@@ -3233,7 +3543,8 @@ class Night(object):
         now = self.epoch()
         self.np_shadowed[mint] = now
         fee_sol = f(cfg.get("network_fee_sol"), 0.0005) + f(cfg.get("priority_fee_sol"), 0.0)
-        usd_in = self.np_shadow_usd() - fee_sol * sol_usd    # as np_fire: the order's fee inside its size
+        order = f(order_usd, 0.0) if order_usd is not None else self.np_shadow_usd()
+        usd_in = order - fee_sol * sol_usd             # as np_fire: the order's fee inside its size
         fx = {"symbol": coin.symbol or "?", "name": coin.name, "url": "https://pump.fun/coin/%s" % mint}
         pos = self.np_shadow_curve_buy(coin, fx, usd_in, sol_usd, fee_sol) if usd_in > 0 else None
         sc = newpairs.Coin.from_dict(coin.to_dict()) if pos is not None else None
@@ -3434,12 +3745,27 @@ class Night(object):
         book = self.state["shadow"]
         night = self.state.get("night")
         tonight = shadow_stat(night.get("shadow")) if isinstance(night, dict) else None   # this night's own counts
-        for st in (book, book["by"]["risk" if pos.get("shadow") == "risk" else "learner"], tonight):
+        kind = pos.get("shadow") if pos.get("shadow") in SHADOW_KINDS else "learner"
+        in_book = kind == "only" and pos.get("risk_would") is None      # SHADOW ONLY's, one RISK would have let in
+        for st in (book, book["by"][kind], book["by"]["only_book"] if in_book else None, tonight):
             if st is None:
                 continue
             st["n"] += 1
             st["wins"] += 1 if pnl > 0 else 0
             st["sum"] = round(st["sum"] + pnl_pct, 4)
+        if kind == "only" and isinstance(night, dict):  # tonight's SHADOW ONLY result (the report, nights[])
+            so = shadow_stat(night.get("shadow_only_stat"))
+            so["n"] += 1
+            so["wins"] += 1 if pnl > 0 else 0
+            so["sum"] = round(so["sum"] + pnl_pct, 4)
+            night["shadow_only_stat"] = so
+        if in_book and isinstance(night, dict):         # the book SHADOW ONLY stands for: RISK's counts, as close_part's
+            vb = self.np_only_book()
+            vb["closed"] += 1
+            vb["pnl"] = round(vb["pnl"] + pnl, 4)
+            vb["streak"] = vb["streak"] + 1 if pnl < 0 and not pos.get("tp1_done") else 0
+            if vb["streak"] >= self.cfg["loss_streak"]:
+                vb["cooldown_until"] = self.epoch() + self.cfg["cooldown_min"] * 60
         if tonight is not None:
             night["shadow"] = tonight                   # the morning report's figure (report_text): this night only
         book["closed"] = (book["closed"] + [row])[-SHADOW_ROWS:]
@@ -3476,15 +3802,22 @@ class Night(object):
         if pos is None:
             return
         self.np_shadow_wl.drop(mint)
+        if pos.get("shadow") == "only" and isinstance(self.state.get("night"), dict):   # SHADOW ONLY's: counted
+            self.np_shadow_only_count()["dropped"] += 1
+            if pos.get("risk_would") is None:           # its place in the book it stands for: a trade, no result
+                self.np_only_book()["closed"] += 1
         self.log("LEARNER", pos["symbol"], "shadow", "SHADOW %s dropped: %s · not learned" % (pos["symbol"], why))
         self.np_rec_shadow(mint, "drop", {"why": why})
         self.np_shadow_release(mint)
 
     def np_shadow_release(self, mint):
         """A shadow that closed or dropped lets its curve go, unless the watch list still has the coin (its expiry lets
-        it go) or the recorder follows it (its tick lets it go). Its NEWS window goes."""
+        it go) or the recorder follows it (its tick lets it go). Its NEWS window goes. In SHADOW ONLY mode the poll
+        rate follows the shadows (np_holding): set again."""
         for d in (self.np_win, self.news_at):
             d.pop(mint, None)
+        if shadow_only(self.cfg):
+            self.np_holding()
         if self.wl is not None and self.wl.get(mint) is not None:
             return
         if self.rec is not None and mint in (getattr(self.rec, "follow", None) or {}):
@@ -3497,7 +3830,8 @@ class Night(object):
         cost = f(pos.get("cost"))
         mark = f(pos.get("tokens_ui")) * f(pos.get("last")) + f(pos.get("sold_usd"))
         return {"symbol": pos.get("symbol"), "mint": mint, "status": "open", "kind": pos.get("shadow"),
-                "why": pos.get("shadow_why"), "opened": pos.get("opened"), "cost": round(cost, 2),
+                "why": pos.get("shadow_why"), "risk_would": pos.get("risk_would"), "opened": pos.get("opened"),
+                "cost": round(cost, 2),
                 "pnl_pct": round((mark / cost - 1) * 100, 1) if cost > 0 else None,
                 "tier": plan.get("entry_tier") or plan.get("tier"), "score": plan.get("entry_score"),
                 "steps": int(f(plan.get("sold"))), "fill": pos.get("fill"), "age_s": pos.get("age_s"),
@@ -3563,14 +3897,7 @@ class Night(object):
         n = st.get("night")
         if not n:
             return
-        trades = n.get("trades") or []
-        wins = [t for t in trades if t["pnl"] > 0]
-        end_eq = round(self.equity({}), 2)
-        st["nights"].append({"id": n["id"], "start": n["start_equity"], "end": end_eq,
-                             "pnl": round(end_eq - n["start_equity"], 2), "trades": len(trades), "wins": len(wins),
-                             "best": max((t["pnl"] for t in trades), default=0),
-                             "worst": min((t["pnl"] for t in trades), default=0),
-                             "flagged": n.get("flagged", 0), "scans": n.get("scans", 0)})
+        st["nights"].append(night_row(n, round(self.equity({}), 2)))
         del st["nights"][:-60]
         st["last_night"] = n
         st["night"] = None
@@ -3589,6 +3916,7 @@ class Night(object):
         self.np_sync()
         # the open SHADOWS by name only: a restart drops them and says which (begin())
         self.state["shadow"]["open"] = [str(p.get("symbol") or "?")[:24] for p in self.shadows.values()]
+        self.state["shadow"]["open_only"] = sum(1 for p in self.shadows.values() if p.get("shadow") == "only")
         doc = doc or self.panel_doc(prices)
         write_json(os.path.join(self.dir, "state.json"), self.state)
         write_json(os.path.join(self.dir, "panel.json"), doc)
@@ -3756,16 +4084,21 @@ def panel(state, cfg, prices, at, errors=(), speed=None, live_stats=None, watch=
     "watch": the New Pairs being watched now (newpairs.row(): symbol, name, mint, age_s, sol_in, buys,
     sells, rise_pct, mcap_sol, dev_pct, big_sell, x, tg, web, status, why), newest first, 20 at most.
     "shadows": the SHADOW trades (coins not bought, followed for the LEARNER: Night.np_shadow_row(), the open ones
-    from `shadows` then the last 20 closed) and "shadow_stats" (shadow_view()): never part of the balance or trades."""
+    from `shadows` then the last 20 closed) and "shadow_stats" (shadow_view(), and "shadow_only": the night's SHADOW
+    ONLY counts, shadow_only_count()): never part of the balance or trades. "mode": "paper", or "paper · shadow only"
+    in SHADOW ONLY mode (np_shadow_only, book_off(): nothing booked by any strategy, every New Pairs entry followed as
+    a shadow), the page's badge."""
     n = state.get("night") or state.get("last_night") or {}
     pos, eq = positions_view(state, prices)
     shadow_rows, shadow_stats = shadow_view(state.get("shadow"), shadows)
+    shadow_stats["shadow_only"] = shadow_only_count(n.get("shadow_only") if isinstance(n, dict) else None)
     try:
         with open(prompt_path(cfg), encoding="utf-8") as fh:
             prompt = fh.read()
     except OSError:
         prompt = ""
-    return {"updated": at, "mode": "paper", "start_balance": cfg["start_balance"], "balance": round(state["balance"], 2),
+    return {"updated": at, "mode": "paper · shadow only" if book_off(cfg) else "paper",
+            "start_balance": cfg["start_balance"], "balance": round(state["balance"], 2),
             "equity": round(eq, 2), "session": "24/7" if always_on(cfg) else "%s → %s" % (cfg["session_start"], cfg["session_end"]),
             "agents": AGENTS, "prompt": prompt, "night": {k: n.get(k) for k in NIGHT_KEYS},
             "flags": (n.get("flags") or [])[-8:], "curve": (n.get("curve") or [])[-600:],
@@ -4177,9 +4510,18 @@ def report_text(state):
     # since state.json began ("shadow": the page's all-time stats); a night without shadows says so only when
     # earlier nights had some
     tonight, ever = shadow_stat(n.get("shadow")), shadow_book(state.get("shadow"))
+    if isinstance(n.get("shadow_only"), dict):         # SHADOW ONLY (np_shadow_only): what it followed instead
+        c, so = shadow_only_count(n.get("shadow_only")), shadow_stat(n.get("shadow_only_stat"))
+        lines.append("Režim LEN TIENE (voľba majiteľa): bot nič nekúpil, každý vstup sledoval ako tieňový obchod · "
+                     "sledovaných %d, nesledovaných %d, odmietnutých limitom %d, bez výsledku %d, RISK by nepustil %d · "
+                     "uzavretých %d%s." % (
+                         c["followed"], c["not_followed"], c["cap"], c["dropped"], c["risk_would"], so["n"],
+                         ", v zisku %d, priemer %+.1f %% po nákladoch" % (so["wins"], so["sum"] / so["n"])
+                         if so["n"] else ""))
     if tonight["n"] or ever["n"]:
-        what = ("Tieňové obchody tejto noci (mince, ktoré bot nekúpil, sledované ako keby ich kúpil, len pre LEARNER; "
-                "nie sú v zostatku ani v obchodoch): ")
+        what = ("Tieňové obchody tejto noci (%s, sledované ako keby ich kúpil; nie sú v zostatku ani v obchodoch): " % (
+            "v režime LEN TIENE každý vstup bota a mince, ktoré nekúpil ani tak" if isinstance(n.get("shadow_only"), dict)
+            else "mince, ktoré bot nekúpil, len pre LEARNER"))
         if tonight["n"]:
             what += "spolu %d, v zisku %d, priemer %+.1f %% po nákladoch." % (
                 tonight["n"], tonight["wins"], tonight["sum"] / tonight["n"])
@@ -4196,6 +4538,194 @@ def report_text(state):
 
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+
+
+# BOOK RESET (main's "reset"): the paper balance set by hand, the owner's choice
+RESET_TMP = ".reset.tmp"                # each new body is written next to its file first (a failure changes nothing)
+RESET_MAX = 1e9                         # dollars: more is a typo, not a paper book
+
+
+def archive_path(data_dir, name, night_id, what="reset"):
+    """Where a file is kept before `what` changes it: DIR/archive/<name>-<night id>-before-<what>.json, never over an
+    older archive (-2, -3, ...: memebot/fix_book.py's names and style). A night id that is not a plain name (a
+    hand-edited state.json) is made one: letters, digits, '.', '_' and '-', 40 at most, "none" when nothing is left."""
+    night = re.sub(r"[^0-9A-Za-z._-]+", "_", str(night_id) if night_id is not None else "")[:40].strip("._") or "none"
+    base = "%s-%s-before-%s" % (os.path.splitext(name)[0], night, what)
+    folder = os.path.join(data_dir, "archive")
+    path, k = os.path.join(folder, base + ".json"), 2
+    while os.path.exists(path):
+        path, k = os.path.join(folder, "%s-%d.json" % (base, k)), k + 1
+    return path
+
+
+RESET_TOKEN = re.compile(r"^[0-9A-Za-z._:-]{1,64}$")    # --once: the owner's name for one reset (applied once)
+RESET_KEEP = 20                         # state.json's "resets": the last ones applied, with their tokens
+
+
+def reset_book(data_dir, balance, cfg, dry_run=False, out=print, now=None, once=None):
+    """BOOK RESET (python3 memebot/bot.py reset --data DIR --balance 100 [--once TOKEN] [--dry-run]): the paper
+    balance set to `balance`, the owner's choice (after a losing night the book starts over instead of trading on its
+    loss). -> the exit code: 0 done (or a dry run, or `once` applied before), 1 refused or failed (nothing changed).
+
+    ON GITHUB ACTIONS (the 24/7 job chain): set the repository variable MEMEBOT_RESET to "<balance> <token>", e.g.
+    "100 reset-2026-11-30" (gh variable set MEMEBOT_RESET --body "100 reset-2026-11-30"). Each job of memebot.yml runs
+    this with --once <token> before the bot starts, where no other bot runs, and its own saver pushes the result to
+    meme-data. The token is kept in state.json ("resets"), so every later job finds it applied and changes nothing; a
+    new reset needs a new token. A refusal (a position open) changes nothing and the next job tries again. By hand
+    only with the bot stopped and no job running: a running bot writes the book it holds in memory back to state.json
+    within save_every_sec, and a reset pushed to meme-data while a job runs loses that job's data (its later pushes
+    are refused as not a fast-forward).
+
+    Refused while positions are open: each was sized on the old book and its sale would land on the new one (let the
+    bot sell them first, as it does at a job's end), and while state.json is missing or not a JSON object (no book to
+    reset; one the bot could not read is never overwritten).
+
+    What changes: state.json's balance. A night open is CLOSED at the reset as close_night() closes it (night_row():
+    its start, its end = the book before the reset, its real P&L, its trades, into "nights"; it becomes last_night
+    with one LOGGER line, "book reset to $100.00 (paper, owner's choice): was $47.79 · the night closes at ..."), so
+    its realized loss stays in the history the page and the report read; the bot's next begin() opens a new night at
+    the new balance (the same day's id: two rows of one id in "nights", the first marked "reset"), and RISK counts the
+    new book from there. "resets" gets the reset (its token, when, from, to). Untouched: every earlier night, the
+    trades themselves, memory.json and memory_snipe.json, the shadow trades and their counts. panel.json is written by
+    panel() itself on a fresh view of the new book (a night that starts at the new balance, no trades, the reset's
+    line), so the page shows the new balance, not a jump from the old night's start, before the bot runs again.
+
+    How: both bodies are written to temp files first (a failure: nothing changed), then state.json and panel.json are
+    copied byte for byte to DIR/archive/<name>-<night id>-before-reset[-N].json (archive_path: never over an older
+    one), then the temp files replace them (os.replace): state.json (the book) first, panel.json (made from it; the
+    bot writes it again on its next save) second. A failure there removes the temp files left and says which file was
+    replaced: exit 1. dry_run prints the same plan and writes nothing."""
+    path = os.path.join(data_dir, "state.json")
+    if once is not None and not (isinstance(once, str) and RESET_TOKEN.match(once)):
+        out("NOT RESET: --once needs a token of letters, digits, '.', '_', ':' or '-' (64 at most), got %r" % (once,))
+        return 1
+    st = read_json(path, None)
+    if not isinstance(st, dict):
+        out("NOT RESET: %s is missing or not a JSON object: no book to reset" % path)
+        return 1
+    if isinstance(balance, bool) or not isinstance(balance, (int, float)) or not math.isfinite(balance) \
+            or not 0 < balance <= RESET_MAX:
+        out("NOT RESET: the balance must be a dollar amount over 0 and at most %s (got %r)" % (usd(RESET_MAX), balance))
+        return 1
+    resets = st.get("resets") if isinstance(st.get("resets"), list) else []
+    if once is not None:
+        done = next((r for r in resets if isinstance(r, dict) and r.get("token") == once), None)
+        if done is not None:
+            out("ALREADY RESET: the reset %r was applied at %s (%s -> %s): nothing to do" % (
+                once, done.get("t"), done.get("from"), done.get("to")))
+            return 0
+    held = st.get("positions")
+    if held not in (None, {}):
+        names = [str((p or {}).get("symbol") or m)[:16] if isinstance(p, dict) else str(m)[:16]
+                 for m, p in list(held.items())[:8]] if isinstance(held, dict) else []
+        out("NOT RESET: %s · each was sized on the old book and its sale would land on the new one: let the bot sell "
+            "them (it does at a job's end), then reset with the bot stopped" % (
+                "%d position%s open (%s)" % (len(held), "" if len(held) == 1 else "s", ", ".join(names))
+                if isinstance(held, dict) else "state.json's positions are not readable"))
+        return 1
+    now = (now or utc_now()).replace(microsecond=0)
+    stamp = now.isoformat() + "Z"
+    new_bal = round(float(balance), 2)
+    old = st.get("balance")
+    old_ok = isinstance(old, (int, float)) and not isinstance(old, bool) and math.isfinite(old)
+    was = "$%.2f" % old if old_ok else "%s (not a number)" % repr(old)[:40]
+    text = "book reset to $%.2f (paper, owner's choice): was %s" % (new_bal, was)
+    new = copy.deepcopy(st)
+    new["balance"] = new_bal
+    night = new.get("night") if isinstance(new.get("night"), dict) else None
+    last = new.get("last_night") if isinstance(new.get("last_night"), dict) else {}
+    night_id = night.get("id") if night is not None else last.get("id")
+    lines = ["balance %s -> $%.2f (paper, the owner's choice)" % (was, new_bal)]
+    view_night = {"id": night_id, "start_equity": new_bal, "started": stamp, "decisions": [], "trades": [],
+                  "entered": [], "streak": 0, "cooldown_until": 0, "scans": 0, "flagged": 0, "checked": 0,
+                  "filtered": 0, "lines": 0, "flags": [], "curve": [], "last_rug": None}
+    row_line = {"t": stamp, "time": local(now, cfg["timezone"]).strftime("%H:%M:%S"), "agent": "LOGGER", "coin": None,
+                "action": "reset", "text": text}
+    if night is not None:
+        end_eq = round(float(old), 2) if old_ok else round(f(night.get("start_equity")), 2)
+        row = night_row(night, end_eq)
+        row["reset"] = {"t": stamp, "to": new_bal}
+        night["lines"] = int(f(night.get("lines"))) + 1
+        rows = night.get("decisions") if isinstance(night.get("decisions"), list) else []
+        rows.append(dict(row_line, text=text + " · the night closes at %s (%+.2f), a new one starts at $%.2f" % (
+            usd(end_eq), row["pnl"], new_bal), n=night["lines"]))
+        night["decisions"] = rows[-600:]
+        night["reset"] = {"t": stamp, "to": new_bal}
+        nights = new.get("nights") if isinstance(new.get("nights"), list) else []
+        nights.append(row)
+        new["nights"] = nights[-60:]
+        new["last_night"] = night
+        new["night"] = None
+        new["holders"] = {}
+        lines += ["night %s closed at the reset: start %s, end %s, P&L %+.2f over %d trade%s (kept in the history: "
+                  "nights, last_night)" % (night_id, row["start"], usd(end_eq), row["pnl"], row["trades"],
+                                          "" if row["trades"] == 1 else "s"),
+                  "the bot's next start opens a new night at $%.2f (RISK counts the new book from there)" % new_bal,
+                  "the night's log: LOGGER %s" % text]
+    else:
+        lines.append("no night open: the next night starts at $%.2f (the bot takes its start from the book)" % new_bal)
+    view_night["decisions"] = [dict(row_line, n=1)]
+    view_night["lines"] = 1
+    new["resets"] = (resets + [{"token": once, "t": stamp, "from": round(float(old), 2) if old_ok else None,
+                                "to": new_bal}])[-RESET_KEEP:]
+    lines.append("untouched: the earlier nights, the trades themselves, memory.json and memory_snipe.json, the shadow "
+                 "trades%s" % (" · token %r recorded (applied once)" % once if once else ""))
+    try:                                                # the page's panel, by the bot's own code, on the new book
+        view = dict(new, positions=new.get("positions") or {}, night=view_night)
+        doc = panel(view, cfg, {}, stamp)
+    except Exception as e:                              # noqa: BLE001 - a state.json panel() cannot show: no reset
+        out("NOT RESET: the panel could not be made from state.json (%s: %s): nothing written" % (
+            type(e).__name__, str(e)[:160]))
+        return 1
+    plan = []
+    for name, body in (("state.json", new), ("panel.json", doc)):     # the book first, the view made from it second
+        src = os.path.join(data_dir, name)
+        arch = archive_path(data_dir, name, night_id) if os.path.exists(src) else None
+        plan.append((name, body, src, arch))
+        lines.append("%s %s%s" % ("would write" if dry_run else "writes", name, (
+            ", the original archived first to %s" % os.path.relpath(arch, data_dir)) if arch else " (none there yet)"))
+    for x in lines:
+        out(x)
+    if dry_run:
+        out("DRY RUN: nothing written")
+        return 0
+
+    def clean(tmps):
+        for tmp in tmps:
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+
+    tmps = []
+    try:                                                # 1. every body to a temp file: a failure changes nothing
+        for name, body, src, arch in plan:
+            tmps.append(src + RESET_TMP)
+            write_json(src + RESET_TMP, body)
+        for name, body, src, arch in plan:              # 2. the originals archived, byte for byte
+            if arch:
+                os.makedirs(os.path.dirname(arch), exist_ok=True)
+                shutil.copy2(src, arch)
+    except Exception as e:                              # noqa: BLE001 - nothing replaced yet
+        clean(tmps)
+        out("NOT RESET: %s: %s · nothing replaced" % (type(e).__name__, str(e)[:160]))
+        return 1
+    done = []
+    for name, body, src, arch in plan:                  # 3. in place: the book first, its view second
+        try:
+            os.replace(src + RESET_TMP, src)
+        except Exception as e:                          # noqa: BLE001 - say what happened, never a traceback
+            clean(tmps)
+            if not done:
+                out("NOT RESET: %s: %s while replacing %s · nothing replaced" % (type(e).__name__, str(e)[:160], name))
+            else:
+                out("RESET, BUT: %s is replaced (the book is %s) and %s is not (%s: %s): the bot writes %s again on "
+                    "its next save; until then the page shows the old one" % (", ".join(done), usd(new_bal), name,
+                                                                              type(e).__name__, str(e)[:160], name))
+            return 1
+        done.append(name)
+    out("RESET: the book is %s" % usd(new_bal))
+    return 0
 
 
 def sell_all(bot, market, why, now_fn, sleep, tries=13):
@@ -4340,15 +4870,22 @@ def run(data_dir, cfg, minutes=None, anytime=False, market=None, now_fn=utc_now,
 
 def main(argv=None, out=print):
     ap = argparse.ArgumentParser(description="Meme Bot: overnight meme coins on Solana, on paper.")
-    ap.add_argument("action", choices=["run", "report", "page"])
+    ap.add_argument("action", choices=["run", "report", "page", "reset"])
     ap.add_argument("--data", required=True)
     ap.add_argument("--config", default=CONFIG)
     ap.add_argument("--minutes", type=float)
     ap.add_argument("--anytime", action="store_true", help="run outside 23:00-07:00 too (a test run)")
     ap.add_argument("--summary")
     ap.add_argument("--out", help="page: where the page goes (memebot/page.html with the night's data)")
+    ap.add_argument("--balance", type=float, help="reset: the paper balance the book starts over at (dollars)")
+    ap.add_argument("--dry-run", action="store_true", help="reset: print the plan, write nothing")
+    ap.add_argument("--once", help="reset: the reset's token: applied once (state.json keeps it), a no-op after that")
     a = ap.parse_args(argv)
     cfg = load_config(a.config)
+    if a.action == "reset":                             # the owner's choice: reset_book() says what it does
+        if a.balance is None:
+            ap.error("reset needs --balance (the dollars the paper book starts over at)")
+        return reset_book(a.data, a.balance, cfg, a.dry_run, out, once=a.once)
     if a.action == "page":
         doc = read_json(os.path.join(a.data, "panel.json"), None)
         if doc is None:

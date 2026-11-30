@@ -455,8 +455,9 @@ def live_run(data_dir, minutes, seed, jup, over=None, clock=None, tag=None, extr
 
     cfg = bot.load_config(bot.CONFIG)
     # the momentum entry this stream was made for (np_snipe off; over={"np_snipe": True}: config.json's snipe mode,
-    # every coin bought on its first reading: tests/test_snipe.py)
-    cfg.update(live_enabled=False, rec_on=True, np_snipe=False)
+    # every coin bought on its first reading: tests/test_snipe.py), booked (config.json's SHADOW ONLY books nothing:
+    # tests/test_shadow_only.py)
+    cfg.update(live_enabled=False, rec_on=True, np_snipe=False, np_shadow_only=False)
     cfg.update(copy.deepcopy(over or {}))
     env = dict(os.environ)
     env.pop("MEMEBOT_REC", None)

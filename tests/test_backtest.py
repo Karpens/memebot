@@ -35,9 +35,11 @@ def base_cfg(**kw):
     the rule it is about), unless kw says otherwise. np_min_age_s 0: the synthetic coins here reach the trigger
     5 s after their launch (config.json waits 45 s; tests/test_newpairs.py tests that rule, and
     tests/test_endtoend.py replays a realistic stream with config.json as it is). The momentum entry these tests are
-    about: np_snipe off (config.json snipes every coin on its first reading; tests/test_snipe.py replays that)."""
+    about: np_snipe off (config.json snipes every coin on its first reading; tests/test_snipe.py replays that), booked
+    (config.json's SHADOW ONLY books nothing: a recorded run here trades; tests/test_shadow_only.py)."""
     c = bot.load_config(bot.CONFIG)
-    c.update(learn_skip_pct=-1000.0, learn_mult_min=1.0, learn_mult_max=1.0, np_min_age_s=0, np_snipe=False)
+    c.update(learn_skip_pct=-1000.0, learn_mult_min=1.0, learn_mult_max=1.0, np_min_age_s=0, np_snipe=False,
+             np_shadow_only=False)
     c.update(kw)
     return c
 

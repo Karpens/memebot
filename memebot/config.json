@@ -197,5 +197,8 @@
   "shadow_on_risk": true,
   "shadow_usd": 0.0,
   "shadow_weight": 0.5,
-  "shadow_max_open": 20
+  "shadow_max_open": 20,
+  "_shadow_only": "LEN TIENE (np_shadow_only; bot.py Night.np_shadow_only_go): voľba majiteľa po dvoch živých nociach SNIPE, ktoré prehrali -28 % a -19 %, a štúdia (study.py) ukazuje, že SNIPE po nákladoch stráca 7-9 % na obchod. Bot každý vstup, ktorý by urobil (snipe aj momentum, po všetkých jeho kontrolách vrátane RISK), sleduje a učí sa z neho ako z tieňového obchodu: veľkosť skutočného príkazu, matematika krivky so všetkými nákladmi, rovnaké výstupy, LEARNER s váhou shadow_weight do tej istej pamäte ako skutočný obchod toho režimu. Nezaúčtuje žiadny obchod, papierový zostatok sa nemení. Limity RISK, ktoré chránia zaúčtovaný zostatok (nočný stop a jeho poistka, pod $50 nič, obchody a pozície za noc, pauza po stratách), sledovanie nezastavia; posledné minúty noci a úlohy áno. Najviac shadow_only_max_open tieňov naraz, nikdy viac, ako unesie jedno čítanie kriviek (rec_max_keys menej np_max_watch); mincu nad limit log povie a spočíta. Na stránke štítok „paper · shadow only“. Vypnúť: np_shadow_only false.",
+  "np_shadow_only": true,
+  "shadow_only_max_open": 40
 }

@@ -477,6 +477,9 @@ def backtest(data=None, since=None, until=None, grid="default", split=0.7, cfg=N
     say = out or (lambda *a: None)
     wall = time.monotonic()
     base_cfg = copy.deepcopy(cfg) if cfg is not None else bot.load_config(bot.CONFIG)
+    # SHADOW ONLY (np_shadow_only) is the owner's switch for the live paper book, not a rule to judge: under it a replay
+    # books nothing. The grid is judged by what each config's rules would book, so every replay here books its entries
+    base_cfg["np_shadow_only"] = False
     tape = tape if tape is not None else replay.read_tape(data, since, until)
     t0, t1 = tape.span()
     since = t0 if since is None else since

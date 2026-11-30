@@ -64,6 +64,24 @@ jobs:
           fi
           echo "tapes/" >> "$(git -C memedata rev-parse --git-path info/exclude)"   # an artifact, never a commit
 
+      # The owner's book reset (bot.py reset_book): the repository variable MEMEBOT_RESET = "<balance> <token>", e.g.
+      # gh variable set MEMEBOT_RESET --body "100 reset-2026-11-30". Applied here, before the bot starts, where no
+      # other bot runs; the night's own saver pushes it. The token makes it once: every later job finds it in
+      # state.json and changes nothing (a new reset needs a new token). Refused (a position open): the next job tries
+      # again. Empty or unset: this step does nothing.
+      - name: The owner's book reset (repository variable MEMEBOT_RESET, if set)
+        if: vars.MEMEBOT_RESET != ''
+        env:
+          RESET: ${{ vars.MEMEBOT_RESET }}
+        run: |
+          read -r BAL TOKEN REST <<< "$RESET" || true
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::MEMEBOT_RESET needs a balance and a token (e.g. \"100 reset-2026-11-30\"): not applied"
+          else
+            python3 memebot/bot.py reset --data memedata --balance "$BAL" --once "$TOKEN" \
+              || echo "::warning::the book reset ($BAL, $TOKEN) was not applied: see above; the next job tries again"
+          fi
+
       - name: The night
         env:
           MINUTES: ${{ inputs.minutes }}

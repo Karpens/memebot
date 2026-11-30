@@ -145,15 +145,19 @@ TAPE_WATCH_S = 180.0                    # the live bot followed every new coin t
 #   one strategy (the migrated scanner would call the network), no live channel, 24/7 (each day its own night, as
 #   the live config), the loop waits on the feeds a whole step (the replay's queue wakes it at each event's time
 #   anyway, so this only saves idle turns), state.json written after trades only, no tape recorder (a replay
-#   must not write tapes of its own).
+#   must not write tapes of its own). And SHADOW ONLY off (np_shadow_only: the owner's switch for the live paper book,
+#   under which nothing is booked): a replay judges what the rules would book, unless it replays runs as they traded
+#   (live_check: as_traded, each run's own setting).
 REPLAY_OVERRIDES = {"strategies": ["new_pairs"], "live_enabled": False, "session_start": "00:00",
                     "session_end": "00:00", "save_every_sec": 10 ** 9, "curve_ws": False, "rec_on": False}
 
 
-def replay_cfg(cfg):
+def replay_cfg(cfg, as_traded=False):
     c = copy.deepcopy(cfg)
     c.update(copy.deepcopy(REPLAY_OVERRIDES))
     c["feed_wait_sec"] = max(0.25, float(bot.watch_sec(c)))
+    if not as_traded:
+        c["np_shadow_only"] = False
     return c
 
 
@@ -1385,19 +1389,21 @@ def jobs_for(tape, since, until, job_min=340.0, job_gap_s=120.0, align="auto"):
 
 
 def replay(tape, cfg, since=None, until=None, job_min=340.0, job_gap_s=120.0, rug_latency_s=0.4, fill_delay_s=0.0,
-           memory=None, out=None, data_dir=None, keep_log=False, align="auto", cfg_at=None):
+           memory=None, out=None, data_dir=None, keep_log=False, align="auto", cfg_at=None, as_traded=False):
     """One config over [since, until) of the tape, through bot.run() job after job (jobs_for). -> a result dict:
     {"trades": [...], "open": [...], "start_equity", "end_equity", "memory": the LEARNER's memory at the end,
      "stats": {...}, "log": [...] (keep_log)}. memory: a LEARNER memory to start from (else a fresh one).
     cfg_at: fn(job start) -> the config that job trades with (None: cfg), for a range whose recorded runs traded
-    with different settings (live_check); the book and the LEARNER's memory carry from job to job as always."""
+    with different settings (live_check); the book and the LEARNER's memory carry from job to job as always.
+    as_traded: SHADOW ONLY (np_shadow_only) as each config says (live_check: a shadow-only run booked nothing); by
+    default off, so a replay books what the rules would (replay_cfg)."""
     t0, t1 = tape.span()
     since = t0 if since is None else since
     until = t1 if until is None else until
     if since is None or until is None or until <= since:
         return {"trades": [], "open": [], "start_equity": None, "end_equity": None, "memory": memory,
                 "stats": {"sim_s": 0.0, "wall_s": 0.0, "jobs": 0, "note": "nothing to replay"}, "log": []}
-    raw_cfg, cfg = cfg, replay_cfg(cfg)
+    raw_cfg, cfg = cfg, replay_cfg(cfg, as_traded)
     clock = SimClock(since)
     market = ReplayMarket(tape, clock, until, cfg, rug_latency_s=rug_latency_s, fill_delay_s=fill_delay_s)
     ctx = Context(tape, clock, market)
@@ -1418,7 +1424,7 @@ def replay(tape, cfg, since=None, until=None, job_min=340.0, job_gap_s=120.0, ru
             feeds = ReplayFeeds(ctx, t, end)
             jc = cfg
             if cfg_at is not None:
-                jc = replay_cfg(cfg_at(t) or raw_cfg)
+                jc = replay_cfg(cfg_at(t) or raw_cfg, as_traded)
                 fee = num(jc.get("curve_fee_pct"))
                 market.fee = 1.25 if fee is None else fee
             with engine(cls):
@@ -1483,9 +1489,11 @@ LIVE_SKIP = ("rec_", "live_")           # recorded settings a live check does no
 # rules a run's start line does not name did not exist in the code that run traded with: a live check replays such a
 # run with them off (the SHADOW trades; the entry-quality rules of newpairs.py; SNIPE mode, np_snipe: a run from
 # before it traded the momentum entry), so a tape recorded before them is replayed as it was traded. bot.DEFAULTS
-# names every one, so every start line since carries its value
+# names every one, so every start line since carries its value. SHADOW ONLY (np_shadow_only: the live book followed its
+# entries as shadows and booked none) the same way: a run from before it booked its trades, and so does a run with no
+# start line at all (one with live trades to check is no shadow-only run)
 LIVE_OFF = {"shadow_on": False, "np_min_holders": 0, "np_max_sol_per_holder": 0.0, "np_max_buy_sol": 0.0,
-            "np_snipe": False}
+            "np_snipe": False, "np_shadow_only": False}
 
 
 def live_check(tape, cfg, since=None, until=None, **opts):
@@ -1509,6 +1517,8 @@ def live_check(tape, cfg, since=None, until=None, **opts):
         c.update({k: copy.deepcopy(v) for k, v in (line or {}).items() if not k.startswith(LIVE_SKIP)})
         if line is not None:                        # a run from before a rule: replayed without it (LIVE_OFF)
             c.update({k: off for k, off in LIVE_OFF.items() if k not in line})
+        elif "np_shadow_only" in c:                 # no start line: from before SHADOW ONLY, it booked its trades
+            c["np_shadow_only"] = LIVE_OFF["np_shadow_only"]
         return c
 
     first = runs[0] if runs and runs[0]["t"] is not None else None
@@ -1524,7 +1534,8 @@ def live_check(tape, cfg, since=None, until=None, **opts):
                 return dict(rc, start_balance=c["start_balance"])     # the cash only counts for a fresh book
         return c
 
-    res = replay(tape, c, begin, until, memory=first["mem"] if first is not None else None, cfg_at=cfg_at, **opts)
+    res = replay(tape, c, begin, until, memory=first["mem"] if first is not None else None, cfg_at=cfg_at,
+                 **dict(opts, as_traded=True))
     out = compare(live, [t for t in res["trades"] if since <= (ts_epoch(t.get("opened")) or since) < until])
     lines = [r["cfg"] for r in runs if r["cfg"] is not None]
     keys = sorted({k for x in lines for k in x if not k.startswith(LIVE_SKIP)})
