@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T00:30:31Z",
+ "updated": "2026-11-30T00:31:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,10 +21,10 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 311,
+  "flagged": 312,
   "checked": 0,
   "filtered": 0,
-  "lines": 450,
+  "lines": 452,
   "last_rug": null
  },
  "flags": [
@@ -54,11 +54,6 @@
    "t": "2026-11-30T00:29:48Z"
   },
   {
-   "coin": "FUNDED",
-   "why": "snipe",
-   "t": "2026-11-30T00:29:57Z"
-  },
-  {
    "coin": "Moosha",
    "why": "snipe",
    "t": "2026-11-30T00:30:07Z"
@@ -67,6 +62,11 @@
    "coin": "cute",
    "why": "snipe",
    "t": "2026-11-30T00:30:17Z"
+  },
+  {
+   "coin": "FUNDED",
+   "why": "snipe",
+   "t": "2026-11-30T00:30:51Z"
   }
  ],
  "curve": [
@@ -433,6 +433,10 @@
   [
    1795998600,
    47.79
+  ],
+  [
+   1795998660,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -441,24 +445,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T23:45:29Z",
-   "time": "00:45:29",
-   "agent": "SCANNER",
-   "coin": "nothing",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 0.2 SOL in · +1% since the create · mcap 62 SOL",
-   "n": 251
-  },
-  {
-   "t": "2026-11-29T23:46:19Z",
-   "time": "00:46:19",
-   "agent": "SCANNER",
-   "coin": "nose",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.1 SOL in · +0% since the create · mcap 59 SOL",
-   "n": 252
-  },
   {
    "t": "2026-11-29T23:46:24Z",
    "time": "00:46:24",
@@ -2240,6 +2226,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
    "n": 450
+  },
+  {
+   "t": "2026-11-30T00:30:51Z",
+   "time": "01:30:51",
+   "agent": "SCANNER",
+   "coin": "FUNDED",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.5 SOL in · +4% since the create · mcap 29 SOL",
+   "n": 451
+  },
+  {
+   "t": "2026-11-30T00:30:56Z",
+   "time": "01:30:56",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.0 a minute · 0 watched · 14 rejected (snipe not bought: only to size 8, serial launcher 4, mayhem mode 1)",
+   "n": 452
   }
  ],
  "nights": [
@@ -2334,7 +2338,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 113 (22 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 113 (22 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2342,15 +2346,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2078,
-    "last_event_age_s": 5.9,
+    "events": 2081,
+    "last_event_age_s": 14.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 31220,
+    "events": 31296,
     "last_event_age_s": 0.6,
     "errors": 362,
     "last_error": "HPhQ8S3f: not a curve account (0 bytes)"
@@ -2358,8 +2362,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1445,
-    "last_event_age_s": 13.8,
+    "events": 1447,
+    "last_event_age_s": 14.6,
     "errors": 45,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -2374,7 +2378,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 14,
+  "followed": 11,
   "odd_readings": 113,
   "odd_coins": 22
  },
@@ -2423,23 +2427,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16172,
+   "sent": 16209,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16177,
+   "sent": 16214,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FUNDED",
+   "name": "I'm Funded",
+   "mint": "E3PCsa4h1p1nbHEt7RwZ7agEQsWmVbWBrGBPJfQUq8wK",
+   "age_s": 14,
+   "sol_in": 0.34,
+   "buys": 1,
+   "sells": 12,
+   "rise_pct": 2.3,
+   "mcap_sol": 29.1,
+   "dev_pct": 0.9,
+   "big_sell": 0.05,
+   "x": "https://x.com/imfundedfun",
+   "tg": false,
+   "web": "https://imfunded.fun/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "DkXqF8T6EH8LQ6ZfhWCpFemeCZ7jQnL26mfD1X2Kpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "GO",
+   "name": "GO BIRDS",
+   "mint": "3k59pdFR5Lc8aKAqmHuipU5GjNYhkNHQkqnd39DXpump",
+   "age_s": 32,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/blknoiz06/status/2126126899516854617",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "34%",
    "name": "34percent",
    "mint": "9Cpx8kE4ggNYLPpSWhn31FD6YaB19ecR2CoND1AEpump",
-   "age_s": 5,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2457,7 +2515,7 @@
    "symbol": "cute",
    "name": "Cute Ignore Moosha",
    "mint": "66kgTkkeGH3KMis1a4CHsz4EmpHTu7TV7BEbiW3cpump",
-   "age_s": 14,
+   "age_s": 49,
    "sol_in": -0.41,
    "buys": 0,
    "sells": 1,
@@ -2475,7 +2533,7 @@
    "symbol": "Moosha",
    "name": "Moosha",
    "mint": "DvKMaiFzWwuDT9a3KkZtmm3JEnZGm1EEicxcJ7b9pump",
-   "age_s": 24,
+   "age_s": 59,
    "sol_in": -2.19,
    "buys": 1,
    "sells": 6,
@@ -2493,12 +2551,12 @@
    "symbol": "FUNDED",
    "name": "I'm Funded",
    "mint": "J8ddLq7RBdxRaKvifJKQBLcFPkWguQMpxFZRG3FunDEd",
-   "age_s": 33,
-   "sol_in": 25.24,
-   "buys": 17,
-   "sells": 12,
-   "rise_pct": 233.2,
-   "mcap_sol": 96.7,
+   "age_s": 68,
+   "sol_in": 27.16,
+   "buys": 33,
+   "sells": 22,
+   "rise_pct": 256.7,
+   "mcap_sol": 103.6,
    "dev_pct": 2.0,
    "big_sell": 2.94,
    "x": "https://x.com/imfundedfun",
@@ -2511,7 +2569,7 @@
    "symbol": "CRACK",
    "name": "Crackcoin",
    "mint": "FBqAtnsZZdADw29wdbpujJkymVf4UEPJDzuYzLoNyFBS",
-   "age_s": 42,
+   "age_s": 77,
    "sol_in": 0.14,
    "buys": 3,
    "sells": 3,
@@ -2529,14 +2587,14 @@
    "symbol": "ChriSex",
    "name": "Christmas SEX",
    "mint": "3TKnBseut1mrVEwTncCwJXg4eCuknBL4z84m2hRZpump",
-   "age_s": 42,
-   "sol_in": 0.0,
+   "age_s": 77,
+   "sol_in": -1.38,
    "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 30.6,
+   "sells": 1,
+   "rise_pct": -8.6,
+   "mcap_sol": 28.0,
    "dev_pct": 4.7,
-   "big_sell": 0.0,
+   "big_sell": 1.38,
    "x": false,
    "tg": false,
    "web": false,
@@ -2547,12 +2605,12 @@
    "symbol": "LIFEISGOOD",
    "name": "Life is good",
    "mint": "7aUREc9AGmiG4pspPxkvgzRrMicJhMHGxZrsdWVhCP37",
-   "age_s": 70,
-   "sol_in": -0.8,
+   "age_s": 105,
+   "sol_in": -1.03,
    "buys": 15,
-   "sells": 14,
-   "rise_pct": -5.1,
-   "mcap_sol": 28.5,
+   "sells": 15,
+   "rise_pct": -6.5,
+   "mcap_sol": 28.1,
    "dev_pct": 3.8,
    "big_sell": 3.1,
    "x": false,
@@ -2565,7 +2623,7 @@
    "symbol": "CDT",
    "name": "CHARITY DIVIDENDS TIME",
    "mint": "H6K5Fg3G2CwtwVVoBxVrTrgULMnfGtjwwH2L3rczpump",
-   "age_s": 87,
+   "age_s": 122,
    "sol_in": -0.09,
    "buys": 2,
    "sells": 3,
@@ -2583,7 +2641,7 @@
    "symbol": "KKK",
    "name": "KU KLUX KAT",
    "mint": "4pRdizhMc8mKjKCQVEyM3ppapmHmjvHtzqioP4gdpump",
-   "age_s": 99,
+   "age_s": 134,
    "sol_in": -0.99,
    "buys": 2,
    "sells": 3,
@@ -2601,7 +2659,7 @@
    "symbol": "MAKKA2.0",
    "name": "MAKKAPAKKACOIN2.0",
    "mint": "2CviBusNrbVthafcXR7ig62qZPU5ukrDJNtbzDK2pump",
-   "age_s": 121,
+   "age_s": 156,
    "sol_in": 0.04,
    "buys": 2,
    "sells": 0,
@@ -2614,96 +2672,6 @@
    "web": false,
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "NPC",
-   "name": "Normal People Coin",
-   "mint": "5M9cdmaJTZti8RvTyuRwZUjXG46twngfva7E2qUhpump",
-   "age_s": 150,
-   "sol_in": -0.89,
-   "buys": 9,
-   "sells": 18,
-   "rise_pct": -5.7,
-   "mcap_sol": 28.1,
-   "dev_pct": 3.4,
-   "big_sell": 9.6,
-   "x": "https://x.com/Npcoinfun",
-   "tg": false,
-   "web": "https://npcstonk.fun/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "CARD",
-   "name": "CARDS LIVE",
-   "mint": "23BGvuVTzaY7wAobQZcw1pFPqDSZq8vmiQgERYR6pump",
-   "age_s": 156,
-   "sol_in": -0.44,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -2.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.6,
-   "big_sell": 0.44,
-   "x": "https://x.com/cardspadapp/status/2127197519755006293",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Pyre",
-   "name": "Pyre",
-   "mint": "3DMKPYkSRsoSXHbSTWuD7TGpnQLcgZGnoAga8yaRpump",
-   "age_s": 157,
-   "sol_in": -0.69,
-   "buys": 5,
-   "sells": 6,
-   "rise_pct": -4.5,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.4,
-   "big_sell": 1.0,
-   "x": "https://x.com/Pyre_Solana",
-   "tg": false,
-   "web": "https://websitexd.xyz/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "GABRIEL VI",
-   "name": "GABRIEL VI",
-   "mint": "BEHA1LVhSXah42wY1xVTBvzpABLiaZ6U4qgWiAPspump",
-   "age_s": 159,
-   "sol_in": -0.1,
-   "buys": 1,
-   "sells": 8,
-   "rise_pct": -0.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 1.59,
-   "x": false,
-   "tg": false,
-   "web": "https://www.twitch.tv/pgzinho_trader14y",
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "DRYHUMP",
-   "name": "DryHump Coin",
-   "mint": "FS8Ph65XjNfK1ccCXK9NAeqBM5YJm2gj5m1r4Bj4pump",
-   "age_s": 172,
-   "sol_in": -1.21,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -7.6,
-   "mcap_sol": 28.5,
-   "dev_pct": 5.0,
-   "big_sell": 1.51,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
   }
  ],
  "strategies": [
