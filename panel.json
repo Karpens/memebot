@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T15:24:51Z",
+ "updated": "2026-11-30T15:25:25Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 2502,
+  "flagged": 2503,
   "checked": 0,
   "filtered": 0,
-  "lines": 3983,
+  "lines": 3985,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Anthropic",
-   "why": "snipe",
-   "t": "2026-11-30T15:19:52Z"
-  },
   {
    "coin": "Bonded",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "MOAH",
    "why": "snipe",
    "t": "2026-11-30T15:24:46Z"
+  },
+  {
+   "coin": "KYC",
+   "why": "snipe",
+   "t": "2026-11-30T15:25:17Z"
   }
  ],
  "curve": [
-  [
-   1796016300,
-   47.79
-  ],
   [
    1796016360,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796052259,
    47.79
+  ],
+  [
+   1796052319,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T14:43:06Z",
-   "time": "15:43:06",
-   "agent": "SCANNER",
-   "coin": "Anthropic",
-   "action": "flag",
-   "text": "snipe · first reading 1.7 s after the create · 0.7 SOL in · +5% since the create · mcap 29 SOL",
-   "n": 3784
-  },
-  {
-   "t": "2026-11-30T14:43:13Z",
-   "time": "15:43:13",
-   "agent": "SCANNER",
-   "coin": "Anthropic",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.7 SOL in · +5% since the create · mcap 29 SOL",
-   "n": 3785
-  },
   {
    "t": "2026-11-30T14:43:20Z",
    "time": "15:43:20",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.7 s after the create · 0.0 SOL in · +0% since the create · mcap 40 SOL",
    "n": 3983
+  },
+  {
+   "t": "2026-11-30T15:24:54Z",
+   "time": "16:24:54",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 13 rejected (serial launcher 4, snipe not bought: only to size 3, no symbol or name 3)",
+   "n": 3984
+  },
+  {
+   "t": "2026-11-30T15:25:17Z",
+   "time": "16:25:17",
+   "agent": "SCANNER",
+   "coin": "KYC",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 8.0 SOL in · +58% since the create · mcap 49 SOL",
+   "n": 3985
   }
  ],
  "nights": [
@@ -4368,7 +4368,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 2291 (256 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 2291 (256 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4376,24 +4376,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 797,
-    "last_event_age_s": 1.0,
+    "events": 798,
+    "last_event_age_s": 8.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11943,
-    "last_event_age_s": 5.3,
+    "events": 11965,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 555,
-    "last_event_age_s": 6.4,
+    "events": 556,
+    "last_event_age_s": 8.4,
     "errors": 65,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4406,9 +4406,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 7,
+  "followed": 6,
   "odd_readings": 2291,
   "odd_coins": 256
  },
@@ -4457,23 +4457,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8081,
+   "sent": 8117,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8080,
+   "sent": 8116,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "KYC",
+   "name": "Kill Your Customer",
+   "mint": "EPjiJ5cqw99nEuNfZDPHQtJs6jPTMs36dMxV3Sv1pump",
+   "age_s": 8,
+   "sol_in": 15.66,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 124.2,
+   "mcap_sol": 69.0,
+   "dev_pct": 5.0,
+   "big_sell": 2.96,
+   "x": "https://x.com/ThePhantom1206/status/2127423672889852051?a=O4Ds0pNpR_koYrllK5A&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "FROST",
    "name": "Frosty Raccoon",
    "mint": "8K7H16iQqnP9rQTLD86PyeUXEZMiJVtbBVyHb9XeCaza",
-   "age_s": 0,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4491,7 +4509,7 @@
    "symbol": "MOAH",
    "name": "Moai Horse",
    "mint": "6QNZqfyGpueqsj3HdXWD71Lasz2QFYbdGtYDrHbupump",
-   "age_s": 6,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4509,7 +4527,7 @@
    "symbol": "TARD",
    "name": "Tesla Assisted Driving",
    "mint": "7MkcXebC2eLCTPiQFxRUB3Zb6m3KbavV5CSQ2FLyPFdL",
-   "age_s": 22,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4527,7 +4545,7 @@
    "symbol": "$INF",
    "name": "INFINITE",
    "mint": "83pVPXCbGenvs5HaBRwtdZeVB1VuY9UNnN6P4PFQpump",
-   "age_s": 32,
+   "age_s": 66,
    "sol_in": 0.02,
    "buys": 3,
    "sells": 1,
@@ -4545,7 +4563,7 @@
    "symbol": "?",
    "name": "",
    "mint": "7pyR8ZVufuPEwriimmtngCoycMDr5xko1hVo8YsUoe1Z",
-   "age_s": 56,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4563,7 +4581,7 @@
    "symbol": "?",
    "name": "",
    "mint": "6UwBd18etApH2sw68nQgTUDWV9RAoZx3SLCedfcTSa62",
-   "age_s": 100,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4581,7 +4599,7 @@
    "symbol": "∞",
    "name": "Infinite Inu",
    "mint": "UU1gKU1AonELXtrbkehTHqPRbcDUUjBWEq61mKepump",
-   "age_s": 117,
+   "age_s": 151,
    "sol_in": -4.39,
    "buys": 3,
    "sells": 7,
@@ -4599,7 +4617,7 @@
    "symbol": "THUN",
    "name": "Thunder Dragon Labs",
    "mint": "3r3VmALX9wKZFGwgUB9xEYNiUGevhpvUzyh2sNSXtk9p",
-   "age_s": 136,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4617,7 +4635,7 @@
    "symbol": "CATE",
    "name": "Catecoin",
    "mint": "8yLoN6jr3Gk54LZn2GBV3DmsQW7RLGYSBhTDjrdnbdHT",
-   "age_s": 136,
+   "age_s": 170,
    "sol_in": -5.93,
    "buys": 0,
    "sells": 2,
@@ -4635,7 +4653,7 @@
    "symbol": "$INF",
    "name": "INFINITE",
    "mint": "HYMxM1uZvNi3ZMqFHv8i65bcDqxf94aTjuU2W8dbpump",
-   "age_s": 144,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4648,60 +4666,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "COGE",
-   "name": "Cogecoin",
-   "mint": "56VctL5B5WhsbZxvAZKXddxNDqFSnDoDUWgFdHUPL737",
-   "age_s": 156,
-   "sol_in": -5.66,
-   "buys": 3,
-   "sells": 11,
-   "rise_pct": -26.4,
-   "mcap_sol": 36.4,
-   "dev_pct": 26.6,
-   "big_sell": 8.53,
-   "x": "https://x.com/intelligentdog9/status/2127422962563178969",
-   "tg": false,
-   "web": "https://www.instagram.com/p/DgXtZrjCUVn/",
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
-  },
-  {
-   "symbol": "Bukhosini",
-   "name": "Justice for Bukhosini",
-   "mint": "Bxg7zkZRXFx74DwgCaw9cz2jRXqejtgiSTxKTwCpump",
-   "age_s": 164,
-   "sol_in": -0.0,
-   "buys": 7,
-   "sells": 2,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/lana_goat/status/2127422847278559374",
-   "tg": false,
-   "web": "https://www.bbc.com/news/articles/c6qj5wedydrzo?xtor=AL-71-%5Bpartner%5D-%5Bbbc.news.twitter%5D-%5Bheadline%5D-%5Bnews%5D-%5Bbizdev%5D-%5Bisapi%5D&at_campaign_type=owned&at_format=link&at_link_type=we",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 100.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
