@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:31:10Z",
+ "updated": "2026-11-30T13:31:38Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 2168,
+  "flagged": 2169,
   "checked": 0,
   "filtered": 0,
-  "lines": 3455,
+  "lines": 3457,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Zq",
-   "why": "snipe",
-   "t": "2026-11-30T13:28:25Z"
-  },
   {
    "coin": "PRODUCT",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SEALE",
    "why": "snipe",
    "t": "2026-11-30T13:30:36Z"
+  },
+  {
+   "coin": "SOD",
+   "why": "snipe",
+   "t": "2026-11-30T13:31:15Z"
   }
  ],
  "curve": [
-  [
-   1796009460,
-   47.79
-  ],
   [
    1796009520,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796045419,
    47.79
+  ],
+  [
+   1796045479,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T12:45:50Z",
-   "time": "13:45:50",
-   "agent": "SCANNER",
-   "coin": "cyber",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 3256
-  },
-  {
-   "t": "2026-11-30T12:45:53Z",
-   "time": "13:45:53",
-   "agent": "SCANNER",
-   "coin": "FMP",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02503 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1921 odd readings from 195 coins tonight",
-   "n": 3257
-  },
   {
    "t": "2026-11-30T12:46:09Z",
    "time": "13:46:09",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.03396 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1949 odd readings from 208 coins tonight",
    "n": 3455
+  },
+  {
+   "t": "2026-11-30T13:31:15Z",
+   "time": "14:31:15",
+   "agent": "SCANNER",
+   "coin": "SOD",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 11.6 SOL in · +89% since the create · mcap 56 SOL",
+   "n": 3456
+  },
+  {
+   "t": "2026-11-30T13:31:15Z",
+   "time": "14:31:15",
+   "agent": "SCANNER",
+   "coin": "Gelat",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 4.588 is not 30 + real SOL 0.2963 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1951 odd readings from 209 coins tonight",
+   "n": 3457
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 1950 (208 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 50 watched · ws off · odd curve readings 1951 (209 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 73,
-    "last_event_age_s": 12.6,
+    "events": 75,
+    "last_event_age_s": 23.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1244,
+    "events": 1330,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 53,
-    "last_event_age_s": 8.3,
+    "connected": true,
+    "events": 55,
+    "last_event_age_s": 23.4,
     "errors": 5,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4404,11 +4404,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.2,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 12,
-  "odd_readings": 1950,
-  "odd_coins": 208
+  "followed": 11,
+  "odd_readings": 1951,
+  "odd_coins": 209
  },
  "learner": {
   "samples": 84,
@@ -4455,23 +4455,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 821,
+   "sent": 851,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 820,
+   "sent": 850,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Gelat",
+   "name": "Gelatodotfund",
+   "mint": "EaSpTumTaVxopWHMCaA5r34xG7YjBYX6EmNrkufppump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 32.0,
+   "dev_pct": 6.9,
+   "big_sell": 0.0,
+   "x": "https://x.com/gelatodotfund",
+   "tg": false,
+   "web": "https://gelato.fund/",
+   "status": "rejected: odd curve reading: virtual SOL 4.588 is not 30 + real SOL 0.2963 (off -25.71 SOL)",
+   "why": "odd curve reading: virtual SOL 4.588 is not 30 + real SOL 0.2963 (off -25.71 SOL)"
+  },
+  {
+   "symbol": "SOD",
+   "name": "Sodium",
+   "mint": "AgZiSP8eZjKVuFF88ogqzB6KWzEdBJkrcthNPgXppump",
+   "age_s": 23,
+   "sol_in": 6.41,
+   "buys": 5,
+   "sells": 6,
+   "rise_pct": 45.7,
+   "mcap_sol": 43.5,
+   "dev_pct": 3.4,
+   "big_sell": 2.21,
+   "x": "https://x.com/SodiumAx",
+   "tg": "https://t.me/SodiumAx",
+   "web": "https://www.sodium.ax/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "Quasi",
    "name": "Quasi-Polynomial Algorithm",
    "mint": "BceahBHqTjARX8ceafmzrEtXXp7nPjYX5obVxT34NE71",
-   "age_s": 12,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,7 +4525,7 @@
    "symbol": "QUASI",
    "name": "Quasi",
    "mint": "5N2SMyjtf2cWWV3Asnzz1YnXhRTMa1gKttX9UtXxpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4507,7 +4543,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FWqwhfGtg2LXPqwVShMGhEKczeW5MGRPh7Hy1a2gpump",
-   "age_s": 32,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4525,12 +4561,12 @@
    "symbol": "SEALE",
    "name": "Sealecoin",
    "mint": "FoBYECmFG8B6sKKa8SJkyYTHC1SPHT87Wkk6gHvbpump",
-   "age_s": 34,
-   "sol_in": 18.59,
-   "buys": 15,
-   "sells": 19,
-   "rise_pct": 134.7,
-   "mcap_sol": 89.0,
+   "age_s": 62,
+   "sol_in": 13.35,
+   "buys": 23,
+   "sells": 29,
+   "rise_pct": 91.0,
+   "mcap_sol": 72.4,
    "dev_pct": 15.2,
    "big_sell": 6.66,
    "x": "https://x.com/milerozu/status/2127394845975056619",
@@ -4543,7 +4579,7 @@
    "symbol": "SEAL",
    "name": "Sealcoin",
    "mint": "BfYoo2a2iWYJA1zL5Tt2NF28kpmRyhL1eY631C68W6QJ",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,12 +4597,12 @@
    "symbol": "FI",
    "name": "Fortnite Inu",
    "mint": "5LrTDyTrAKjui7j9wK7rkYBj49fc6jtrMK1YaVNFtp2",
-   "age_s": 38,
-   "sol_in": -2.53,
+   "age_s": 66,
+   "sol_in": -2.83,
    "buys": 5,
-   "sells": 9,
-   "rise_pct": -14.3,
-   "mcap_sol": 30.7,
+   "sells": 10,
+   "rise_pct": -16.0,
+   "mcap_sol": 30.1,
    "dev_pct": 12.5,
    "big_sell": 5.57,
    "x": false,
@@ -4579,7 +4615,7 @@
    "symbol": "spiderman",
    "name": "Spider Man",
    "mint": "FB5vKwmjYALtCBenQxooBQKBnk2GcRg8yFNVjg4Apump",
-   "age_s": 47,
+   "age_s": 75,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4597,7 +4633,7 @@
    "symbol": "SEAL",
    "name": "SEALS ARE THE NEW CATS",
    "mint": "58sEbTioiCbothL4A8DkTkY8S6aMRqVQ5Wxgmih6pump",
-   "age_s": 53,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4615,7 +4651,7 @@
    "symbol": "SEAL",
    "name": "SEALS ARE THE NEW CATS",
    "mint": "71pPxg5JDSEzxpCqJqCCHcbm9NiY3JJYvuwLKZc9pump",
-   "age_s": 60,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4633,7 +4669,7 @@
    "symbol": "AMBERGRIS",
    "name": "Floating Gold",
    "mint": "7MxfuL1BiisxirXueRAD9PJAFQZ1yt8X9M1ZLaZjZuni",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4651,14 +4687,14 @@
    "symbol": "WPL",
    "name": "Wapoler",
    "mint": "GzT3x3qvkZhoPSxN2bPUf77j2x2pAqyYbQsnnYNtpump",
-   "age_s": 134,
-   "sol_in": 1.82,
+   "age_s": 162,
+   "sol_in": -0.01,
    "buys": 5,
-   "sells": 5,
-   "rise_pct": 12.1,
-   "mcap_sol": 33.4,
+   "sells": 8,
+   "rise_pct": -0.1,
+   "mcap_sol": 29.8,
    "dev_pct": 3.4,
-   "big_sell": 0.83,
+   "big_sell": 1.39,
    "x": "https://x.com/WapolerOracle",
    "tg": "https://t.me/WapolerOracle",
    "web": "https://wapoler.fun/",
@@ -4669,7 +4705,7 @@
    "symbol": "$LONGDOG",
    "name": "LONGDOG",
    "mint": "8rGEWhSMirHsS968YVkrr1Q7VkgJhsrMGBKvJPtwpump",
-   "age_s": 144,
+   "age_s": 172,
    "sol_in": -0.03,
    "buys": 0,
    "sells": 1,
@@ -4680,60 +4716,6 @@
    "x": false,
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "PRODUCT",
-   "name": "Product Red",
-   "mint": "F8Qd5XU5byjvpfbsJj4mLRHy2C1wUgqyd7RGSpTQSpYE",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Zq",
-   "name": "Zainq",
-   "mint": "BWLBTnbddFZU4yYkJbEoFjhSo3NPoNnxnbmSYfXFpump",
-   "age_s": 165,
-   "sol_in": -0.99,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.99,
-   "x": "https://x.com/ZainIraq",
-   "tg": false,
-   "web": "https://www.iq.zain.com/ar",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Barron",
-   "name": "Official Barron Trump",
-   "mint": "FwPcdzPKi4RK9ihtdbKsNDe7DvwGFtnxdkaPBJTZpump",
-   "age_s": 177,
-   "sol_in": 0.72,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 3.6,
-   "mcap_sol": 51.2,
-   "dev_pct": 26.6,
-   "big_sell": 0.58,
-   "x": "https://x.com/BARRONTRUMP",
-   "tg": false,
-   "web": "https://officialbarrontrump.us/",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
