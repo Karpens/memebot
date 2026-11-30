@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T07:45:08Z",
+ "updated": "2026-11-30T07:45:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1334,
+  "flagged": 1335,
   "checked": 0,
   "filtered": 0,
-  "lines": 2114,
+  "lines": 2116,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BCHEF",
-   "why": "snipe",
-   "t": "2026-11-30T07:40:59Z"
-  },
   {
    "coin": "46",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DUCKEXE",
    "why": "snipe",
    "t": "2026-11-30T07:45:00Z"
+  },
+  {
+   "coin": "DELUGE",
+   "why": "snipe",
+   "t": "2026-11-30T07:45:27Z"
   }
  ],
  "curve": [
@@ -2182,24 +2182,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-30T06:40:28Z",
-   "time": "07:40:28",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.8 a minute · 1 watched · 6 rejected (snipe not bought: only to size 2, serial launcher 2, mayhem mode 2) · closest SOLAI: no curve reading yet",
-   "n": 1915
-  },
-  {
-   "t": "2026-11-30T06:41:21Z",
-   "time": "07:41:21",
-   "agent": "SCANNER",
-   "coin": "pidgin",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 13.9 SOL in · +103% since the create · mcap 68 SOL",
-   "n": 1916
-  },
-  {
    "t": "2026-11-30T06:41:28Z",
    "time": "07:41:28",
    "agent": "SCANNER",
@@ -3980,6 +3962,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2114
+  },
+  {
+   "t": "2026-11-30T07:45:27Z",
+   "time": "08:45:27",
+   "agent": "SCANNER",
+   "coin": "DELUGE",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 1.6 SOL in · +11% since the create · mcap 33 SOL",
+   "n": 2115
+  },
+  {
+   "t": "2026-11-30T07:45:34Z",
+   "time": "08:45:34",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 9 rejected (snipe not bought: only to size 6, mayhem mode 3)",
+   "n": 2116
   }
  ],
  "nights": [
@@ -4070,7 +4070,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 14 watched · ws off · odd curve readings 1370 (126 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 15 watched · ws off · odd curve readings 1370 (126 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4078,24 +4078,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 24,
-    "last_event_age_s": 8.0,
+    "events": 25,
+    "last_event_age_s": 8.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 172,
-    "last_event_age_s": 6.9,
+    "events": 185,
+    "last_event_age_s": 1.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 14,
-    "last_event_age_s": 7.8,
+    "events": 15,
+    "last_event_age_s": 8.6,
     "errors": 0,
     "last_error": null
    }
@@ -4108,7 +4108,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.6,
   "watching": 0,
   "followed": 6,
   "odd_readings": 1370,
@@ -4159,26 +4159,44 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 453,
+   "sent": 482,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 453,
+   "sent": 482,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DELUGE",
+   "name": "Deluge",
+   "mint": "J4DSWFtJBsVgK1z4TdgXTjNpxJAC3xKk8bSD3W2Ypump",
+   "age_s": 8,
+   "sol_in": 0.53,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 3.5,
+   "mcap_sol": 30.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.67,
+   "x": "https://x.com/DelugePad",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "DUCKEXE",
    "name": "DUCK.EXE",
    "mint": "DFG2GfdPpPhmTBYUgaGfNBhoFdDyXbg5NNMxjXjXpump",
-   "age_s": 7,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
+   "sells": 1,
    "rise_pct": 0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
@@ -4193,7 +4211,7 @@
    "symbol": "WAR",
    "name": "WORLD WAR MEME",
    "mint": "EPE6g4TqRKu7BDhurtZtbm4sAG4qNGXNNBaBMEgDsBDr",
-   "age_s": 15,
+   "age_s": 42,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4211,12 +4229,12 @@
    "symbol": "COT",
    "name": "Cult of Truthiness",
    "mint": "DW52M5YxJMSGgNVATj5r1LJ6PBCLX9LxePrQUVtopump",
-   "age_s": 31,
-   "sol_in": -1.87,
+   "age_s": 58,
+   "sol_in": -2.95,
    "buys": 5,
-   "sells": 8,
-   "rise_pct": -11.0,
-   "mcap_sol": 30.0,
+   "sells": 11,
+   "rise_pct": -17.1,
+   "mcap_sol": 28.0,
    "dev_pct": 9.6,
    "big_sell": 8.65,
    "x": false,
@@ -4229,7 +4247,7 @@
    "symbol": "Free Dog",
    "name": "Free Dog",
    "mint": "HSSBXDyFcA4442AT8UMTxhbdzS3pweHLdNHYurh4pump",
-   "age_s": 43,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4247,14 +4265,14 @@
    "symbol": "Joker",
    "name": "Why so serious",
    "mint": "p9LPRMS1cmdru2fZibqfvvYn1bN63oxJLyVpk7Mpump",
-   "age_s": 88,
-   "sol_in": 0.37,
-   "buys": 5,
-   "sells": 0,
-   "rise_pct": 2.5,
-   "mcap_sol": 28.8,
+   "age_s": 115,
+   "sol_in": 0.2,
+   "buys": 7,
+   "sells": 1,
+   "rise_pct": 1.3,
+   "mcap_sol": 28.4,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.25,
    "x": "https://x.com/tjerealjoker",
    "tg": false,
    "web": "https://www.instagram.com/_joker_quotes",
@@ -4265,7 +4283,7 @@
    "symbol": "Revive",
    "name": "Revivefun",
    "mint": "4RGcC59Vn4PM9e6SSqcNTVKjs9ibLVWFXVEdFjPupump",
-   "age_s": 89,
+   "age_s": 116,
    "sol_in": -0.15,
    "buys": 2,
    "sells": 3,
@@ -4283,7 +4301,7 @@
    "symbol": "Porney",
    "name": "Porney",
    "mint": "9hCTxWhss1BAqgWLs9i4kq4g5jvDPEE3B8WgseGhpump",
-   "age_s": 120,
+   "age_s": 147,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4301,7 +4319,7 @@
    "symbol": "Free Dog",
    "name": "Free Dog",
    "mint": "Ainu32Sn6VGjoY8DAfptniBDBGzcgmi3ysyQG8Pipump",
-   "age_s": 146,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4314,24 +4332,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "INU",
-   "name": "Inucoin",
-   "mint": "gZKMPUK5agZEubRXEd8U4GuV4daZhryZ3gFqWpnpump",
-   "age_s": 160,
-   "sol_in": 1.6,
-   "buys": 18,
-   "sells": 23,
-   "rise_pct": 10.6,
-   "mcap_sol": 33.0,
-   "dev_pct": 3.4,
-   "big_sell": 4.6,
-   "x": "https://x.com/inucoin_pf/status/2127306595382239378?a=1Q4LiNvsHI3u4GkpZVk&s=20",
-   "tg": false,
-   "web": "https://www.inucoin.lol/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
