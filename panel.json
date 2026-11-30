@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T12:04:02Z",
+ "updated": "2026-11-30T12:04:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1913,
+  "flagged": 1914,
   "checked": 0,
   "filtered": 0,
-  "lines": 3062,
+  "lines": 3064,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HA",
-   "why": "snipe",
-   "t": "2026-11-30T12:01:01Z"
-  },
   {
    "coin": "Ballcoin",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "BREWHAND",
    "why": "snipe",
    "t": "2026-11-30T12:02:56Z"
+  },
+  {
+   "coin": "VAR",
+   "why": "snipe",
+   "t": "2026-11-30T12:04:05Z"
   }
  ],
  "curve": [
-  [
-   1796004240,
-   47.79
-  ],
   [
    1796004300,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796040183,
    47.79
+  ],
+  [
+   1796040243,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T11:08:58Z",
-   "time": "12:08:58",
-   "agent": "SCANNER",
-   "coin": "ESTR",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2863
-  },
-  {
-   "t": "2026-11-30T11:08:58Z",
-   "time": "12:08:58",
-   "agent": "SCANNER",
-   "coin": "ESTR",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2864
-  },
   {
    "t": "2026-11-30T11:08:58Z",
    "time": "12:08:58",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.4 a minute · 0 watched · 14 rejected (snipe not bought: only to size 11, serial launcher 2, no symbol or name 1)",
    "n": 3062
+  },
+  {
+   "t": "2026-11-30T12:04:05Z",
+   "time": "13:04:05",
+   "agent": "SCANNER",
+   "coin": "VAR",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.5 SOL in · +3% since the create · mcap 31 SOL",
+   "n": 3063
+  },
+  {
+   "t": "2026-11-30T12:04:09Z",
+   "time": "13:04:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (snipe not bought: only to size 8, no symbol or name 1)",
+   "n": 3064
   }
  ],
  "nights": [
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1454,
-    "last_event_age_s": 6.6,
+    "events": 1455,
+    "last_event_age_s": 25.9,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22743,
-    "last_event_age_s": 4.0,
+    "events": 22753,
+    "last_event_age_s": 2.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 912,
-    "last_event_age_s": 65.7,
+    "events": 913,
+    "last_event_age_s": 25.3,
     "errors": 49,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4404,9 +4404,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 7,
+  "followed": 6,
   "odd_readings": 1903,
   "odd_coins": 180
  },
@@ -4455,23 +4455,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16986,
+   "sent": 17015,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16986,
+   "sent": 17015,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "VAR",
+   "name": "Variational",
+   "mint": "8e6mZWtg1XgtmPvUs232SfonnUcxC9FFDTG4kC6Rpump",
+   "age_s": 25,
+   "sol_in": 0.24,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 1.6,
+   "mcap_sol": 30.3,
+   "dev_pct": 3.4,
+   "big_sell": 0.24,
+   "x": "https://x.com/variational_io",
+   "tg": false,
+   "web": "https://www.variational.io/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "BREWHAND",
    "name": "Three-Hand Coffee Pour",
    "mint": "pEDXLGcGhJFPWfGVsKdFPPxN1eERH4m6vgY8ExsMcEH",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 1,
@@ -4489,12 +4507,12 @@
    "symbol": "VANTA",
    "name": "VANTA",
    "mint": "GinmpZuWR2fqjxrRNkqrpDhLZEZAd8FvHq5G7tt2pump",
-   "age_s": 108,
-   "sol_in": 7.27,
-   "buys": 10,
-   "sells": 11,
-   "rise_pct": 51.5,
-   "mcap_sol": 46.7,
+   "age_s": 136,
+   "sol_in": 5.63,
+   "buys": 14,
+   "sells": 14,
+   "rise_pct": 39.0,
+   "mcap_sol": 42.8,
    "dev_pct": 5.0,
    "big_sell": 3.7,
    "x": "https://x.com/TheVantaDesk/status/2127372172851052908",
@@ -4507,7 +4525,7 @@
    "symbol": "CI",
    "name": "Cash Inu",
    "mint": "AuRmM2oQRJhS2RbhXcw9YzVattZrAeCQSwiAntoCpump",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": 10.06,
    "buys": 9,
    "sells": 1,
@@ -4525,7 +4543,7 @@
    "symbol": "?",
    "name": "",
    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4543,7 +4561,7 @@
    "symbol": "SEXMAS",
    "name": "SEXMAS",
    "mint": "55HHy8ShRd4TZ7Dvce9YbxV2PSgY1ru634TVxouLpump",
-   "age_s": 145,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,7 +4579,7 @@
    "symbol": "LEAFMAN",
    "name": "Leaf Man",
    "mint": "4UJgds7ZL7hSMhfgsrPik4Po9dgHjwBdPvZyvhXTur2e",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": -0.1,
    "buys": 1,
    "sells": 2,
@@ -4572,42 +4590,6 @@
    "x": "https://x.com/pubity/status/2127372075400589355",
    "tg": false,
    "web": "https://x.com/pubity/status/2127372075400589355",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "CUPPLAN",
-   "name": "Cupsey’s Plan",
-   "mint": "92KLonYBBYL3ZyC25d95D3DRnM44HbfeJbQiTDsQpump",
-   "age_s": 157,
-   "sol_in": 9.83,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 57.4,
-   "mcap_sol": 72.9,
-   "dev_pct": 23.9,
-   "big_sell": 0.19,
-   "x": "https://x.com/MrketInsider/status/2127255505827508674?a=dJVYPK3EJ2H3E1C5Q3E&s=20",
-   "tg": false,
-   "web": "https://memedropped.com",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Ballcoin",
-   "name": "Steel Ball Run",
-   "mint": "5ohtvEQyWHVUVD4mPvEz1s5cH8aAUUxdRCDKhqbfpump",
-   "age_s": 164,
-   "sol_in": -2.25,
-   "buys": 2,
-   "sells": 4,
-   "rise_pct": -13.2,
-   "mcap_sol": 29.3,
-   "dev_pct": 9.6,
-   "big_sell": 1.7,
-   "x": "https://x.com/kazmeister01/status/2127371190868250894",
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
