@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T23:46:06Z",
+ "updated": "2026-11-30T23:46:43Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -21,21 +21,16 @@
   "start_equity": 100.0,
   "started": "2026-11-30T23:00:00Z",
   "scans": 0,
-  "flagged": 147,
-  "checked": 147,
+  "flagged": 148,
+  "checked": 148,
   "filtered": 0,
-  "lines": 685,
+  "lines": 694,
   "last_rug": {
-   "coin": "RADIO",
+   "coin": "BRAINROT",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "BURN",
-   "why": "snipe",
-   "t": "2026-11-30T23:38:45Z"
-  },
   {
    "coin": "CLAN",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "RADIO",
    "why": "snipe",
    "t": "2026-11-30T23:41:03Z"
+  },
+  {
+   "coin": "BRAINROT",
+   "why": "snipe",
+   "t": "2026-11-30T23:46:36Z"
   }
  ],
  "curve": [
@@ -268,87 +268,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T23:30:23Z",
-   "time": "00:30:23",
-   "agent": "LEARNER",
-   "coin": "output",
-   "action": "shadow",
-   "text": "SHADOW output · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000039664 (curve maths, every cost) · same exits, outside the book",
-   "n": 486
-  },
-  {
-   "t": "2026-11-30T23:30:23Z",
-   "time": "00:30:23",
-   "agent": "EXECUTOR",
-   "coin": "output",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 1 open and one more order could take it past -30% in one dump wave",
-   "n": 487
-  },
-  {
-   "t": "2026-11-30T23:30:25Z",
-   "time": "00:30:25",
-   "agent": "LEARNER",
-   "coin": "output",
-   "action": "shadow",
-   "text": "SHADOW output would have made -34.7% (dump: 6.8 SOL sold) · learned x0.5 · np:social:x now avg -9.6% over 300",
-   "n": 488
-  },
-  {
-   "t": "2026-11-30T23:30:25Z",
-   "time": "00:30:25",
-   "agent": "SCANNER",
-   "coin": "QRBTC",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.1 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 489
-  },
-  {
-   "t": "2026-11-30T23:30:25Z",
-   "time": "00:30:25",
-   "agent": "LEARNER",
-   "coin": "QRBTC",
-   "action": "shadow",
-   "text": "SHADOW QRBTC · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000020974 (curve maths, every cost) · same exits, outside the book",
-   "n": 490
-  },
-  {
-   "t": "2026-11-30T23:30:25Z",
-   "time": "00:30:25",
-   "agent": "EXECUTOR",
-   "coin": "QRBTC",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 1 open and one more order could take it past -30% in one dump wave",
-   "n": 491
-  },
-  {
-   "t": "2026-11-30T23:30:42Z",
-   "time": "00:30:42",
-   "agent": "SCANNER",
-   "coin": "PQI",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
-   "n": 492
-  },
-  {
-   "t": "2026-11-30T23:30:42Z",
-   "time": "00:30:42",
-   "agent": "LEARNER",
-   "coin": "PQI",
-   "action": "shadow",
-   "text": "SHADOW PQI · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021051 (curve maths, every cost) · same exits, outside the book",
-   "n": 493
-  },
-  {
-   "t": "2026-11-30T23:30:42Z",
-   "time": "00:30:42",
-   "agent": "EXECUTOR",
-   "coin": "PQI",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 1 open and one more order could take it past -30% in one dump wave",
-   "n": 494
-  },
   {
    "t": "2026-11-30T23:30:46Z",
    "time": "00:30:46",
@@ -2067,6 +1986,87 @@
    "action": "scan",
    "text": "new pairs · 6.8 a minute · 0 watched · 20 rejected (snipe not bought: last min of th 11, mayhem mode 5, serial launcher 3)",
    "n": 685
+  },
+  {
+   "t": "2026-11-30T23:46:28Z",
+   "time": "00:46:28",
+   "agent": "RISK",
+   "coin": null,
+   "action": "shadow",
+   "text": "SHADOW ONLY (the owner's setting, np_shadow_only): every entry the bot would make is followed as a shadow trade (its real size, the curve fill with every cost, the same exits) and learned at x0.5, none is bought · the paper balance stays $100.00 · RISK's limits for the booked balance (the night stop, the trades and positions a night, the pause, the SIZER's floor) do not stop it, the session's and a job's last minutes do · at most 40 shadows open",
+   "n": 686
+  },
+  {
+   "t": "2026-11-30T23:46:28Z",
+   "time": "00:46:28",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 687
+  },
+  {
+   "t": "2026-11-30T23:46:29Z",
+   "time": "00:46:29",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 688
+  },
+  {
+   "t": "2026-11-30T23:46:36Z",
+   "time": "00:46:36",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest BRAINROT: no curve reading yet",
+   "n": 689
+  },
+  {
+   "t": "2026-11-30T23:46:36Z",
+   "time": "00:46:36",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is followed as a shadow (shadow only: none is bought) on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 690
+  },
+  {
+   "t": "2026-11-30T23:46:36Z",
+   "time": "00:46:36",
+   "agent": "SCANNER",
+   "coin": "BRAINROT",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 34 SOL",
+   "n": 691
+  },
+  {
+   "t": "2026-11-30T23:46:36Z",
+   "time": "00:46:36",
+   "agent": "LEARNER",
+   "coin": "BRAINROT",
+   "action": "shadow",
+   "text": "SHADOW BRAINROT · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000025387 (curve maths, every cost) · same exits, outside the book",
+   "n": 692
+  },
+  {
+   "t": "2026-11-30T23:46:36Z",
+   "time": "00:46:36",
+   "agent": "EXECUTOR",
+   "coin": "BRAINROT",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 693
+  },
+  {
+   "t": "2026-11-30T23:46:37Z",
+   "time": "00:46:37",
+   "agent": "LEARNER",
+   "coin": "BRAINROT",
+   "action": "shadow",
+   "text": "SHADOW BRAINROT would have made -23.4% (dump: 3.1 SOL sold) · learned x0.5 · np:dev:8+ now avg -9.3% over 300",
+   "n": 694
   }
  ],
  "nights": [
@@ -2181,9 +2181,7 @@
    }
   }
  ],
- "errors": [
-  "https://api.rugcheck.xyz/v1/tokens/H5k3evUEwiHm1da3MrT4Vk3EVykuUGYZys4ae1EBXdk4/report: HTTP 400"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -2197,34 +2195,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 59 watched · ws off · odd curve readings 201 (38 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 201 (38 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 3187,
-    "last_event_age_s": 6.4,
-    "errors": 1,
-    "last_error": "closed: no close frame received or sent"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 7.3,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 58009,
-    "last_event_age_s": 0.7,
-    "errors": 722,
-    "last_error": "5hESX99E: not a curve account (0 bytes)"
+    "connected": true,
+    "events": 3,
+    "last_event_age_s": 0.4,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 2148,
-    "last_event_age_s": 6.2,
-    "errors": 177,
-    "last_error": "ipfs.io: HTTP 403"
+    "events": 1,
+    "last_event_age_s": 6.9,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -2235,9 +2233,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 13,
+  "followed": 1,
   "odd_readings": 201,
   "odd_coins": 38
  },
@@ -2280,335 +2278,68 @@
     "avg": -9.3
    }
   ],
-  "shadows": 3820,
+  "shadows": 3821,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
-   "connected": true,
-   "sent": 21711,
-   "errors": 0,
-   "last_error": null
+   "connected": false,
+   "sent": 0,
+   "errors": 1,
+   "last_error": "TimeoutError: The read operation timed out"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21711,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "LVRT",
-   "name": "Lvrt",
-   "mint": "8vGTTdSYuTngjNNK1roRwq56PN38VNRYzG99krYvpump",
-   "age_s": 6,
-   "sol_in": -0.57,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -3.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.0,
-   "big_sell": 0.57,
-   "x": "https://x.com/UAEsoltrading/status/2127549135007969427",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "PRAISEFOOL",
-   "name": "all or nothing",
-   "mint": "2oN8XRVscnsw2izXsPKjJPZiUbgTtr4jm1YWRttUpump",
-   "age_s": 32,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "COMBLY",
-   "name": "Combly",
-   "mint": "77VEe7CUCFpa34r3QWnTrWCcdSYAXQGbb8pZqN6Dpump",
-   "age_s": 44,
-   "sol_in": 51.95,
-   "buys": 22,
-   "sells": 22,
-   "rise_pct": 646.2,
-   "mcap_sol": 208.6,
-   "dev_pct": 0.0,
-   "big_sell": 11.36,
-   "x": "https://x.com/comblyfun",
-   "tg": false,
-   "web": "https://combly.fun/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "🐸",
-   "name": "🐸",
-   "mint": "D7no7H8kL8f9duQp1AgVbMxJjgXvtAPPHKCpBLUnVUzT",
-   "age_s": 53,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "pump",
-   "name": "pump.fun",
-   "mint": "2o9f7owNn24LiCTwhBk26wVhZnUYEJjqRJYcvZJMpump",
-   "age_s": 60,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.3,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PUSHIT",
-   "name": "PUSHIT",
-   "mint": "5jAcdCHkzRXgz5WThpKJawToG1fGtPzV1GV42TMdpump",
-   "age_s": 78,
-   "sol_in": -1.58,
-   "buys": 7,
-   "sells": 8,
-   "rise_pct": -9.4,
-   "mcap_sol": 30.6,
-   "dev_pct": 9.6,
-   "big_sell": 1.7,
-   "x": "https://x.com/pushitfun/status/2127549367699820630",
-   "tg": false,
-   "web": "https://pushit.fun/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "PRAISEFOOL",
-   "name": "all or nothing",
-   "mint": "46958CPGgcyoKWkZbcSZGbxPiZDXbev1ESca4CLapump",
-   "age_s": 83,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Dwog",
-   "name": "Dwog",
-   "mint": "8LYp3tCPLdxzPg5C5qwk8fa8AH85V4PUuAfapnVzpump",
-   "age_s": 85,
-   "sol_in": -0.84,
+   "symbol": "BRAINROT",
+   "name": "Brainrot",
+   "mint": "gzKfGZYAxyaBmEZEbQaCu3H2v3YD5oBhjbpnQM3pump",
+   "age_s": 7,
+   "sol_in": -3.04,
    "buys": 2,
-   "sells": 6,
-   "rise_pct": -5.4,
-   "mcap_sol": 28.2,
-   "dev_pct": 3.4,
-   "big_sell": 9.7,
-   "x": "https://x.com/DogwifautismX/status/2126741734067425551",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "STILL",
-   "name": "Still",
-   "mint": "AP3vGQ1ngZfr5rJLy6CBpVei9UNQd5s9j1S75Cbgpump",
-   "age_s": 93,
-   "sol_in": 5.92,
-   "buys": 11,
-   "sells": 13,
-   "rise_pct": 42.8,
-   "mcap_sol": 41.0,
-   "dev_pct": 1.4,
-   "big_sell": 1.15,
-   "x": "https://x.com/usestillnet/status/2127548926894936311?a=HEbyIA5kPNpjYf3l6fo&s=20",
-   "tg": false,
-   "web": "https://usestill.net/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "BURN",
-   "name": "Burncoin",
-   "mint": "7wseT7QXVKbSqdKL9McDe3qPdqwHuHPdAFKLqABZi4a4",
-   "age_s": 97,
-   "sol_in": -0.99,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 1.05,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "pretending",
-   "name": "Pretending To Understand This Po",
-   "mint": "9ygBLg6dSn3xNdiwFJjWCtCLRvJc7eanUNvrFeCppump",
-   "age_s": 123,
-   "sol_in": -0.42,
-   "buys": 0,
    "sells": 1,
-   "rise_pct": -2.7,
-   "mcap_sol": 28.8,
-   "dev_pct": 3.0,
-   "big_sell": 0.42,
-   "x": "https://x.com/CoinbasePredict/status/2127548842438742450",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "$HAVEN",
-   "name": "Bullhaven",
-   "mint": "5gCmUDcozJTDnj5TFVqTHfwrp184rV7V2yNmUJSnpump",
-   "age_s": 129,
-   "sol_in": 0.21,
-   "buys": 8,
-   "sells": 2,
-   "rise_pct": 1.4,
-   "mcap_sol": 28.5,
-   "dev_pct": 0.4,
-   "big_sell": 0.19,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "Build",
-   "name": "Grok Build",
-   "mint": "2fToCup7AKCj8yCP4YCH6uZPTtxrGY5axB8Yr74SgkWB",
-   "age_s": 131,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "rise_pct": -17.6,
    "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/elonmusk/status/2127549190494658865",
+   "dev_pct": 10.0,
+   "big_sell": 3.09,
+   "x": "https://x.com/JakeRobinsonGov/status/2127549466920047090",
    "tg": false,
    "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Comeandsee",
-   "name": "The Chosen",
-   "mint": "3toy1zwhcUvSJDSsSk4pqJA4Ey2N7cWaLh7uFXgwpump",
-   "age_s": 139,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "🟢",
-   "name": "🟢",
-   "mint": "DRa8v6oeDfAvnpBDSM8qAhYLKBezWdKBqmNTQJYdpump",
-   "age_s": 157,
-   "sol_in": 0.66,
-   "buys": 7,
-   "sells": 2,
-   "rise_pct": 4.4,
-   "mcap_sol": 29.2,
-   "dev_pct": 0.0,
-   "big_sell": 0.57,
-   "x": "https://x.com/ddddddd8a/status/2127119227886686622",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "n1",
-   "name": "Neuralink 1nu",
-   "mint": "8B3dTg3pENLRXo9b1uEBv7kgcrJnFNAH3LxPunhavano",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/neuralink/status/2127548998974111863",
-   "tg": false,
-   "web": false,
-   "status": "rejected: odd curve reading: virtual SOL 8.193 is not 30 + real SOL 0 (off -21.81 SOL)",
-   "why": "odd curve reading: virtual SOL 8.193 is not 30 + real SOL 0 (off -21.81 SOL)"
-  },
-  {
-   "symbol": "WALY",
-   "name": "Wally World Coin",
-   "mint": "EXwoMHh5TbqDj4UizdcTr5m5cH3azF6HXt6P7uKErY7b",
-   "age_s": 177,
-   "sol_in": 1.98,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 13.6,
-   "mcap_sol": 31.8,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
+   "status": "shadowed: followed, not bought",
+   "why": "followed, not bought"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "BRAINROT",
+   "mint": "gzKfGZYAxyaBmEZEbQaCu3H2v3YD5oBhjbpnQM3pump",
+   "status": "closed",
+   "kind": "only",
+   "why": "shadow only: the owner's setting",
+   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "opened": "2026-11-30T23:46:36Z",
+   "cost": 10.0,
+   "pnl_pct": -23.4,
+   "tier": "scalp",
+   "score": 0.5,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.01,
+   "closed": "2026-11-30T23:46:37Z",
+   "exit": "dump: 3.1 SOL sold",
+   "pnl": -2.34,
+   "weight": 0.5
+  },
   {
    "symbol": "THEONE",
    "mint": "r8Yu9oZkfN1mFKrwRrbpBszzdh2jjwbsyEeyDRdpump",
@@ -3007,34 +2738,13 @@
    "exit": "curve quiet for 3 min (no trade)",
    "pnl": -0.64,
    "weight": 0.5
-  },
-  {
-   "symbol": "PQC",
-   "mint": "5zWDR8G18xHc3bDsfTRuqj9ymkTzA5xtZLM7UhPypump",
-   "status": "closed",
-   "kind": "only",
-   "why": "shadow only: the owner's setting",
-   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "opened": "2026-11-30T23:37:14Z",
-   "cost": 10.0,
-   "pnl_pct": 6.4,
-   "tier": "scalp",
-   "score": 2.5,
-   "steps": 1,
-   "fill": "curve",
-   "age_s": 0,
-   "sol_in": 19.62,
-   "closed": "2026-11-30T23:37:26Z",
-   "exit": "TP +10%",
-   "pnl": 0.64,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 3628,
+  "n": 3629,
   "wins": 842,
   "win_rate": 23.2,
-  "mean_pnl_pct": -7.71,
+  "mean_pnl_pct": -7.72,
   "open": 0,
   "learner": {
    "n": 16,
@@ -3049,10 +2759,10 @@
    "mean_pnl_pct": -7.26
   },
   "only": {
-   "n": 1280,
+   "n": 1281,
    "wins": 293,
    "win_rate": 22.9,
-   "mean_pnl_pct": -8.48
+   "mean_pnl_pct": -8.49
   },
   "only_book": {
    "n": 64,
@@ -3061,11 +2771,11 @@
    "mean_pnl_pct": -8.68
   },
   "shadow_only": {
-   "followed": 147,
+   "followed": 148,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 108
+   "risk_would": 109
   }
  }
 }
