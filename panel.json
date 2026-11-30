@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T08:59:37Z",
+ "updated": "2026-11-30T09:00:05Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1509,
+  "flagged": 1510,
   "checked": 0,
   "filtered": 0,
-  "lines": 2388,
+  "lines": 2390,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SolRank",
-   "why": "snipe",
-   "t": "2026-11-30T08:57:15Z"
-  },
   {
    "coin": "おもち",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "MOTO",
    "why": "snipe",
    "t": "2026-11-30T08:59:32Z"
+  },
+  {
+   "coin": "SIEVO",
+   "why": "snipe",
+   "t": "2026-11-30T08:59:41Z"
   }
  ],
  "curve": [
-  [
-   1795993200,
-   47.79
-  ],
   [
    1795993260,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796029143,
    47.79
+  ],
+  [
+   1796029203,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T08:04:59Z",
-   "time": "09:04:59",
-   "agent": "SCANNER",
-   "coin": "yo",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2189
-  },
-  {
-   "t": "2026-11-30T08:04:59Z",
-   "time": "09:04:59",
-   "agent": "SIZER",
-   "coin": "yo",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 2190
-  },
   {
    "t": "2026-11-30T08:05:02Z",
    "time": "09:05:02",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2388
+  },
+  {
+   "t": "2026-11-30T08:59:41Z",
+   "time": "09:59:41",
+   "agent": "SCANNER",
+   "coin": "SIEVO",
+   "action": "flag",
+   "text": "snipe · first reading 2.4 s after the create · 19.3 SOL in · +170% since the create · mcap 76 SOL",
+   "n": 2389
+  },
+  {
+   "t": "2026-11-30T09:00:00Z",
+   "time": "10:00:00",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape 2026-11-30T08 · 7700 lines (5605 curve readings) · 1.3 MB · 344 coins",
+   "n": 2390
   }
  ],
  "nights": [
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 460,
-    "last_event_age_s": 6.5,
+    "events": 462,
+    "last_event_age_s": 11.1,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6285,
-    "last_event_age_s": 1.7,
+    "events": 6332,
+    "last_event_age_s": 2.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 338,
-    "last_event_age_s": 5.3,
+    "events": 339,
+    "last_event_age_s": 26.3,
     "errors": 12,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4406,7 +4406,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 12,
+  "followed": 11,
   "odd_readings": 1426,
   "odd_coins": 135
  },
@@ -4455,23 +4455,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5209,
+   "sent": 5239,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5209,
+   "sent": 5239,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SIEVO",
+   "name": "Sievo",
+   "mint": "9wN8dZEJcFrLNnrufGaDs5KAf6YjnKjDKj25koJpump",
+   "age_s": 26,
+   "sol_in": 19.78,
+   "buys": 8,
+   "sells": 2,
+   "rise_pct": 175.3,
+   "mcap_sol": 77.0,
+   "dev_pct": 0.0,
+   "big_sell": 2.32,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "MOTO",
    "name": "Moto",
    "mint": "85TkCjshjf2eecjtvte3bqijT1PM8942hruKRFqwpump",
-   "age_s": 6,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,7 +4507,7 @@
    "symbol": "KEYS",
    "name": "O ALGO KEYS",
    "mint": "ASCUXSWwwH5THPCCtBqLGaXvuyR8zKtcD5tVkEQVpump",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": -0.72,
    "buys": 1,
    "sells": 2,
@@ -4507,7 +4525,7 @@
    "symbol": "∅",
    "name": "Voidify",
    "mint": "9khJH8ZX5f8oAgntbWpRpsmFKScPYggWdzGA2hV9XhZz",
-   "age_s": 57,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4525,12 +4543,12 @@
    "symbol": "HCAT",
    "name": "Hodlr Cat",
    "mint": "Dwods599jQidzM3igB751pUYs4Hv8jqHsgM12kkSFgLY",
-   "age_s": 78,
-   "sol_in": 3.84,
+   "age_s": 106,
+   "sol_in": 3.55,
    "buys": 4,
-   "sells": 3,
-   "rise_pct": 27.0,
-   "mcap_sol": 36.1,
+   "sells": 4,
+   "rise_pct": 24.8,
+   "mcap_sol": 35.5,
    "dev_pct": 0.9,
    "big_sell": 2.48,
    "x": false,
@@ -4543,7 +4561,7 @@
    "symbol": "sol",
    "name": "PEDRO",
    "mint": "E9gM4nxYMdP8ZC5iJxE9T4DEnaZQL7aaYuDqkfR6pump",
-   "age_s": 81,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,12 +4579,12 @@
    "symbol": "BUILD",
    "name": "BUILDER REWARDS",
    "mint": "2xGJjhiYn7FhxdvdiZ5sfuceTjMDmpcdH2rBzyVspump",
-   "age_s": 82,
-   "sol_in": 4.87,
-   "buys": 5,
-   "sells": 15,
-   "rise_pct": 33.4,
-   "mcap_sol": 41.0,
+   "age_s": 110,
+   "sol_in": 4.63,
+   "buys": 6,
+   "sells": 19,
+   "rise_pct": 31.6,
+   "mcap_sol": 40.5,
    "dev_pct": 5.0,
    "big_sell": 2.26,
    "x": "https://x.com/buildsolanabuzz/status/2127326175307657311",
@@ -4579,14 +4597,14 @@
    "symbol": "Mochi",
    "name": "餅",
    "mint": "zF8nReWmCQZFhkw6p9WUmH1A5ZYfZjozqqudJkHyosk",
-   "age_s": 94,
-   "sol_in": 31.4,
-   "buys": 38,
-   "sells": 21,
-   "rise_pct": 280.2,
-   "mcap_sol": 129.1,
+   "age_s": 122,
+   "sol_in": 14.87,
+   "buys": 47,
+   "sells": 32,
+   "rise_pct": 110.2,
+   "mcap_sol": 71.4,
    "dev_pct": 9.9,
-   "big_sell": 3.11,
+   "big_sell": 10.79,
    "x": "https://x.com/StepCoinsol8/status/2127326232564146583",
    "tg": false,
    "web": "https://www.instagram.com/reel/DfesDC3CrTi/",
@@ -4597,7 +4615,7 @@
    "symbol": "おもち",
    "name": "おもちちゃん",
    "mint": "9ckD77rb3gBppdBPb3beDxynQMEEDyYBuPSNrRNPpump",
-   "age_s": 126,
+   "age_s": 154,
    "sol_in": 0.1,
    "buys": 1,
    "sells": 0,
@@ -4615,7 +4633,7 @@
    "symbol": "SolRank",
    "name": "Sol Rank",
    "mint": "8QP6wEzZ4f42MbaLrwxHdduY7C6xBxsSm4voNQNhpump",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": -0.99,
    "buys": 1,
    "sells": 1,
@@ -4633,12 +4651,12 @@
    "symbol": "Handicapy",
    "name": "Omochi-chan",
    "mint": "2tBbv8W7SHuDVF1ptnQgHhQweF43kxknxLY6RVtfpump",
-   "age_s": 146,
-   "sol_in": 2.77,
+   "age_s": 174,
+   "sol_in": 2.72,
    "buys": 14,
-   "sells": 23,
-   "rise_pct": 18.7,
-   "mcap_sol": 35.4,
+   "sells": 24,
+   "rise_pct": 18.3,
+   "mcap_sol": 35.3,
    "dev_pct": 3.4,
    "big_sell": 5.27,
    "x": "https://x.com/balaaironchain/status/2127324367444930934",
@@ -4646,60 +4664,6 @@
    "web": "https://www.instagram.com/reel/DgSRsHMCH8z/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Zhaki",
-   "name": "Baboon Smirk",
-   "mint": "g4QmgheqWJTQF8B1Hj4bkpoNcjq77ZGpEqsBcrzpump",
-   "age_s": 157,
-   "sol_in": 19.11,
-   "buys": 5,
-   "sells": 44,
-   "rise_pct": 166.0,
-   "mcap_sol": 75.8,
-   "dev_pct": 1.0,
-   "big_sell": 0.81,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "CONDOM",
-   "name": "a safe investment",
-   "mint": "725jB8k85QEsC7kMaZ2odLXe6qzhRgUEXWq4QGP6pump",
-   "age_s": 160,
-   "sol_in": -9.34,
-   "buys": 5,
-   "sells": 15,
-   "rise_pct": -41.3,
-   "mcap_sol": 29.0,
-   "dev_pct": 26.6,
-   "big_sell": 8.71,
-   "x": "https://x.com/Apollopixel/status/2127323434317140314?a=ZuCUIVHIdc4thie_Pn4&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "Di4WCNmuoXGgo8LGWyKp4Yhq3jN9pr1KUtGNSrWopump",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
