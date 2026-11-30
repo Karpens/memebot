@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:48:52Z",
+ "updated": "2026-11-30T11:49:25Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1884,
+  "flagged": 1885,
   "checked": 0,
   "filtered": 0,
-  "lines": 3011,
+  "lines": 3013,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LOOT",
-   "why": "snipe",
-   "t": "2026-11-30T11:42:31Z"
-  },
   {
    "coin": "X",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "MIMICC",
    "why": "snipe",
    "t": "2026-11-30T11:47:17Z"
+  },
+  {
+   "coin": "BENNY",
+   "why": "snipe",
+   "t": "2026-11-30T11:49:24Z"
   }
  ],
  "curve": [
-  [
-   1796003340,
-   47.79
-  ],
   [
    1796003400,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796039283,
    47.79
+  ],
+  [
+   1796039343,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T10:58:30Z",
-   "time": "11:58:30",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 20.6 a minute · 1 watched · 32 rejected (mayhem mode 19, snipe not bought: only to size 7, serial launcher 5) · closest RIKU: no curve reading yet",
-   "n": 2812
-  },
-  {
-   "t": "2026-11-30T10:58:31Z",
-   "time": "11:58:31",
-   "agent": "SCANNER",
-   "coin": "RIKU",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.5 SOL in · +4% since the create · mcap 29 SOL",
-   "n": 2813
-  },
   {
    "t": "2026-11-30T10:58:32Z",
    "time": "11:58:32",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 1.6 a minute · 0 watched · 5 rejected (snipe not bought: only to size 5)",
    "n": 3011
+  },
+  {
+   "t": "2026-11-30T11:48:59Z",
+   "time": "12:48:59",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 4, serial launcher 2)",
+   "n": 3012
+  },
+  {
+   "t": "2026-11-30T11:49:24Z",
+   "time": "12:49:24",
+   "agent": "SCANNER",
+   "coin": "BENNY",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 33 SOL",
+   "n": 3013
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1900 (177 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1900 (177 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1408,
-    "last_event_age_s": 7.9,
+    "events": 1410,
+    "last_event_age_s": 2.2,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22298,
-    "last_event_age_s": 0.7,
+    "events": 22334,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 877,
-    "last_event_age_s": 7.9,
+    "events": 878,
+    "last_event_age_s": 1.9,
     "errors": 46,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4404,7 +4404,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.4,
+  "creates_per_min": 1.8,
   "watching": 0,
   "followed": 6,
   "odd_readings": 1900,
@@ -4455,23 +4455,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16017,
+   "sent": 16052,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16017,
+   "sent": 16052,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BENNY",
+   "name": "Benny",
+   "mint": "GDhygzKYu3Pr4nzLMRJTbZzSo1GxELCAnoGYuz4GoTiT",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 32.8,
+   "dev_pct": 8.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/igetsjiggy6767/status/2127369375405527223",
+   "tg": false,
+   "web": "https://www.instagram.com/reels/Ddo5CG0phON/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "FURY",
+   "name": "Tyson Fury",
+   "mint": "3q7C7dcpXunwtfNLaThKxydGVnxhJVqJNVL3iZQQpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "TREMPS",
    "name": "OG BONDED 2 DAYS AGO",
    "mint": "7MPHS5HcT1PEdGFmixu2tTmxt556YamMoEpWJZZgpump",
-   "age_s": 7,
+   "age_s": 40,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4489,14 +4525,14 @@
    "symbol": "TREMPS",
    "name": "OG BONDED 2 DAYS AGO",
    "mint": "JApTgpV4MR9aHJ8me1LGRnB1aAhDHujB34FGDitpump",
-   "age_s": 8,
-   "sol_in": 0.37,
+   "age_s": 41,
+   "sol_in": -0.0,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 2.5,
-   "mcap_sol": 28.7,
+   "sells": 2,
+   "rise_pct": -0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.38,
    "x": "https://x.com/TrenchingView/status/2126582908395585822",
    "tg": false,
    "web": false,
@@ -4507,14 +4543,14 @@
    "symbol": "MIMICC",
    "name": "Mimicc",
    "mint": "DDUFJtADD4Mq28DauDUX8VLzHhLeBaDKQaB8x8bUpump",
-   "age_s": 96,
-   "sol_in": 3.61,
+   "age_s": 129,
+   "sol_in": -0.64,
    "buys": 3,
-   "sells": 4,
-   "rise_pct": 24.9,
-   "mcap_sol": 36.4,
+   "sells": 7,
+   "rise_pct": -4.1,
+   "mcap_sol": 28.0,
    "dev_pct": 2.2,
-   "big_sell": 1.56,
+   "big_sell": 2.5,
    "x": "https://x.com/useMimicc/status/2127368366637846685?a=TJ5j11qibmPV5lLV96Q&s=20",
    "tg": false,
    "web": "https://mimicc.ink/",
@@ -4525,12 +4561,12 @@
    "symbol": "McDonald's",
    "name": "MCD",
    "mint": "d77NUmmFVoqTs4T7ixuGG58Y1b6XF1ekGTqSpFzpump",
-   "age_s": 100,
-   "sol_in": 1.09,
+   "age_s": 133,
+   "sol_in": 1.04,
    "buys": 6,
-   "sells": 3,
-   "rise_pct": 7.4,
-   "mcap_sol": 30.1,
+   "sells": 4,
+   "rise_pct": 7.0,
+   "mcap_sol": 30.0,
    "dev_pct": 0.2,
    "big_sell": 1.57,
    "x": "https://x.com/McDonalds",
@@ -4543,7 +4579,7 @@
    "symbol": "Groktimus",
    "name": "GROKTIMUS",
    "mint": "7n2rwrNCa48BogL6FUaS7eW3JMbCSgc2uD89bRFVpump",
-   "age_s": 143,
+   "age_s": 176,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -4554,24 +4590,6 @@
    "x": "https://x.com/GroktimusMeme",
    "tg": false,
    "web": "https://www.groktimusmeme.fun/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "$GROKTMUS",
-   "name": "GROKTIMUS",
-   "mint": "ALRfFUccUCfeLxKFZ15jSVMAguyEM7pr498wSwhspump",
-   "age_s": 171,
-   "sol_in": 0.28,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 1.9,
-   "mcap_sol": 29.0,
-   "dev_pct": 0.9,
-   "big_sell": 0.11,
-   "x": "https://x.com/GROKTIMUSCOIN",
-   "tg": false,
-   "web": "https://groktimus-fan-project.vercel.app/",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
   }
