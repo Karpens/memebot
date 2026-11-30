@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:38:28Z",
+ "updated": "2026-11-30T11:38:58Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1867,
+  "flagged": 1868,
   "checked": 0,
   "filtered": 0,
-  "lines": 2978,
+  "lines": 2980,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PERMOTH",
-   "why": "snipe",
-   "t": "2026-11-30T11:33:54Z"
-  },
   {
    "coin": "SOLPOST",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SPCX",
    "why": "snipe",
    "t": "2026-11-30T11:37:30Z"
+  },
+  {
+   "coin": "POTATO",
+   "why": "snipe",
+   "t": "2026-11-30T11:38:52Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-30T10:49:58Z",
-   "time": "11:49:58",
-   "agent": "SCANNER",
-   "coin": "VGEN",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2779
-  },
-  {
-   "t": "2026-11-30T10:50:17Z",
-   "time": "11:50:17",
-   "agent": "SCANNER",
-   "coin": "GENNY READ",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2780
-  },
-  {
    "t": "2026-11-30T10:50:25Z",
    "time": "11:50:25",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (snipe not bought: only to size 6, serial launcher 3)",
    "n": 2978
+  },
+  {
+   "t": "2026-11-30T11:38:52Z",
+   "time": "12:38:52",
+   "agent": "SCANNER",
+   "coin": "POTATO",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2979
+  },
+  {
+   "t": "2026-11-30T11:38:52Z",
+   "time": "12:38:52",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, serial launcher 3)",
+   "n": 2980
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 1888 (174 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 1888 (174 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1375,
-    "last_event_age_s": 45.5,
+    "events": 1378,
+    "last_event_age_s": 6.8,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21375,
-    "last_event_age_s": 4.3,
+    "events": 21383,
+    "last_event_age_s": 6.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 850,
-    "last_event_age_s": 58.4,
+    "events": 852,
+    "last_event_age_s": 4.4,
     "errors": 46,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4406,7 +4406,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 7,
+  "followed": 8,
   "odd_readings": 1888,
   "odd_coins": 174
  },
@@ -4455,23 +4455,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15353,
+   "sent": 15385,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15353,
+   "sent": 15385,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "POTATO",
+   "name": "Potato",
+   "mint": "4nqbFzeE3M8GfYxk4EwsjxtwyvVbka3oAdhMKRndpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "PAD",
+   "name": "mypad",
+   "mint": "GJ72SyZzahD4xVjUhUnKe2fh411AkjEDK14jZDLRNFKK",
+   "age_s": 15,
+   "sol_in": 0.61,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 4.1,
+   "mcap_sol": 29.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "SPCX",
    "name": "SpaceX - Backpack Securities",
    "mint": "KXHAxZnfB4PBL7E9JbGvyrWrgtftCRWmpk6ZQNqWYgb",
-   "age_s": 58,
+   "age_s": 88,
    "sol_in": 1.16,
    "buys": 6,
    "sells": 0,
@@ -4489,7 +4525,7 @@
    "symbol": "SPCXTSLA",
    "name": "SpaceXTeslacoin",
    "mint": "6rHLBvm7aWV3gr4xpiyF7Rz4U7gLifzrLDZM9rt7pump",
-   "age_s": 64,
+   "age_s": 94,
    "sol_in": -1.42,
    "buys": 2,
    "sells": 8,
@@ -4507,7 +4543,7 @@
    "symbol": "BABBYGONZ",
    "name": "BabbyGonz",
    "mint": "8EJ3xHbv4LJA5cy7AdDXpuhyyqmR1mPVftAtT1zuHrQZ",
-   "age_s": 79,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4525,7 +4561,7 @@
    "symbol": "hi",
    "name": "hi",
    "mint": "2kNGXwxQLD7rrWkmwYK7tCXerudEwCZ1HsU29zwiz36s",
-   "age_s": 84,
+   "age_s": 114,
    "sol_in": -2.28,
    "buys": 16,
    "sells": 14,
@@ -4543,12 +4579,12 @@
    "symbol": "PUMPPAY",
    "name": "PumpPay",
    "mint": "6FBjYQnW87LaiXEqceDo1Nu3hKepFYD1aiz2vVqwjsks",
-   "age_s": 115,
-   "sol_in": 4.86,
+   "age_s": 145,
+   "sol_in": 4.62,
    "buys": 11,
-   "sells": 11,
-   "rise_pct": 34.4,
-   "mcap_sol": 38.8,
+   "sells": 12,
+   "rise_pct": 32.6,
+   "mcap_sol": 38.3,
    "dev_pct": 1.7,
    "big_sell": 6.85,
    "x": "https://x.com/PumpPay_Online",
@@ -4561,33 +4597,15 @@
    "symbol": "FORTCAT",
    "name": "Fortcat",
    "mint": "5djFQbakdfYxFgREXs6KBqCwWoDpBq16eQyuBv3opump",
-   "age_s": 145,
-   "sol_in": 3.05,
-   "buys": 22,
-   "sells": 4,
-   "rise_pct": 10.5,
-   "mcap_sol": 122.0,
+   "age_s": 175,
+   "sol_in": 3.44,
+   "buys": 26,
+   "sells": 5,
+   "rise_pct": 11.9,
+   "mcap_sol": 123.6,
    "dev_pct": 53.3,
    "big_sell": 0.74,
    "x": "https://x.com/i/communities/2004330768022004131",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "RATCAP",
-   "name": "Rat Capital",
-   "mint": "krjr33BYw7L5hFdxhwLpADR4HcjYMScHSF61N61pump",
-   "age_s": 172,
-   "sol_in": 1.97,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 13.5,
-   "mcap_sol": 31.8,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
