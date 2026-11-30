@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T18:05:48Z",
+ "updated": "2026-11-30T18:06:21Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -19,16 +19,21 @@
  "night": {
   "id": "2026-11-30",
   "start_equity": 100.0,
-  "started": "2026-11-30T18:05:48Z",
+  "started": "2026-11-30T18:06:06Z",
   "scans": 0,
   "flagged": 0,
   "checked": 0,
   "filtered": 0,
-  "lines": 1,
+  "lines": 6,
   "last_rug": null
  },
  "flags": [],
- "curve": [],
+ "curve": [
+  [
+   1796061966,
+   100.0
+  ]
+ ],
  "position_pct": 10.0,
  "slip_cap": 10.0,
  "live": true,
@@ -36,13 +41,58 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-30T18:05:48Z",
-   "time": "19:05:48",
+   "t": "2026-11-30T18:06:06Z",
+   "time": "19:06:06",
    "agent": "LOGGER",
    "coin": null,
-   "action": "reset",
-   "text": "book reset to $100.00 (paper, owner's choice): was $47.79",
+   "action": "start",
+   "text": "night 2026-11-30 · start $100.00 · 8 agents · 00:00 → 00:00",
    "n": 1
+  },
+  {
+   "t": "2026-11-30T18:06:06Z",
+   "time": "19:06:06",
+   "agent": "RISK",
+   "coin": null,
+   "action": "shadow",
+   "text": "SHADOW ONLY (the owner's setting, np_shadow_only): every entry the bot would make is followed as a shadow trade (its real size, the curve fill with every cost, the same exits) and learned at x0.5, none is bought · the paper balance stays $100.00 · RISK's limits for the booked balance (the night stop, the trades and positions a night, the pause, the SIZER's floor) do not stop it, the session's and a job's last minutes do · at most 40 shadows open",
+   "n": 2
+  },
+  {
+   "t": "2026-11-30T18:06:06Z",
+   "time": "19:06:06",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 3
+  },
+  {
+   "t": "2026-11-30T18:06:07Z",
+   "time": "19:06:07",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 4
+  },
+  {
+   "t": "2026-11-30T18:06:10Z",
+   "time": "19:06:10",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
+   "n": 5
+  },
+  {
+   "t": "2026-11-30T18:06:18Z",
+   "time": "19:06:18",
+   "agent": "SCANNER",
+   "coin": "Plizard",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1.133 is not 30 + real SOL 0 (off -28.87 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1 odd reading from 1 coin tonight",
+   "n": 6
   }
  ],
  "nights": [
@@ -149,19 +199,49 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "jupiter · scan 5s · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 1 (1 coin, never a price) · live 1s",
   "last_scan_ms": null,
-  "watch_ms": null,
+  "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
-   "geckoterminal",
-   "dexscreener",
-   "rugcheck",
-   "jupiter"
+   {
+    "name": "pumpportal",
+    "connected": true,
+    "events": 4,
+    "last_event_age_s": 2.0,
+    "errors": 0,
+    "last_error": null
+   },
+   {
+    "name": "curve-poll",
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 2.8,
+    "errors": 0,
+    "last_error": null
+   },
+   {
+    "name": "metadata",
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 3.0,
+    "errors": 0,
+    "last_error": null
+   }
   ],
   "strategies": [
    "new_pairs"
-  ]
+  ],
+  "first_in_ms": null,
+  "first_in_last_ms": null,
+  "exit_ms": null,
+  "exit_last_ms": null,
+  "launch_to_entry_s": null,
+  "creates_per_min": 0.8,
+  "watching": 0,
+  "followed": 1,
+  "odd_readings": 1,
+  "odd_coins": 1
  },
  "learner": {
   "samples": 84,
@@ -205,8 +285,94 @@
   "shadows": 2540,
   "memory": "snipe"
  },
- "live_stats": {},
- "watch": [],
+ "live_stats": {
+  "broker.hivemq.com": {
+   "connected": true,
+   "sent": 16,
+   "errors": 0,
+   "last_error": null
+  },
+  "broker.emqx.io": {
+   "connected": true,
+   "sent": 16,
+   "errors": 0,
+   "last_error": null
+  }
+ },
+ "watch": [
+  {
+   "symbol": "ANIMAL",
+   "name": "Animalcoin",
+   "mint": "CfnZUNkTaauLhpMC6oc9NS31b3UEaMkqQMBqwG26pump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Plizard",
+   "name": "Plizard",
+   "mint": "3GMLMnbY7VBnGJnDWmoRhcbqziW1eVdy8gQ9Pzg7XMqL",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://youtu.be/DliQhebXEWs?t=29",
+   "status": "rejected: odd curve reading: virtual SOL 1.133 is not 30 + real SOL 0 (off -28.87 SOL)",
+   "why": "odd curve reading: virtual SOL 1.133 is not 30 + real SOL 0 (off -28.87 SOL)"
+  },
+  {
+   "symbol": "THE FOOL",
+   "name": "FOOL SAVE ME",
+   "mint": "4P6pcFqM6nTnubhdbcgwZ2BU2LKGaF4JKBCogNt8pump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "GPU",
+   "name": "Goy Processing Unit",
+   "mint": "9mrChUn4pqREVp6uLuNoSEevvNQs4opSnRgegGtBpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  }
+ ],
  "strategies": [
   "new_pairs"
  ],
