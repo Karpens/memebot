@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:28:00Z",
+ "updated": "2026-11-30T13:28:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,23 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 2159,
+  "flagged": 2161,
   "checked": 0,
   "filtered": 0,
-  "lines": 3441,
+  "lines": 3443,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BLACK",
-   "why": "snipe",
-   "t": "2026-11-30T13:24:55Z"
-  },
-  {
-   "coin": "babyfuck",
-   "why": "snipe",
-   "t": "2026-11-30T13:24:57Z"
-  },
   {
    "coin": "SAELIS",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "POUCH",
    "why": "snipe",
    "t": "2026-11-30T13:27:53Z"
+  },
+  {
+   "coin": "Barron",
+   "why": "snipe",
+   "t": "2026-11-30T13:28:13Z"
+  },
+  {
+   "coin": "Zq",
+   "why": "snipe",
+   "t": "2026-11-30T13:28:25Z"
   }
  ],
  "curve": [
-  [
-   1796009280,
-   47.79
-  ],
   [
    1796009340,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796045239,
    47.79
+  ],
+  [
+   1796045299,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T12:43:57Z",
-   "time": "13:43:57",
-   "agent": "SCANNER",
-   "coin": "HAILGLO",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.602e+05 is not 30 + real SOL 0 (off +2.602e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1919 odd readings from 193 coins tonight",
-   "n": 3242
-  },
-  {
-   "t": "2026-11-30T12:44:11Z",
-   "time": "13:44:11",
-   "agent": "SCANNER",
-   "coin": "ORANGE",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3243
-  },
   {
    "t": "2026-11-30T12:44:11Z",
    "time": "13:44:11",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.03396 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1948 odd readings from 207 coins tonight",
    "n": 3441
+  },
+  {
+   "t": "2026-11-30T13:28:13Z",
+   "time": "14:28:13",
+   "agent": "SCANNER",
+   "coin": "Barron",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.3 SOL in · +2% since the create · mcap 50 SOL",
+   "n": 3442
+  },
+  {
+   "t": "2026-11-30T13:28:25Z",
+   "time": "14:28:25",
+   "agent": "SCANNER",
+   "coin": "Zq",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 3443
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 1948 (207 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 1948 (207 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 55,
-    "last_event_age_s": 3.6,
+    "events": 59,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 808,
-    "last_event_age_s": 0.1,
+    "events": 861,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 41,
-    "last_event_age_s": 3.4,
+    "events": 43,
+    "last_event_age_s": 3.2,
     "errors": 2,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4404,9 +4404,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.2,
-  "watching": 0,
-  "followed": 10,
+  "creates_per_min": 5.6,
+  "watching": 1,
+  "followed": 13,
   "odd_readings": 1948,
   "odd_coins": 207
  },
@@ -4455,23 +4455,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 619,
+   "sent": 649,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 618,
+   "sent": 648,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PRODUCT",
+   "name": "Product Red",
+   "mint": "F8Qd5XU5byjvpfbsJj4mLRHy2C1wUgqyd7RGSpTQSpYE",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "Zq",
+   "name": "Zainq",
+   "mint": "BWLBTnbddFZU4yYkJbEoFjhSo3NPoNnxnbmSYfXFpump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/ZainIraq",
+   "tg": false,
+   "web": "https://www.iq.zain.com/ar",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "Barron",
+   "name": "Official Barron Trump",
+   "mint": "FwPcdzPKi4RK9ihtdbKsNDe7DvwGFtnxdkaPBJTZpump",
+   "age_s": 15,
+   "sol_in": 0.33,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 1.6,
+   "mcap_sol": 50.2,
+   "dev_pct": 26.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/BARRONTRUMP",
+   "tg": false,
+   "web": "https://officialbarrontrump.us/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "MATCH",
+   "name": "Last Match",
+   "mint": "HDffQPthcUDQywvcU3GzwUhSWWffEbaudXgHThzseUwy",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "QPCAT",
    "name": "Quasi-Polynomial Cat",
    "mint": "EDYRfiA18TrtHbP8fQXkN6we1h5oukoBJ29mVCBVpmQv",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,7 +4561,7 @@
    "symbol": "POUCH",
    "name": "Pouchpad",
    "mint": "BAttTLEQzw4YixrLT653VArRAfWHSZ5Y2UpcghV4pump",
-   "age_s": 7,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4507,7 +4579,7 @@
    "symbol": "SEAL",
    "name": "SEALS ARE THE NEW CATS",
    "mint": "4U3BpNWfnESBEe1TDp4Fi4YTM3tDSqGVPen9Ffqppump",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4525,7 +4597,7 @@
    "symbol": "SEAL",
    "name": "SEALS ARE THE NEW CATS",
    "mint": "7QUEhDD3e3R858uTJ78M6M3gxWXRdiEu89EPsCD4pump",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4543,7 +4615,7 @@
    "symbol": "?",
    "name": "",
    "mint": "tDSraxj28uK77FW2jqFEt9V8dXGZpzM1H6N6gsECwDN",
-   "age_s": 72,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,7 +4633,7 @@
    "symbol": "SEAL",
    "name": "SEALS ARE THE NEW CATS",
    "mint": "BeheyZrNBdfMcz3YhHQfV2RyLZxqeG6xrNozPUXKpump",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4579,7 +4651,7 @@
    "symbol": "$doglong",
    "name": "LONGDOG",
    "mint": "2iJumBPYQn6va9oviputZdDGEQwiwpcrLPrpURQ6pump",
-   "age_s": 98,
+   "age_s": 126,
    "sol_in": -0.03,
    "buys": 0,
    "sells": 1,
@@ -4597,7 +4669,7 @@
    "symbol": "SEAL",
    "name": "SEALS ARE THE NEW CATS",
    "mint": "AvqXWXP1wtLX1Mh9yZZV1ByCkdFCTXuHvbw9YN1spump",
-   "age_s": 100,
+   "age_s": 128,
    "sol_in": 0.19,
    "buys": 1,
    "sells": 0,
@@ -4615,7 +4687,7 @@
    "symbol": "RED",
    "name": "RedCoin",
    "mint": "Gp2uFqvQ8L4wfWwmRrCNGb73kjPWrQo62nih6nrrMgmB",
-   "age_s": 103,
+   "age_s": 131,
    "sol_in": -4.94,
    "buys": 1,
    "sells": 4,
@@ -4633,7 +4705,7 @@
    "symbol": "ELON DUSK",
    "name": "ELON DUSK",
    "mint": "N5jMHCvtQe48H91Ro7eVRdsYoPwpiq9zXzN3yYBpump",
-   "age_s": 106,
+   "age_s": 134,
    "sol_in": -0.16,
    "buys": 7,
    "sells": 4,
@@ -4651,7 +4723,7 @@
    "symbol": "?",
    "name": "",
    "mint": "CjLSrNaqnpLEpbySFyEA1f9epnLjsndg6hn5Dxs4Zbbg",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4669,7 +4741,7 @@
    "symbol": "CIPH",
    "name": "Cipher",
    "mint": "BcNC29C7tcxAmYPyRMrwar1W6PQcreQR34ecxihmciph",
-   "age_s": 125,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4687,12 +4759,12 @@
    "symbol": "SAELIS",
    "name": "Saelis",
    "mint": "GfabAtTk3HK75Hv3aAAc2VUZirQN6g55EDgdENGFpump",
-   "age_s": 147,
-   "sol_in": -0.31,
+   "age_s": 175,
+   "sol_in": -0.34,
    "buys": 13,
-   "sells": 19,
-   "rise_pct": -2.0,
-   "mcap_sol": 28.2,
+   "sells": 20,
+   "rise_pct": -2.2,
+   "mcap_sol": 28.1,
    "dev_pct": 1.5,
    "big_sell": 7.96,
    "x": "https://x.com/saelisxyz",
