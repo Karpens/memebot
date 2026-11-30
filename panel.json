@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T05:29:58Z",
+ "updated": "2026-11-30T05:30:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1061,
+  "flagged": 1062,
   "checked": 0,
   "filtered": 0,
-  "lines": 1639,
+  "lines": 1641,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "$KIDSPACEX",
-   "why": "snipe",
-   "t": "2026-11-30T05:24:15Z"
-  },
   {
    "coin": "QCHAIN",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SANNING",
    "why": "snipe",
    "t": "2026-11-30T05:29:13Z"
+  },
+  {
+   "coin": "SLOT",
+   "why": "snipe",
+   "t": "2026-11-30T05:30:17Z"
   }
  ],
  "curve": [
@@ -1629,6 +1629,10 @@
   [
    1796016540,
    47.79
+  ],
+  [
+   1796016600,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -1637,24 +1641,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T04:34:13Z",
-   "time": "05:34:13",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.0 a minute · 0 watched · 20 rejected (serial launcher 11, snipe not bought: only to size 6, odd curve reading: virtual SOL i 2)",
-   "n": 1440
-  },
-  {
-   "t": "2026-11-30T04:34:21Z",
-   "time": "05:34:21",
-   "agent": "SCANNER",
-   "coin": "CALLOUT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 3.089e+04 is not 30 + real SOL 6499 (off +2.436e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 907 odd readings from 83 coins tonight",
-   "n": 1441
-  },
   {
    "t": "2026-11-30T04:34:35Z",
    "time": "05:34:35",
@@ -3436,6 +3422,24 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 5 rejected (snipe not bought: only to size 3, serial launcher 1, mayhem mode 1)",
    "n": 1639
+  },
+  {
+   "t": "2026-11-30T05:30:11Z",
+   "time": "06:30:11",
+   "agent": "SCANNER",
+   "coin": "PAIR",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1239 is not 30 + real SOL 3.715 (off +1205 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 939 odd readings from 91 coins tonight",
+   "n": 1640
+  },
+  {
+   "t": "2026-11-30T05:30:17Z",
+   "time": "06:30:17",
+   "agent": "SCANNER",
+   "coin": "SLOT",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 9.6 SOL in · +68% since the create · mcap 54 SOL",
+   "n": 1641
   }
  ],
  "nights": [
@@ -3532,7 +3536,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 938 (90 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 941 (91 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3540,15 +3544,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1282,
-    "last_event_age_s": 28.7,
+    "events": 1286,
+    "last_event_age_s": 3.2,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19960,
+    "events": 20003,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -3556,8 +3560,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 926,
-    "last_event_age_s": 28.7,
+    "events": 929,
+    "last_event_age_s": 2.6,
     "errors": 29,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3570,11 +3574,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 938,
-  "odd_coins": 90
+  "followed": 7,
+  "odd_readings": 941,
+  "odd_coins": 91
  },
  "learner": {
   "samples": 84,
@@ -3621,23 +3625,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13562,
+   "sent": 13597,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13562,
+   "sent": 13597,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PAIR",
+   "name": "Pair",
+   "mint": "J4gwMtorR2WQeKAQC7vWQWcxe6JainweryFAHbMz8Xip",
+   "age_s": 3,
+   "sol_in": 0.45,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 3.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 0.5,
+   "big_sell": 0.04,
+   "x": "https://x.com/ratwizardx/status/2127273869677305924",
+   "tg": false,
+   "web": "https://x.com/Pumpfun/status/1889297915023134985",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "SLOT",
+   "name": "SLOT MACHINES",
+   "mint": "HEPp7nmdLaayFQuj4FC1pkgLfxuWfn1P9KgGzFy5pump",
+   "age_s": 14,
+   "sol_in": 31.87,
+   "buys": 6,
+   "sells": 1,
+   "rise_pct": 294.6,
+   "mcap_sol": 128.0,
+   "dev_pct": 7.7,
+   "big_sell": 0.01,
+   "x": "https://x.com/OSCOBmusic/status/2126693132330733953",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "PAIR",
+   "name": "Pair",
+   "mint": "G4ASyMENNoo38sZgrGnYbGRc92G2g6tWcZLEjXGLkSXw",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": "https://x.com/ratwizardx/status/2127273869677305924",
+   "tg": false,
+   "web": "https://x.com/Pumpfun/status/1889297915023134985",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "pair",
    "name": "pair",
    "mint": "64bgaWvYMTEWYwtoReREFcwLZBzHjuwLkd9zavGmRhnx",
-   "age_s": 28,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3655,12 +3713,12 @@
    "symbol": "SANNING",
    "name": "Sanning",
    "mint": "8igQDFeVVQx4SsYcZ7A1WoKf8xUXjcYbgFwHSqVKpump",
-   "age_s": 44,
-   "sol_in": -0.73,
-   "buys": 3,
-   "sells": 4,
-   "rise_pct": -4.7,
-   "mcap_sol": 28.4,
+   "age_s": 77,
+   "sol_in": 0.66,
+   "buys": 5,
+   "sells": 7,
+   "rise_pct": 4.3,
+   "mcap_sol": 31.1,
    "dev_pct": 3.4,
    "big_sell": 1.07,
    "x": "https://x.com/sanning_io",
@@ -3673,7 +3731,7 @@
    "symbol": "GTA6",
    "name": "Lucia $",
    "mint": "4gWAhW3RapX6YPnwius5piuopbNTaD7o3fpZ8T4Fpump",
-   "age_s": 72,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3691,7 +3749,7 @@
    "symbol": "organic",
    "name": "organic",
    "mint": "Dr9LPHTKXRT3wWTeTnTfzmeRhMzruxDiEYRkCJkRpump",
-   "age_s": 132,
+   "age_s": 165,
    "sol_in": 0.71,
    "buys": 4,
    "sells": 3,
@@ -3709,9 +3767,9 @@
    "symbol": "GTA6",
    "name": "Lucia $",
    "mint": "DiA7Xa3rBK6FCfwsxDVVdXJBz1EEXHgFFhk1z3nLpump",
-   "age_s": 142,
+   "age_s": 175,
    "sol_in": -0.24,
-   "buys": 1,
+   "buys": 2,
    "sells": 2,
    "rise_pct": -1.6,
    "mcap_sol": 28.0,
