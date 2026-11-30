@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T01:37:14Z",
+ "updated": "2026-11-30T01:37:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 453,
+  "flagged": 454,
   "checked": 0,
   "filtered": 0,
-  "lines": 689,
+  "lines": 691,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HoldersPT2",
-   "why": "snipe",
-   "t": "2026-11-30T01:32:23Z"
-  },
   {
    "coin": "Wakey",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "TTBTC",
    "why": "snipe",
    "t": "2026-11-30T01:37:14Z"
+  },
+  {
+   "coin": "MEMECOIN",
+   "why": "snipe",
+   "t": "2026-11-30T01:37:30Z"
   }
  ],
  "curve": [
@@ -709,24 +709,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T00:43:02Z",
-   "time": "01:43:02",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 15 rejected (mayhem mode 10, serial launcher 3, snipe not bought: only to size 2)",
-   "n": 490
-  },
-  {
-   "t": "2026-11-30T00:43:17Z",
-   "time": "01:43:17",
-   "agent": "SCANNER",
-   "coin": "Albert",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 3.1 SOL in · +16% since the create · mcap 57 SOL",
-   "n": 491
-  },
   {
    "t": "2026-11-30T00:43:28Z",
    "time": "01:43:28",
@@ -2508,6 +2490,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.2 s after the create · 0.2 SOL in · +1% since the create · mcap 122 SOL",
    "n": 689
+  },
+  {
+   "t": "2026-11-30T01:37:30Z",
+   "time": "02:37:30",
+   "agent": "SCANNER",
+   "coin": "MEMECOIN",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 690
+  },
+  {
+   "t": "2026-11-30T01:37:30Z",
+   "time": "02:37:30",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 7 rejected (snipe not bought: only to size 3, mayhem mode 3, serial launcher 1)",
+   "n": 691
   }
  ],
  "nights": [
@@ -2612,15 +2612,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2441,
-    "last_event_age_s": 0.3,
+    "events": 2443,
+    "last_event_age_s": 12.8,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 39069,
+    "events": 39094,
     "last_event_age_s": 0.1,
     "errors": 362,
     "last_error": "HPhQ8S3f: not a curve account (0 bytes)"
@@ -2628,8 +2628,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1690,
-    "last_event_age_s": 0.1,
+    "events": 1691,
+    "last_event_age_s": 12.2,
     "errors": 50,
     "last_error": "45.76.95.60: timeout after 2 s"
    }
@@ -2693,30 +2693,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20432,
+   "sent": 20462,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20437,
+   "sent": 20467,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MEMECOIN",
+   "name": "These Memecoin filters",
+   "mint": "2XUjBvD1ZaF2RbmgLUA4Cwn3NbqMsV4VqDM1FbJCWHnu",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/TrenchDame/status/2127215378778763647",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "RAPE",
+   "name": "RABBIT + APE",
+   "mint": "HXo8YJKFmTsJLVcb5i8C56HEMABJNqhWHu4btLB9pump",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "TTBTC",
    "name": "The Thinker Big Titty Coin",
    "mint": "CPSxtoqpuXhTjHYsuhz5Wr2E6AgnVA8yBUxQLZZKpump",
-   "age_s": 0,
-   "sol_in": 0.17,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.5,
-   "mcap_sol": 122.2,
+   "age_s": 28,
+   "sol_in": 0.72,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 2.3,
+   "mcap_sol": 124.3,
    "dev_pct": 55.8,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/ttbtc_dev",
    "tg": false,
    "web": "https://ttbtc.me/",
@@ -2727,7 +2763,7 @@
    "symbol": "DOOMCAT",
    "name": "DOOMCAT",
    "mint": "9jc9fqQCaQnbkSXTFZoqQrmsUX2kPCrgSkDMs8N4pump",
-   "age_s": 82,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2745,12 +2781,12 @@
    "symbol": "KIMCHI",
    "name": "Kimchi",
    "mint": "GbJBxru72if1afbDiFu89tJKwi2B19wcdqWjdPwLpump",
-   "age_s": 115,
-   "sol_in": 0.7,
-   "buys": 5,
+   "age_s": 143,
+   "sol_in": 0.91,
+   "buys": 8,
    "sells": 0,
-   "rise_pct": 3.5,
-   "mcap_sol": 51.1,
+   "rise_pct": 4.6,
+   "mcap_sol": 51.7,
    "dev_pct": 26.6,
    "big_sell": 0.0,
    "x": "https://x.com/kimchi1x/status/2080050311725756531",
@@ -2763,7 +2799,7 @@
    "symbol": "GTA",
    "name": "GTA7",
    "mint": "5jUpVLL3vHf5XnsyYhrE934gbE7wczSaodY1TtMMpump",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2781,7 +2817,7 @@
    "symbol": "GTA6ROT",
    "name": "GTA6ROT",
    "mint": "2Ue9414mGk4MHgwH47cogjV1DUf6gswsdEj4TrrnomY8",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2794,24 +2830,6 @@
    "web": "https://www.reddit.com/r/pcmasterrace/comments/1y8t7mu/rockstar_tried_to_avoid_this_by_not_releasing_on/",
    "status": "rejected: snipe not bought: only $4.78 to size",
    "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "TDS",
-   "name": "Trump derangement syndrome",
-   "mint": "3iRxTUUrATAFfN9S4byMPa1MdHw1UJRPbLCsFoMzotYq",
-   "age_s": 170,
-   "sol_in": -1.07,
-   "buys": 12,
-   "sells": 8,
-   "rise_pct": -6.8,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.8,
-   "big_sell": 1.83,
-   "x": "https://x.com/alx/status/2127214367171088745",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
   }
  ],
  "strategies": [
