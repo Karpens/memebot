@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T11:56:45Z",
+ "updated": "2026-11-30T11:57:11Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1896,
+  "flagged": 1897,
   "checked": 0,
   "filtered": 0,
-  "lines": 3034,
+  "lines": 3036,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "NINTENDO",
-   "why": "snipe",
-   "t": "2026-11-30T11:50:57Z"
-  },
   {
    "coin": "McDonald's",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "$BRRR",
    "why": "snipe",
    "t": "2026-11-30T11:56:39Z"
+  },
+  {
+   "coin": "TREMPS",
+   "why": "snipe",
+   "t": "2026-11-30T11:56:56Z"
   }
  ],
  "curve": [
-  [
-   1796003820,
-   47.79
-  ],
   [
    1796003880,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796039763,
    47.79
+  ],
+  [
+   1796039823,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T11:04:21Z",
-   "time": "12:04:21",
-   "agent": "SCANNER",
-   "coin": "Zonkub",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 1.0 SOL in · +7% since the create · mcap 32 SOL",
-   "n": 2835
-  },
-  {
-   "t": "2026-11-30T11:04:34Z",
-   "time": "12:04:34",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 12 rejected (snipe not bought: only to size 7, serial launcher 3, mayhem mode 2)",
-   "n": 2836
-  },
   {
    "t": "2026-11-30T11:04:37Z",
    "time": "12:04:37",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.78 left to size",
    "n": 3034
+  },
+  {
+   "t": "2026-11-30T11:56:56Z",
+   "time": "12:56:56",
+   "agent": "SCANNER",
+   "coin": "TREMPS",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 1.8 SOL in · +12% since the create · mcap 33 SOL",
+   "n": 3035
+  },
+  {
+   "t": "2026-11-30T11:57:05Z",
+   "time": "12:57:05",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, serial launcher 2, no symbol or name 1)",
+   "n": 3036
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1901 (178 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1901 (178 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1430,
-    "last_event_age_s": 4.6,
+    "events": 1431,
+    "last_event_age_s": 16.0,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22579,
-    "last_event_age_s": 0.9,
+    "events": 22588,
+    "last_event_age_s": 6.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 893,
-    "last_event_age_s": 4.6,
+    "events": 894,
+    "last_event_age_s": 15.5,
     "errors": 46,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4404,9 +4404,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1901,
   "odd_coins": 178
  },
@@ -4455,27 +4455,45 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16520,
+   "sent": 16548,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16520,
+   "sent": 16548,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TREMPS",
+   "name": "TREMPS",
+   "mint": "BzG4HY4ML8LoYmQkp1g94x292NEASrYfgsU2awZKpump",
+   "age_s": 16,
+   "sol_in": 0.39,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 2.5,
+   "mcap_sol": 30.6,
+   "dev_pct": 3.4,
+   "big_sell": 1.39,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "lock tf in",
    "name": "twizzy cat said never give up",
    "mint": "B2Y4reNELejPqCNzVdWo38CnESqqKAYcCgzkzcZtpump",
-   "age_s": 4,
-   "sol_in": -0.0,
-   "buys": 0,
+   "age_s": 30,
+   "sol_in": 0.05,
+   "buys": 1,
    "sells": 1,
-   "rise_pct": -0.0,
+   "rise_pct": 0.3,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
@@ -4489,7 +4507,7 @@
    "symbol": "lock tf in",
    "name": "twizzy cat said never give up",
    "mint": "9Y5JFYiUufpGnwj35PXBySg8SgUFCsXM2A4Ykr9qpump",
-   "age_s": 4,
+   "age_s": 30,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4507,7 +4525,7 @@
    "symbol": "$BRRR",
    "name": "$BRRRPENGU",
    "mint": "8vocBTDeC6AAr8dn58asMQ47c4qMKeQheXKAaPRpump",
-   "age_s": 6,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4525,7 +4543,7 @@
    "symbol": "gm",
    "name": "twizzy cat said never give up",
    "mint": "8NFhT83n585mJcF8eBeHKapsyDH1qSYGncAJajJGpump",
-   "age_s": 54,
+   "age_s": 80,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4543,7 +4561,7 @@
    "symbol": "gm",
    "name": "twizzy cat said never give up",
    "mint": "7FpKfTU4WS4uKzSxb1nAM5p5XG6WExSUj3DdKrZgpump",
-   "age_s": 54,
+   "age_s": 80,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4561,7 +4579,7 @@
    "symbol": "?",
    "name": "",
    "mint": "AP1WBqHRWP23n6zKykAMLacYeg1Tf7HPYbnzJeYbkeck",
-   "age_s": 108,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4579,14 +4597,14 @@
    "symbol": "GUTBLF",
    "name": "gutter bailiff",
    "mint": "CCGhKP51C9LFygLDjWHQC3WDApuhfrRwWA4LAzJxpump",
-   "age_s": 130,
-   "sol_in": 11.67,
+   "age_s": 156,
+   "sol_in": -0.15,
    "buys": 9,
-   "sells": 0,
-   "rise_pct": 91.9,
-   "mcap_sol": 54.7,
+   "sells": 5,
+   "rise_pct": -1.0,
+   "mcap_sol": 28.2,
    "dev_pct": 1.0,
-   "big_sell": 0.0,
+   "big_sell": 11.37,
    "x": "https://x.com/gutterbailiff",
    "tg": false,
    "web": "http://gutterbailiff.top/",
