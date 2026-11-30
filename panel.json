@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:45:15Z",
+ "updated": "2026-11-30T13:45:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 2205,
+  "flagged": 2206,
   "checked": 0,
   "filtered": 0,
-  "lines": 3520,
+  "lines": 3521,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GATE",
-   "why": "snipe",
-   "t": "2026-11-30T13:43:04Z"
-  },
   {
    "coin": "SIXWKS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "TESLX",
    "why": "snipe",
    "t": "2026-11-30T13:45:15Z"
+  },
+  {
+   "coin": "BRO",
+   "why": "snipe",
+   "t": "2026-11-30T13:45:22Z"
   }
  ],
  "curve": [
-  [
-   1796010300,
-   47.79
-  ],
   [
    1796010360,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796046259,
    47.79
+  ],
+  [
+   1796046319,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T13:00:12Z",
-   "time": "14:00:12",
-   "agent": "SIZER",
-   "coin": "Rockstar",
-   "action": "skip",
-   "text": "only $4.78 left to size",
-   "n": 3321
-  },
   {
    "t": "2026-11-30T13:00:38Z",
    "time": "14:00:38",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.5 s after the create · 0.1 SOL in · +1% since the create · mcap 30 SOL",
    "n": 3520
+  },
+  {
+   "t": "2026-11-30T13:45:22Z",
+   "time": "14:45:22",
+   "agent": "SCANNER",
+   "coin": "BRO",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3521
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1961 (217 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 1961 (217 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,15 +4374,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 136,
-    "last_event_age_s": 1.0,
+    "events": 137,
+    "last_event_age_s": 21.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2680,
+    "events": 2719,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4390,8 +4390,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 107,
-    "last_event_age_s": 1.0,
+    "events": 108,
+    "last_event_age_s": 20.7,
     "errors": 10,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4404,9 +4404,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 10,
+  "followed": 11,
   "odd_readings": 1961,
   "odd_coins": 217
  },
@@ -4455,30 +4455,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1721,
+   "sent": 1749,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1720,
+   "sent": 1748,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BRO",
+   "name": "PolymarketBro",
+   "mint": "Ht2zVo96Sav2RKXWkCKcQxJQbhqDYjgvMKY5kJWTprhh",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/polymarketbro",
+   "tg": false,
+   "web": "https://polymarketbro.com/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "TESLX",
    "name": "TeslX",
    "mint": "CHMNS7sKWYvyfyNbvnroTxHj4u4wjL71K7nBegP5pump",
-   "age_s": 0,
-   "sol_in": 0.1,
+   "age_s": 27,
+   "sol_in": -0.75,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.6,
-   "mcap_sol": 29.7,
+   "sells": 1,
+   "rise_pct": -4.8,
+   "mcap_sol": 28.1,
    "dev_pct": 2.9,
-   "big_sell": 0.0,
+   "big_sell": 0.84,
    "x": "https://x.com/prburman/status/2127398137853628828",
    "tg": false,
    "web": false,
@@ -4489,7 +4507,7 @@
    "symbol": "$VITB3",
    "name": "VITB3",
    "mint": "HvP52dvtCuRJKPnF1cW2SwzraWJAqMQh1g2y6EPupump",
-   "age_s": 10,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4507,14 +4525,14 @@
    "symbol": "BLOOM",
    "name": "AMERICA IN BLOOM",
    "mint": "2GMBiAjepm5EFo9aDcWSSfdk39pUDaiXAzQT7dXDpump",
-   "age_s": 12,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "age_s": 39,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/WhiteHouse/status/2127398360239792398",
    "tg": false,
    "web": false,
@@ -4525,14 +4543,14 @@
    "symbol": "Copybara",
    "name": "Copybara",
    "mint": "LzoiVW92J2YaiTT6UbNyYExDrayEi69DpaqUfrnpump",
-   "age_s": 38,
-   "sol_in": -0.08,
-   "buys": 5,
-   "sells": 8,
-   "rise_pct": -0.5,
-   "mcap_sol": 29.7,
+   "age_s": 65,
+   "sol_in": 1.14,
+   "buys": 7,
+   "sells": 18,
+   "rise_pct": 7.5,
+   "mcap_sol": 32.1,
    "dev_pct": 3.4,
-   "big_sell": 2.81,
+   "big_sell": 3.66,
    "x": "https://x.com/onchainmidas_/status/2127398390736540021",
    "tg": false,
    "web": false,
@@ -4543,7 +4561,7 @@
    "symbol": "?",
    "name": "",
    "mint": "2ENcNPxfVD7hgzxuF5G87kTCjvbj871SUXZBLUCfLoat",
-   "age_s": 74,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,12 +4579,12 @@
    "symbol": "2027",
    "name": "2027 Memes",
    "mint": "6DLkRqV3AvPsB18MRa5TK28zsUmLaKLbbVv2DiGTpump",
-   "age_s": 76,
-   "sol_in": -2.61,
-   "buys": 7,
-   "sells": 12,
-   "rise_pct": -14.8,
-   "mcap_sol": 30.5,
+   "age_s": 103,
+   "sol_in": -2.84,
+   "buys": 8,
+   "sells": 13,
+   "rise_pct": -16.0,
+   "mcap_sol": 30.1,
    "dev_pct": 12.5,
    "big_sell": 2.18,
    "x": "https://x.com/NJPigeon/status/2127398231596228712",
@@ -4579,14 +4597,14 @@
    "symbol": "Shiro",
    "name": "Longcat",
    "mint": "6gJMy6co1zt8j3txic76fj8Ps9wr4fZvwAMaQtgJpump",
-   "age_s": 88,
-   "sol_in": 5.67,
+   "age_s": 115,
+   "sol_in": 2.67,
    "buys": 13,
-   "sells": 12,
-   "rise_pct": 40.5,
-   "mcap_sol": 40.9,
+   "sells": 15,
+   "rise_pct": 18.2,
+   "mcap_sol": 34.4,
    "dev_pct": 2.1,
-   "big_sell": 2.2,
+   "big_sell": 2.86,
    "x": "https://x.com/shiro_longcat",
    "tg": false,
    "web": false,
@@ -4597,7 +4615,7 @@
    "symbol": "TeslX",
    "name": "TeslaSpaceX",
    "mint": "3g5kyaK15SqHhzm5uv95wsXxbDMphwwXKckpiNG7sCi9",
-   "age_s": 95,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4615,7 +4633,7 @@
    "symbol": "TRCL",
    "name": "TheRealCyberLeek",
    "mint": "4a8QqiBv2feYDYkk7DHWthoDgerohusdkZD9V7Pppump",
-   "age_s": 98,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4633,7 +4651,7 @@
    "symbol": "SIXWKS",
    "name": "Six Weeks",
    "mint": "5kFRnWb3re7v5VGXA1ZzpedmQGjP9GATqFZAogLGpump",
-   "age_s": 102,
+   "age_s": 129,
    "sol_in": -1.19,
    "buys": 0,
    "sells": 1,
@@ -4651,7 +4669,7 @@
    "symbol": "ACTX",
    "name": "ACT X: The Singularity",
    "mint": "8cUpckPe7Uw4vXZ7yP5pk1yvpXwUnJG8C4oqkaxCnwxf",
-   "age_s": 113,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4669,7 +4687,7 @@
    "symbol": "GATE",
    "name": "Fairgate",
    "mint": "AQ7Mv9EBLr7X1asQzTiX4JU4AeQDKKmmgeyiNdRDpump",
-   "age_s": 131,
+   "age_s": 158,
    "sol_in": -1.16,
    "buys": 5,
    "sells": 9,
