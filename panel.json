@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T00:14:57Z",
+ "updated": "2026-11-30T00:15:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 272,
+  "flagged": 273,
   "checked": 0,
   "filtered": 0,
-  "lines": 392,
+  "lines": 393,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TTE",
-   "why": "snipe",
-   "t": "2026-11-30T00:10:41Z"
-  },
   {
    "coin": "BlackRoyal",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "dead",
    "why": "snipe",
    "t": "2026-11-30T00:14:16Z"
+  },
+  {
+   "coin": "MoonJak",
+   "why": "snipe",
+   "t": "2026-11-30T00:15:14Z"
   }
  ],
  "curve": [
@@ -369,6 +369,10 @@
   [
    1795997640,
    47.79
+  ],
+  [
+   1795997700,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -377,15 +381,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-29T23:35:40Z",
-   "time": "00:35:40",
-   "agent": "SCANNER",
-   "coin": "Satoshinu",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.0055 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 48 odd readings from 13 coins tonight",
-   "n": 193
-  },
   {
    "t": "2026-11-29T23:35:49Z",
    "time": "00:35:49",
@@ -2176,6 +2171,15 @@
    "action": "scan",
    "text": "new pairs · 4.2 a minute · 0 watched · 13 rejected (snipe not bought: only to size 5, serial launcher 4, mayhem mode 4)",
    "n": 392
+  },
+  {
+   "t": "2026-11-30T00:15:14Z",
+   "time": "01:15:14",
+   "agent": "SCANNER",
+   "coin": "MoonJak",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 393
   }
  ],
  "nights": [
@@ -2270,7 +2274,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 113 (22 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 113 (22 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2278,15 +2282,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1993,
-    "last_event_age_s": 7.7,
+    "events": 1994,
+    "last_event_age_s": 12.5,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29695,
+    "events": 29726,
     "last_event_age_s": 0.7,
     "errors": 362,
     "last_error": "HPhQ8S3f: not a curve account (0 bytes)"
@@ -2294,8 +2298,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1380,
-    "last_event_age_s": 7.4,
+    "events": 1381,
+    "last_event_age_s": 12.3,
     "errors": 42,
     "last_error": "sajad.my: timeout after 2 s"
    }
@@ -2308,7 +2312,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 10,
   "odd_readings": 113,
@@ -2359,23 +2363,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15178,
+   "sent": 15209,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15183,
+   "sent": 15214,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MoonJak",
+   "name": "MoonWojak",
+   "mint": "HeVZcn8WuXHbnw5iFmo9D2CqYM4xJ8rJTeCqmAtbn4BK",
+   "age_s": 12,
+   "sol_in": 0.03,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/Moonjak_X",
+   "tg": false,
+   "web": "https://www.moonjak.site/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "GIVEBACK",
    "name": "Give back to the comunity",
    "mint": "84D6vQnDgK7SCfM1w4cfRpBtKnHo6ixYG9aP3ZWjpump",
-   "age_s": 7,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -2393,7 +2415,7 @@
    "symbol": "dead",
    "name": "Market Dead Ape",
    "mint": "93AT5yBHuSz9nAdXmjzXhbyQnHreyzPmNDLguhhweroh",
-   "age_s": 41,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -2411,7 +2433,7 @@
    "symbol": "Coca-Cola",
    "name": "CocaCola | Offical",
    "mint": "J5iHcpfLzaSj8y6LGmne2dVQxDaANHBmaJksofE2pump",
-   "age_s": 50,
+   "age_s": 79,
    "sol_in": 1.26,
    "buys": 4,
    "sells": 1,
@@ -2429,11 +2451,11 @@
    "symbol": "USUALMUG",
    "name": "Usualmug",
    "mint": "45WnGvUn93ugeBgzi73RAPQwFnhEg4drAfkN5ErSpump",
-   "age_s": 61,
-   "sol_in": 0.0,
-   "buys": 1,
+   "age_s": 90,
+   "sol_in": 0.02,
+   "buys": 2,
    "sells": 1,
-   "rise_pct": 0.0,
+   "rise_pct": 0.2,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.09,
@@ -2447,7 +2469,7 @@
    "symbol": "MONKEYS",
    "name": "MONKEY COIN",
    "mint": "5s67VVRu9KiDgQptrobaHL6sBJEBWFTiQFZM2fEtpump",
-   "age_s": 74,
+   "age_s": 103,
    "sol_in": 0.05,
    "buys": 2,
    "sells": 0,
@@ -2465,7 +2487,7 @@
    "symbol": "$BAGCOIN",
    "name": "$BAGCOIN",
    "mint": "DPWDHo5NK1iKh4HzwLFRwJg9NPgeb7DpY4oTJPyqpump",
-   "age_s": 81,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2483,7 +2505,7 @@
    "symbol": "fuck",
    "name": "fish + duck",
    "mint": "xr9yYV6GA2doDCqnUkT7gB2qhQ1QDSun4drnN1Rpump",
-   "age_s": 86,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2501,12 +2523,12 @@
    "symbol": "PEPECLAUS",
    "name": "PEPECLAUS",
    "mint": "UAbjQKCxdQwtkCVyXQG8951We7jsYHqZdS9F1gJpump",
-   "age_s": 88,
-   "sol_in": 0.49,
-   "buys": 8,
+   "age_s": 117,
+   "sol_in": 0.6,
+   "buys": 10,
    "sells": 1,
-   "rise_pct": 3.3,
-   "mcap_sol": 28.9,
+   "rise_pct": 4.0,
+   "mcap_sol": 29.1,
    "dev_pct": 0.1,
    "big_sell": 0.01,
    "x": false,
@@ -2519,7 +2541,7 @@
    "symbol": "AL",
    "name": "animate live",
    "mint": "96tPxvaBMYk131pdfAfCDiMGKXoz7n2QyjbsUkd2pump",
-   "age_s": 92,
+   "age_s": 121,
    "sol_in": -0.44,
    "buys": 2,
    "sells": 2,
@@ -2537,14 +2559,14 @@
    "symbol": "ANTIOCH",
    "name": "ANTIOCH",
    "mint": "F9ix7PqpbjeRhB9mVY6M8LS4jLQCiovPAwu6ftKJpump",
-   "age_s": 93,
-   "sol_in": 28.75,
-   "buys": 28,
-   "sells": 28,
-   "rise_pct": 269.4,
-   "mcap_sol": 111.6,
+   "age_s": 122,
+   "sol_in": 26.73,
+   "buys": 34,
+   "sells": 40,
+   "rise_pct": 245.0,
+   "mcap_sol": 104.2,
    "dev_pct": 4.1,
-   "big_sell": 2.88,
+   "big_sell": 3.04,
    "x": "https://x.com/nonfungiblefume/status/2127194143323828598",
    "tg": false,
    "web": "https://antiochdao.org/",
@@ -2555,7 +2577,7 @@
    "symbol": "HIRED",
    "name": "HIRED",
    "mint": "H17WyAmq6JmpsPQF49ixootzSfuWzEvbLhwrfJUapump",
-   "age_s": 116,
+   "age_s": 145,
    "sol_in": -1.48,
    "buys": 1,
    "sells": 2,
@@ -2573,7 +2595,7 @@
    "symbol": "DIPFIN",
    "name": "Moonpool Minnow",
    "mint": "BUqyKfrNBtZuGxQvHcTUotpEktNTdFfQu2ZjcypJaDsi",
-   "age_s": 148,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2591,7 +2613,7 @@
    "symbol": "Nut",
    "name": "nut",
    "mint": "32NxrjqtAf4BoD7yKwAJ8tWhRvy2V2jp7kbBNUrFpump",
-   "age_s": 149,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2604,24 +2626,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "I LOVE",
-   "name": "I LOVE CENTED",
-   "mint": "7i2ifCTZZ6g6ZvBdZxtBazjBpjptnZtqqNPZrWYXpump",
-   "age_s": 160,
-   "sol_in": -0.1,
-   "buys": 5,
-   "sells": 10,
-   "rise_pct": -0.6,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.52,
-   "x": false,
-   "tg": false,
-   "web": "https://www.twitch.tv/pgzinho_trader14y",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
   }
  ],
  "strategies": [
