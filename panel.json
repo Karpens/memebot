@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:44:11Z",
+ "updated": "2026-11-30T13:44:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 2201,
+  "flagged": 2202,
   "checked": 0,
   "filtered": 0,
-  "lines": 3514,
+  "lines": 3516,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "RSI",
-   "why": "snipe",
-   "t": "2026-11-30T13:40:49Z"
-  },
   {
    "coin": "GTA",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "2027",
    "why": "snipe",
    "t": "2026-11-30T13:44:00Z"
+  },
+  {
+   "coin": "Copybara",
+   "why": "snipe",
+   "t": "2026-11-30T13:44:37Z"
   }
  ],
  "curve": [
-  [
-   1796010240,
-   47.79
-  ],
   [
    1796010300,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796046199,
    47.79
+  ],
+  [
+   1796046259,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T12:58:29Z",
-   "time": "13:58:29",
-   "agent": "SCANNER",
-   "coin": "HULKED",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.5 SOL in · +3% since the create · mcap 31 SOL",
-   "n": 3315
-  },
-  {
-   "t": "2026-11-30T12:58:36Z",
-   "time": "13:58:36",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.0 a minute · 0 watched · 18 rejected (snipe not bought: only to size 14, serial launcher 2, mayhem mode 2)",
-   "n": 3316
-  },
   {
    "t": "2026-11-30T12:59:04Z",
    "time": "13:59:04",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, serial launcher 3, odd curve reading: virtual SOL i 1)",
    "n": 3514
+  },
+  {
+   "t": "2026-11-30T13:44:37Z",
+   "time": "14:44:37",
+   "agent": "SCANNER",
+   "coin": "Copybara",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 6.2 SOL in · +44% since the create · mcap 43 SOL",
+   "n": 3515
+  },
+  {
+   "t": "2026-11-30T13:44:37Z",
+   "time": "14:44:37",
+   "agent": "SIZER",
+   "coin": "Copybara",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 3516
   }
  ],
  "nights": [
@@ -4374,15 +4374,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 132,
-    "last_event_age_s": 10.1,
+    "events": 133,
+    "last_event_age_s": 5.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2613,
+    "events": 2645,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -4390,8 +4390,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 103,
-    "last_event_age_s": 12.2,
+    "events": 104,
+    "last_event_age_s": 5.5,
     "errors": 10,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4406,7 +4406,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 1961,
   "odd_coins": 217
  },
@@ -4455,23 +4455,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1652,
+   "sent": 1685,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1651,
+   "sent": 1684,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Copybara",
+   "name": "Copybara",
+   "mint": "LzoiVW92J2YaiTT6UbNyYExDrayEi69DpaqUfrnpump",
+   "age_s": 5,
+   "sol_in": 3.66,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": 25.0,
+   "mcap_sol": 37.3,
+   "dev_pct": 3.4,
+   "big_sell": 1.28,
+   "x": "https://x.com/onchainmidas_/status/2127398390736540021",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "2ENcNPxfVD7hgzxuF5G87kTCjvbj871SUXZBLUCfLoat",
-   "age_s": 10,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,14 +4507,14 @@
    "symbol": "2027",
    "name": "2027 Memes",
    "mint": "6DLkRqV3AvPsB18MRa5TK28zsUmLaKLbbVv2DiGTpump",
-   "age_s": 12,
-   "sol_in": 1.87,
-   "buys": 3,
-   "sells": 4,
-   "rise_pct": 11.3,
-   "mcap_sol": 39.9,
+   "age_s": 43,
+   "sol_in": -2.59,
+   "buys": 7,
+   "sells": 11,
+   "rise_pct": -14.7,
+   "mcap_sol": 30.5,
    "dev_pct": 12.5,
-   "big_sell": 1.76,
+   "big_sell": 2.18,
    "x": "https://x.com/NJPigeon/status/2127398231596228712",
    "tg": false,
    "web": "https://www.tiktok.com/search?q=2027%20memes&t=1785920348910",
@@ -4507,12 +4525,12 @@
    "symbol": "Shiro",
    "name": "Longcat",
    "mint": "6gJMy6co1zt8j3txic76fj8Ps9wr4fZvwAMaQtgJpump",
-   "age_s": 24,
-   "sol_in": 5.59,
-   "buys": 5,
-   "sells": 5,
-   "rise_pct": 39.9,
-   "mcap_sol": 40.7,
+   "age_s": 55,
+   "sol_in": 6.86,
+   "buys": 10,
+   "sells": 8,
+   "rise_pct": 49.8,
+   "mcap_sol": 43.6,
    "dev_pct": 2.1,
    "big_sell": 1.24,
    "x": "https://x.com/shiro_longcat",
@@ -4525,7 +4543,7 @@
    "symbol": "TeslX",
    "name": "TeslaSpaceX",
    "mint": "3g5kyaK15SqHhzm5uv95wsXxbDMphwwXKckpiNG7sCi9",
-   "age_s": 31,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4543,7 +4561,7 @@
    "symbol": "TRCL",
    "name": "TheRealCyberLeek",
    "mint": "4a8QqiBv2feYDYkk7DHWthoDgerohusdkZD9V7Pppump",
-   "age_s": 34,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,7 +4579,7 @@
    "symbol": "SIXWKS",
    "name": "Six Weeks",
    "mint": "5kFRnWb3re7v5VGXA1ZzpedmQGjP9GATqFZAogLGpump",
-   "age_s": 38,
+   "age_s": 69,
    "sol_in": -1.19,
    "buys": 0,
    "sells": 1,
@@ -4579,7 +4597,7 @@
    "symbol": "ACTX",
    "name": "ACT X: The Singularity",
    "mint": "8cUpckPe7Uw4vXZ7yP5pk1yvpXwUnJG8C4oqkaxCnwxf",
-   "age_s": 49,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4597,12 +4615,12 @@
    "symbol": "GATE",
    "name": "Fairgate",
    "mint": "AQ7Mv9EBLr7X1asQzTiX4JU4AeQDKKmmgeyiNdRDpump",
-   "age_s": 67,
-   "sol_in": -1.09,
+   "age_s": 98,
+   "sol_in": -1.16,
    "buys": 5,
-   "sells": 8,
-   "rise_pct": -6.9,
-   "mcap_sol": 28.1,
+   "sells": 9,
+   "rise_pct": -7.3,
+   "mcap_sol": 28.0,
    "dev_pct": 4.0,
    "big_sell": 4.93,
    "x": "https://x.com/Fairgate_sol/status/2127022304962166902",
@@ -4615,7 +4633,7 @@
    "symbol": "RC",
    "name": "RED CEO",
    "mint": "J54ZdLL2VaCUxxrPhFi23sBng6KVRF7MSzegcvVPpump",
-   "age_s": 120,
+   "age_s": 151,
    "sol_in": 0.41,
    "buys": 1,
    "sells": 1,
@@ -4633,7 +4651,7 @@
    "symbol": "TENURE",
    "name": "TENURE",
    "mint": "AaLbacX3Xq4CfMyEo5tZYsfp4qmyCqSwKG2sMV6Bpump",
-   "age_s": 145,
+   "age_s": 176,
    "sol_in": -0.43,
    "buys": 2,
    "sells": 7,
