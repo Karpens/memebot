@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T14:15:30Z",
+ "updated": "2026-11-30T14:15:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 2302,
+  "flagged": 2303,
   "checked": 0,
   "filtered": 0,
-  "lines": 3663,
+  "lines": 3666,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Rig",
-   "why": "snipe",
-   "t": "2026-11-30T14:11:32Z"
-  },
   {
    "coin": "LIEPAD",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Blade",
    "why": "snipe",
    "t": "2026-11-30T14:14:29Z"
+  },
+  {
+   "coin": "∞",
+   "why": "snipe",
+   "t": "2026-11-30T14:15:51Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-30T13:32:55Z",
-   "time": "14:32:55",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 15 rejected (snipe not bought: only to size 7, serial launcher 3, odd curve reading: virtual SOL i 2)",
-   "n": 3464
-  },
-  {
-   "t": "2026-11-30T13:33:56Z",
-   "time": "14:33:56",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, serial launcher 3, odd curve reading: virtual SOL i 2)",
-   "n": 3465
-  },
-  {
-   "t": "2026-11-30T13:34:09Z",
-   "time": "14:34:09",
-   "agent": "SCANNER",
-   "coin": "HULKED",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
-   "n": 3466
-  },
-  {
    "t": "2026-11-30T13:34:09Z",
    "time": "14:34:09",
    "agent": "SIZER",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 11 rejected (snipe not bought: only to size 7, serial launcher 4)",
    "n": 3663
+  },
+  {
+   "t": "2026-11-30T14:15:45Z",
+   "time": "15:15:45",
+   "agent": "SCANNER",
+   "coin": "RSI",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.03396 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1989 odd readings from 224 coins tonight",
+   "n": 3664
+  },
+  {
+   "t": "2026-11-30T14:15:51Z",
+   "time": "15:15:51",
+   "agent": "SCANNER",
+   "coin": "∞",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.8 SOL in · +5% since the create · mcap 35 SOL",
+   "n": 3665
+  },
+  {
+   "t": "2026-11-30T14:15:51Z",
+   "time": "15:15:51",
+   "agent": "SIZER",
+   "coin": "∞",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 3666
   }
  ],
  "nights": [
@@ -4368,7 +4368,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1988 (223 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 1989 (224 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4376,25 +4376,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 316,
-    "last_event_age_s": 47.1,
+    "events": 319,
+    "last_event_age_s": 6.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6212,
-    "last_event_age_s": 3.9,
+    "events": 6222,
+    "last_event_age_s": 4.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 243,
-    "last_event_age_s": 47.0,
-    "errors": 35,
+    "connected": false,
+    "events": 245,
+    "last_event_age_s": 6.5,
+    "errors": 36,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -4406,11 +4406,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 9,
-  "odd_readings": 1988,
-  "odd_coins": 223
+  "followed": 11,
+  "odd_readings": 1989,
+  "odd_coins": 224
  },
  "learner": {
   "samples": 84,
@@ -4457,26 +4457,62 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3652,
+   "sent": 3681,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3651,
+   "sent": 3680,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "∞",
+   "name": "FORTNITE INFINITE",
+   "mint": "9hXVbFXse6xfgyepuYAcQGknysrGUmLryokEKD1dZTbZ",
+   "age_s": 6,
+   "sol_in": 0.1,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.6,
+   "mcap_sol": 34.0,
+   "dev_pct": 9.6,
+   "big_sell": 0.66,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "RSI",
+   "name": "Regulated Super Inu",
+   "mint": "EYAx8WWwFxzucTpjCpGGHRRHikrpzL9pVE9SNXqQaged",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/Kalshi/status/2127406042539561424",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 11 more coins in 60 min",
+   "why": "serial launcher: 11 more coins in 60 min"
+  },
+  {
    "symbol": "PEELY",
    "name": "Peely",
    "mint": "Aj91T8oX9dZ2UJf5pYndpV85YtsWCcMzJo8KA9Wa4aua",
-   "age_s": 47,
+   "age_s": 74,
    "sol_in": -7.9,
    "buys": 1,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": -37.3,
    "mcap_sol": 28.0,
    "dev_pct": 22.4,
@@ -4491,7 +4527,7 @@
    "symbol": "Blade",
    "name": "Blade of Bitcoin",
    "mint": "Gcur72FbjFVZgpxznGrPRiZvFgrtByYwhiwKr8WW99BV",
-   "age_s": 61,
+   "age_s": 88,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 0,
@@ -4509,7 +4545,7 @@
    "symbol": "冉冉",
    "name": "RanRan",
    "mint": "FsiviH82iB98zje4xFcTesf2TaRAySB4ekc24mFQpump",
-   "age_s": 83,
+   "age_s": 110,
    "sol_in": -0.07,
    "buys": 0,
    "sells": 1,
@@ -4527,10 +4563,10 @@
    "symbol": "GLIM",
    "name": "Glim",
    "mint": "EsbkB3xNXGsSTtywLiKVySGjzkpyDNWVLx6JPgTJpump",
-   "age_s": 94,
+   "age_s": 121,
    "sol_in": 0.0,
-   "buys": 4,
-   "sells": 2,
+   "buys": 5,
+   "sells": 3,
    "rise_pct": 0.0,
    "mcap_sol": 29.9,
    "dev_pct": 3.6,
@@ -4545,7 +4581,7 @@
    "symbol": "decu",
    "name": "decu u dogslop trader ong",
    "mint": "rSehn3ADF9FMeWStGwfPLGqEnVoVoT6qDGUknxqpump",
-   "age_s": 95,
+   "age_s": 122,
    "sol_in": -0.49,
    "buys": 0,
    "sells": 1,
@@ -4563,7 +4599,7 @@
    "symbol": "PETDAY30",
    "name": "World Meme Pet Day",
    "mint": "EMU7rnmgw8mJC7sa6iSPt2ge3W6AJ3cvjNWMYFRBpump",
-   "age_s": 99,
+   "age_s": 126,
    "sol_in": -0.2,
    "buys": 0,
    "sells": 1,
@@ -4581,7 +4617,7 @@
    "symbol": "diesel deploy",
    "name": "decu nigga u so bad buying only",
    "mint": "6keFHF3vtcSV4R5mtAot1jsPetCX1BU21YFsrFtDpump",
-   "age_s": 114,
+   "age_s": 141,
    "sol_in": -0.49,
    "buys": 0,
    "sells": 1,
@@ -4599,7 +4635,7 @@
    "symbol": "FNINF",
    "name": "FORTNITE INFINITE",
    "mint": "5S4cUyxDTB76jTmqbBgcPUHqHAjnbHnU9x8RXVL5KWbn",
-   "age_s": 125,
+   "age_s": 152,
    "sol_in": -0.49,
    "buys": 0,
    "sells": 1,
@@ -4617,7 +4653,7 @@
    "symbol": "fuck",
    "name": "fish + duck",
    "mint": "AQqKkGQ56BVbg6NNSgxPs6K6tVo6bUYHotHjukGWWr7t",
-   "age_s": 130,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
