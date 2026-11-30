@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T12:09:43Z",
+ "updated": "2026-11-30T12:10:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1923,
+  "flagged": 1924,
   "checked": 0,
   "filtered": 0,
-  "lines": 3079,
+  "lines": 3081,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FUN",
-   "why": "snipe",
-   "t": "2026-11-30T12:05:02Z"
-  },
   {
    "coin": "HULKED",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "ZEC",
    "why": "snipe",
    "t": "2026-11-30T12:09:19Z"
+  },
+  {
+   "coin": "СС",
+   "why": "snipe",
+   "t": "2026-11-30T12:10:16Z"
   }
  ],
  "curve": [
-  [
-   1796004600,
-   47.79
-  ],
   [
    1796004660,
    47.79
@@ -2469,6 +2465,10 @@
   [
    1796040543,
    47.79
+  ],
+  [
+   1796040603,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T11:12:12Z",
-   "time": "12:12:12",
-   "agent": "SCANNER",
-   "coin": "X",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.0055 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1780 odd readings from 161 coins tonight",
-   "n": 2880
-  },
-  {
-   "t": "2026-11-30T11:12:30Z",
-   "time": "12:12:30",
-   "agent": "SCANNER",
-   "coin": "PAIRLABS",
-   "action": "flag",
-   "text": "snipe · first reading 8.1 s after the create · 2.9 SOL in · +20% since the create · mcap 35 SOL",
-   "n": 2881
-  },
   {
    "t": "2026-11-30T11:12:37Z",
    "time": "12:12:37",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 77 SOL",
    "n": 3079
+  },
+  {
+   "t": "2026-11-30T12:10:12Z",
+   "time": "13:10:12",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.8 a minute · 0 watched · 6 rejected (snipe not bought: only to size 4, serial launcher 2)",
+   "n": 3080
+  },
+  {
+   "t": "2026-11-30T12:10:16Z",
+   "time": "13:10:16",
+   "agent": "SCANNER",
+   "coin": "СС",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3081
   }
  ],
  "nights": [
@@ -4366,7 +4366,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1903 (180 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1903 (180 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4374,24 +4374,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1472,
-    "last_event_age_s": 24.6,
+    "events": 1473,
+    "last_event_age_s": 2.2,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22907,
-    "last_event_age_s": 0.7,
+    "events": 22913,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 927,
-    "last_event_age_s": 24.6,
+    "events": 928,
+    "last_event_age_s": 1.6,
     "errors": 49,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4404,9 +4404,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 7,
+  "followed": 6,
   "odd_readings": 1903,
   "odd_coins": 180
  },
@@ -4455,23 +4455,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17348,
+   "sent": 17385,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17348,
+   "sent": 17385,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "СС",
+   "name": "CIGMA CAT",
+   "mint": "5NKWvyW8B2fq6eXxNSZat7EXThuA4HRCcCJAGwKKpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/c0sacostra/status/2127373160555172303?a=rFYt3nXkJNLQhMnzpBQ&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "ZEC",
    "name": "Zcash",
    "mint": "9UQZVGtooXCcSjm3NrAUE8JXzMYS1wVhSxxUkvvNpump",
-   "age_s": 24,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4489,7 +4507,7 @@
    "symbol": "TEST",
    "name": "TEST",
    "mint": "E14HXxRYMTBHSC42AetS3FJKYKhrjkoj3mKRfgthQ8jP",
-   "age_s": 54,
+   "age_s": 88,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -4507,7 +4525,7 @@
    "symbol": "SC",
    "name": "SUPERCOIN",
    "mint": "5KqexG5hzRgj9RZtz9JnkcKb6LwG9t3CBZx75gecpump",
-   "age_s": 129,
+   "age_s": 163,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -4525,7 +4543,7 @@
    "symbol": "vibeshift",
    "name": "niggas buying ai slop",
    "mint": "7KhiWdJrc4K6VbYTDZnH1fZjaJKJEe2ALjNGVURFpump",
-   "age_s": 144,
+   "age_s": 178,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4543,7 +4561,7 @@
    "symbol": "vibeshift",
    "name": "niggas buying ai slop",
    "mint": "7KZLt6NWf5StNX9R6axdCGAR5DQo4sapnYZQrkpypump",
-   "age_s": 145,
+   "age_s": 179,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4556,42 +4574,6 @@
    "web": false,
    "status": "rejected: serial launcher: 6 more coins in 60 min",
    "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "MP3.CAT",
-   "name": "mp3.cat",
-   "mint": "4xmrrNMrk3GQPAaLm9GfeYP8fhkjaKrPXpQscDdtn1i1",
-   "age_s": 147,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 32.8,
-   "dev_pct": 8.2,
-   "big_sell": 0.44,
-   "x": "https://x.com/wearetheretail/status/2127373868473974786",
-   "tg": false,
-   "web": "https://mp3.cat/",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "Anti",
-   "name": "Anti Chan",
-   "mint": "6ATde7bATWaHD9qegiKhpcMK8B3h9ww91DZUb7Aapump",
-   "age_s": 155,
-   "sol_in": -1.97,
-   "buys": 4,
-   "sells": 9,
-   "rise_pct": -11.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.6,
-   "big_sell": 4.19,
-   "x": "https://x.com/i/status/2127373791873659118",
-   "tg": false,
-   "web": "https://chevalbakunawa.itch.io/thegreatchibirebellion",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
