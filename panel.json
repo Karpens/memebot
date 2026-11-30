@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T01:57:53Z",
+ "updated": "2026-11-30T01:58:27Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 490,
+  "flagged": 492,
   "checked": 0,
   "filtered": 0,
-  "lines": 754,
+  "lines": 758,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PENGUIN",
-   "why": "snipe",
-   "t": "2026-11-30T01:47:31Z"
-  },
   {
    "coin": "PALACE",
    "why": "snipe",
@@ -59,14 +54,19 @@
    "t": "2026-11-30T01:51:40Z"
   },
   {
-   "coin": "Anthropic",
+   "coin": "AKAS",
    "why": "snipe",
    "t": "2026-11-30T01:51:50Z"
   },
   {
-   "coin": "AKAS",
+   "coin": "apex",
    "why": "snipe",
-   "t": "2026-11-30T01:51:50Z"
+   "t": "2026-11-30T01:58:01Z"
+  },
+  {
+   "coin": "Anthropic",
+   "why": "snipe",
+   "t": "2026-11-30T01:58:03Z"
   }
  ],
  "curve": [
@@ -781,6 +781,10 @@
   [
    1796003820,
    47.79
+  ],
+  [
+   1796003880,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -789,42 +793,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T01:04:59Z",
-   "time": "02:04:59",
-   "agent": "SCANNER",
-   "coin": "moosha",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 555
-  },
-  {
-   "t": "2026-11-30T01:05:00Z",
-   "time": "02:05:00",
-   "agent": "SCANNER",
-   "coin": "SpaceX",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 3.6 SOL in · +26% since the create · mcap 35 SOL",
-   "n": 556
-  },
-  {
-   "t": "2026-11-30T01:05:13Z",
-   "time": "02:05:13",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 7, mayhem mode 2, serial launcher 1)",
-   "n": 557
-  },
-  {
-   "t": "2026-11-30T01:06:00Z",
-   "time": "02:06:00",
-   "agent": "SCANNER",
-   "coin": "Kidmas",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 16.4 SOL in · +125% since the create · mcap 76 SOL",
-   "n": 558
-  },
   {
    "t": "2026-11-30T01:06:13Z",
    "time": "02:06:13",
@@ -2588,6 +2556,42 @@
    "action": "scan",
    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
    "n": 754
+  },
+  {
+   "t": "2026-11-30T01:58:01Z",
+   "time": "02:58:01",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 755
+  },
+  {
+   "t": "2026-11-30T01:58:01Z",
+   "time": "02:58:01",
+   "agent": "SCANNER",
+   "coin": "apex",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 756
+  },
+  {
+   "t": "2026-11-30T01:58:01Z",
+   "time": "02:58:01",
+   "agent": "SIZER",
+   "coin": "apex",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 757
+  },
+  {
+   "t": "2026-11-30T01:58:03Z",
+   "time": "02:58:03",
+   "agent": "SCANNER",
+   "coin": "Anthropic",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 1.9 SOL in · +13% since the create · mcap 32 SOL",
+   "n": 758
   }
  ],
  "nights": [
@@ -2678,7 +2682,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 278 (39 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 2 watched · ws off · odd curve readings 278 (39 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2686,24 +2690,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1,
-    "last_event_age_s": 13.3,
+    "events": 5,
+    "last_event_age_s": 24.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 0,
-    "last_event_age_s": null,
+    "connected": true,
+    "events": 8,
+    "last_event_age_s": 4.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 0,
-    "last_event_age_s": null,
+    "connected": true,
+    "events": 2,
+    "last_event_age_s": 24.8,
     "errors": 0,
     "last_error": null
    }
@@ -2716,9 +2720,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 0.2,
+  "creates_per_min": 0.8,
   "watching": 0,
-  "followed": 0,
+  "followed": 2,
   "odd_readings": 278,
   "odd_coins": 39
  },
@@ -2767,23 +2771,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18,
+   "sent": 54,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18,
+   "sent": 54,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Anthropic",
+   "name": "Anthropic official",
+   "mint": "4mLCB8N8a7d2LWGf9nKvKSe3KSgDV85h7kL8UK5vpump",
+   "age_s": 24,
+   "sol_in": 0.17,
+   "buys": 6,
+   "sells": 1,
+   "rise_pct": 1.1,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.0,
+   "big_sell": 1.91,
+   "x": "https://x.com/AnthropicAI",
+   "tg": false,
+   "web": "https://www.anthropic.com/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "$TRUMPP",
+   "name": "TRUMPPPP",
+   "mint": "Ar9T1jhQsvPaR2ivDCyWB1DrrKb4V2zQjPb3ZywCpump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "apex",
+   "name": "ApeX",
+   "mint": "GoAuopG9HWCJgD7qDoLQmiwZBB7Z1MLEKYHVoJj6pump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "GLOMO",
    "name": "Glomora",
    "mint": "3cPtVrrdA9urE815uJKhLjwxVKNyfydySSAJe4PApump",
-   "age_s": 13,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
