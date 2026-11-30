@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:55:58Z",
+ "updated": "2026-11-30T04:56:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 997,
+  "flagged": 998,
   "checked": 0,
   "filtered": 0,
-  "lines": 1527,
+  "lines": 1528,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GLLMS",
-   "why": "snipe",
-   "t": "2026-11-30T04:51:39Z"
-  },
   {
    "coin": "SOLTRACE",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "AVECKO",
    "why": "snipe",
    "t": "2026-11-30T04:55:49Z"
+  },
+  {
+   "coin": "NVIDIA",
+   "why": "snipe",
+   "t": "2026-11-30T04:56:12Z"
   }
  ],
  "curve": [
@@ -1493,6 +1493,10 @@
   [
    1796014500,
    47.79
+  ],
+  [
+   1796014560,
+   47.79
   ]
  ],
  "position_pct": 10.0,
@@ -1501,15 +1505,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T04:00:00Z",
-   "time": "05:00:00",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape 2026-11-30T03 · 8297 lines (6273 curve readings) · 1.4 MB · 313 coins",
-   "n": 1328
-  },
   {
    "t": "2026-11-30T04:00:49Z",
    "time": "05:00:49",
@@ -3300,6 +3295,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 0.2 SOL in · +2% since the create · mcap 32 SOL",
    "n": 1527
+  },
+  {
+   "t": "2026-11-30T04:56:12Z",
+   "time": "05:56:12",
+   "agent": "SCANNER",
+   "coin": "NVIDIA",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 5.4 SOL in · +39% since the create · mcap 39 SOL",
+   "n": 1528
   }
  ],
  "nights": [
@@ -3396,7 +3400,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 918 (85 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 918 (85 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3404,24 +3408,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1122,
-    "last_event_age_s": 9.8,
+    "events": 1124,
+    "last_event_age_s": 16.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17731,
-    "last_event_age_s": 1.0,
+    "events": 17762,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 830,
-    "last_event_age_s": 9.6,
+    "events": 831,
+    "last_event_age_s": 16.7,
     "errors": 25,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3434,9 +3438,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 8,
+  "followed": 7,
   "odd_readings": 918,
   "odd_coins": 85
  },
@@ -3485,26 +3489,62 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11390,
+   "sent": 11422,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11390,
+   "sent": 11422,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "NVIDIA",
+   "name": "NVIDIA AI",
+   "mint": "3hQ4kG61bZC6DPbtndvJ3m6MsX1mWHpfW6k9BAACpump",
+   "age_s": 16,
+   "sol_in": 0.63,
+   "buys": 6,
+   "sells": 2,
+   "rise_pct": 4.2,
+   "mcap_sol": 29.1,
+   "dev_pct": 0.0,
+   "big_sell": 4.9,
+   "x": "https://x.com/NVIDIAAI",
+   "tg": false,
+   "web": "https://developer.nvidia.com/",
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
+   "symbol": "CSI",
+   "name": "Cyber Security Inu",
+   "mint": "9V3htzGq7f5sipzFfyCn8vmknPjMYKFwsKmMkhcnpump",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "AVECKO",
    "name": "BraveGecko",
    "mint": "FLCuRzfMuS2dUstE8MftFRGPcnsAqDiuYMNH1T6gJDrd",
-   "age_s": 9,
+   "age_s": 39,
    "sol_in": 0.4,
    "buys": 3,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": 2.5,
    "mcap_sol": 32.1,
    "dev_pct": 5.9,
@@ -3519,12 +3559,12 @@
    "symbol": "brainlet",
    "name": "brainlet",
    "mint": "BvhDqUftAu5Sht7ZUuog4SZteiBrL8veCmzjyCoNpump",
-   "age_s": 12,
-   "sol_in": -0.06,
-   "buys": 5,
-   "sells": 6,
-   "rise_pct": -0.3,
-   "mcap_sol": 37.8,
+   "age_s": 42,
+   "sol_in": -1.1,
+   "buys": 8,
+   "sells": 11,
+   "rise_pct": -6.2,
+   "mcap_sol": 35.6,
    "dev_pct": 15.2,
    "big_sell": 2.3,
    "x": "https://x.com/CoachPatNFT/status/2127265299812458565",
@@ -3537,7 +3577,7 @@
    "symbol": "Lume",
    "name": "Lumefish",
    "mint": "GMaMKtxiyZEHbrzQi1FLmb4eoEzeeDdQ8x5936Mxpump",
-   "age_s": 35,
+   "age_s": 65,
    "sol_in": 4.68,
    "buys": 2,
    "sells": 0,
@@ -3555,7 +3595,7 @@
    "symbol": "DEBT",
    "name": "Debt Coin",
    "mint": "9jVSwNaiJvKYq9zi7M2BtTPv29dLQo7B1RFcg5qZiU1T",
-   "age_s": 76,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3573,7 +3613,7 @@
    "symbol": "CPYPASTOOR",
    "name": "Copypastoor",
    "mint": "2rLc9egbsP4a9FDn9V6G8d2mP9DJXt5Xs54TTG5cpump",
-   "age_s": 91,
+   "age_s": 121,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 1,
@@ -3591,12 +3631,12 @@
    "symbol": "phish",
    "name": "phish",
    "mint": "2RcniaPSZrkhkdCAU6E3RXdB6DWk3QAp4Vhnikabpump",
-   "age_s": 126,
-   "sol_in": -0.22,
+   "age_s": 156,
+   "sol_in": -0.65,
    "buys": 47,
-   "sells": 39,
-   "rise_pct": -1.4,
-   "mcap_sol": 29.4,
+   "sells": 42,
+   "rise_pct": -4.1,
+   "mcap_sol": 28.6,
    "dev_pct": 3.4,
    "big_sell": 6.59,
    "x": "https://x.com/onchainmidas_/status/2127264820625903998",
@@ -3609,7 +3649,7 @@
    "symbol": "SUICA",
    "name": "Suica",
    "mint": "CKsiudcKr3HA4WgsVqyjimYutBJcoM8XqK8AmvM7pump",
-   "age_s": 134,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3622,42 +3662,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "HINU",
-   "name": "HussINU",
-   "mint": "DDFA8BKk2EdMZT92hejpRVU3piybSFEpmuYvyzjHpump",
-   "age_s": 152,
-   "sol_in": -0.06,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": -0.4,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.1,
-   "x": "https://x.com/HussOnSolana/status/2127264261986734568",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "GrenCAT",
-   "name": "green cat",
-   "mint": "BHtAKYy3TBMZAg8VD9Rjps9WX2J2vpcwW3XBAtSZpump",
-   "age_s": 173,
-   "sol_in": 1.56,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": 10.7,
-   "mcap_sol": 30.9,
-   "dev_pct": 0.0,
-   "big_sell": 0.25,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
