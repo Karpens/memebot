@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T12:22:16Z",
+ "updated": "2026-11-30T12:22:44Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1957,
+  "flagged": 1958,
   "checked": 0,
   "filtered": 0,
-  "lines": 3131,
+  "lines": 3134,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PALLIVE",
-   "why": "snipe",
-   "t": "2026-11-30T12:18:56Z"
-  },
   {
    "coin": "NBA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "BLACK",
    "why": "snipe",
    "t": "2026-11-30T12:22:09Z"
+  },
+  {
+   "coin": "Lofi",
+   "why": "snipe",
+   "t": "2026-11-30T12:22:44Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-30T11:26:40Z",
-   "time": "12:26:40",
-   "agent": "SCANNER",
-   "coin": "$LUA",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2932
-  },
-  {
-   "t": "2026-11-30T11:26:41Z",
-   "time": "12:26:41",
-   "agent": "SCANNER",
-   "coin": "XSTR",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2933
-  },
-  {
-   "t": "2026-11-30T11:26:42Z",
-   "time": "12:26:42",
-   "agent": "SCANNER",
-   "coin": "XSTR",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2934
-  },
-  {
    "t": "2026-11-30T11:26:42Z",
    "time": "12:26:42",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 0.5 SOL in · +2% since the create · mcap 60 SOL",
    "n": 3131
+  },
+  {
+   "t": "2026-11-30T12:22:19Z",
+   "time": "13:22:19",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 7, mayhem mode 1)",
+   "n": 3132
+  },
+  {
+   "t": "2026-11-30T12:22:44Z",
+   "time": "13:22:44",
+   "agent": "SCANNER",
+   "coin": "Lofi",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3133
+  },
+  {
+   "t": "2026-11-30T12:22:44Z",
+   "time": "13:22:44",
+   "agent": "SIZER",
+   "coin": "Lofi",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 3134
   }
  ],
  "nights": [
@@ -4374,15 +4374,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1526,
-    "last_event_age_s": 8.1,
+    "events": 1527,
+    "last_event_age_s": 0.9,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23808,
+    "events": 23838,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4390,8 +4390,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 966,
-    "last_event_age_s": 7.7,
+    "events": 967,
+    "last_event_age_s": 0.8,
     "errors": 52,
     "last_error": "x0.at: timeout after 2 s"
    }
@@ -4404,7 +4404,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1910,
@@ -4455,30 +4455,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18150,
+   "sent": 18180,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18150,
+   "sent": 18180,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Lofi",
+   "name": "Lofi the Yeti",
+   "mint": "WFdrxBnaTachUC2gYnjTA3LfaVGX5Jnqm95kptYeJne",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "BLACK",
    "name": "BlackMint",
    "mint": "7SRwzqM2htahg8ezrQdv3uLh1dA9LKquMo6eRwLwBLCK",
-   "age_s": 8,
-   "sol_in": 3.15,
-   "buys": 4,
-   "sells": 0,
-   "rise_pct": 15.1,
-   "mcap_sol": 67.1,
+   "age_s": 36,
+   "sol_in": 3.74,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": 18.0,
+   "mcap_sol": 68.9,
    "dev_pct": 33.0,
-   "big_sell": 0.0,
+   "big_sell": 0.56,
    "x": "https://x.com/BlackMintApp",
    "tg": false,
    "web": false,
@@ -4489,7 +4507,7 @@
    "symbol": "SAI",
    "name": "Solana AI",
    "mint": "6rLAu89qiGcFtzd8XUzQsvSFEYtvQeJ2HravPTsvpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4507,7 +4525,7 @@
    "symbol": "VELVETDIAL",
    "name": "Velvetdial",
    "mint": "4WqNbhxzrZXZqEyVjGMr1d2fxBDT1kFCjwCmigUmpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": -0.72,
    "buys": 2,
    "sells": 3,
@@ -4525,7 +4543,7 @@
    "symbol": "HI",
    "name": "hi",
    "mint": "GtsRePnWi5NPAwm95pAA94n7H1yhKGCXLaitiQp4nZ6V",
-   "age_s": 52,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4543,7 +4561,7 @@
    "symbol": "$GYMBRO",
    "name": "GYMMM",
    "mint": "HfhAfb49cqXQ6LzcB946a3nyjzAQ67gAenToQtqLpump",
-   "age_s": 64,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,7 +4579,7 @@
    "symbol": "BULLY",
    "name": "Bullyish",
    "mint": "EwSjP4RmH3qj4nEaVji9bPdaGNrARsgaxmyc2zdrD35t",
-   "age_s": 67,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4579,33 +4597,15 @@
    "symbol": "LOG",
    "name": "Suspicious Log",
    "mint": "5fW7dsTNT5ceyvSqcxJFqmhn4uGF2Hi1EmPLAEyppump",
-   "age_s": 70,
-   "sol_in": -0.96,
+   "age_s": 98,
+   "sol_in": -0.99,
    "buys": 5,
-   "sells": 1,
-   "rise_pct": -6.1,
+   "sells": 4,
+   "rise_pct": -6.3,
    "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 2.38,
    "x": "https://x.com/Metropoles/status/2127376515230749069?a=5mkce06_kfV35ASelhs&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "NBA",
-   "name": "nba coin",
-   "mint": "DHt4mJu5unukwey2hQNa9WWCEBH1nq69hQJLVjcM4CHZ",
-   "age_s": 170,
-   "sol_in": -0.89,
-   "buys": 1,
-   "sells": 4,
-   "rise_pct": -5.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.1,
-   "big_sell": 0.89,
-   "x": "https://x.com/NBA",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.78 to size",
