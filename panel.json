@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T06:38:10Z",
+ "updated": "2026-11-30T06:38:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 47.79,
@@ -21,18 +21,13 @@
   "start_equity": 47.79,
   "started": "2026-11-29T23:00:00Z",
   "scans": 0,
-  "flagged": 1222,
+  "flagged": 1223,
   "checked": 0,
   "filtered": 0,
-  "lines": 1910,
+  "lines": 1913,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CRACK",
-   "why": "snipe",
-   "t": "2026-11-30T06:34:18Z"
-  },
   {
    "coin": "NatGeo",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "yippee",
    "why": "snipe",
    "t": "2026-11-30T06:37:30Z"
+  },
+  {
+   "coin": "rob",
+   "why": "snipe",
+   "t": "2026-11-30T06:38:17Z"
   }
  ],
  "curve": [
@@ -1914,33 +1914,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-11-30T05:51:58Z",
-   "time": "06:51:58",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 17 rejected (snipe not bought: only to size 7, mayhem mode 5, serial launcher 2)",
-   "n": 1711
-  },
-  {
-   "t": "2026-11-30T05:52:58Z",
-   "time": "06:52:58",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 13 rejected (snipe not bought: only to size 5, serial launcher 3, mayhem mode 2)",
-   "n": 1712
-  },
-  {
-   "t": "2026-11-30T05:53:20Z",
-   "time": "06:53:20",
-   "agent": "SCANNER",
-   "coin": "VPN",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 7.4 SOL in · +54% since the create · mcap 45 SOL",
-   "n": 1713
-  },
-  {
    "t": "2026-11-30T05:53:30Z",
    "time": "06:53:30",
    "agent": "SCANNER",
@@ -3712,6 +3685,33 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.8052 is not 30 + real SOL 0 (off -29.19 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1224 odd readings from 117 coins tonight",
    "n": 1910
+  },
+  {
+   "t": "2026-11-30T06:38:17Z",
+   "time": "07:38:17",
+   "agent": "SCANNER",
+   "coin": "rob",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 4.5 SOL in · +31% since the create · mcap 39 SOL",
+   "n": 1911
+  },
+  {
+   "t": "2026-11-30T06:38:17Z",
+   "time": "07:38:17",
+   "agent": "SIZER",
+   "coin": "rob",
+   "action": "skip",
+   "text": "only $4.78 left to size",
+   "n": 1912
+  },
+  {
+   "t": "2026-11-30T06:38:28Z",
+   "time": "07:38:28",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, serial launcher 3, mayhem mode 3)",
+   "n": 1913
   }
  ],
  "nights": [
@@ -3808,7 +3808,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 1224 (117 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1224 (117 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3816,24 +3816,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1647,
-    "last_event_age_s": 13.6,
+    "events": 1648,
+    "last_event_age_s": 26.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29282,
+    "events": 29349,
     "last_event_age_s": 0.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 1154,
-    "last_event_age_s": 9.3,
+    "connected": true,
+    "events": 1155,
+    "last_event_age_s": 26.8,
     "errors": 37,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3846,9 +3846,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 8,
+  "followed": 7,
   "odd_readings": 1224,
   "odd_coins": 117
  },
@@ -3897,23 +3897,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17916,
+   "sent": 17951,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17916,
+   "sent": 17951,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "rob",
+   "name": "rob",
+   "mint": "8pfibfRx7w3tZd9Yuaxr3MRCLHJP87793zM4ndzEpump",
+   "age_s": 26,
+   "sol_in": -0.24,
+   "buys": 5,
+   "sells": 7,
+   "rise_pct": -1.5,
+   "mcap_sol": 29.4,
+   "dev_pct": 3.4,
+   "big_sell": 1.25,
+   "x": "https://x.com/Milsaftermils/status/2127291097818783775",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.78 to size",
+   "why": "snipe not bought: only $4.78 to size"
+  },
+  {
    "symbol": "TITS",
    "name": "Intelligent Transport System",
    "mint": "CEsb4wcpdKgnrYzjEYiod7DzvqZS1YhKHz3hptCK2DkD",
-   "age_s": 13,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3931,7 +3949,7 @@
    "symbol": "peanooh",
    "name": "peanooh",
    "mint": "CeYX6Z6yaCdmF23Dzx9MogU4PXsepsi3TMLvgfw8pump",
-   "age_s": 33,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3949,7 +3967,7 @@
    "symbol": "AFA",
    "name": "anti-fragile asset",
    "mint": "2qTCQYT3H6WVCLqtsqiQn7MmFyh7rqEaWsisCuywbW4i",
-   "age_s": 33,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3967,14 +3985,14 @@
    "symbol": "yippee",
    "name": "yippee",
    "mint": "6iHgaaaoVBCmE5gVjxiXzKyzw6LF4eWzPqoJ4TbYpump",
-   "age_s": 40,
-   "sol_in": 15.04,
-   "buys": 19,
-   "sells": 16,
-   "rise_pct": 124.0,
-   "mcap_sol": 63.8,
+   "age_s": 73,
+   "sol_in": 2.38,
+   "buys": 27,
+   "sells": 32,
+   "rise_pct": 16.4,
+   "mcap_sol": 33.2,
    "dev_pct": 1.0,
-   "big_sell": 3.46,
+   "big_sell": 4.84,
    "x": "https://x.com/yippeepf_/status/2127290686848299514",
    "tg": false,
    "web": "https://x.com/yippeepf_",
@@ -3985,7 +4003,7 @@
    "symbol": "REEFLYNX",
    "name": "Neon Reef Lynx",
    "mint": "DkmMd4SAKZbnWSEGcrx9Vye31qkJ9n5kTozCRvFJpump",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4003,7 +4021,7 @@
    "symbol": "peanooh",
    "name": "peanooh",
    "mint": "63h7hGxANerKaoKzgX8voYgeeCeWJpwFVxayLUqhpump",
-   "age_s": 82,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4021,7 +4039,7 @@
    "symbol": "Rockstar",
    "name": "Rockstar Games",
    "mint": "7pJ47sgY5kzewZ5Pa83fa4ftUaiphrwSGQ1t57SEpump",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 0.2,
    "buys": 6,
    "sells": 2,
@@ -4039,7 +4057,7 @@
    "symbol": "NYX",
    "name": "Nyx",
    "mint": "CfXiGsnUnrnAEVe8AeQZjxM44Z2LjBcLPbjQagBhpump",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.61,
    "buys": 1,
    "sells": 1,
@@ -4057,7 +4075,7 @@
    "symbol": "LEAN",
    "name": "Lean Client",
    "mint": "4yYLauBHyVvYDXFT93rFzeikacgnMSSuhJdbL4EmTkrJ",
-   "age_s": 123,
+   "age_s": 156,
    "sol_in": -6.91,
    "buys": 0,
    "sells": 4,
@@ -4070,42 +4088,6 @@
    "web": "https://github.com/MidTermDev/lean-amm",
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "drizzy",
-   "name": "drizzy skin",
-   "mint": "G9FgUZH9DdQj71DwG5PC8tsBY7fwGQAg9PahMjSupump",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.01,
-   "x": "https://x.com/HYPEX/status/2127221329870934441?a=9Nq1GPP5wq2jQ7Frdlg&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
-  },
-  {
-   "symbol": "VORNXL",
-   "name": "VORNYXAL",
-   "mint": "CCedHcGboCcmFVbFuZDXeFyTQd86bk6KkfrqR8xmpump",
-   "age_s": 157,
-   "sol_in": -0.87,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -5.5,
-   "mcap_sol": 28.2,
-   "dev_pct": 3.4,
-   "big_sell": 1.09,
-   "x": "https://x.com/Vornyxal",
-   "tg": "https://t.me/Vornyxal",
-   "web": "https://vornyxal.world",
-   "status": "rejected: snipe not bought: only $4.78 to size",
-   "why": "snipe not bought: only $4.78 to size"
   }
  ],
  "strategies": [
