@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T00:08:13Z",
+ "updated": "2026-12-01T00:08:42Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -21,21 +21,16 @@
   "start_equity": 100.0,
   "started": "2026-11-30T23:00:00Z",
   "scans": 0,
-  "flagged": 240,
-  "checked": 240,
+  "flagged": 241,
+  "checked": 241,
   "filtered": 0,
-  "lines": 1083,
+  "lines": 1086,
   "last_rug": {
-   "coin": "alignment",
+   "coin": "URI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "LTNS",
-   "why": "snipe",
-   "t": "2026-12-01T00:04:44Z"
-  },
   {
    "coin": "TRENCHCOIN",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "alignment",
    "why": "snipe",
    "t": "2026-12-01T00:07:47Z"
+  },
+  {
+   "coin": "URI",
+   "why": "snipe",
+   "t": "2026-12-01T00:08:28Z"
   }
  ],
  "curve": [
@@ -356,33 +356,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-11-30T23:55:49Z",
-   "time": "00:55:49",
-   "agent": "SCANNER",
-   "coin": "der",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 4.0 SOL in · +28% since the create · mcap 36 SOL",
-   "n": 884
-  },
-  {
-   "t": "2026-11-30T23:55:49Z",
-   "time": "00:55:49",
-   "agent": "LEARNER",
-   "coin": "der",
-   "action": "shadow",
-   "text": "SHADOW der · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000027161 (curve maths, every cost) · same exits, outside the book",
-   "n": 885
-  },
-  {
-   "t": "2026-11-30T23:55:49Z",
-   "time": "00:55:49",
-   "agent": "EXECUTOR",
-   "coin": "der",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "n": 886
-  },
   {
    "t": "2026-11-30T23:56:05Z",
    "time": "00:56:05",
@@ -2155,6 +2128,33 @@
    "action": "shadow",
    "text": "SHADOW WOLT would have made -6.7% (curve quiet for 3 min (no trade)) · learned x0.5 · np:dev:2-5 now avg -9.5% over 300",
    "n": 1083
+  },
+  {
+   "t": "2026-12-01T00:08:28Z",
+   "time": "01:08:28",
+   "agent": "SCANNER",
+   "coin": "URI",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
+   "n": 1084
+  },
+  {
+   "t": "2026-12-01T00:08:28Z",
+   "time": "01:08:28",
+   "agent": "LEARNER",
+   "coin": "URI",
+   "action": "shadow",
+   "text": "SHADOW URI · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021163 (curve maths, every cost) · same exits, outside the book",
+   "n": 1085
+  },
+  {
+   "t": "2026-12-01T00:08:28Z",
+   "time": "01:08:28",
+   "agent": "EXECUTOR",
+   "coin": "URI",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 1086
   }
  ],
  "nights": [
@@ -2291,24 +2291,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 204,
-    "last_event_age_s": 3.2,
+    "events": 208,
+    "last_event_age_s": 5.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2917,
-    "last_event_age_s": 0.1,
+    "events": 2933,
+    "last_event_age_s": 4.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 105,
-    "last_event_age_s": 25.9,
+    "events": 106,
+    "last_event_age_s": 14.1,
     "errors": 3,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -2321,9 +2321,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 4.8,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 219,
   "odd_coins": 42
  },
@@ -2372,23 +2372,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1365,
+   "sent": 1396,
    "errors": 2,
    "last_error": "TimeoutError: The read operation timed out"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1390,
+   "sent": 1421,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "AXIS",
+   "name": "AXIS",
+   "mint": "G2CYo2eS5zKJKjCg8jPRP9QXgU3YQwwkZ49ci4PbN3mz",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "Ew1UQUzVN8riofoa2y9GWyQY9ySdz92CfDCm6WxaX318",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 32.4,
+   "dev_pct": 7.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "CgScNNEriAbyrfdTA2HJAozusteFfVRzeReUBviGWD5V",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 32.7,
+   "dev_pct": 8.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "URI",
+   "name": "The Uribo",
+   "mint": "BkdNg1X182JX56rkaS2o5WpitC1Sczn539Si36i3MmKC",
+   "age_s": 14,
+   "sol_in": 0.49,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 3.3,
+   "mcap_sol": 28.9,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/barnsrebirth0/status/2127533258401362028?a=DHGulQ48Weg9gb3_GNk&s=20",
+   "tg": false,
+   "web": "https://x.com/wt8fq/status/2127341569774916007?a=f90XURErpVKP5t6ItUo&s=20",
+   "status": "shadowed: followed, not bought",
+   "why": "followed, not bought"
+  },
+  {
    "symbol": "MODS",
    "name": "SEIKOMODSSSS",
    "mint": "DjReDdJqpCnYGYC1HCoxTnE25srgakZ5c2aZSuPXpump",
-   "age_s": 3,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2406,7 +2478,7 @@
    "symbol": "alignment",
    "name": "alignment",
    "mint": "J1RRHGYc5jC16bJETWoEPihgh22ZuQWbu8EYJjX6pump",
-   "age_s": 26,
+   "age_s": 55,
    "sol_in": -0.28,
    "buys": 0,
    "sells": 1,
@@ -2424,7 +2496,7 @@
    "symbol": "FORTNITE2",
    "name": "FORTNITE 2",
    "mint": "DqyZw2MNU81EG4DbBqWhPQiHgTkzPPzctDGzTFPXpump",
-   "age_s": 56,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2442,7 +2514,7 @@
    "symbol": "pork",
    "name": "pork",
    "mint": "Ek6T9tbHfNQvRQFCpkSEJeCi7A6ruZFRrTx8f7ZYZ8M1",
-   "age_s": 61,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2460,7 +2532,7 @@
    "symbol": "ZIGGY",
    "name": "ZIGGY",
    "mint": "3MSFxJPLhEPJf8Q8CYNSJGCYUTgCFayuxXeKQ1DP5oaP",
-   "age_s": 62,
+   "age_s": 91,
    "sol_in": -5.93,
    "buys": 1,
    "sells": 3,
@@ -2478,7 +2550,7 @@
    "symbol": "NEKO",
    "name": "Fortnite NEKO",
    "mint": "4j58VLjcdtWzW1Jtaku3z4avm2o8TPf6qKBmEaiHUHC8",
-   "age_s": 94,
+   "age_s": 123,
    "sol_in": 0.1,
    "buys": 2,
    "sells": 0,
@@ -2496,7 +2568,7 @@
    "symbol": "ServeDip",
    "name": "Serve the Dip",
    "mint": "FLqwfjfwn67vi2r1KS6roLuZZCg1eEwEw1zxvRjqpump",
-   "age_s": 102,
+   "age_s": 131,
    "sol_in": 0.25,
    "buys": 1,
    "sells": 0,
@@ -2514,7 +2586,7 @@
    "symbol": "FORTNITE2",
    "name": "FORTNITE 2",
    "mint": "7NXdUHhKzw5w8KnxpsHQH5FHwErRPbkxSVwjGx6xpump",
-   "age_s": 104,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2532,7 +2604,7 @@
    "symbol": "$PANIC",
    "name": "Panic Button",
    "mint": "8PrpvR6SH6JoMiXqRdSgot4XGTJ3KPYzgWf7C4XLpump",
-   "age_s": 114,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2550,7 +2622,7 @@
    "symbol": "CRACKABLE",
    "name": "Crackable Coin",
    "mint": "C2N1QYMaNXJ3g17cVtUua6hkiaSESXj2DAwjAvBUVtW1",
-   "age_s": 115,
+   "age_s": 144,
    "sol_in": -5.94,
    "buys": 0,
    "sells": 5,
@@ -2568,7 +2640,7 @@
    "symbol": "N.E.K.O",
    "name": "N.E.K.O",
    "mint": "3rUyk4hkyVXEerohbwySYWvfh64oJpmY4vTrc4e9pump",
-   "age_s": 126,
+   "age_s": 155,
    "sol_in": -0.28,
    "buys": 2,
    "sells": 2,
@@ -2586,12 +2658,12 @@
    "symbol": "CRACKABLE",
    "name": "Crackable Coin",
    "mint": "2tLb4gDPzfiMocqhXsy4uzXqhYXqfzzdBSnG4TDC7hMF",
-   "age_s": 134,
-   "sol_in": -0.7,
+   "age_s": 163,
+   "sol_in": -4.54,
    "buys": 11,
-   "sells": 18,
-   "rise_pct": -3.9,
-   "mcap_sol": 38.6,
+   "sells": 24,
+   "rise_pct": -23.6,
+   "mcap_sol": 30.6,
    "dev_pct": 17.7,
    "big_sell": 3.87,
    "x": "https://x.com/theogdeveloper1/status/2127554694843187632?a=_PB-nbnSbIQhGbu5fxY&s=20",
@@ -2599,30 +2671,29 @@
    "web": "https://axiom.trade/token/3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh?chain=sol&chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol",
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "$DADDYCOIN",
-   "name": "DADDY",
-   "mint": "C9gf4jJS2N1o57RyrRcWsakRLoLBTDzyZ7Z4TXYApump",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "URI",
+   "mint": "BkdNg1X182JX56rkaS2o5WpitC1Sczn539Si36i3MmKC",
+   "status": "open",
+   "kind": "only",
+   "why": "shadow only: the owner's setting",
+   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "opened": "2026-12-01T00:08:28Z",
+   "cost": 10.0,
+   "pnl_pct": -2.1,
+   "tier": "scalp",
+   "score": 1.5,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.3
+  },
   {
    "symbol": "alignment",
    "mint": "J1RRHGYc5jC16bJETWoEPihgh22ZuQWbu8EYJjX6pump",
@@ -2632,7 +2703,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:07:47Z",
    "cost": 10.0,
-   "pnl_pct": -5.2,
+   "pnl_pct": -5.3,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -2649,7 +2720,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:07:13Z",
    "cost": 10.0,
-   "pnl_pct": -3.4,
+   "pnl_pct": -3.5,
    "tier": "scalp",
    "score": 0.5,
    "steps": 0,
@@ -2666,7 +2737,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:06:40Z",
    "cost": 10.0,
-   "pnl_pct": -3.1,
+   "pnl_pct": -3.2,
    "tier": "scalp",
    "score": 1,
    "steps": 0,
@@ -2683,7 +2754,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:06:31Z",
    "cost": 10.0,
-   "pnl_pct": -1.7,
+   "pnl_pct": -1.8,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -2700,7 +2771,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:06:07Z",
    "cost": 10.0,
-   "pnl_pct": -5.1,
+   "pnl_pct": -5.2,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -2717,7 +2788,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:05:06Z",
    "cost": 10.0,
-   "pnl_pct": -3.2,
+   "pnl_pct": -3.3,
    "tier": "scalp",
    "score": 1.5,
    "steps": 0,
@@ -2734,7 +2805,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:04:44Z",
    "cost": 10.0,
-   "pnl_pct": -3.2,
+   "pnl_pct": -3.3,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -3168,7 +3239,7 @@
   "wins": 856,
   "win_rate": 23.0,
   "mean_pnl_pct": -7.74,
-  "open": 7,
+  "open": 8,
   "learner": {
    "n": 16,
    "wins": 3,
@@ -3194,11 +3265,11 @@
    "mean_pnl_pct": -8.68
   },
   "shadow_only": {
-   "followed": 240,
+   "followed": 241,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 201
+   "risk_would": 202
   }
  }
 }
