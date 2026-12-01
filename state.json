@@ -121,78 +121,6 @@
   "started": "2026-11-30T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-01T04:27:18Z",
-    "time": "05:27:18",
-    "agent": "LEARNER",
-    "coin": "CLAST",
-    "action": "shadow",
-    "text": "SHADOW CLAST would have made -13.0% (curve quiet for 3 min (no trade)) · learned x0.5 · np:buys:90+ now avg -8.4% over 300",
-    "n": 4253
-   },
-   {
-    "t": "2026-12-01T04:27:32Z",
-    "time": "05:27:32",
-    "agent": "SCANNER",
-    "coin": "LMSM",
-    "action": "flag",
-    "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-    "n": 4254
-   },
-   {
-    "t": "2026-12-01T04:27:32Z",
-    "time": "05:27:32",
-    "agent": "LEARNER",
-    "coin": "LMSM",
-    "action": "shadow",
-    "text": "SHADOW LMSM · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021275 (curve maths, every cost) · same exits, outside the book",
-    "n": 4255
-   },
-   {
-    "t": "2026-12-01T04:27:32Z",
-    "time": "05:27:32",
-    "agent": "EXECUTOR",
-    "coin": "LMSM",
-    "action": "shadow",
-    "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-    "n": 4256
-   },
-   {
-    "t": "2026-12-01T04:27:42Z",
-    "time": "05:27:42",
-    "agent": "LEARNER",
-    "coin": "Shawty",
-    "action": "shadow",
-    "text": "SHADOW Shawty would have made -6.5% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.9% over 300",
-    "n": 4257
-   },
-   {
-    "t": "2026-12-01T04:27:50Z",
-    "time": "05:27:50",
-    "agent": "SCANNER",
-    "coin": "Seal",
-    "action": "flag",
-    "text": "snipe · first reading 0.4 s after the create · 4.0 SOL in · +26% since the create · mcap 40 SOL",
-    "n": 4258
-   },
-   {
-    "t": "2026-12-01T04:27:50Z",
-    "time": "05:27:50",
-    "agent": "LEARNER",
-    "coin": "Seal",
-    "action": "shadow",
-    "text": "SHADOW Seal · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000030288 (curve maths, every cost) · same exits, outside the book",
-    "n": 4259
-   },
-   {
-    "t": "2026-12-01T04:27:50Z",
-    "time": "05:27:50",
-    "agent": "EXECUTOR",
-    "coin": "Seal",
-    "action": "shadow",
-    "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-    "n": 4260
-   },
-   {
     "t": "2026-12-01T04:27:58Z",
     "time": "05:27:58",
     "agent": "LEARNER",
@@ -5519,6 +5447,78 @@
     "action": "odd",
     "text": "odd curve reading: virtual SOL 41.31 is not 30 + real SOL 3.971 (off +7.344 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 767 odd readings from 127 coins tonight",
     "n": 4852
+   },
+   {
+    "t": "2026-12-01T05:26:47Z",
+    "time": "06:26:47",
+    "agent": "RISK",
+    "coin": null,
+    "action": "shadow",
+    "text": "SHADOW ONLY (the owner's setting, np_shadow_only): every entry the bot would make is followed as a shadow trade (its real size, the curve fill with every cost, the same exits) and learned at x0.5, none is bought · the paper balance stays $100.00 · RISK's limits for the booked balance (the night stop, the trades and positions a night, the pause, the SIZER's floor) do not stop it, the session's and a job's last minutes do · at most 40 shadows open",
+    "n": 4853
+   },
+   {
+    "t": "2026-12-01T05:26:47Z",
+    "time": "06:26:47",
+    "agent": "LOGGER",
+    "coin": null,
+    "action": "tape",
+    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+    "n": 4854
+   },
+   {
+    "t": "2026-12-01T05:26:48Z",
+    "time": "06:26:48",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "feed",
+    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+    "n": 4855
+   },
+   {
+    "t": "2026-12-01T05:26:53Z",
+    "time": "06:26:53",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "scan",
+    "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest JEW: no curve reading yet",
+    "n": 4856
+   },
+   {
+    "t": "2026-12-01T05:26:53Z",
+    "time": "06:26:53",
+    "agent": "LEARNER",
+    "coin": null,
+    "action": "snipe",
+    "text": "snipe mode: every coin that passes the cheap checks is followed as a shadow (shadow only: none is bought) on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+    "n": 4857
+   },
+   {
+    "t": "2026-12-01T05:26:53Z",
+    "time": "06:26:53",
+    "agent": "SCANNER",
+    "coin": "JEW",
+    "action": "flag",
+    "text": "snipe · first reading 0.3 s after the create · 4.5 SOL in · +33% since the create · mcap 37 SOL",
+    "n": 4858
+   },
+   {
+    "t": "2026-12-01T05:26:53Z",
+    "time": "06:26:53",
+    "agent": "LEARNER",
+    "coin": "JEW",
+    "action": "shadow",
+    "text": "SHADOW JEW · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000027927 (curve maths, every cost) · same exits, outside the book",
+    "n": 4859
+   },
+   {
+    "t": "2026-12-01T05:26:53Z",
+    "time": "06:26:53",
+    "agent": "EXECUTOR",
+    "coin": "JEW",
+    "action": "shadow",
+    "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+    "n": 4860
    }
   ],
   "trades": [],
@@ -5526,16 +5526,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 1076,
-  "checked": 1076,
+  "flagged": 1077,
+  "checked": 1077,
   "filtered": 0,
-  "lines": 4852,
+  "lines": 4860,
   "flags": [
-   {
-    "coin": "TOUCHGRASS",
-    "why": "snipe",
-    "t": "2026-12-01T05:18:01Z"
-   },
    {
     "coin": "PIMP",
     "why": "snipe",
@@ -5570,6 +5565,11 @@
     "coin": "KRUSTY",
     "why": "snipe",
     "t": "2026-12-01T05:21:11Z"
+   },
+   {
+    "coin": "JEW",
+    "why": "snipe",
+    "t": "2026-12-01T05:26:53Z"
    }
   ],
   "curve": [
@@ -7120,19 +7120,23 @@
    [
     1796102760,
     100.0
+   ],
+   [
+    1796102820,
+    100.0
    ]
   ],
   "last_rug": {
-   "coin": "KRUSTY",
+   "coin": "JEW",
    "pass": true
   },
-  "np_said": 1796102741.673766,
+  "np_said": 1796102813.244766,
   "shadow_only": {
-   "followed": 1076,
+   "followed": 1077,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 1037
+   "risk_would": 1038
   },
   "only_book": {
    "closed": 39,
@@ -14606,8 +14610,10 @@
     "weight": 0.5
    }
   ],
-  "open": [],
-  "open_only": 0
+  "open": [
+   "JEW"
+  ],
+  "open_only": 1
  },
  "resets": [
   {
