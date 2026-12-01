@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T01:44:58Z",
+ "updated": "2026-12-01T01:45:25Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -21,21 +21,16 @@
   "start_equity": 100.0,
   "started": "2026-11-30T23:00:00Z",
   "scans": 0,
-  "flagged": 523,
-  "checked": 523,
+  "flagged": 524,
+  "checked": 524,
   "filtered": 0,
-  "lines": 2349,
+  "lines": 2352,
   "last_rug": {
-   "coin": "bluntcat",
+   "coin": "SOCK",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "NOISE",
-   "why": "snipe",
-   "t": "2026-12-01T01:37:49Z"
-  },
   {
    "coin": "INFINITE",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "bluntcat",
    "why": "snipe",
    "t": "2026-12-01T01:44:31Z"
+  },
+  {
+   "coin": "SOCK",
+   "why": "snipe",
+   "t": "2026-12-01T01:45:24Z"
   }
  ],
  "curve": [
@@ -732,6 +732,10 @@
   [
    1796089440,
    100.0
+  ],
+  [
+   1796089500,
+   100.0
   ]
  ],
  "position_pct": 10.0,
@@ -740,33 +744,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-01T01:22:21Z",
-   "time": "02:22:21",
-   "agent": "LEARNER",
-   "coin": "TRENCHER",
-   "action": "shadow",
-   "text": "SHADOW TRENCHER · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000036568 (curve maths, every cost) · same exits, outside the book",
-   "n": 2150
-  },
-  {
-   "t": "2026-12-01T01:22:21Z",
-   "time": "02:22:21",
-   "agent": "EXECUTOR",
-   "coin": "TRENCHER",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "n": 2151
-  },
-  {
-   "t": "2026-12-01T01:22:24Z",
-   "time": "02:22:24",
-   "agent": "LEARNER",
-   "coin": "TRENCHER",
-   "action": "shadow",
-   "text": "SHADOW TRENCHER would have made -47.4% (dump: 8.6 SOL sold) · learned x0.5 · np:dev:8+ now avg -9.8% over 300",
-   "n": 2152
-  },
   {
    "t": "2026-12-01T01:22:27Z",
    "time": "02:22:27",
@@ -2539,6 +2516,33 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 9 rejected (serial launcher 6, mayhem mode 3)",
    "n": 2349
+  },
+  {
+   "t": "2026-12-01T01:45:24Z",
+   "time": "02:45:24",
+   "agent": "SCANNER",
+   "coin": "SOCK",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.5 SOL in · +3% since the create · mcap 29 SOL",
+   "n": 2350
+  },
+  {
+   "t": "2026-12-01T01:45:24Z",
+   "time": "02:45:24",
+   "agent": "LEARNER",
+   "coin": "SOCK",
+   "action": "shadow",
+   "text": "SHADOW SOCK · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021675 (curve maths, every cost) · same exits, outside the book",
+   "n": 2351
+  },
+  {
+   "t": "2026-12-01T01:45:24Z",
+   "time": "02:45:24",
+   "agent": "EXECUTOR",
+   "coin": "SOCK",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 2352
   }
  ],
  "nights": [
@@ -2675,24 +2679,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1087,
-    "last_event_age_s": 22.4,
+    "events": 1090,
+    "last_event_age_s": 2.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14027,
-    "last_event_age_s": 2.6,
+    "events": 14042,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 548,
-    "last_event_age_s": 22.2,
+    "events": 549,
+    "last_event_age_s": 1.7,
     "errors": 19,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2705,9 +2709,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 10,
   "odd_readings": 437,
   "odd_coins": 70
  },
@@ -2756,23 +2760,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7543,
+   "sent": 7572,
    "errors": 2,
    "last_error": "TimeoutError: The read operation timed out"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7568,
+   "sent": 7597,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SOCK",
+   "name": "SOCKY",
+   "mint": "85BN57LHg9GfkpJfMyG51cnBHHmtcoQCcHBcxpZSpump",
+   "age_s": 2,
+   "sol_in": 0.49,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 3.3,
+   "mcap_sol": 29.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/SockyOnSol_",
+   "tg": false,
+   "web": false,
+   "status": "shadowed: followed, not bought",
+   "why": "followed, not bought"
+  },
+  {
+   "symbol": "MC2",
+   "name": "Minecraft 2",
+   "mint": "9J2B9djRqgkXgt9ELygaQQ7w6ukEBnsGxv1tJHtWpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "71QYmp68wJmPacsXC2dMJXqwiUVVgEuAJedmBPmpLsqs",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "SMIE",
    "name": "SolanaMemecoinIntelligenceEngine",
    "mint": "6mUk748bWB7H1oamy32W6j1GUmb4AjhC7jFHYA8PyUBq",
-   "age_s": 22,
+   "age_s": 49,
    "sol_in": -4.44,
    "buys": 2,
    "sells": 5,
@@ -2790,12 +2848,12 @@
    "symbol": "bluntcat",
    "name": "blunt cat",
    "mint": "3nJtWTGNqeiX5T6NbnsBwQJpQpw3vdyY1DY5Jxq9pump",
-   "age_s": 27,
-   "sol_in": -3.96,
-   "buys": 6,
-   "sells": 16,
-   "rise_pct": -20.9,
-   "mcap_sol": 31.7,
+   "age_s": 54,
+   "sol_in": -3.17,
+   "buys": 7,
+   "sells": 18,
+   "rise_pct": -16.9,
+   "mcap_sol": 33.3,
    "dev_pct": 17.7,
    "big_sell": 2.42,
    "x": "https://x.com/CapriSunMonkey_/status/2127518112258126080",
@@ -2808,14 +2866,14 @@
    "symbol": "isreal",
    "name": "Isreal",
    "mint": "Az9nfmMJsUKWzrKofU1vjFW5TNpf6dnAyCQwYzM3pump",
-   "age_s": 46,
-   "sol_in": 0.0,
+   "age_s": 73,
+   "sol_in": -0.1,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "sells": 1,
+   "rise_pct": -0.7,
+   "mcap_sol": 28.0,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
+   "big_sell": 0.1,
    "x": false,
    "tg": false,
    "web": false,
@@ -2826,7 +2884,7 @@
    "symbol": "UHHH",
    "name": "Uhh coin",
    "mint": "DRN2BG2nHGsZRcNEKuiQrkGBtYGY2Hd7s4wtBPhKpump",
-   "age_s": 55,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2844,7 +2902,7 @@
    "symbol": "MELL.GAME",
    "name": "MELLSTROY GAME",
    "mint": "DyA84B91QNaGpmSdLbqEpJUCQpPuyv1Ga6UtfPmmpump",
-   "age_s": 61,
+   "age_s": 88,
    "sol_in": 0.17,
    "buys": 7,
    "sells": 0,
@@ -2862,7 +2920,7 @@
    "symbol": "SWARMS",
    "name": "Abliterated Swarms",
    "mint": "3budVHFUThzXibSSVU2dimrmMWJjP1MogJWNfRhmZ999",
-   "age_s": 93,
+   "age_s": 120,
    "sol_in": -11.61,
    "buys": 2,
    "sells": 3,
@@ -2880,12 +2938,12 @@
    "symbol": "Foid",
    "name": "Foid",
    "mint": "4ui6o8qGoFgf7ckJPWTCdphKZ8Ke2dpTXfixw3rmpump",
-   "age_s": 114,
-   "sol_in": 3.23,
-   "buys": 6,
-   "sells": 13,
-   "rise_pct": 21.9,
-   "mcap_sol": 36.4,
+   "age_s": 141,
+   "sol_in": 5.98,
+   "buys": 8,
+   "sells": 19,
+   "rise_pct": 42.3,
+   "mcap_sol": 42.4,
    "dev_pct": 3.4,
    "big_sell": 1.4,
    "x": "https://x.com/MahaveerESV/status/2127579194154463477",
@@ -2898,7 +2956,7 @@
    "symbol": "isreal",
    "name": "Isreal",
    "mint": "4ch85QY6Yy1em2hE1Dz2GVx4Pv6sLv1QirkqabuQpump",
-   "age_s": 117,
+   "age_s": 144,
    "sol_in": -0.08,
    "buys": 3,
    "sells": 1,
@@ -2916,7 +2974,7 @@
    "symbol": "$CAPY",
    "name": "CAPYBARA",
    "mint": "J4nA1NUMDBcApdismVoAyN285UJ2LkAuB43rYmT1pump",
-   "age_s": 122,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2934,7 +2992,7 @@
    "symbol": "PUMP",
    "name": "pumpCrypto",
    "mint": "3isYXYxjv6faawMyEEb3xsP3pde8Qgp92Crvqf7opump",
-   "age_s": 137,
+   "age_s": 164,
    "sol_in": 0.04,
    "buys": 2,
    "sells": 0,
@@ -2952,7 +3010,7 @@
    "symbol": "Bat",
    "name": "Blunt Cat",
    "mint": "GUPXEs5TkkzmfJU2JYUUDNecc8ckckwV4LpJJEt1pump",
-   "age_s": 152,
+   "age_s": 179,
    "sol_in": -4.9,
    "buys": 4,
    "sells": 15,
@@ -2965,30 +3023,29 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "UHHH",
-   "name": "Uhh coin",
-   "mint": "BTtAcr5LUY8T2gdNMWxrU9vWtRA6hSSa8VzymaBwpump",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "SOCK",
+   "mint": "85BN57LHg9GfkpJfMyG51cnBHHmtcoQCcHBcxpZSpump",
+   "status": "open",
+   "kind": "only",
+   "why": "shadow only: the owner's setting",
+   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "opened": "2026-12-01T01:45:24Z",
+   "cost": 10.0,
+   "pnl_pct": -3.4,
+   "tier": "scalp",
+   "score": 1,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.49
+  },
   {
    "symbol": "PUMP",
    "mint": "3isYXYxjv6faawMyEEb3xsP3pde8Qgp92Crvqf7opump",
@@ -3432,7 +3489,7 @@
   "wins": 897,
   "win_rate": 22.4,
   "mean_pnl_pct": -7.81,
-  "open": 1,
+  "open": 2,
   "learner": {
    "n": 16,
    "wins": 3,
@@ -3458,11 +3515,11 @@
    "mean_pnl_pct": -8.68
   },
   "shadow_only": {
-   "followed": 523,
+   "followed": 524,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 484
+   "risk_would": 485
   }
  }
 }
