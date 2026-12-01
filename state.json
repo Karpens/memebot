@@ -143,42 +143,6 @@
   "started": "2026-12-01T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-01T23:00:00Z",
-    "time": "00:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "start",
-    "text": "night 2026-12-02 · start $100.00 · 8 agents · 00:00 → 00:00",
-    "n": 1
-   },
-   {
-    "t": "2026-12-01T23:00:00Z",
-    "time": "00:00:00",
-    "agent": "RISK",
-    "coin": null,
-    "action": "shadow",
-    "text": "SHADOW ONLY (the owner's setting, np_shadow_only): every entry the bot would make is followed as a shadow trade (its real size, the curve fill with every cost, the same exits) and learned at x0.5, none is bought · the paper balance stays $100.00 · RISK's limits for the booked balance (the night stop, the trades and positions a night, the pause, the SIZER's floor) do not stop it, the session's and a job's last minutes do · at most 40 shadows open",
-    "n": 2
-   },
-   {
-    "t": "2026-12-01T23:00:00Z",
-    "time": "00:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape 2026-12-01T22 · 6344 lines (4827 curve readings) · 1.1 MB · 209 coins",
-    "n": 3
-   },
-   {
-    "t": "2026-12-01T23:00:00Z",
-    "time": "00:00:00",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 4.8 a minute · 0 watched · 5 rejected (serial launcher 3, mayhem mode 2)",
-    "n": 4
-   },
-   {
     "t": "2026-12-01T23:00:01Z",
     "time": "00:00:01",
     "agent": "LEARNER",
@@ -5532,6 +5496,51 @@
     "action": "scan",
     "text": "new pairs · 18.8 a minute · 0 watched · 31 rejected (serial launcher 23, mayhem mode 6, odd curve reading: virtual SOL i 1)",
     "n": 599
+   },
+   {
+    "t": "2026-12-01T23:32:30Z",
+    "time": "00:32:30",
+    "agent": "SCANNER",
+    "coin": "WHORE",
+    "action": "flag",
+    "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+    "n": 600
+   },
+   {
+    "t": "2026-12-01T23:32:30Z",
+    "time": "00:32:30",
+    "agent": "LEARNER",
+    "coin": "WHORE",
+    "action": "shadow",
+    "text": "SHADOW WHORE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000023715 (curve maths, every cost) · same exits, outside the book",
+    "n": 601
+   },
+   {
+    "t": "2026-12-01T23:32:30Z",
+    "time": "00:32:30",
+    "agent": "EXECUTOR",
+    "coin": "WHORE",
+    "action": "shadow",
+    "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00",
+    "n": 602
+   },
+   {
+    "t": "2026-12-01T23:32:35Z",
+    "time": "00:32:35",
+    "agent": "SCANNER",
+    "coin": "GROKIA",
+    "action": "odd",
+    "text": "odd curve reading: virtual SOL 0.02411 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 26 odd readings from 7 coins tonight",
+    "n": 603
+   },
+   {
+    "t": "2026-12-01T23:32:49Z",
+    "time": "00:32:49",
+    "agent": "SCANNER",
+    "coin": "GROKWHORE",
+    "action": "odd",
+    "text": "odd curve reading: virtual SOL 0.02411 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 27 odd readings from 8 coins tonight",
+    "n": 604
    }
   ],
   "trades": [],
@@ -5539,16 +5548,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 138,
-  "checked": 138,
+  "flagged": 139,
+  "checked": 139,
   "filtered": 0,
-  "lines": 599,
+  "lines": 604,
   "flags": [
-   {
-    "coin": "BERRY",
-    "why": "snipe",
-    "t": "2026-12-01T23:30:10Z"
-   },
    {
     "coin": "Zero",
     "why": "snipe",
@@ -5583,6 +5587,11 @@
     "coin": "BUFFETT",
     "why": "snipe",
     "t": "2026-12-01T23:32:00Z"
+   },
+   {
+    "coin": "WHORE",
+    "why": "snipe",
+    "t": "2026-12-01T23:32:30Z"
    }
   ],
   "curve": [
@@ -5720,7 +5729,7 @@
    ]
   ],
   "last_rug": {
-   "coin": "BUFFETT",
+   "coin": "WHORE",
    "pass": true
   },
   "np_said": 1796167937.451034,
@@ -5735,7 +5744,7 @@
    "sum": -705.8
   },
   "shadow_only": {
-   "followed": 138,
+   "followed": 139,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
@@ -5748,8 +5757,8 @@
    "cooldown_until": 1796167663.450821
   },
   "odd": {
-   "readings": 25,
-   "coins": 6,
+   "readings": 27,
+   "coins": 8,
    "followed": 0,
    "mints": [
     "69ErkbuDuReXwE8APhEyV7GQQkRSMko6T56RBufQXoru",
@@ -5757,7 +5766,9 @@
     "84N11po55pXAdB8QbdaEAVQwv1q2R5S1wJWMf91PbhNP",
     "4diwHkHXuFLjBic9nQxk37k2baUJR66yikaSTddWpump",
     "2dfU6i6pVzF78KGyXNTTXFVjhDKymvaMiYHwiSX3gLST",
-    "72ZW5D2g6HcuWrUiZtJsf47c7UzgPF7QLbY51vdo3SSM"
+    "72ZW5D2g6HcuWrUiZtJsf47c7UzgPF7QLbY51vdo3SSM",
+    "pLtgRk4HSup58pFnqCgFs5EKEq9RkTzZGjf835bosTP",
+    "24oQQYhXCjsA7QnkocL9LpC5v34QK6C8MKvHzLu7Kd7X"
    ]
   }
  },
@@ -14522,9 +14533,10 @@
    "Ponk",
    "IFO",
    "CHERRYCOKE",
-   "BAUBLE"
+   "BAUBLE",
+   "WHORE"
   ],
-  "open_only": 6
+  "open_only": 7
  },
  "resets": [
   {
