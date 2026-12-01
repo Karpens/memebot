@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T04:45:14Z",
+ "updated": "2026-12-01T04:45:42Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -21,21 +21,16 @@
   "start_equity": 100.0,
   "started": "2026-11-30T23:00:00Z",
   "scans": 0,
-  "flagged": 993,
-  "checked": 993,
+  "flagged": 994,
+  "checked": 994,
   "filtered": 0,
-  "lines": 4462,
+  "lines": 4466,
   "last_rug": {
-   "coin": "Grok Bot",
+   "coin": "whallet",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "BBC",
-   "why": "snipe",
-   "t": "2026-12-01T04:41:41Z"
-  },
   {
    "coin": "Dihuang",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "Grok Bot",
    "why": "snipe",
    "t": "2026-12-01T04:44:21Z"
+  },
+  {
+   "coin": "whallet",
+   "why": "snipe",
+   "t": "2026-12-01T04:45:20Z"
   }
  ],
  "curve": [
@@ -1464,42 +1464,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-01T04:28:04Z",
-   "time": "05:28:04",
-   "agent": "LEARNER",
-   "coin": "CEO",
-   "action": "shadow",
-   "text": "SHADOW CEO · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021151 (curve maths, every cost) · same exits, outside the book",
-   "n": 4263
-  },
-  {
-   "t": "2026-12-01T04:28:04Z",
-   "time": "05:28:04",
-   "agent": "EXECUTOR",
-   "coin": "CEO",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "n": 4264
-  },
-  {
-   "t": "2026-12-01T04:28:08Z",
-   "time": "05:28:08",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.0 a minute · 0 watched · 9 rejected (serial launcher 6, no symbol or name 2, mayhem mode 1)",
-   "n": 4265
-  },
-  {
-   "t": "2026-12-01T04:28:13Z",
-   "time": "05:28:13",
-   "agent": "LEARNER",
-   "coin": "GTA6 Coin",
-   "action": "shadow",
-   "text": "SHADOW GTA6 Coin would have made -1.1% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.9% over 300",
-   "n": 4266
-  },
   {
    "t": "2026-12-01T04:28:23Z",
    "time": "05:28:23",
@@ -3263,6 +3227,42 @@
    "action": "shadow",
    "text": "SHADOW BBC would have made -8.0% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.8% over 300",
    "n": 4462
+  },
+  {
+   "t": "2026-12-01T04:45:17Z",
+   "time": "05:45:17",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 4 rejected (serial launcher 3, mayhem mode 1)",
+   "n": 4463
+  },
+  {
+   "t": "2026-12-01T04:45:20Z",
+   "time": "05:45:20",
+   "agent": "SCANNER",
+   "coin": "whallet",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 1.0 SOL in · +7% since the create · mcap 31 SOL",
+   "n": 4464
+  },
+  {
+   "t": "2026-12-01T04:45:20Z",
+   "time": "05:45:20",
+   "agent": "LEARNER",
+   "coin": "whallet",
+   "action": "shadow",
+   "text": "SHADOW whallet · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000023243 (curve maths, every cost) · same exits, outside the book",
+   "n": 4465
+  },
+  {
+   "t": "2026-12-01T04:45:20Z",
+   "time": "05:45:20",
+   "agent": "EXECUTOR",
+   "coin": "whallet",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 4466
   }
  ],
  "nights": [
@@ -3391,7 +3391,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 0.5 s · 44 watched · ws off · odd curve readings 672 (116 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 0.5 s · 42 watched · ws off · odd curve readings 672 (116 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3399,15 +3399,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2199,
-    "last_event_age_s": 27.9,
+    "events": 2202,
+    "last_event_age_s": 3.3,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 45357,
+    "events": 45437,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -3415,8 +3415,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1233,
-    "last_event_age_s": 52.8,
+    "events": 1235,
+    "last_event_age_s": 20.9,
     "errors": 37,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3429,9 +3429,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 9,
+  "followed": 8,
   "odd_readings": 672,
   "odd_coins": 116
  },
@@ -3480,28 +3480,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19055,
+   "sent": 19085,
    "errors": 3,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19079,
+   "sent": 19109,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "Grok Bot",
-   "name": "Grok Bot",
-   "mint": "6FjSdU93r7gpeSgcj3naqMHqfW2FPDJ479o9aUPEpump",
-   "age_s": 53,
+   "symbol": "CFUE",
+   "name": "CFUE SUPPLY COIN",
+   "mint": "BbEPJ7PHAgWaQYptTkhutS3Mur98uh6PfWFdn7yEpump",
+   "age_s": 3,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.3,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QUANTMAS",
+   "name": "Gen Z Quantmas",
+   "mint": "DR5avmE9hgP834NtrDxBAGpgBaPNHVQUxM6CzWpopump",
+   "age_s": 21,
+   "sol_in": 0.99,
+   "buys": 15,
+   "sells": 16,
+   "rise_pct": 5.8,
+   "mcap_sol": 40.1,
+   "dev_pct": 15.2,
+   "big_sell": 2.02,
+   "x": "https://x.com/trackmeasJULY/status/2127625057858142315",
+   "tg": false,
+   "web": "https://www.twitch.tv/maloneee538921",
+   "status": "rejected: serial launcher: 14 more coins in 60 min",
+   "why": "serial launcher: 14 more coins in 60 min"
+  },
+  {
+   "symbol": "whallet",
+   "name": "whallet",
+   "mint": "x2yDe1oXeJTCFB2zE8uDCPtYt7sVnmQfAdWaFa9pump",
+   "age_s": 22,
+   "sol_in": 0.66,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 4.3,
+   "mcap_sol": 30.1,
+   "dev_pct": 1.7,
+   "big_sell": 0.25,
+   "x": "https://x.com/ashthebonder/status/2127625061901185137",
+   "tg": false,
+   "web": false,
+   "status": "shadowed: followed, not bought",
+   "why": "followed, not bought"
+  },
+  {
+   "symbol": "Grok Bot",
+   "name": "Grok Bot",
+   "mint": "6FjSdU93r7gpeSgcj3naqMHqfW2FPDJ479o9aUPEpump",
+   "age_s": 81,
+   "sol_in": 0.12,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.8,
+   "mcap_sol": 28.6,
    "dev_pct": 0.7,
    "big_sell": 0.0,
    "x": false,
@@ -3514,7 +3568,7 @@
    "symbol": "GOONFATHER",
    "name": "The Goonfather",
    "mint": "9M9m1Sr7Za3U2W9iHfCWG1T3M5StavDfLAGYoLxnpump",
-   "age_s": 95,
+   "age_s": 123,
    "sol_in": 0.97,
    "buys": 28,
    "sells": 49,
@@ -3532,12 +3586,12 @@
    "symbol": "DegenLotus",
    "name": "The Goonfather",
    "mint": "EPJ9DFfqygpZ8L25Be1ym8wwm69cHhoaz5o4zoSTpump",
-   "age_s": 116,
-   "sol_in": -0.96,
+   "age_s": 144,
+   "sol_in": -1.68,
    "buys": 13,
-   "sells": 26,
-   "rise_pct": -5.9,
-   "mcap_sol": 29.9,
+   "sells": 27,
+   "rise_pct": -10.3,
+   "mcap_sol": 28.5,
    "dev_pct": 6.6,
    "big_sell": 5.45,
    "x": "https://x.com/TrenchbullDevs/status/2127624096435589167?a=NzPSJYh5QKM0KEEu5bo&s=20",
@@ -3550,12 +3604,12 @@
    "symbol": "Pepi",
    "name": "Pepi",
    "mint": "CbTUmZFbbZVvemxcBezYKeno4EYEcGmMk8V26H5xpump",
-   "age_s": 117,
-   "sol_in": 0.78,
-   "buys": 28,
+   "age_s": 145,
+   "sol_in": 3.1,
+   "buys": 29,
    "sells": 35,
-   "rise_pct": 4.8,
-   "mcap_sol": 35.8,
+   "rise_pct": 19.6,
+   "mcap_sol": 40.9,
    "dev_pct": 10.2,
    "big_sell": 5.15,
    "x": "https://x.com/ZzzzzSol/status/2127624545473274216",
@@ -3568,7 +3622,7 @@
    "symbol": "ChineseHoe",
    "name": "ChineseHoeCoin",
    "mint": "A3qJDpzG9p9mcaP1BfFd1Mx4R1NdobmJGfVKn1Snpump",
-   "age_s": 117,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3586,89 +3640,17 @@
    "symbol": "NIGGAMAN",
    "name": "NIGGAMAN",
    "mint": "6ECCGAftDeBYgVPPFQrnxFs6PweSGvJ4Zt2HQ9yGpump",
-   "age_s": 132,
-   "sol_in": 7.78,
-   "buys": 82,
-   "sells": 90,
-   "rise_pct": 58.6,
-   "mcap_sol": 44.3,
+   "age_s": 160,
+   "sol_in": 5.36,
+   "buys": 83,
+   "sells": 108,
+   "rise_pct": 38.9,
+   "mcap_sol": 38.8,
    "dev_pct": 0.0,
    "big_sell": 6.22,
    "x": "https://x.com/betterthanbwa/status/2127624355412902361",
    "tg": false,
    "web": "https://www.twitch.tv/kaicenat",
-   "status": "shadowed: followed, not bought",
-   "why": "followed, not bought"
-  },
-  {
-   "symbol": "TRYANGLE",
-   "name": "Tryangle",
-   "mint": "G54xzuyTvnSsY63fVwkdagUVwgzCQDXFPRswyEnzyeQ3",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.03,
-   "x": "https://x.com/teslaownersSV/status/2127624175628284030",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "SMB",
-   "name": "Niftski",
-   "mint": "FsXYTykhjZEdMHyZNCBsjC2w8deU8BXgnyw15jShpump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Oxbow",
-   "name": "Oxbow",
-   "mint": "GfB3FGHMHkRuSJ5mfKaDDwchYj9Z5H4xriW38pqfpump",
-   "age_s": 166,
-   "sol_in": -0.86,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -5.5,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.0,
-   "big_sell": 0.86,
-   "x": false,
-   "tg": false,
-   "web": "https://coinpages.lol/oxbow",
-   "status": "shadowed: followed, not bought",
-   "why": "followed, not bought"
-  },
-  {
-   "symbol": "Elon",
-   "name": "Elon al Gaib",
-   "mint": "Ghr6QSccUSf5q6eUskfkw6bNhku4cYkGHcVCLKGUyLnk",
-   "age_s": 172,
-   "sol_in": -5.93,
-   "buys": 0,
-   "sells": 2,
-   "rise_pct": -30.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 17.7,
-   "big_sell": 5.43,
-   "x": "https://x.com/AdamLowisz/status/2127624286877704285",
-   "tg": false,
-   "web": "https://trade.padre.gg/rk/moneyonsol",
    "status": "shadowed: followed, not bought",
    "why": "followed, not bought"
   }
@@ -3678,6 +3660,23 @@
  ],
  "shadows": [
   {
+   "symbol": "whallet",
+   "mint": "x2yDe1oXeJTCFB2zE8uDCPtYt7sVnmQfAdWaFa9pump",
+   "status": "open",
+   "kind": "only",
+   "why": "shadow only: the owner's setting",
+   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "opened": "2026-12-01T04:45:20Z",
+   "cost": 10.0,
+   "pnl_pct": -5.4,
+   "tier": "scalp",
+   "score": 0.5,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.99
+  },
+  {
    "symbol": "Grok Bot",
    "mint": "6FjSdU93r7gpeSgcj3naqMHqfW2FPDJ479o9aUPEpump",
    "status": "open",
@@ -3686,7 +3685,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T04:44:21Z",
    "cost": 10.0,
-   "pnl_pct": -3.4,
+   "pnl_pct": -2.6,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -4137,7 +4136,7 @@
   "wins": 994,
   "win_rate": 22.2,
   "mean_pnl_pct": -7.23,
-  "open": 2,
+  "open": 3,
   "learner": {
    "n": 16,
    "wins": 3,
@@ -4163,11 +4162,11 @@
    "mean_pnl_pct": -8.68
   },
   "shadow_only": {
-   "followed": 993,
+   "followed": 994,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 954
+   "risk_would": 955
   }
  }
 }
