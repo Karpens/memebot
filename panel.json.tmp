@@ -1,0 +1,4104 @@
+{
+ "updated": "2026-12-01T12:37:52Z",
+ "mode": "paper · shadow only",
+ "start_balance": 100.0,
+ "balance": 100.0,
+ "equity": 100.0,
+ "session": "24/7",
+ "agents": [
+  "SCANNER",
+  "NEWS",
+  "RUG CHECK",
+  "SIZER",
+  "EXECUTOR",
+  "RISK",
+  "LEARNER",
+  "LOGGER"
+ ],
+ "prompt": "You are Meme Bot, a meme-coin trading terminal on Solana. Run around the clock, 24/7, with a starting balance of $100. I will not be watching. Snipe New Pairs: buy a brand-new coin as soon as you see it, sell at a 10% loss, and take the profit by your own exits. Log every decision so I can read it any time.\n\nREŽIM LEN TIENE (np_shadow_only, voľba majiteľa): keď je zapnutý, bot nič nekúpi; každý vstup, ktorý by urobil, len sleduje ako tieňový obchod (rovnaká veľkosť, rovnaké výstupy, LEARNER sa z neho učí s polovičnou váhou), žiadny obchod nezaúčtuje a papierový zostatok sa nemení. Na stránke to hovorí štítok „paper · shadow only“.\n\nSTRATEGY: NEW PAIRS, SNIPE MODE\n- The \"New Pairs\" column of Axiom Pulse: brand-new pump.fun coins in their first seconds, still on the bonding curve.\n- Every new coin is watched for 180 seconds (40 at once, the oldest dropped first). Its bonding curve is read every 0.5 seconds while anything is held, every second otherwise.\n- Buy on the coin's first curve reading, about 1-2 seconds after the launch, when that reading came within 10 seconds of the launch, the bot decides within those 10 seconds too, and the cheap checks below pass. No momentum trigger, no minimum age, no wait for RugCheck: a coin a second old is not on RugCheck yet. Each coin once: a coin not bought on its first reading (RISK said no, too little cash) is never bought later.\n- Why the bot used to wait 45 seconds: on the first live morning the entries 10-25 seconds after the launch lost, 3 of them to a dump of 2.9-4.4 SOL within seconds. The first seconds belong to the snipers and the dev, who sell into the first pump; a snipe buys right among them. Most new coins never move after their launch, so most snipes pay the round trip of about 6.6% or the stop.\n- The momentum entry (SOL in, buy readings, the rise, 45-180 seconds after the launch) is off while snipe mode is on.\n- Older migrated pairs (DexScreener, GeckoTerminal) are a second strategy, switched off.\n\nAGENTS\n1. SCANNER - watches every new pump.fun coin on PumpPortal's stream and reads its bonding curve: SOL in, buys against sells, the biggest sell, its age. It flags the snipe on the coin's first reading; it never trades.\n2. NEWS - reads the coin's socials (X, Telegram, website, from its metadata; a coin without any is allowed but scores lower) and the curve's momentum (SOL in, the share of buys) into a NEWS score from 0 to 10 and picks the hold plan from it. At the snipe the links are often not read yet and the curve has barely moved, so most snipes start as a scalp. While a coin is held it reads them again every 30 seconds and may move the plan up or down.\n3. RUG CHECK - only the checks that need no waiting, all known at the first reading: the creator bought at most 70% of the supply (the creator is a holder too), no single sell of 2 SOL or more, no mayhem-mode launch, no account that is not a pump.fun bonding curve, no creator with 2 or more other launches in the last 60 minutes, the curve not complete. A single holder may hold up to 70%, but at the first reading the only holder the bot knows is the creator: RugCheck's holder list does not exist yet and is not waited for. RugCheck is asked once, about 25 seconds after the launch of every snipe (held or already sold) and every snipe shadow, for the tape only: never a reason to buy or sell. When Jupiter quotes the buy, its sell simulation may lose at most 10% on the two quotes alone (no honeypot); with no answer from Jupiter for the simulation the buy goes through, the sale unchecked; a buy filled by the curve's maths has no sell simulation. On the page, every coin that reached the buy counts as checked (these checks, and the sell simulation on a quote) and a failed sell simulation as filtered.\n4. SIZER - 10% of the balance per trade, never less than $5; the LEARNER does not change it in snipe mode. A $5 order costs more: about 7.6% a round trip against 6.6% for $10, so +10% nets about +4.3% and the -10% stop costs about -15%. Under $5 the fixed fee is over 1.4% of an order each way, so under a $50 book it buys nothing.\n5. EXECUTOR - fills the buy at a real Jupiter quote for the amount when nothing is held and Jupiter has a route for the coin now. While a coin is held its exits come first: the buy asks Jupiter nothing (two quotes would hold a stop up to 3 seconds) and is filled by the curve's own maths at once. A coin a second or two old often has no route yet: then too. The curve's maths fills only the reading the bot holds when it decides, at most 1 second old and with no newer reading of the coin already in, never an earlier one: a slow Jupiter answer or a slow loop leaves the coin unbought. It counts every cost of a real fill (pump.fun's fee, the curve's price impact, the 1% latency haircut, the network and priority fees: the maths that matched Jupiter on the live fills) and assumes the order lands at that reading's state plus the 1% haircut, which is optimistic in a coin's first second, when the snipers' bundles land in the same blocks. The log and the buy line say \"fill curve\". A snipe the bot decides more than 10 seconds after the launch is not bought. A sale is filled at a Jupiter quote; when Jupiter fails, by the curve's maths if the entry was filled by it (never on reserves older than 5 seconds, except at the night's or a job's end, which the log says) or matched a Jupiter quote. It logs how fast it was: \"first in · 0.1 s after the first reading · 2 s after launch\" and \"out · 0.3 s after the reading\".\n6. RISK - up to 8 open positions and 250 trades a night, a 2 minute pause after 5 losses in a row (a trade that sold its first step is not one), no new entries in the last 10 minutes, stop for the night at -30%, and no new entry that could take the night past it: the open positions count at what they would sell for, and each of them and the new order could lose another 30% in one dump (the live dumps took 25-29%), so the deeper the day, the fewer positions it may hold. The -30% is where buying stops; the positions already held can still take the day a little past it. Each calendar day is one book (a \"night\" on the page) and positions carry over midnight. The bot runs in jobs of 5 h 40 min, each starting the next: no new pairs are bought in the last 5 minutes of a job and what it holds is sold in its last minute, since nobody watches the exits until the next job starts.\n7. LEARNER - in snipe mode it never skips a coin and never changes a size: every coin that passes the cheap checks is bought. It still learns from every closed snipe, by what the coin looked like at entry (the creator's buy, SOL in, the share of buys, its age, its socials, the NEWS score, the hold plan, the hour), in a memory of its own (memory_snipe.json) that the momentum strategy's LEARNER never reads, so its memory and its numbers on the page stay true (the page marks its labels \"snipe\"). Snipes that RISK blocks are followed as shadow trades, up to 20 at once: priced on that first reading by the curve's own maths with every cost of a real buy, the same -10% stop and exits on the same readings, never in the book; each one's result after costs teaches it at half the weight of a real trade (paper on paper: no failed or late transaction).\n8. LOGGER - every decision with its reason, and a morning report.\n\nEXITS - checked on every curve reading of a held coin, in the same loop turn\n- Stop loss at -10% until the first step (a sniped trade's own stop; the momentum strategy's is -7%). After the first step the stop moves to break-even (+1%) or higher, to where selling the rest still leaves the whole trade without a loss after its fees, and a trailing stop follows the top (6%, 10% and 15% under it for swing, runner and moon).\n- The profit is the bot's own exits: take the whole profit at +10% (scalp, NEWS 0-2); strong NEWS holds part of it longer, each step selling a share of what is left: swing (NEWS 3-4) 50% at +10% and the rest at +20%; runner (5-6) 34% at +10%, 50% at +20%, the rest at +60%; moon (7+) 25% at +10%, 34% at +20%, 50% at +60%, the rest at +100%.\n- Out after 5 minutes unless up 2% (10, 15 and 20 minutes for swing, runner and moon), before the first step only; after twice that time, out unless the first step was reached.\n- Out when the curve has had no trade for 3 minutes: a curve nobody trades keeps its price for good.\n- Out at once on a dump (one sell of 2 SOL or more after the entry) and when the curve completes (the migration: sold into the curve's last state).\n- Fading: buys under 45% of the last 5 minutes and a NEWS score 2 or more below the entry's: the rest is sold while in profit.\n\nPaper mode: no wallet, no real money. Honest maths, the engine's own (it priced the first live trades to the cent, SOL at $71): pump.fun's fee is about 1.25% each way, plus the 1% latency haircut each way, the curve's price impact (about 0.4% each way for $10) and 0.001 SOL of network and priority fees an order ($0.07, 0.7% of a $10 order each way): a $10 snipe's round trip at an unchanged price costs about 6.6%. The gains and the stop are counted from the fill price, which already holds the buy's costs: +10% nets about +5.6% and the -10% stop costs about -13.7% (more when the price jumps past it between two readings, as the first live stops did). A scalp needs about 7 trades in 10 to reach +10% before the stop, and on a random walk every exit plan loses about that round trip: only the coins themselves, the hold ladder (+20, +60, +100% when the NEWS is strong) and luck can tilt it. Not financial advice.\n",
+ "night": {
+  "id": "2026-12-01",
+  "start_equity": 100.0,
+  "started": "2026-11-30T23:00:00Z",
+  "scans": 0,
+  "flagged": 1892,
+  "checked": 1892,
+  "filtered": 0,
+  "lines": 8580,
+  "last_rug": {
+   "coin": "GENNY READ",
+   "pass": true
+  }
+ },
+ "flags": [
+  {
+   "coin": "LMSM",
+   "why": "snipe",
+   "t": "2026-12-01T11:42:57Z"
+  },
+  {
+   "coin": "TAKE",
+   "why": "snipe",
+   "t": "2026-12-01T11:43:16Z"
+  },
+  {
+   "coin": "TWCN",
+   "why": "snipe",
+   "t": "2026-12-01T11:43:26Z"
+  },
+  {
+   "coin": "STREETS",
+   "why": "snipe",
+   "t": "2026-12-01T11:43:36Z"
+  },
+  {
+   "coin": "TTerminal",
+   "why": "snipe",
+   "t": "2026-12-01T11:44:15Z"
+  },
+  {
+   "coin": "$YAG",
+   "why": "snipe",
+   "t": "2026-12-01T11:44:39Z"
+  },
+  {
+   "coin": "hrr",
+   "why": "snipe",
+   "t": "2026-12-01T11:44:49Z"
+  },
+  {
+   "coin": "GENNY READ",
+   "why": "snipe",
+   "t": "2026-12-01T11:44:52Z"
+  }
+ ],
+ "curve": [
+  [
+   1796092680,
+   100.0
+  ],
+  [
+   1796092740,
+   100.0
+  ],
+  [
+   1796092800,
+   100.0
+  ],
+  [
+   1796092860,
+   100.0
+  ],
+  [
+   1796092920,
+   100.0
+  ],
+  [
+   1796092980,
+   100.0
+  ],
+  [
+   1796093040,
+   100.0
+  ],
+  [
+   1796093100,
+   100.0
+  ],
+  [
+   1796093160,
+   100.0
+  ],
+  [
+   1796093220,
+   100.0
+  ],
+  [
+   1796093280,
+   100.0
+  ],
+  [
+   1796093340,
+   100.0
+  ],
+  [
+   1796093400,
+   100.0
+  ],
+  [
+   1796093460,
+   100.0
+  ],
+  [
+   1796093520,
+   100.0
+  ],
+  [
+   1796093580,
+   100.0
+  ],
+  [
+   1796093640,
+   100.0
+  ],
+  [
+   1796093700,
+   100.0
+  ],
+  [
+   1796093760,
+   100.0
+  ],
+  [
+   1796093820,
+   100.0
+  ],
+  [
+   1796093880,
+   100.0
+  ],
+  [
+   1796093940,
+   100.0
+  ],
+  [
+   1796094000,
+   100.0
+  ],
+  [
+   1796094060,
+   100.0
+  ],
+  [
+   1796094120,
+   100.0
+  ],
+  [
+   1796094180,
+   100.0
+  ],
+  [
+   1796094240,
+   100.0
+  ],
+  [
+   1796094300,
+   100.0
+  ],
+  [
+   1796094360,
+   100.0
+  ],
+  [
+   1796094420,
+   100.0
+  ],
+  [
+   1796094480,
+   100.0
+  ],
+  [
+   1796094540,
+   100.0
+  ],
+  [
+   1796094600,
+   100.0
+  ],
+  [
+   1796094660,
+   100.0
+  ],
+  [
+   1796094720,
+   100.0
+  ],
+  [
+   1796094780,
+   100.0
+  ],
+  [
+   1796094840,
+   100.0
+  ],
+  [
+   1796094900,
+   100.0
+  ],
+  [
+   1796094960,
+   100.0
+  ],
+  [
+   1796095020,
+   100.0
+  ],
+  [
+   1796095080,
+   100.0
+  ],
+  [
+   1796095140,
+   100.0
+  ],
+  [
+   1796095200,
+   100.0
+  ],
+  [
+   1796095260,
+   100.0
+  ],
+  [
+   1796095320,
+   100.0
+  ],
+  [
+   1796095380,
+   100.0
+  ],
+  [
+   1796095440,
+   100.0
+  ],
+  [
+   1796095500,
+   100.0
+  ],
+  [
+   1796095560,
+   100.0
+  ],
+  [
+   1796095620,
+   100.0
+  ],
+  [
+   1796095680,
+   100.0
+  ],
+  [
+   1796095740,
+   100.0
+  ],
+  [
+   1796095800,
+   100.0
+  ],
+  [
+   1796095860,
+   100.0
+  ],
+  [
+   1796095920,
+   100.0
+  ],
+  [
+   1796095980,
+   100.0
+  ],
+  [
+   1796096040,
+   100.0
+  ],
+  [
+   1796096100,
+   100.0
+  ],
+  [
+   1796096160,
+   100.0
+  ],
+  [
+   1796096220,
+   100.0
+  ],
+  [
+   1796096280,
+   100.0
+  ],
+  [
+   1796096340,
+   100.0
+  ],
+  [
+   1796096400,
+   100.0
+  ],
+  [
+   1796096460,
+   100.0
+  ],
+  [
+   1796096520,
+   100.0
+  ],
+  [
+   1796096580,
+   100.0
+  ],
+  [
+   1796096640,
+   100.0
+  ],
+  [
+   1796096700,
+   100.0
+  ],
+  [
+   1796096760,
+   100.0
+  ],
+  [
+   1796096820,
+   100.0
+  ],
+  [
+   1796096880,
+   100.0
+  ],
+  [
+   1796096940,
+   100.0
+  ],
+  [
+   1796097000,
+   100.0
+  ],
+  [
+   1796097060,
+   100.0
+  ],
+  [
+   1796097120,
+   100.0
+  ],
+  [
+   1796097180,
+   100.0
+  ],
+  [
+   1796097240,
+   100.0
+  ],
+  [
+   1796097300,
+   100.0
+  ],
+  [
+   1796097360,
+   100.0
+  ],
+  [
+   1796097420,
+   100.0
+  ],
+  [
+   1796097480,
+   100.0
+  ],
+  [
+   1796097540,
+   100.0
+  ],
+  [
+   1796097600,
+   100.0
+  ],
+  [
+   1796097660,
+   100.0
+  ],
+  [
+   1796097720,
+   100.0
+  ],
+  [
+   1796097780,
+   100.0
+  ],
+  [
+   1796097840,
+   100.0
+  ],
+  [
+   1796097900,
+   100.0
+  ],
+  [
+   1796097960,
+   100.0
+  ],
+  [
+   1796098020,
+   100.0
+  ],
+  [
+   1796098080,
+   100.0
+  ],
+  [
+   1796098140,
+   100.0
+  ],
+  [
+   1796098200,
+   100.0
+  ],
+  [
+   1796098260,
+   100.0
+  ],
+  [
+   1796098320,
+   100.0
+  ],
+  [
+   1796098380,
+   100.0
+  ],
+  [
+   1796098440,
+   100.0
+  ],
+  [
+   1796098500,
+   100.0
+  ],
+  [
+   1796098560,
+   100.0
+  ],
+  [
+   1796098620,
+   100.0
+  ],
+  [
+   1796098680,
+   100.0
+  ],
+  [
+   1796098740,
+   100.0
+  ],
+  [
+   1796098800,
+   100.0
+  ],
+  [
+   1796098860,
+   100.0
+  ],
+  [
+   1796098920,
+   100.0
+  ],
+  [
+   1796098980,
+   100.0
+  ],
+  [
+   1796099040,
+   100.0
+  ],
+  [
+   1796099100,
+   100.0
+  ],
+  [
+   1796099160,
+   100.0
+  ],
+  [
+   1796099220,
+   100.0
+  ],
+  [
+   1796099280,
+   100.0
+  ],
+  [
+   1796099340,
+   100.0
+  ],
+  [
+   1796099400,
+   100.0
+  ],
+  [
+   1796099460,
+   100.0
+  ],
+  [
+   1796099520,
+   100.0
+  ],
+  [
+   1796099580,
+   100.0
+  ],
+  [
+   1796099640,
+   100.0
+  ],
+  [
+   1796099700,
+   100.0
+  ],
+  [
+   1796099760,
+   100.0
+  ],
+  [
+   1796099820,
+   100.0
+  ],
+  [
+   1796099880,
+   100.0
+  ],
+  [
+   1796099940,
+   100.0
+  ],
+  [
+   1796100000,
+   100.0
+  ],
+  [
+   1796100060,
+   100.0
+  ],
+  [
+   1796100120,
+   100.0
+  ],
+  [
+   1796100180,
+   100.0
+  ],
+  [
+   1796100240,
+   100.0
+  ],
+  [
+   1796100300,
+   100.0
+  ],
+  [
+   1796100360,
+   100.0
+  ],
+  [
+   1796100420,
+   100.0
+  ],
+  [
+   1796100480,
+   100.0
+  ],
+  [
+   1796100540,
+   100.0
+  ],
+  [
+   1796100600,
+   100.0
+  ],
+  [
+   1796100660,
+   100.0
+  ],
+  [
+   1796100720,
+   100.0
+  ],
+  [
+   1796100780,
+   100.0
+  ],
+  [
+   1796100840,
+   100.0
+  ],
+  [
+   1796100900,
+   100.0
+  ],
+  [
+   1796100960,
+   100.0
+  ],
+  [
+   1796101020,
+   100.0
+  ],
+  [
+   1796101080,
+   100.0
+  ],
+  [
+   1796101140,
+   100.0
+  ],
+  [
+   1796101200,
+   100.0
+  ],
+  [
+   1796101260,
+   100.0
+  ],
+  [
+   1796101320,
+   100.0
+  ],
+  [
+   1796101380,
+   100.0
+  ],
+  [
+   1796101440,
+   100.0
+  ],
+  [
+   1796101500,
+   100.0
+  ],
+  [
+   1796101560,
+   100.0
+  ],
+  [
+   1796101620,
+   100.0
+  ],
+  [
+   1796101680,
+   100.0
+  ],
+  [
+   1796101740,
+   100.0
+  ],
+  [
+   1796101800,
+   100.0
+  ],
+  [
+   1796101860,
+   100.0
+  ],
+  [
+   1796101920,
+   100.0
+  ],
+  [
+   1796101980,
+   100.0
+  ],
+  [
+   1796102040,
+   100.0
+  ],
+  [
+   1796102100,
+   100.0
+  ],
+  [
+   1796102160,
+   100.0
+  ],
+  [
+   1796102220,
+   100.0
+  ],
+  [
+   1796102280,
+   100.0
+  ],
+  [
+   1796102340,
+   100.0
+  ],
+  [
+   1796102400,
+   100.0
+  ],
+  [
+   1796102460,
+   100.0
+  ],
+  [
+   1796102520,
+   100.0
+  ],
+  [
+   1796102580,
+   100.0
+  ],
+  [
+   1796102640,
+   100.0
+  ],
+  [
+   1796102700,
+   100.0
+  ],
+  [
+   1796102760,
+   100.0
+  ],
+  [
+   1796102820,
+   100.0
+  ],
+  [
+   1796102880,
+   100.0
+  ],
+  [
+   1796102940,
+   100.0
+  ],
+  [
+   1796103000,
+   100.0
+  ],
+  [
+   1796103060,
+   100.0
+  ],
+  [
+   1796103120,
+   100.0
+  ],
+  [
+   1796103180,
+   100.0
+  ],
+  [
+   1796103240,
+   100.0
+  ],
+  [
+   1796103300,
+   100.0
+  ],
+  [
+   1796103360,
+   100.0
+  ],
+  [
+   1796103420,
+   100.0
+  ],
+  [
+   1796103480,
+   100.0
+  ],
+  [
+   1796103540,
+   100.0
+  ],
+  [
+   1796103600,
+   100.0
+  ],
+  [
+   1796103660,
+   100.0
+  ],
+  [
+   1796103720,
+   100.0
+  ],
+  [
+   1796103780,
+   100.0
+  ],
+  [
+   1796103840,
+   100.0
+  ],
+  [
+   1796103900,
+   100.0
+  ],
+  [
+   1796103960,
+   100.0
+  ],
+  [
+   1796104020,
+   100.0
+  ],
+  [
+   1796104080,
+   100.0
+  ],
+  [
+   1796104140,
+   100.0
+  ],
+  [
+   1796104200,
+   100.0
+  ],
+  [
+   1796104260,
+   100.0
+  ],
+  [
+   1796104320,
+   100.0
+  ],
+  [
+   1796104380,
+   100.0
+  ],
+  [
+   1796104440,
+   100.0
+  ],
+  [
+   1796104500,
+   100.0
+  ],
+  [
+   1796104560,
+   100.0
+  ],
+  [
+   1796104620,
+   100.0
+  ],
+  [
+   1796104680,
+   100.0
+  ],
+  [
+   1796104740,
+   100.0
+  ],
+  [
+   1796104800,
+   100.0
+  ],
+  [
+   1796104860,
+   100.0
+  ],
+  [
+   1796104920,
+   100.0
+  ],
+  [
+   1796104980,
+   100.0
+  ],
+  [
+   1796105040,
+   100.0
+  ],
+  [
+   1796105100,
+   100.0
+  ],
+  [
+   1796105160,
+   100.0
+  ],
+  [
+   1796105220,
+   100.0
+  ],
+  [
+   1796105280,
+   100.0
+  ],
+  [
+   1796105340,
+   100.0
+  ],
+  [
+   1796105400,
+   100.0
+  ],
+  [
+   1796105460,
+   100.0
+  ],
+  [
+   1796105520,
+   100.0
+  ],
+  [
+   1796105580,
+   100.0
+  ],
+  [
+   1796105640,
+   100.0
+  ],
+  [
+   1796105700,
+   100.0
+  ],
+  [
+   1796105760,
+   100.0
+  ],
+  [
+   1796105820,
+   100.0
+  ],
+  [
+   1796105880,
+   100.0
+  ],
+  [
+   1796105940,
+   100.0
+  ],
+  [
+   1796106000,
+   100.0
+  ],
+  [
+   1796106060,
+   100.0
+  ],
+  [
+   1796106120,
+   100.0
+  ],
+  [
+   1796106180,
+   100.0
+  ],
+  [
+   1796106240,
+   100.0
+  ],
+  [
+   1796106300,
+   100.0
+  ],
+  [
+   1796106360,
+   100.0
+  ],
+  [
+   1796106420,
+   100.0
+  ],
+  [
+   1796106480,
+   100.0
+  ],
+  [
+   1796106540,
+   100.0
+  ],
+  [
+   1796106600,
+   100.0
+  ],
+  [
+   1796106660,
+   100.0
+  ],
+  [
+   1796106720,
+   100.0
+  ],
+  [
+   1796106780,
+   100.0
+  ],
+  [
+   1796106840,
+   100.0
+  ],
+  [
+   1796106900,
+   100.0
+  ],
+  [
+   1796106960,
+   100.0
+  ],
+  [
+   1796107020,
+   100.0
+  ],
+  [
+   1796107080,
+   100.0
+  ],
+  [
+   1796107140,
+   100.0
+  ],
+  [
+   1796107200,
+   100.0
+  ],
+  [
+   1796107260,
+   100.0
+  ],
+  [
+   1796107320,
+   100.0
+  ],
+  [
+   1796107380,
+   100.0
+  ],
+  [
+   1796107440,
+   100.0
+  ],
+  [
+   1796107500,
+   100.0
+  ],
+  [
+   1796107560,
+   100.0
+  ],
+  [
+   1796107620,
+   100.0
+  ],
+  [
+   1796107680,
+   100.0
+  ],
+  [
+   1796107740,
+   100.0
+  ],
+  [
+   1796107800,
+   100.0
+  ],
+  [
+   1796107860,
+   100.0
+  ],
+  [
+   1796107920,
+   100.0
+  ],
+  [
+   1796107980,
+   100.0
+  ],
+  [
+   1796108040,
+   100.0
+  ],
+  [
+   1796108100,
+   100.0
+  ],
+  [
+   1796108160,
+   100.0
+  ],
+  [
+   1796108220,
+   100.0
+  ],
+  [
+   1796108280,
+   100.0
+  ],
+  [
+   1796108340,
+   100.0
+  ],
+  [
+   1796108400,
+   100.0
+  ],
+  [
+   1796108460,
+   100.0
+  ],
+  [
+   1796108520,
+   100.0
+  ],
+  [
+   1796108580,
+   100.0
+  ],
+  [
+   1796108640,
+   100.0
+  ],
+  [
+   1796108700,
+   100.0
+  ],
+  [
+   1796108760,
+   100.0
+  ],
+  [
+   1796108820,
+   100.0
+  ],
+  [
+   1796108880,
+   100.0
+  ],
+  [
+   1796108940,
+   100.0
+  ],
+  [
+   1796109000,
+   100.0
+  ],
+  [
+   1796109060,
+   100.0
+  ],
+  [
+   1796109120,
+   100.0
+  ],
+  [
+   1796109180,
+   100.0
+  ],
+  [
+   1796109240,
+   100.0
+  ],
+  [
+   1796109300,
+   100.0
+  ],
+  [
+   1796109360,
+   100.0
+  ],
+  [
+   1796109420,
+   100.0
+  ],
+  [
+   1796109480,
+   100.0
+  ],
+  [
+   1796109540,
+   100.0
+  ],
+  [
+   1796109600,
+   100.0
+  ],
+  [
+   1796109660,
+   100.0
+  ],
+  [
+   1796109720,
+   100.0
+  ],
+  [
+   1796109780,
+   100.0
+  ],
+  [
+   1796109840,
+   100.0
+  ],
+  [
+   1796109900,
+   100.0
+  ],
+  [
+   1796109960,
+   100.0
+  ],
+  [
+   1796110020,
+   100.0
+  ],
+  [
+   1796110080,
+   100.0
+  ],
+  [
+   1796110140,
+   100.0
+  ],
+  [
+   1796110200,
+   100.0
+  ],
+  [
+   1796110260,
+   100.0
+  ],
+  [
+   1796110320,
+   100.0
+  ],
+  [
+   1796110380,
+   100.0
+  ],
+  [
+   1796110440,
+   100.0
+  ],
+  [
+   1796110500,
+   100.0
+  ],
+  [
+   1796110560,
+   100.0
+  ],
+  [
+   1796110620,
+   100.0
+  ],
+  [
+   1796110680,
+   100.0
+  ],
+  [
+   1796110740,
+   100.0
+  ],
+  [
+   1796110800,
+   100.0
+  ],
+  [
+   1796110860,
+   100.0
+  ],
+  [
+   1796110920,
+   100.0
+  ],
+  [
+   1796110980,
+   100.0
+  ],
+  [
+   1796111040,
+   100.0
+  ],
+  [
+   1796111100,
+   100.0
+  ],
+  [
+   1796111160,
+   100.0
+  ],
+  [
+   1796111220,
+   100.0
+  ],
+  [
+   1796111280,
+   100.0
+  ],
+  [
+   1796111340,
+   100.0
+  ],
+  [
+   1796111400,
+   100.0
+  ],
+  [
+   1796111460,
+   100.0
+  ],
+  [
+   1796111520,
+   100.0
+  ],
+  [
+   1796111580,
+   100.0
+  ],
+  [
+   1796111640,
+   100.0
+  ],
+  [
+   1796111700,
+   100.0
+  ],
+  [
+   1796111760,
+   100.0
+  ],
+  [
+   1796111820,
+   100.0
+  ],
+  [
+   1796111880,
+   100.0
+  ],
+  [
+   1796111940,
+   100.0
+  ],
+  [
+   1796112000,
+   100.0
+  ],
+  [
+   1796112060,
+   100.0
+  ],
+  [
+   1796112120,
+   100.0
+  ],
+  [
+   1796112180,
+   100.0
+  ],
+  [
+   1796112240,
+   100.0
+  ],
+  [
+   1796112300,
+   100.0
+  ],
+  [
+   1796112360,
+   100.0
+  ],
+  [
+   1796112420,
+   100.0
+  ],
+  [
+   1796112480,
+   100.0
+  ],
+  [
+   1796112540,
+   100.0
+  ],
+  [
+   1796112600,
+   100.0
+  ],
+  [
+   1796112660,
+   100.0
+  ],
+  [
+   1796112720,
+   100.0
+  ],
+  [
+   1796112780,
+   100.0
+  ],
+  [
+   1796112840,
+   100.0
+  ],
+  [
+   1796112900,
+   100.0
+  ],
+  [
+   1796112960,
+   100.0
+  ],
+  [
+   1796113020,
+   100.0
+  ],
+  [
+   1796113080,
+   100.0
+  ],
+  [
+   1796113140,
+   100.0
+  ],
+  [
+   1796113200,
+   100.0
+  ],
+  [
+   1796113260,
+   100.0
+  ],
+  [
+   1796113320,
+   100.0
+  ],
+  [
+   1796113380,
+   100.0
+  ],
+  [
+   1796113440,
+   100.0
+  ],
+  [
+   1796113500,
+   100.0
+  ],
+  [
+   1796113560,
+   100.0
+  ],
+  [
+   1796113620,
+   100.0
+  ],
+  [
+   1796113680,
+   100.0
+  ],
+  [
+   1796113740,
+   100.0
+  ],
+  [
+   1796113800,
+   100.0
+  ],
+  [
+   1796113860,
+   100.0
+  ],
+  [
+   1796113920,
+   100.0
+  ],
+  [
+   1796113980,
+   100.0
+  ],
+  [
+   1796114040,
+   100.0
+  ],
+  [
+   1796114100,
+   100.0
+  ],
+  [
+   1796114160,
+   100.0
+  ],
+  [
+   1796114220,
+   100.0
+  ],
+  [
+   1796114280,
+   100.0
+  ],
+  [
+   1796114340,
+   100.0
+  ],
+  [
+   1796114400,
+   100.0
+  ],
+  [
+   1796114460,
+   100.0
+  ],
+  [
+   1796114520,
+   100.0
+  ],
+  [
+   1796114580,
+   100.0
+  ],
+  [
+   1796114640,
+   100.0
+  ],
+  [
+   1796114700,
+   100.0
+  ],
+  [
+   1796114760,
+   100.0
+  ],
+  [
+   1796114820,
+   100.0
+  ],
+  [
+   1796114880,
+   100.0
+  ],
+  [
+   1796114940,
+   100.0
+  ],
+  [
+   1796115000,
+   100.0
+  ],
+  [
+   1796115060,
+   100.0
+  ],
+  [
+   1796115120,
+   100.0
+  ],
+  [
+   1796115180,
+   100.0
+  ],
+  [
+   1796115240,
+   100.0
+  ],
+  [
+   1796115300,
+   100.0
+  ],
+  [
+   1796115360,
+   100.0
+  ],
+  [
+   1796115420,
+   100.0
+  ],
+  [
+   1796115480,
+   100.0
+  ],
+  [
+   1796115540,
+   100.0
+  ],
+  [
+   1796115600,
+   100.0
+  ],
+  [
+   1796115660,
+   100.0
+  ],
+  [
+   1796115720,
+   100.0
+  ],
+  [
+   1796115780,
+   100.0
+  ],
+  [
+   1796115840,
+   100.0
+  ],
+  [
+   1796115900,
+   100.0
+  ],
+  [
+   1796115960,
+   100.0
+  ],
+  [
+   1796116020,
+   100.0
+  ],
+  [
+   1796116080,
+   100.0
+  ],
+  [
+   1796116140,
+   100.0
+  ],
+  [
+   1796116200,
+   100.0
+  ],
+  [
+   1796116260,
+   100.0
+  ],
+  [
+   1796116320,
+   100.0
+  ],
+  [
+   1796116380,
+   100.0
+  ],
+  [
+   1796116440,
+   100.0
+  ],
+  [
+   1796116500,
+   100.0
+  ],
+  [
+   1796116560,
+   100.0
+  ],
+  [
+   1796116620,
+   100.0
+  ],
+  [
+   1796116680,
+   100.0
+  ],
+  [
+   1796116740,
+   100.0
+  ],
+  [
+   1796116800,
+   100.0
+  ],
+  [
+   1796116860,
+   100.0
+  ],
+  [
+   1796116920,
+   100.0
+  ],
+  [
+   1796116980,
+   100.0
+  ],
+  [
+   1796117040,
+   100.0
+  ],
+  [
+   1796117100,
+   100.0
+  ],
+  [
+   1796117160,
+   100.0
+  ],
+  [
+   1796117220,
+   100.0
+  ],
+  [
+   1796117280,
+   100.0
+  ],
+  [
+   1796117340,
+   100.0
+  ],
+  [
+   1796117400,
+   100.0
+  ],
+  [
+   1796117460,
+   100.0
+  ],
+  [
+   1796117520,
+   100.0
+  ],
+  [
+   1796117580,
+   100.0
+  ],
+  [
+   1796117640,
+   100.0
+  ],
+  [
+   1796117700,
+   100.0
+  ],
+  [
+   1796117760,
+   100.0
+  ],
+  [
+   1796117820,
+   100.0
+  ],
+  [
+   1796117880,
+   100.0
+  ],
+  [
+   1796117940,
+   100.0
+  ],
+  [
+   1796118000,
+   100.0
+  ],
+  [
+   1796118060,
+   100.0
+  ],
+  [
+   1796118120,
+   100.0
+  ],
+  [
+   1796118180,
+   100.0
+  ],
+  [
+   1796118240,
+   100.0
+  ],
+  [
+   1796118300,
+   100.0
+  ],
+  [
+   1796118360,
+   100.0
+  ],
+  [
+   1796118420,
+   100.0
+  ],
+  [
+   1796118480,
+   100.0
+  ],
+  [
+   1796118540,
+   100.0
+  ],
+  [
+   1796118600,
+   100.0
+  ],
+  [
+   1796118660,
+   100.0
+  ],
+  [
+   1796118720,
+   100.0
+  ],
+  [
+   1796118780,
+   100.0
+  ],
+  [
+   1796118840,
+   100.0
+  ],
+  [
+   1796118900,
+   100.0
+  ],
+  [
+   1796118960,
+   100.0
+  ],
+  [
+   1796119020,
+   100.0
+  ],
+  [
+   1796119080,
+   100.0
+  ],
+  [
+   1796119140,
+   100.0
+  ],
+  [
+   1796119200,
+   100.0
+  ],
+  [
+   1796119260,
+   100.0
+  ],
+  [
+   1796119320,
+   100.0
+  ],
+  [
+   1796119380,
+   100.0
+  ],
+  [
+   1796119440,
+   100.0
+  ],
+  [
+   1796119500,
+   100.0
+  ],
+  [
+   1796119560,
+   100.0
+  ],
+  [
+   1796119620,
+   100.0
+  ],
+  [
+   1796119680,
+   100.0
+  ],
+  [
+   1796119740,
+   100.0
+  ],
+  [
+   1796119800,
+   100.0
+  ],
+  [
+   1796119860,
+   100.0
+  ],
+  [
+   1796119920,
+   100.0
+  ],
+  [
+   1796119980,
+   100.0
+  ],
+  [
+   1796120040,
+   100.0
+  ],
+  [
+   1796120100,
+   100.0
+  ],
+  [
+   1796120160,
+   100.0
+  ],
+  [
+   1796120220,
+   100.0
+  ],
+  [
+   1796120280,
+   100.0
+  ],
+  [
+   1796120340,
+   100.0
+  ],
+  [
+   1796120400,
+   100.0
+  ],
+  [
+   1796120460,
+   100.0
+  ],
+  [
+   1796120520,
+   100.0
+  ],
+  [
+   1796120580,
+   100.0
+  ],
+  [
+   1796120640,
+   100.0
+  ],
+  [
+   1796120700,
+   100.0
+  ],
+  [
+   1796120760,
+   100.0
+  ],
+  [
+   1796120820,
+   100.0
+  ],
+  [
+   1796120880,
+   100.0
+  ],
+  [
+   1796120940,
+   100.0
+  ],
+  [
+   1796121000,
+   100.0
+  ],
+  [
+   1796121060,
+   100.0
+  ],
+  [
+   1796121120,
+   100.0
+  ],
+  [
+   1796121180,
+   100.0
+  ],
+  [
+   1796121240,
+   100.0
+  ],
+  [
+   1796121300,
+   100.0
+  ],
+  [
+   1796121360,
+   100.0
+  ],
+  [
+   1796121420,
+   100.0
+  ],
+  [
+   1796121480,
+   100.0
+  ],
+  [
+   1796121540,
+   100.0
+  ],
+  [
+   1796121600,
+   100.0
+  ],
+  [
+   1796121660,
+   100.0
+  ],
+  [
+   1796121720,
+   100.0
+  ],
+  [
+   1796121780,
+   100.0
+  ],
+  [
+   1796121840,
+   100.0
+  ],
+  [
+   1796121900,
+   100.0
+  ],
+  [
+   1796121960,
+   100.0
+  ],
+  [
+   1796122020,
+   100.0
+  ],
+  [
+   1796122080,
+   100.0
+  ],
+  [
+   1796122140,
+   100.0
+  ],
+  [
+   1796122200,
+   100.0
+  ],
+  [
+   1796122260,
+   100.0
+  ],
+  [
+   1796122320,
+   100.0
+  ],
+  [
+   1796122380,
+   100.0
+  ],
+  [
+   1796122440,
+   100.0
+  ],
+  [
+   1796122500,
+   100.0
+  ],
+  [
+   1796122560,
+   100.0
+  ],
+  [
+   1796122620,
+   100.0
+  ],
+  [
+   1796122680,
+   100.0
+  ],
+  [
+   1796122740,
+   100.0
+  ],
+  [
+   1796122800,
+   100.0
+  ],
+  [
+   1796122860,
+   100.0
+  ],
+  [
+   1796122920,
+   100.0
+  ],
+  [
+   1796122980,
+   100.0
+  ],
+  [
+   1796123040,
+   100.0
+  ],
+  [
+   1796123100,
+   100.0
+  ],
+  [
+   1796123160,
+   100.0
+  ],
+  [
+   1796123228,
+   100.0
+  ],
+  [
+   1796123288,
+   100.0
+  ],
+  [
+   1796123348,
+   100.0
+  ],
+  [
+   1796123408,
+   100.0
+  ],
+  [
+   1796123468,
+   100.0
+  ],
+  [
+   1796123528,
+   100.0
+  ],
+  [
+   1796123588,
+   100.0
+  ],
+  [
+   1796123648,
+   100.0
+  ],
+  [
+   1796123708,
+   100.0
+  ],
+  [
+   1796123768,
+   100.0
+  ],
+  [
+   1796123828,
+   100.0
+  ],
+  [
+   1796123888,
+   100.0
+  ],
+  [
+   1796123948,
+   100.0
+  ],
+  [
+   1796124008,
+   100.0
+  ],
+  [
+   1796124068,
+   100.0
+  ],
+  [
+   1796124128,
+   100.0
+  ],
+  [
+   1796124188,
+   100.0
+  ],
+  [
+   1796124248,
+   100.0
+  ],
+  [
+   1796124308,
+   100.0
+  ],
+  [
+   1796124368,
+   100.0
+  ],
+  [
+   1796124428,
+   100.0
+  ],
+  [
+   1796124488,
+   100.0
+  ],
+  [
+   1796124548,
+   100.0
+  ],
+  [
+   1796124608,
+   100.0
+  ],
+  [
+   1796124668,
+   100.0
+  ],
+  [
+   1796124728,
+   100.0
+  ],
+  [
+   1796124788,
+   100.0
+  ],
+  [
+   1796124848,
+   100.0
+  ],
+  [
+   1796124908,
+   100.0
+  ],
+  [
+   1796124968,
+   100.0
+  ],
+  [
+   1796125028,
+   100.0
+  ],
+  [
+   1796125088,
+   100.0
+  ],
+  [
+   1796125148,
+   100.0
+  ],
+  [
+   1796125208,
+   100.0
+  ],
+  [
+   1796125268,
+   100.0
+  ],
+  [
+   1796125328,
+   100.0
+  ],
+  [
+   1796125388,
+   100.0
+  ],
+  [
+   1796125448,
+   100.0
+  ],
+  [
+   1796125508,
+   100.0
+  ],
+  [
+   1796125568,
+   100.0
+  ],
+  [
+   1796125628,
+   100.0
+  ],
+  [
+   1796125688,
+   100.0
+  ],
+  [
+   1796125748,
+   100.0
+  ],
+  [
+   1796125808,
+   100.0
+  ],
+  [
+   1796125868,
+   100.0
+  ],
+  [
+   1796125928,
+   100.0
+  ],
+  [
+   1796125988,
+   100.0
+  ],
+  [
+   1796126048,
+   100.0
+  ],
+  [
+   1796126108,
+   100.0
+  ],
+  [
+   1796126168,
+   100.0
+  ],
+  [
+   1796126228,
+   100.0
+  ],
+  [
+   1796126288,
+   100.0
+  ],
+  [
+   1796126348,
+   100.0
+  ],
+  [
+   1796126408,
+   100.0
+  ],
+  [
+   1796126468,
+   100.0
+  ],
+  [
+   1796126528,
+   100.0
+  ],
+  [
+   1796126588,
+   100.0
+  ],
+  [
+   1796126648,
+   100.0
+  ],
+  [
+   1796126708,
+   100.0
+  ],
+  [
+   1796126768,
+   100.0
+  ],
+  [
+   1796126828,
+   100.0
+  ],
+  [
+   1796126888,
+   100.0
+  ],
+  [
+   1796126948,
+   100.0
+  ],
+  [
+   1796127008,
+   100.0
+  ],
+  [
+   1796127068,
+   100.0
+  ],
+  [
+   1796127128,
+   100.0
+  ],
+  [
+   1796127188,
+   100.0
+  ],
+  [
+   1796127248,
+   100.0
+  ],
+  [
+   1796127308,
+   100.0
+  ],
+  [
+   1796127368,
+   100.0
+  ],
+  [
+   1796127428,
+   100.0
+  ],
+  [
+   1796127488,
+   100.0
+  ],
+  [
+   1796127548,
+   100.0
+  ],
+  [
+   1796127608,
+   100.0
+  ],
+  [
+   1796127668,
+   100.0
+  ],
+  [
+   1796127728,
+   100.0
+  ],
+  [
+   1796127788,
+   100.0
+  ],
+  [
+   1796127848,
+   100.0
+  ],
+  [
+   1796127908,
+   100.0
+  ],
+  [
+   1796127968,
+   100.0
+  ],
+  [
+   1796128028,
+   100.0
+  ],
+  [
+   1796128088,
+   100.0
+  ],
+  [
+   1796128148,
+   100.0
+  ],
+  [
+   1796128208,
+   100.0
+  ],
+  [
+   1796128268,
+   100.0
+  ],
+  [
+   1796128328,
+   100.0
+  ],
+  [
+   1796128388,
+   100.0
+  ],
+  [
+   1796128448,
+   100.0
+  ],
+  [
+   1796128508,
+   100.0
+  ],
+  [
+   1796128568,
+   100.0
+  ],
+  [
+   1796128628,
+   100.0
+  ]
+ ],
+ "position_pct": 10.0,
+ "slip_cap": 10.0,
+ "live": true,
+ "positions": [],
+ "trades": [],
+ "log": [
+  {
+   "t": "2026-12-01T11:25:47Z",
+   "time": "12:25:47",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 2 rejected (serial launcher 1, mayhem mode 1)",
+   "n": 8381
+  },
+  {
+   "t": "2026-12-01T11:26:14Z",
+   "time": "12:26:14",
+   "agent": "SCANNER",
+   "coin": "zcashcat",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 63 SOL",
+   "n": 8382
+  },
+  {
+   "t": "2026-12-01T11:26:14Z",
+   "time": "12:26:14",
+   "agent": "LEARNER",
+   "coin": "zcashcat",
+   "action": "shadow",
+   "text": "SHADOW zcashcat · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000047223 (curve maths, every cost) · same exits, outside the book",
+   "n": 8383
+  },
+  {
+   "t": "2026-12-01T11:26:14Z",
+   "time": "12:26:14",
+   "agent": "EXECUTOR",
+   "coin": "zcashcat",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8384
+  },
+  {
+   "t": "2026-12-01T11:26:42Z",
+   "time": "12:26:42",
+   "agent": "SCANNER",
+   "coin": "PVP",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 1.6 SOL in · +11% since the create · mcap 32 SOL",
+   "n": 8385
+  },
+  {
+   "t": "2026-12-01T11:26:42Z",
+   "time": "12:26:42",
+   "agent": "LEARNER",
+   "coin": "PVP",
+   "action": "shadow",
+   "text": "SHADOW PVP · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000023862 (curve maths, every cost) · same exits, outside the book",
+   "n": 8386
+  },
+  {
+   "t": "2026-12-01T11:26:42Z",
+   "time": "12:26:42",
+   "agent": "EXECUTOR",
+   "coin": "PVP",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8387
+  },
+  {
+   "t": "2026-12-01T11:26:42Z",
+   "time": "12:26:42",
+   "agent": "SCANNER",
+   "coin": "Patrick",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 3.1 SOL in · +21% since the create · mcap 36 SOL",
+   "n": 8388
+  },
+  {
+   "t": "2026-12-01T11:26:42Z",
+   "time": "12:26:42",
+   "agent": "LEARNER",
+   "coin": "Patrick",
+   "action": "shadow",
+   "text": "SHADOW Patrick · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000027533 (curve maths, every cost) · same exits, outside the book",
+   "n": 8389
+  },
+  {
+   "t": "2026-12-01T11:26:42Z",
+   "time": "12:26:42",
+   "agent": "EXECUTOR",
+   "coin": "Patrick",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8390
+  },
+  {
+   "t": "2026-12-01T11:26:43Z",
+   "time": "12:26:43",
+   "agent": "LEARNER",
+   "coin": "Patrick",
+   "action": "shadow",
+   "text": "SHADOW Patrick would have made -16.8% (stop -13%) · learned x0.5 · np:sol:3-6 now avg -9.5% over 300",
+   "n": 8391
+  },
+  {
+   "t": "2026-12-01T11:26:48Z",
+   "time": "12:26:48",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 3 rejected (serial launcher 2, mayhem mode 1)",
+   "n": 8392
+  },
+  {
+   "t": "2026-12-01T11:26:48Z",
+   "time": "12:26:48",
+   "agent": "LEARNER",
+   "coin": "PVP",
+   "action": "shadow",
+   "text": "SHADOW PVP would have made +17.6% (TP +10%) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8393
+  },
+  {
+   "t": "2026-12-01T11:27:27Z",
+   "time": "12:27:27",
+   "agent": "LEARNER",
+   "coin": "TRCR",
+   "action": "shadow",
+   "text": "SHADOW TRCR would have made -6.6% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8394
+  },
+  {
+   "t": "2026-12-01T11:27:27Z",
+   "time": "12:27:27",
+   "agent": "LEARNER",
+   "coin": "zcashcat",
+   "action": "shadow",
+   "text": "SHADOW zcashcat would have made +28.2% (TP +10%) · learned x0.5 · np:dev:8+ now avg -9.8% over 300",
+   "n": 8395
+  },
+  {
+   "t": "2026-12-01T11:27:48Z",
+   "time": "12:27:48",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 7 rejected (serial launcher 7)",
+   "n": 8396
+  },
+  {
+   "t": "2026-12-01T11:28:07Z",
+   "time": "12:28:07",
+   "agent": "LEARNER",
+   "coin": "Diego",
+   "action": "shadow",
+   "text": "SHADOW Diego would have made -7.0% (curve quiet for 3 min (no trade)) · learned x0.5 · np:buys:90+ now avg -8.5% over 300",
+   "n": 8397
+  },
+  {
+   "t": "2026-12-01T11:28:11Z",
+   "time": "12:28:11",
+   "agent": "SCANNER",
+   "coin": "ELFCHART",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 2.3 SOL in · +15% since the create · mcap 34 SOL",
+   "n": 8398
+  },
+  {
+   "t": "2026-12-01T11:28:11Z",
+   "time": "12:28:11",
+   "agent": "LEARNER",
+   "coin": "ELFCHART",
+   "action": "shadow",
+   "text": "SHADOW ELFCHART · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000026046 (curve maths, every cost) · same exits, outside the book",
+   "n": 8399
+  },
+  {
+   "t": "2026-12-01T11:28:11Z",
+   "time": "12:28:11",
+   "agent": "EXECUTOR",
+   "coin": "ELFCHART",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8400
+  },
+  {
+   "t": "2026-12-01T11:28:14Z",
+   "time": "12:28:14",
+   "agent": "LEARNER",
+   "coin": "SERVE",
+   "action": "shadow",
+   "text": "SHADOW SERVE would have made -6.7% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8401
+  },
+  {
+   "t": "2026-12-01T11:28:49Z",
+   "time": "12:28:49",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.4 a minute · 0 watched · 15 rejected (serial launcher 15)",
+   "n": 8402
+  },
+  {
+   "t": "2026-12-01T11:28:57Z",
+   "time": "12:28:57",
+   "agent": "LEARNER",
+   "coin": "ELFCHART",
+   "action": "shadow",
+   "text": "SHADOW ELFCHART would have made -23.9% (dump: 2.3 SOL sold) · learned x0.5 · np:buys:90+ now avg -8.5% over 300",
+   "n": 8403
+  },
+  {
+   "t": "2026-12-01T11:29:01Z",
+   "time": "12:29:01",
+   "agent": "SCANNER",
+   "coin": "DMIDIU",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 8404
+  },
+  {
+   "t": "2026-12-01T11:29:01Z",
+   "time": "12:29:01",
+   "agent": "LEARNER",
+   "coin": "DMIDIU",
+   "action": "shadow",
+   "text": "SHADOW DMIDIU · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021862 (curve maths, every cost) · same exits, outside the book",
+   "n": 8405
+  },
+  {
+   "t": "2026-12-01T11:29:01Z",
+   "time": "12:29:01",
+   "agent": "EXECUTOR",
+   "coin": "DMIDIU",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8406
+  },
+  {
+   "t": "2026-12-01T11:29:35Z",
+   "time": "12:29:35",
+   "agent": "SCANNER",
+   "coin": "TWOSHARE",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8407
+  },
+  {
+   "t": "2026-12-01T11:29:35Z",
+   "time": "12:29:35",
+   "agent": "LEARNER",
+   "coin": "TWOSHARE",
+   "action": "shadow",
+   "text": "SHADOW TWOSHARE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021233 (curve maths, every cost) · same exits, outside the book",
+   "n": 8408
+  },
+  {
+   "t": "2026-12-01T11:29:35Z",
+   "time": "12:29:35",
+   "agent": "EXECUTOR",
+   "coin": "TWOSHARE",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8409
+  },
+  {
+   "t": "2026-12-01T11:29:42Z",
+   "time": "12:29:42",
+   "agent": "SCANNER",
+   "coin": "AWKWARD",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 8410
+  },
+  {
+   "t": "2026-12-01T11:29:42Z",
+   "time": "12:29:42",
+   "agent": "LEARNER",
+   "coin": "AWKWARD",
+   "action": "shadow",
+   "text": "SHADOW AWKWARD · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021657 (curve maths, every cost) · same exits, outside the book",
+   "n": 8411
+  },
+  {
+   "t": "2026-12-01T11:29:42Z",
+   "time": "12:29:42",
+   "agent": "EXECUTOR",
+   "coin": "AWKWARD",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8412
+  },
+  {
+   "t": "2026-12-01T11:29:50Z",
+   "time": "12:29:50",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.0 a minute · 0 watched · 14 rejected (serial launcher 14)",
+   "n": 8413
+  },
+  {
+   "t": "2026-12-01T11:29:58Z",
+   "time": "12:29:58",
+   "agent": "SCANNER",
+   "coin": "CARDONE",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 3.9 SOL in · +27% since the create · mcap 38 SOL",
+   "n": 8414
+  },
+  {
+   "t": "2026-12-01T11:29:58Z",
+   "time": "12:29:58",
+   "agent": "LEARNER",
+   "coin": "CARDONE",
+   "action": "shadow",
+   "text": "SHADOW CARDONE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000028458 (curve maths, every cost) · same exits, outside the book",
+   "n": 8415
+  },
+  {
+   "t": "2026-12-01T11:29:58Z",
+   "time": "12:29:58",
+   "agent": "EXECUTOR",
+   "coin": "CARDONE",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8416
+  },
+  {
+   "t": "2026-12-01T11:29:58Z",
+   "time": "12:29:58",
+   "agent": "LEARNER",
+   "coin": "CARDONE",
+   "action": "shadow",
+   "text": "SHADOW CARDONE would have made -13.9% (stop -10%) · learned x0.5 · np:sol:3-6 now avg -9.5% over 300",
+   "n": 8417
+  },
+  {
+   "t": "2026-12-01T11:30:01Z",
+   "time": "12:30:01",
+   "agent": "SCANNER",
+   "coin": "DUCK",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 1.4 SOL in · +10% since the create · mcap 31 SOL",
+   "n": 8418
+  },
+  {
+   "t": "2026-12-01T11:30:01Z",
+   "time": "12:30:01",
+   "agent": "LEARNER",
+   "coin": "DUCK",
+   "action": "shadow",
+   "text": "SHADOW DUCK · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000023179 (curve maths, every cost) · same exits, outside the book",
+   "n": 8419
+  },
+  {
+   "t": "2026-12-01T11:30:01Z",
+   "time": "12:30:01",
+   "agent": "EXECUTOR",
+   "coin": "DUCK",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8420
+  },
+  {
+   "t": "2026-12-01T11:30:10Z",
+   "time": "12:30:10",
+   "agent": "SCANNER",
+   "coin": "FIGHT",
+   "action": "flag",
+   "text": "snipe · first reading 3.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8421
+  },
+  {
+   "t": "2026-12-01T11:30:10Z",
+   "time": "12:30:10",
+   "agent": "LEARNER",
+   "coin": "FIGHT",
+   "action": "shadow",
+   "text": "SHADOW FIGHT · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021296 (curve maths, every cost) · same exits, outside the book",
+   "n": 8422
+  },
+  {
+   "t": "2026-12-01T11:30:10Z",
+   "time": "12:30:10",
+   "agent": "EXECUTOR",
+   "coin": "FIGHT",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8423
+  },
+  {
+   "t": "2026-12-01T11:30:14Z",
+   "time": "12:30:14",
+   "agent": "SCANNER",
+   "coin": "GROKTIMUS",
+   "action": "flag",
+   "text": "snipe · first reading 1.8 s after the create · 0.0 SOL in · +0% since the create · mcap 37 SOL",
+   "n": 8424
+  },
+  {
+   "t": "2026-12-01T11:30:14Z",
+   "time": "12:30:14",
+   "agent": "LEARNER",
+   "coin": "GROKTIMUS",
+   "action": "shadow",
+   "text": "SHADOW GROKTIMUS · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000028259 (curve maths, every cost) · same exits, outside the book",
+   "n": 8425
+  },
+  {
+   "t": "2026-12-01T11:30:14Z",
+   "time": "12:30:14",
+   "agent": "EXECUTOR",
+   "coin": "GROKTIMUS",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8426
+  },
+  {
+   "t": "2026-12-01T11:30:50Z",
+   "time": "12:30:50",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.2 a minute · 0 watched · 8 rejected (serial launcher 8)",
+   "n": 8427
+  },
+  {
+   "t": "2026-12-01T11:30:59Z",
+   "time": "12:30:59",
+   "agent": "LEARNER",
+   "coin": "DUCK",
+   "action": "shadow",
+   "text": "SHADOW DUCK would have made -14.0% (stop -10%) · learned x0.5 · np:buys:90+ now avg -8.5% over 300",
+   "n": 8428
+  },
+  {
+   "t": "2026-12-01T11:31:04Z",
+   "time": "12:31:04",
+   "agent": "SCANNER",
+   "coin": "GIGAELON",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8429
+  },
+  {
+   "t": "2026-12-01T11:31:04Z",
+   "time": "12:31:04",
+   "agent": "LEARNER",
+   "coin": "GIGAELON",
+   "action": "shadow",
+   "text": "SHADOW GIGAELON · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.000002123 (curve maths, every cost) · same exits, outside the book",
+   "n": 8430
+  },
+  {
+   "t": "2026-12-01T11:31:04Z",
+   "time": "12:31:04",
+   "agent": "EXECUTOR",
+   "coin": "GIGAELON",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8431
+  },
+  {
+   "t": "2026-12-01T11:31:51Z",
+   "time": "12:31:51",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.0 a minute · 0 watched · 2 rejected (serial launcher 2)",
+   "n": 8432
+  },
+  {
+   "t": "2026-12-01T11:32:30Z",
+   "time": "12:32:30",
+   "agent": "SCANNER",
+   "coin": "GARF",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 63 SOL",
+   "n": 8433
+  },
+  {
+   "t": "2026-12-01T11:32:30Z",
+   "time": "12:32:30",
+   "agent": "LEARNER",
+   "coin": "GARF",
+   "action": "shadow",
+   "text": "SHADOW GARF · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000047232 (curve maths, every cost) · same exits, outside the book",
+   "n": 8434
+  },
+  {
+   "t": "2026-12-01T11:32:30Z",
+   "time": "12:32:30",
+   "agent": "EXECUTOR",
+   "coin": "GARF",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8435
+  },
+  {
+   "t": "2026-12-01T11:32:35Z",
+   "time": "12:32:35",
+   "agent": "LEARNER",
+   "coin": "TWOSHARE",
+   "action": "shadow",
+   "text": "SHADOW TWOSHARE would have made -6.7% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8436
+  },
+  {
+   "t": "2026-12-01T11:32:52Z",
+   "time": "12:32:52",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.4 a minute · 0 watched · 9 rejected (serial launcher 9)",
+   "n": 8437
+  },
+  {
+   "t": "2026-12-01T11:32:55Z",
+   "time": "12:32:55",
+   "agent": "SCANNER",
+   "coin": "DIEGE",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 5.8 SOL in · +41% since the create · mcap 41 SOL",
+   "n": 8438
+  },
+  {
+   "t": "2026-12-01T11:32:55Z",
+   "time": "12:32:55",
+   "agent": "LEARNER",
+   "coin": "DIEGE",
+   "action": "shadow",
+   "text": "SHADOW DIEGE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000031366 (curve maths, every cost) · same exits, outside the book",
+   "n": 8439
+  },
+  {
+   "t": "2026-12-01T11:32:55Z",
+   "time": "12:32:55",
+   "agent": "EXECUTOR",
+   "coin": "DIEGE",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8440
+  },
+  {
+   "t": "2026-12-01T11:32:56Z",
+   "time": "12:32:56",
+   "agent": "SCANNER",
+   "coin": "TRUMP",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.7846 is not 30 + real SOL 0 (off -29.22 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 2083 odd readings from 192 coins tonight",
+   "n": 8441
+  },
+  {
+   "t": "2026-12-01T11:33:17Z",
+   "time": "12:33:17",
+   "agent": "LEARNER",
+   "coin": "GROKTIMUS",
+   "action": "shadow",
+   "text": "SHADOW GROKTIMUS would have made -4.7% (curve quiet for 3 min (no trade)) · learned x0.5 · np:dev:8+ now avg -9.8% over 300",
+   "n": 8442
+  },
+  {
+   "t": "2026-12-01T11:33:52Z",
+   "time": "12:33:52",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 11 rejected (serial launcher 10, odd curve reading: virtual SOL i 1)",
+   "n": 8443
+  },
+  {
+   "t": "2026-12-01T11:33:58Z",
+   "time": "12:33:58",
+   "agent": "LEARNER",
+   "coin": "DIEGE",
+   "action": "shadow",
+   "text": "SHADOW DIEGE would have made -14.8% (stop -11%) · learned x0.5 · np:sol:3-6 now avg -9.5% over 300",
+   "n": 8444
+  },
+  {
+   "t": "2026-12-01T11:34:01Z",
+   "time": "12:34:01",
+   "agent": "LEARNER",
+   "coin": "DMIDIU",
+   "action": "shadow",
+   "text": "SHADOW DMIDIU would have made -6.6% (5 min, only -3%) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8445
+  },
+  {
+   "t": "2026-12-01T11:34:06Z",
+   "time": "12:34:06",
+   "agent": "SCANNER",
+   "coin": "YTGACHA",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 1.3 SOL in · +8% since the create · mcap 43 SOL",
+   "n": 8446
+  },
+  {
+   "t": "2026-12-01T11:34:06Z",
+   "time": "12:34:06",
+   "agent": "LEARNER",
+   "coin": "YTGACHA",
+   "action": "shadow",
+   "text": "SHADOW YTGACHA · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000032761 (curve maths, every cost) · same exits, outside the book",
+   "n": 8447
+  },
+  {
+   "t": "2026-12-01T11:34:06Z",
+   "time": "12:34:06",
+   "agent": "EXECUTOR",
+   "coin": "YTGACHA",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8448
+  },
+  {
+   "t": "2026-12-01T11:34:08Z",
+   "time": "12:34:08",
+   "agent": "LEARNER",
+   "coin": "YTGACHA",
+   "action": "shadow",
+   "text": "SHADOW YTGACHA would have made -18.9% (dump: 2.6 SOL sold) · learned x0.5 · np:dev:8+ now avg -9.8% over 300",
+   "n": 8449
+  },
+  {
+   "t": "2026-12-01T11:34:11Z",
+   "time": "12:34:11",
+   "agent": "LEARNER",
+   "coin": "FIGHT",
+   "action": "shadow",
+   "text": "SHADOW FIGHT would have made -6.9% (curve quiet for 3 min (no trade)) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8450
+  },
+  {
+   "t": "2026-12-01T11:34:12Z",
+   "time": "12:34:12",
+   "agent": "SCANNER",
+   "coin": "MOONS",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 3.2 SOL in · +22% since the create · mcap 35 SOL",
+   "n": 8451
+  },
+  {
+   "t": "2026-12-01T11:34:12Z",
+   "time": "12:34:12",
+   "agent": "LEARNER",
+   "coin": "MOONS",
+   "action": "shadow",
+   "text": "SHADOW MOONS · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000026283 (curve maths, every cost) · same exits, outside the book",
+   "n": 8452
+  },
+  {
+   "t": "2026-12-01T11:34:12Z",
+   "time": "12:34:12",
+   "agent": "EXECUTOR",
+   "coin": "MOONS",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8453
+  },
+  {
+   "t": "2026-12-01T11:34:14Z",
+   "time": "12:34:14",
+   "agent": "LEARNER",
+   "coin": "GIGAELON",
+   "action": "shadow",
+   "text": "SHADOW GIGAELON would have made -6.6% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8454
+  },
+  {
+   "t": "2026-12-01T11:34:31Z",
+   "time": "12:34:31",
+   "agent": "SCANNER",
+   "coin": "NAPKIN",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8455
+  },
+  {
+   "t": "2026-12-01T11:34:31Z",
+   "time": "12:34:31",
+   "agent": "LEARNER",
+   "coin": "NAPKIN",
+   "action": "shadow",
+   "text": "SHADOW NAPKIN · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021252 (curve maths, every cost) · same exits, outside the book",
+   "n": 8456
+  },
+  {
+   "t": "2026-12-01T11:34:31Z",
+   "time": "12:34:31",
+   "agent": "EXECUTOR",
+   "coin": "NAPKIN",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8457
+  },
+  {
+   "t": "2026-12-01T11:34:37Z",
+   "time": "12:34:37",
+   "agent": "LEARNER",
+   "coin": "MOONS",
+   "action": "shadow",
+   "text": "SHADOW MOONS would have made -15.8% (stop -12%) · learned x0.5 · np:sol:3-6 now avg -9.5% over 300",
+   "n": 8458
+  },
+  {
+   "t": "2026-12-01T11:34:42Z",
+   "time": "12:34:42",
+   "agent": "LEARNER",
+   "coin": "AWKWARD",
+   "action": "shadow",
+   "text": "SHADOW AWKWARD would have made -2.7% (5 min, only +2%) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8459
+  },
+  {
+   "t": "2026-12-01T11:34:53Z",
+   "time": "12:34:53",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 8 rejected (serial launcher 7, odd curve reading: virtual SOL i 1)",
+   "n": 8460
+  },
+  {
+   "t": "2026-12-01T11:35:36Z",
+   "time": "12:35:36",
+   "agent": "SCANNER",
+   "coin": "Nailong",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 2.5 SOL in · +13% since the create · mcap 53 SOL",
+   "n": 8461
+  },
+  {
+   "t": "2026-12-01T11:35:36Z",
+   "time": "12:35:36",
+   "agent": "LEARNER",
+   "coin": "Nailong",
+   "action": "shadow",
+   "text": "SHADOW Nailong · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.000004027 (curve maths, every cost) · same exits, outside the book",
+   "n": 8462
+  },
+  {
+   "t": "2026-12-01T11:35:36Z",
+   "time": "12:35:36",
+   "agent": "EXECUTOR",
+   "coin": "Nailong",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8463
+  },
+  {
+   "t": "2026-12-01T11:35:36Z",
+   "time": "12:35:36",
+   "agent": "LEARNER",
+   "coin": "Nailong",
+   "action": "shadow",
+   "text": "SHADOW Nailong would have made +12.1% (TP +10%) · learned x0.5 · np:dev:8+ now avg -9.7% over 300",
+   "n": 8464
+  },
+  {
+   "t": "2026-12-01T11:35:54Z",
+   "time": "12:35:54",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 3 rejected (serial launcher 2, odd curve reading: virtual SOL i 1)",
+   "n": 8465
+  },
+  {
+   "t": "2026-12-01T11:36:15Z",
+   "time": "12:36:15",
+   "agent": "SCANNER",
+   "coin": "HYPERGAMY",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 3.0 SOL in · +21% since the create · mcap 36 SOL",
+   "n": 8466
+  },
+  {
+   "t": "2026-12-01T11:36:15Z",
+   "time": "12:36:15",
+   "agent": "LEARNER",
+   "coin": "HYPERGAMY",
+   "action": "shadow",
+   "text": "SHADOW HYPERGAMY · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000027227 (curve maths, every cost) · same exits, outside the book",
+   "n": 8467
+  },
+  {
+   "t": "2026-12-01T11:36:15Z",
+   "time": "12:36:15",
+   "agent": "EXECUTOR",
+   "coin": "HYPERGAMY",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8468
+  },
+  {
+   "t": "2026-12-01T11:36:36Z",
+   "time": "12:36:36",
+   "agent": "LEARNER",
+   "coin": "HYPERGAMY",
+   "action": "shadow",
+   "text": "SHADOW HYPERGAMY would have made -18.3% (stop -15%) · learned x0.5 · np:sol:3-6 now avg -9.5% over 300",
+   "n": 8469
+  },
+  {
+   "t": "2026-12-01T11:36:41Z",
+   "time": "12:36:41",
+   "agent": "SCANNER",
+   "coin": "XORA",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8470
+  },
+  {
+   "t": "2026-12-01T11:36:41Z",
+   "time": "12:36:41",
+   "agent": "LEARNER",
+   "coin": "XORA",
+   "action": "shadow",
+   "text": "SHADOW XORA · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021152 (curve maths, every cost) · same exits, outside the book",
+   "n": 8471
+  },
+  {
+   "t": "2026-12-01T11:36:41Z",
+   "time": "12:36:41",
+   "agent": "EXECUTOR",
+   "coin": "XORA",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8472
+  },
+  {
+   "t": "2026-12-01T11:36:55Z",
+   "time": "12:36:55",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 2 rejected (serial launcher 2)",
+   "n": 8473
+  },
+  {
+   "t": "2026-12-01T11:37:06Z",
+   "time": "12:37:06",
+   "agent": "SCANNER",
+   "coin": "MONKE",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8474
+  },
+  {
+   "t": "2026-12-01T11:37:06Z",
+   "time": "12:37:06",
+   "agent": "LEARNER",
+   "coin": "MONKE",
+   "action": "shadow",
+   "text": "SHADOW MONKE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021545 (curve maths, every cost) · same exits, outside the book",
+   "n": 8475
+  },
+  {
+   "t": "2026-12-01T11:37:06Z",
+   "time": "12:37:06",
+   "agent": "EXECUTOR",
+   "coin": "MONKE",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8476
+  },
+  {
+   "t": "2026-12-01T11:37:30Z",
+   "time": "12:37:30",
+   "agent": "LEARNER",
+   "coin": "GARF",
+   "action": "shadow",
+   "text": "SHADOW GARF would have made -5.0% (5 min, only -1%) · learned x0.5 · np:dev:8+ now avg -9.7% over 300",
+   "n": 8477
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "SCANNER",
+   "coin": "Bibi",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8478
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "LEARNER",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW Bibi · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021146 (curve maths, every cost) · same exits, outside the book",
+   "n": 8479
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "EXECUTOR",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8480
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "SCANNER",
+   "coin": "Bibi",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8481
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "LEARNER",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW Bibi · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021146 (curve maths, every cost) · same exits, outside the book",
+   "n": 8482
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "EXECUTOR",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8483
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "SCANNER",
+   "coin": "Bibi",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8484
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "LEARNER",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW Bibi · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021146 (curve maths, every cost) · same exits, outside the book",
+   "n": 8485
+  },
+  {
+   "t": "2026-12-01T11:37:33Z",
+   "time": "12:37:33",
+   "agent": "EXECUTOR",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8486
+  },
+  {
+   "t": "2026-12-01T11:37:40Z",
+   "time": "12:37:40",
+   "agent": "LEARNER",
+   "coin": "NAPKIN",
+   "action": "shadow",
+   "text": "SHADOW NAPKIN would have made -6.8% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8487
+  },
+  {
+   "t": "2026-12-01T11:37:55Z",
+   "time": "12:37:55",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 3 rejected (serial launcher 3)",
+   "n": 8488
+  },
+  {
+   "t": "2026-12-01T11:38:05Z",
+   "time": "12:38:05",
+   "agent": "SCANNER",
+   "coin": "HYPERGAMY",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 2.0 SOL in · +13% since the create · mcap 34 SOL",
+   "n": 8489
+  },
+  {
+   "t": "2026-12-01T11:38:05Z",
+   "time": "12:38:05",
+   "agent": "LEARNER",
+   "coin": "HYPERGAMY",
+   "action": "shadow",
+   "text": "SHADOW HYPERGAMY · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000025545 (curve maths, every cost) · same exits, outside the book",
+   "n": 8490
+  },
+  {
+   "t": "2026-12-01T11:38:05Z",
+   "time": "12:38:05",
+   "agent": "EXECUTOR",
+   "coin": "HYPERGAMY",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8491
+  },
+  {
+   "t": "2026-12-01T11:38:27Z",
+   "time": "12:38:27",
+   "agent": "SCANNER",
+   "coin": "PI",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · -0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8492
+  },
+  {
+   "t": "2026-12-01T11:38:27Z",
+   "time": "12:38:27",
+   "agent": "LEARNER",
+   "coin": "PI",
+   "action": "shadow",
+   "text": "SHADOW PI · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021237 (curve maths, every cost) · same exits, outside the book",
+   "n": 8493
+  },
+  {
+   "t": "2026-12-01T11:38:27Z",
+   "time": "12:38:27",
+   "agent": "EXECUTOR",
+   "coin": "PI",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8494
+  },
+  {
+   "t": "2026-12-01T11:38:37Z",
+   "time": "12:38:37",
+   "agent": "LEARNER",
+   "coin": "HYPERGAMY",
+   "action": "shadow",
+   "text": "SHADOW HYPERGAMY would have made -22.7% (stop -19%) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8495
+  },
+  {
+   "t": "2026-12-01T11:38:50Z",
+   "time": "12:38:50",
+   "agent": "SCANNER",
+   "coin": "pork",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 2.5 SOL in · +17% since the create · mcap 33 SOL",
+   "n": 8496
+  },
+  {
+   "t": "2026-12-01T11:38:50Z",
+   "time": "12:38:50",
+   "agent": "LEARNER",
+   "coin": "pork",
+   "action": "shadow",
+   "text": "SHADOW pork · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000025308 (curve maths, every cost) · same exits, outside the book",
+   "n": 8497
+  },
+  {
+   "t": "2026-12-01T11:38:50Z",
+   "time": "12:38:50",
+   "agent": "EXECUTOR",
+   "coin": "pork",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8498
+  },
+  {
+   "t": "2026-12-01T11:38:52Z",
+   "time": "12:38:52",
+   "agent": "LEARNER",
+   "coin": "pork",
+   "action": "shadow",
+   "text": "SHADOW pork would have made -15.1% (stop -11%) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8499
+  },
+  {
+   "t": "2026-12-01T11:38:55Z",
+   "time": "12:38:55",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 4 rejected (serial launcher 4)",
+   "n": 8500
+  },
+  {
+   "t": "2026-12-01T11:39:09Z",
+   "time": "12:39:09",
+   "agent": "SCANNER",
+   "coin": "Smirk",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8501
+  },
+  {
+   "t": "2026-12-01T11:39:09Z",
+   "time": "12:39:09",
+   "agent": "LEARNER",
+   "coin": "Smirk",
+   "action": "shadow",
+   "text": "SHADOW Smirk · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021199 (curve maths, every cost) · same exits, outside the book",
+   "n": 8502
+  },
+  {
+   "t": "2026-12-01T11:39:09Z",
+   "time": "12:39:09",
+   "agent": "EXECUTOR",
+   "coin": "Smirk",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8503
+  },
+  {
+   "t": "2026-12-01T11:39:42Z",
+   "time": "12:39:42",
+   "agent": "LEARNER",
+   "coin": "XORA",
+   "action": "shadow",
+   "text": "SHADOW XORA would have made -6.6% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.1% over 300",
+   "n": 8504
+  },
+  {
+   "t": "2026-12-01T11:39:43Z",
+   "time": "12:39:43",
+   "agent": "SCANNER",
+   "coin": "BF",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.7 SOL in · +3% since the create · mcap 77 SOL",
+   "n": 8505
+  },
+  {
+   "t": "2026-12-01T11:39:43Z",
+   "time": "12:39:43",
+   "agent": "LEARNER",
+   "coin": "BF",
+   "action": "shadow",
+   "text": "SHADOW BF · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000057998 (curve maths, every cost) · same exits, outside the book",
+   "n": 8506
+  },
+  {
+   "t": "2026-12-01T11:39:43Z",
+   "time": "12:39:43",
+   "agent": "EXECUTOR",
+   "coin": "BF",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8507
+  },
+  {
+   "t": "2026-12-01T11:39:56Z",
+   "time": "12:39:56",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 3 rejected (serial launcher 3)",
+   "n": 8508
+  },
+  {
+   "t": "2026-12-01T11:39:59Z",
+   "time": "12:39:59",
+   "agent": "SCANNER",
+   "coin": "HERO",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 8509
+  },
+  {
+   "t": "2026-12-01T11:39:59Z",
+   "time": "12:39:59",
+   "agent": "LEARNER",
+   "coin": "HERO",
+   "action": "shadow",
+   "text": "SHADOW HERO · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021734 (curve maths, every cost) · same exits, outside the book",
+   "n": 8510
+  },
+  {
+   "t": "2026-12-01T11:39:59Z",
+   "time": "12:39:59",
+   "agent": "EXECUTOR",
+   "coin": "HERO",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8511
+  },
+  {
+   "t": "2026-12-01T11:40:33Z",
+   "time": "12:40:33",
+   "agent": "LEARNER",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW Bibi would have made -6.6% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8512
+  },
+  {
+   "t": "2026-12-01T11:40:33Z",
+   "time": "12:40:33",
+   "agent": "LEARNER",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW Bibi would have made -6.6% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8513
+  },
+  {
+   "t": "2026-12-01T11:40:33Z",
+   "time": "12:40:33",
+   "agent": "LEARNER",
+   "coin": "Bibi",
+   "action": "shadow",
+   "text": "SHADOW Bibi would have made -6.6% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8514
+  },
+  {
+   "t": "2026-12-01T11:40:56Z",
+   "time": "12:40:56",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 3 rejected (serial launcher 3)",
+   "n": 8515
+  },
+  {
+   "t": "2026-12-01T11:41:14Z",
+   "time": "12:41:14",
+   "agent": "SCANNER",
+   "coin": "LUNA",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 1.3 SOL in · +8% since the create · mcap 34 SOL",
+   "n": 8516
+  },
+  {
+   "t": "2026-12-01T11:41:14Z",
+   "time": "12:41:14",
+   "agent": "LEARNER",
+   "coin": "LUNA",
+   "action": "shadow",
+   "text": "SHADOW LUNA · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000025988 (curve maths, every cost) · same exits, outside the book",
+   "n": 8517
+  },
+  {
+   "t": "2026-12-01T11:41:14Z",
+   "time": "12:41:14",
+   "agent": "EXECUTOR",
+   "coin": "LUNA",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8518
+  },
+  {
+   "t": "2026-12-01T11:41:18Z",
+   "time": "12:41:18",
+   "agent": "SCANNER",
+   "coin": "STUMP",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8519
+  },
+  {
+   "t": "2026-12-01T11:41:18Z",
+   "time": "12:41:18",
+   "agent": "LEARNER",
+   "coin": "STUMP",
+   "action": "shadow",
+   "text": "SHADOW STUMP · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021235 (curve maths, every cost) · same exits, outside the book",
+   "n": 8520
+  },
+  {
+   "t": "2026-12-01T11:41:18Z",
+   "time": "12:41:18",
+   "agent": "EXECUTOR",
+   "coin": "STUMP",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8521
+  },
+  {
+   "t": "2026-12-01T11:41:22Z",
+   "time": "12:41:22",
+   "agent": "LEARNER",
+   "coin": "LUNA",
+   "action": "shadow",
+   "text": "SHADOW LUNA would have made -16.2% (stop -13%) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8522
+  },
+  {
+   "t": "2026-12-01T11:41:41Z",
+   "time": "12:41:41",
+   "agent": "LEARNER",
+   "coin": "MONKE",
+   "action": "shadow",
+   "text": "SHADOW MONKE would have made -8.3% (curve quiet for 3 min (no trade)) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8523
+  },
+  {
+   "t": "2026-12-01T11:41:42Z",
+   "time": "12:41:42",
+   "agent": "SCANNER",
+   "coin": "BLUE",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 5.5 SOL in · +36% since the create · mcap 46 SOL",
+   "n": 8524
+  },
+  {
+   "t": "2026-12-01T11:41:42Z",
+   "time": "12:41:42",
+   "agent": "LEARNER",
+   "coin": "BLUE",
+   "action": "shadow",
+   "text": "SHADOW BLUE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000034956 (curve maths, every cost) · same exits, outside the book",
+   "n": 8525
+  },
+  {
+   "t": "2026-12-01T11:41:42Z",
+   "time": "12:41:42",
+   "agent": "EXECUTOR",
+   "coin": "BLUE",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8526
+  },
+  {
+   "t": "2026-12-01T11:41:46Z",
+   "time": "12:41:46",
+   "agent": "LEARNER",
+   "coin": "BLUE",
+   "action": "shadow",
+   "text": "SHADOW BLUE would have made +18.1% (TP +10%) · learned x0.5 · np:dev:8+ now avg -9.7% over 300",
+   "n": 8527
+  },
+  {
+   "t": "2026-12-01T11:41:56Z",
+   "time": "12:41:56",
+   "agent": "SCANNER",
+   "coin": "DEXD",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.9 SOL in · +6% since the create · mcap 35 SOL",
+   "n": 8528
+  },
+  {
+   "t": "2026-12-01T11:41:56Z",
+   "time": "12:41:56",
+   "agent": "LEARNER",
+   "coin": "DEXD",
+   "action": "shadow",
+   "text": "SHADOW DEXD · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000026105 (curve maths, every cost) · same exits, outside the book",
+   "n": 8529
+  },
+  {
+   "t": "2026-12-01T11:41:56Z",
+   "time": "12:41:56",
+   "agent": "EXECUTOR",
+   "coin": "DEXD",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8530
+  },
+  {
+   "t": "2026-12-01T11:41:57Z",
+   "time": "12:41:57",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 1 rejected (serial launcher 1)",
+   "n": 8531
+  },
+  {
+   "t": "2026-12-01T11:41:58Z",
+   "time": "12:41:58",
+   "agent": "LEARNER",
+   "coin": "DEXD",
+   "action": "shadow",
+   "text": "SHADOW DEXD would have made -23.8% (dump: 3.2 SOL sold) · learned x0.5 · np:buys:90+ now avg -8.6% over 300",
+   "n": 8532
+  },
+  {
+   "t": "2026-12-01T11:42:13Z",
+   "time": "12:42:13",
+   "agent": "SCANNER",
+   "coin": "jack",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8533
+  },
+  {
+   "t": "2026-12-01T11:42:13Z",
+   "time": "12:42:13",
+   "agent": "LEARNER",
+   "coin": "jack",
+   "action": "shadow",
+   "text": "SHADOW jack · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021561 (curve maths, every cost) · same exits, outside the book",
+   "n": 8534
+  },
+  {
+   "t": "2026-12-01T11:42:13Z",
+   "time": "12:42:13",
+   "agent": "EXECUTOR",
+   "coin": "jack",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8535
+  },
+  {
+   "t": "2026-12-01T11:42:57Z",
+   "time": "12:42:57",
+   "agent": "SCANNER",
+   "coin": "LMSM",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · -0.3 SOL in · -2% since the create · mcap 28 SOL",
+   "n": 8536
+  },
+  {
+   "t": "2026-12-01T11:42:57Z",
+   "time": "12:42:57",
+   "agent": "LEARNER",
+   "coin": "LMSM",
+   "action": "shadow",
+   "text": "SHADOW LMSM · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021165 (curve maths, every cost) · same exits, outside the book",
+   "n": 8537
+  },
+  {
+   "t": "2026-12-01T11:42:57Z",
+   "time": "12:42:57",
+   "agent": "EXECUTOR",
+   "coin": "LMSM",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8538
+  },
+  {
+   "t": "2026-12-01T11:42:57Z",
+   "time": "12:42:57",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 3 rejected (serial launcher 2, mayhem mode 1)",
+   "n": 8539
+  },
+  {
+   "t": "2026-12-01T11:43:16Z",
+   "time": "12:43:16",
+   "agent": "SCANNER",
+   "coin": "TAKE",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 4.0 SOL in · +27% since the create · mcap 39 SOL",
+   "n": 8540
+  },
+  {
+   "t": "2026-12-01T11:43:16Z",
+   "time": "12:43:16",
+   "agent": "LEARNER",
+   "coin": "TAKE",
+   "action": "shadow",
+   "text": "SHADOW TAKE · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000029651 (curve maths, every cost) · same exits, outside the book",
+   "n": 8541
+  },
+  {
+   "t": "2026-12-01T11:43:16Z",
+   "time": "12:43:16",
+   "agent": "EXECUTOR",
+   "coin": "TAKE",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8542
+  },
+  {
+   "t": "2026-12-01T11:43:22Z",
+   "time": "12:43:22",
+   "agent": "LEARNER",
+   "coin": "HERO",
+   "action": "shadow",
+   "text": "SHADOW HERO would have made -6.8% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8543
+  },
+  {
+   "t": "2026-12-01T11:43:26Z",
+   "time": "12:43:26",
+   "agent": "SCANNER",
+   "coin": "TWCN",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 8544
+  },
+  {
+   "t": "2026-12-01T11:43:26Z",
+   "time": "12:43:26",
+   "agent": "LEARNER",
+   "coin": "TWCN",
+   "action": "shadow",
+   "text": "SHADOW TWCN · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021858 (curve maths, every cost) · same exits, outside the book",
+   "n": 8545
+  },
+  {
+   "t": "2026-12-01T11:43:26Z",
+   "time": "12:43:26",
+   "agent": "EXECUTOR",
+   "coin": "TWCN",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8546
+  },
+  {
+   "t": "2026-12-01T11:43:27Z",
+   "time": "12:43:27",
+   "agent": "LEARNER",
+   "coin": "PI",
+   "action": "shadow",
+   "text": "SHADOW PI would have made -7.0% (5 min, only -3%) · learned x0.5 · hour:day now avg -8.0% over 300",
+   "n": 8547
+  },
+  {
+   "t": "2026-12-01T11:43:36Z",
+   "time": "12:43:36",
+   "agent": "SCANNER",
+   "coin": "STREETS",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 19.5 SOL in · +172% since the create · mcap 76 SOL",
+   "n": 8548
+  },
+  {
+   "t": "2026-12-01T11:43:36Z",
+   "time": "12:43:36",
+   "agent": "LEARNER",
+   "coin": "STREETS",
+   "action": "shadow",
+   "text": "SHADOW STREETS · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000057467 (curve maths, every cost) · same exits, outside the book",
+   "n": 8549
+  },
+  {
+   "t": "2026-12-01T11:43:36Z",
+   "time": "12:43:36",
+   "agent": "EXECUTOR",
+   "coin": "STREETS",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8550
+  },
+  {
+   "t": "2026-12-01T11:43:38Z",
+   "time": "12:43:38",
+   "agent": "LEARNER",
+   "coin": "STREETS",
+   "action": "shadow",
+   "text": "SHADOW STREETS would have made -16.3% (stop -13%) · learned x0.5 · np:sol:12+ now avg -8.9% over 300",
+   "n": 8551
+  },
+  {
+   "t": "2026-12-01T11:43:45Z",
+   "time": "12:43:45",
+   "agent": "LEARNER",
+   "coin": "TAKE",
+   "action": "shadow",
+   "text": "SHADOW TAKE would have made -33.3% (dump: 5.5 SOL sold) · learned x0.5 · np:sol:3-6 now avg -9.5% over 300",
+   "n": 8552
+  },
+  {
+   "t": "2026-12-01T11:43:57Z",
+   "time": "12:43:57",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 4 rejected (serial launcher 2, mayhem mode 2)",
+   "n": 8553
+  },
+  {
+   "t": "2026-12-01T11:44:09Z",
+   "time": "12:44:09",
+   "agent": "LEARNER",
+   "coin": "Smirk",
+   "action": "shadow",
+   "text": "SHADOW Smirk would have made -6.5% (5 min, only -3%) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8554
+  },
+  {
+   "t": "2026-12-01T11:44:15Z",
+   "time": "12:44:15",
+   "agent": "SCANNER",
+   "coin": "TTerminal",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 7.9 SOL in · +47% since the create · mcap 62 SOL",
+   "n": 8555
+  },
+  {
+   "t": "2026-12-01T11:44:15Z",
+   "time": "12:44:15",
+   "agent": "LEARNER",
+   "coin": "TTerminal",
+   "action": "shadow",
+   "text": "SHADOW TTerminal · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000047153 (curve maths, every cost) · same exits, outside the book",
+   "n": 8556
+  },
+  {
+   "t": "2026-12-01T11:44:15Z",
+   "time": "12:44:15",
+   "agent": "EXECUTOR",
+   "coin": "TTerminal",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8557
+  },
+  {
+   "t": "2026-12-01T11:44:19Z",
+   "time": "12:44:19",
+   "agent": "LEARNER",
+   "coin": "STUMP",
+   "action": "shadow",
+   "text": "SHADOW STUMP would have made -6.7% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.3% over 300",
+   "n": 8558
+  },
+  {
+   "t": "2026-12-01T11:44:29Z",
+   "time": "12:44:29",
+   "agent": "LEARNER",
+   "coin": "TTerminal",
+   "action": "shadow",
+   "text": "SHADOW TTerminal would have made -8.8% (dump: 2.5 SOL sold) · learned x0.5 · np:dev:8+ now avg -9.7% over 300",
+   "n": 8559
+  },
+  {
+   "t": "2026-12-01T11:44:39Z",
+   "time": "12:44:39",
+   "agent": "SCANNER",
+   "coin": "$YAG",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 8560
+  },
+  {
+   
