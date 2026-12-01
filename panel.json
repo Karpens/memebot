@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:47:39Z",
+ "updated": "2026-12-01T06:48:13Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -24,7 +24,7 @@
   "flagged": 1263,
   "checked": 1263,
   "filtered": 0,
-  "lines": 5697,
+  "lines": 5699,
   "last_rug": {
    "coin": "GM",
    "pass": true
@@ -1944,6 +1944,10 @@
   [
    1796107620,
    100.0
+  ],
+  [
+   1796107680,
+   100.0
   ]
  ],
  "position_pct": 10.0,
@@ -1952,24 +1956,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-01T06:24:48Z",
-   "time": "07:24:48",
-   "agent": "LEARNER",
-   "coin": "retail",
-   "action": "shadow",
-   "text": "SHADOW retail · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000026984 (curve maths, every cost) · same exits, outside the book",
-   "n": 5498
-  },
-  {
-   "t": "2026-12-01T06:24:48Z",
-   "time": "07:24:48",
-   "agent": "EXECUTOR",
-   "coin": "retail",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "n": 5499
-  },
   {
    "t": "2026-12-01T06:24:52Z",
    "time": "07:24:52",
@@ -3751,6 +3737,24 @@
    "action": "shadow",
    "text": "SHADOW GOODBOY would have made -7.0% (curve quiet for 3 min (no trade)) · learned x0.5 · np:buys:90+ now avg -7.9% over 300",
    "n": 5697
+  },
+  {
+   "t": "2026-12-01T06:48:11Z",
+   "time": "07:48:11",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.2 a minute · 0 watched · 1 rejected (serial launcher 1)",
+   "n": 5698
+  },
+  {
+   "t": "2026-12-01T06:48:11Z",
+   "time": "07:48:11",
+   "agent": "SCANNER",
+   "coin": "BTC",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.02386 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 791 odd readings from 139 coins tonight",
+   "n": 5699
   }
  ],
  "nights": [
@@ -3879,7 +3883,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 790 (138 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 791 (139 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3887,15 +3891,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 351,
-    "last_event_age_s": 198.8,
+    "events": 352,
+    "last_event_age_s": 2.1,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8491,
+    "events": 8547,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -3904,7 +3908,7 @@
     "name": "metadata",
     "connected": true,
     "events": 226,
-    "last_event_age_s": 198.7,
+    "last_event_age_s": 232.7,
     "errors": 12,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3917,11 +3921,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.4,
+  "creates_per_min": 1.2,
   "watching": 0,
-  "followed": 0,
-  "odd_readings": 790,
-  "odd_coins": 138
+  "followed": 1,
+  "odd_readings": 791,
+  "odd_coins": 139
  },
  "learner": {
   "samples": 84,
@@ -3968,18 +3972,37 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5163,
+   "sent": 5199,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5163,
+   "sent": 5199,
    "errors": 0,
    "last_error": null
   }
  },
- "watch": [],
+ "watch": [
+  {
+   "symbol": "BTC",
+   "name": "Buy This Coin",
+   "mint": "8EdswyqzJiDZZ4PYZ8x1sGWyGXJFUccSux84yjqF5XQc",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  }
+ ],
  "strategies": [
   "new_pairs"
  ],
