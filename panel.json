@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T00:35:24Z",
+ "updated": "2026-12-01T00:35:52Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -21,21 +21,16 @@
   "start_equity": 100.0,
   "started": "2026-11-30T23:00:00Z",
   "scans": 0,
-  "flagged": 334,
-  "checked": 334,
+  "flagged": 335,
+  "checked": 335,
   "filtered": 0,
-  "lines": 1498,
+  "lines": 1502,
   "last_rug": {
-   "coin": "Eden",
+   "coin": "Slurper",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "Elonmas",
-   "why": "snipe",
-   "t": "2026-12-01T00:33:06Z"
-  },
   {
    "coin": "Rosie",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "Eden",
    "why": "snipe",
    "t": "2026-12-01T00:35:09Z"
+  },
+  {
+   "coin": "Slurper",
+   "why": "snipe",
+   "t": "2026-12-01T00:35:28Z"
   }
  ],
  "curve": [
@@ -464,42 +464,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-01T00:21:45Z",
-   "time": "01:21:45",
-   "agent": "LEARNER",
-   "coin": "DARIO",
-   "action": "shadow",
-   "text": "SHADOW DARIO · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000054676 (curve maths, every cost) · same exits, outside the book",
-   "n": 1299
-  },
-  {
-   "t": "2026-12-01T00:21:45Z",
-   "time": "01:21:45",
-   "agent": "EXECUTOR",
-   "coin": "DARIO",
-   "action": "shadow",
-   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "n": 1300
-  },
-  {
-   "t": "2026-12-01T00:21:50Z",
-   "time": "01:21:50",
-   "agent": "LEARNER",
-   "coin": "DARIO",
-   "action": "shadow",
-   "text": "SHADOW DARIO would have made -45.2% (dump: 11.4 SOL sold) · learned x0.5 · np:dev:8+ now avg -9.5% over 300",
-   "n": 1301
-  },
-  {
-   "t": "2026-12-01T00:21:57Z",
-   "time": "01:21:57",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.6 a minute · 0 watched · 4 rejected (mayhem mode 3, serial launcher 1)",
-   "n": 1302
-  },
   {
    "t": "2026-12-01T00:21:59Z",
    "time": "01:21:59",
@@ -2263,6 +2227,42 @@
    "action": "shadow",
    "text": "SHADOW Eden would have made -15.3% (stop -12%) · learned x0.5 · np:age:<30s now avg -8.2% over 300",
    "n": 1498
+  },
+  {
+   "t": "2026-12-01T00:35:28Z",
+   "time": "01:35:28",
+   "agent": "SCANNER",
+   "coin": "Slurper",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 3.4 SOL in · +24% since the create · mcap 35 SOL",
+   "n": 1499
+  },
+  {
+   "t": "2026-12-01T00:35:28Z",
+   "time": "01:35:28",
+   "agent": "LEARNER",
+   "coin": "Slurper",
+   "action": "shadow",
+   "text": "SHADOW Slurper · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000025761 (curve maths, every cost) · same exits, outside the book",
+   "n": 1500
+  },
+  {
+   "t": "2026-12-01T00:35:28Z",
+   "time": "01:35:28",
+   "agent": "EXECUTOR",
+   "coin": "Slurper",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 1501
+  },
+  {
+   "t": "2026-12-01T00:35:36Z",
+   "time": "01:35:36",
+   "agent": "LEARNER",
+   "coin": "Slurper",
+   "action": "shadow",
+   "text": "SHADOW Slurper would have made -25.0% (dump: 3.3 SOL sold) · learned x0.5 · np:buys:90+ now avg -9.2% over 300",
+   "n": 1502
   }
  ],
  "nights": [
@@ -2391,7 +2391,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 0.5 s · 60 watched · ws off · odd curve readings 385 (51 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 0.5 s · 61 watched · ws off · odd curve readings 385 (51 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2399,24 +2399,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 427,
-    "last_event_age_s": 15.5,
+    "events": 430,
+    "last_event_age_s": 11.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6286,
-    "last_event_age_s": 1.2,
+    "events": 6323,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 244,
-    "last_event_age_s": 15.2,
+    "events": 246,
+    "last_event_age_s": 12.6,
     "errors": 8,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2429,7 +2429,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 5.6,
   "watching": 0,
   "followed": 17,
   "odd_readings": 385,
@@ -2474,29 +2474,65 @@
     "avg": -9.3
    }
   ],
-  "shadows": 4001,
+  "shadows": 4002,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3101,
+   "sent": 3130,
    "errors": 2,
    "last_error": "TimeoutError: The read operation timed out"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3126,
+   "sent": 3155,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "guy",
+   "name": "the little guy",
+   "mint": "CSXo7vmeQWJzut9cHv125oPoNnDn6MFxf6D364kUpump",
+   "age_s": 12,
+   "sol_in": -0.89,
+   "buys": 3,
+   "sells": 10,
+   "rise_pct": -5.1,
+   "mcap_sol": 34.0,
+   "dev_pct": 12.5,
+   "big_sell": 2.52,
+   "x": "https://x.com/KankiAlpha/status/2127562210134372689",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "Slurper",
+   "name": "Slop Slurper",
+   "mint": "9N5L2wcKkgeADzxkAGo6GXTHeckzs367pDywR7Lkpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 2,
+   "sells": 5,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 3.28,
+   "x": "https://x.com/i/status/2127561786555777223",
+   "tg": false,
+   "web": false,
+   "status": "shadowed: followed, not bought",
+   "why": "followed, not bought"
+  },
+  {
    "symbol": "Eden",
    "name": "Edenterminal.fun",
    "mint": "Frku6vfvXieqi9p5c8YJskAyzZjJxkXMGrsNT2Lhpump",
-   "age_s": 15,
+   "age_s": 43,
    "sol_in": -1.48,
    "buys": 1,
    "sells": 2,
@@ -2514,7 +2550,7 @@
    "symbol": "PAPA",
    "name": "Papa",
    "mint": "47aJS1EvZ5naZ3FcjoHB31rje647PzAaS4HYzptnpump",
-   "age_s": 29,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -2532,7 +2568,7 @@
    "symbol": "Lift",
    "name": "Lift",
    "mint": "7ZTwxQtV26a6ZSnNGGDtJ1muiHtDMmZL4cyM6A9jpump",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": -0.28,
    "buys": 2,
    "sells": 4,
@@ -2550,12 +2586,12 @@
    "symbol": "Miguel",
    "name": "Miguel",
    "mint": "De2Njq8cpXPVtt5vYdsx6fGfJsiwyNjVqFFdxSzBpump",
-   "age_s": 76,
-   "sol_in": -5.12,
+   "age_s": 104,
+   "sol_in": -5.42,
    "buys": 3,
-   "sells": 9,
-   "rise_pct": -26.5,
-   "mcap_sol": 29.5,
+   "sells": 10,
+   "rise_pct": -27.9,
+   "mcap_sol": 28.9,
    "dev_pct": 17.7,
    "big_sell": 1.95,
    "x": "https://x.com/ddddddd8a/status/2127561709355184347",
@@ -2568,7 +2604,7 @@
    "symbol": "TILION",
    "name": "Tilion",
    "mint": "8sxh2mzp5FJgHnFn1xqr7AckLjTtcDe7ytJXcXRzpump",
-   "age_s": 78,
+   "age_s": 106,
    "sol_in": -0.28,
    "buys": 2,
    "sells": 2,
@@ -2586,7 +2622,7 @@
    "symbol": "?",
    "name": "",
    "mint": "DKR99khZMbPWchu3PYyC8vPJhrtFN2iTnn2zwXu3Xn6x",
-   "age_s": 88,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2604,7 +2640,7 @@
    "symbol": "$WOJK",
    "name": "WOJACK",
    "mint": "BezYPXSfcW834x3ee67TJfRw8qLu5twnefZGWzzNpump",
-   "age_s": 97,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2622,7 +2658,7 @@
    "symbol": "MICHAEL",
    "name": "Michael",
    "mint": "A8c7tXKyrS69fdNe62UJm8m9ai1r6oEbEp39GDgxcsA1",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": -0.14,
    "buys": 3,
    "sells": 6,
@@ -2640,7 +2676,7 @@
    "symbol": "GI",
    "name": "Galactic Inu",
    "mint": "HtboVBzvfrjznAeFm6kEPbkWLdgggrcrNimjjDKFA7vm",
-   "age_s": 113,
+   "age_s": 141,
    "sol_in": -3.84,
    "buys": 8,
    "sells": 9,
@@ -2658,7 +2694,7 @@
    "symbol": "MOVENT",
    "name": "Movent",
    "mint": "5hASBbofD7nbBvgauu8SjYr47JZ7Lkva4o2M2XM6JcLv",
-   "age_s": 130,
+   "age_s": 158,
    "sol_in": 1.53,
    "buys": 1,
    "sells": 3,
@@ -2676,7 +2712,7 @@
    "symbol": "NTL4",
    "name": "NOVA Load 4",
    "mint": "ACf9BSaowRAzzQ6uN1FXuCBfzGri547So3NyJBXDpump",
-   "age_s": 133,
+   "age_s": 161,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -2694,7 +2730,7 @@
    "symbol": "NTL2",
    "name": "NOVA Load 2",
    "mint": "8y6AdNFQQpz5jqMuWk8xS4BtcWKms5QmipQZVFRApump",
-   "age_s": 133,
+   "age_s": 161,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -2712,7 +2748,7 @@
    "symbol": "Rosie",
    "name": "Rosie",
    "mint": "2QtKCu4FC3VqoQqhPtjf6wJtGYbPxjpJkepgXLipapZ4",
-   "age_s": 137,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -2730,7 +2766,7 @@
    "symbol": "Elonmas",
    "name": "Elonmas",
    "mint": "5Tjj9cBxUzHu44TXhRn7FqFj4Y9BAHMZkwLvNH6x9dCy",
-   "age_s": 138,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2748,7 +2784,7 @@
    "symbol": "NTL1",
    "name": "NOVA Load 1",
    "mint": "8LsH7pJuS9qrEpVnzkQG6pfb9DcXD6uTi93w4yDzpump",
-   "age_s": 139,
+   "age_s": 167,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -2766,7 +2802,7 @@
    "symbol": "QOOMER",
    "name": "Qoomer",
    "mint": "CBo5XEgWaDFSSEBfAo7jrNyBMfCjuYLPiKd7pcAQpump",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": 0.65,
    "buys": 2,
    "sells": 7,
@@ -2784,7 +2820,7 @@
    "symbol": "AIFLY",
    "name": "AI Flyer",
    "mint": "6TA1yJhCB1ZQ22sgZaF35JeVrX1BgfcSXJFqFCUMpump",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": -0.1,
    "buys": 1,
    "sells": 2,
@@ -2797,60 +2833,6 @@
    "web": false,
    "status": "shadowed: followed, not bought",
    "why": "followed, not bought"
-  },
-  {
-   "symbol": "GPEPE",
-   "name": "Grok Pepe",
-   "mint": "7y8CT6kpzRD1WaLsCVGNAtcXbN42fD1tPLuRsXhCpump",
-   "age_s": 159,
-   "sol_in": 0.05,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 0.3,
-   "mcap_sol": 29.9,
-   "dev_pct": 3.4,
-   "big_sell": 0.1,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "shadowed: followed, not bought",
-   "why": "followed, not bought"
-  },
-  {
-   "symbol": "beer",
-   "name": "beer",
-   "mint": "Cp4PhDpxTbeigyzkR9R63Acqr6Nezvym2HiZV6wpump",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Nidalhasan",
-   "name": "No justice for nidal hasan",
-   "mint": "7K1b4daPG7tqtWECkEV6C1nqkSWkiiYTMUrxuYHopump",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
@@ -2866,7 +2848,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:34:55Z",
    "cost": 10.0,
-   "pnl_pct": -3.2,
+   "pnl_pct": -3.4,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -2883,7 +2865,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:34:18Z",
    "cost": 10.0,
-   "pnl_pct": -10.4,
+   "pnl_pct": -10.5,
    "tier": "scalp",
    "score": 1,
    "steps": 0,
@@ -2900,7 +2882,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:33:07Z",
    "cost": 10.0,
-   "pnl_pct": -3.4,
+   "pnl_pct": -3.5,
    "tier": "scalp",
    "score": 1.5,
    "steps": 0,
@@ -2917,7 +2899,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:33:06Z",
    "cost": 10.0,
-   "pnl_pct": -3.1,
+   "pnl_pct": -3.3,
    "tier": "scalp",
    "score": 1.5,
    "steps": 0,
@@ -2934,7 +2916,7 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:32:56Z",
    "cost": 10.0,
-   "pnl_pct": -3.8,
+   "pnl_pct": -3.9,
    "tier": "scalp",
    "score": 0.5,
    "steps": 0,
@@ -2951,13 +2933,34 @@
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T00:32:46Z",
    "cost": 10.0,
-   "pnl_pct": -2.8,
+   "pnl_pct": -3.0,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
    "fill": "curve",
    "age_s": 1,
    "sol_in": 0.0
+  },
+  {
+   "symbol": "Slurper",
+   "mint": "9N5L2wcKkgeADzxkAGo6GXTHeckzs367pDywR7Lkpump",
+   "status": "closed",
+   "kind": "only",
+   "why": "shadow only: the owner's setting",
+   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "opened": "2026-12-01T00:35:28Z",
+   "cost": 10.0,
+   "pnl_pct": -25.0,
+   "tier": "scalp",
+   "score": 0.5,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 3.43,
+   "closed": "2026-12-01T00:35:36Z",
+   "exit": "dump: 3.3 SOL sold",
+   "pnl": -2.5,
+   "weight": 0.5
   },
   {
    "symbol": "Eden",
@@ -3357,34 +3360,13 @@
    "exit": "curve quiet for 3 min (no trade)",
    "pnl": -0.74,
    "weight": 0.5
-  },
-  {
-   "symbol": "joe",
-   "mint": "3mYRmpXyzdAZJQUEsottzoS47hZqCTVLKSh1LL79pump",
-   "status": "closed",
-   "kind": "only",
-   "why": "shadow only: the owner's setting",
-   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "opened": "2026-12-01T00:29:49Z",
-   "cost": 10.0,
-   "pnl_pct": -25.0,
-   "tier": "scalp",
-   "score": 1.5,
-   "steps": 0,
-   "fill": "curve",
-   "age_s": 0,
-   "sol_in": 3.5,
-   "closed": "2026-12-01T00:29:57Z",
-   "exit": "dump: 3.3 SOL sold",
-   "pnl": -2.5,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 3809,
+  "n": 3810,
   "wins": 871,
   "win_rate": 22.9,
-  "mean_pnl_pct": -7.73,
+  "mean_pnl_pct": -7.74,
   "open": 6,
   "learner": {
    "n": 16,
@@ -3399,10 +3381,10 @@
    "mean_pnl_pct": -7.26
   },
   "only": {
-   "n": 1461,
+   "n": 1462,
    "wins": 322,
    "win_rate": 22.0,
-   "mean_pnl_pct": -8.44
+   "mean_pnl_pct": -8.45
   },
   "only_book": {
    "n": 64,
@@ -3411,11 +3393,11 @@
    "mean_pnl_pct": -8.68
   },
   "shadow_only": {
-   "followed": 334,
+   "followed": 335,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 295
+   "risk_would": 296
   }
  }
 }
