@@ -3,7 +3,8 @@ name: Wallets
 # The copy-trading study on paper: does copying the pump.fun wallets that did well on earlier coins beat the costs on
 # held-out coins, when we can only copy AFTER we see their buy? Run it from the Actions tab (Wallets, Run workflow), or:
 #   gh workflow run wallets.yml -f probe=25                # first: 25 coins, every transaction shown (the decoder)
-#   gh workflow run wallets.yml -f hours=96 -f max_coins=1200   # then this, again after each run, until enough coins
+#   gh workflow run wallets.yml -f hours=96 -f max_coins=1200 -f runs=5   # then this: 5 runs, each one starts the next
+#   gh workflow run wallets.yml -f probe=3 -f explain="curve=<curve> slot=<slot> prefix=<sig prefix>"   # one hole
 #   1. memebot/fetch_tapes.py downloads the bot's tapes (the artifacts tapes-<run id>-<attempt> of memebot.yml) of
 #      the jobs that ended in the last `hours` hours into tapes/, exactly as study.yml does (wallets.py streams their
 #      create lines only, so the cap is wider than the study's).
@@ -11,33 +12,86 @@ name: Wallets
 #      (kept 30 days): the coins fetched before are not fetched again, the trades accumulate run after run.
 #   3. memebot/wallets.py fetch picks `max_coins` coins UNIFORMLY AT RANDOM (seed `seed`) from the tapes' watched
 #      coins, never by outcome, and reads each one's trades of its first `window_s` seconds from Solana's public RPC
-#      (api.mainnet-beta.solana.com, under its published limits: one connection, 36 calls / 10 s per method spread
-#      evenly, Retry-After on 429, a stop on 403 or on 429 after 429; a node whose limit is under ours is met there
-#      with a 429 every few minutes, never climbed over again and again; maxSupportedTransactionVersion 1: v1, v0 and
-#      legacy transactions), for at most `max_minutes` minutes (300 at most: the job has 355).
+#      (api.mainnet-beta.solana.com, under the limits it states in the x-ratelimit-* headers of every answer: one
+#      connection, its stated method limit less 1 per 10 s (10 -> 9: about 0.9 getTransaction a second) spread
+#      evenly, a stated "0 left" waits for our oldest call to leave its 10 s window, Retry-After on 429, a stop on 403
+#      or on 429 after 429; a node that states nothing is met as before: 36 calls / 10 s per method, cut at each 429
+#      and never climbed over again and again; maxSupportedTransactionVersion 1: v1, v0 and legacy transactions), for
+#      at most `max_minutes` minutes (300 at most: the job has 355). `max_tx` (200) caps a coin at its first 200
+#      transactions that did not fail, the oldest first, and the rest of the 200th's second (never half a second):
+#      see THE CAP below.
+#      explain (optional, its own step before the fetch, a handful of calls, its output only in the log): one
+#      transaction read again byte by byte, "sig=<signature> [mint=<mint>]" or "curve=<curve> slot=<slot>
+#      [prefix=<the signature's start>] [mint=<mint>]" (the log's "first hole" and DUMP lines give them): the
+#      decoder's verdict, the skeleton, the hex of every pump.fun instruction and "Program data:" blob, the log.
 #      probe K > 0: K coins only, every transaction in the log (and the structure of the first two of each
 #      transaction version), the first raw ones in the artifact, no study. The artifacts cannot be read from every
 #      place the results are judged: everything a probe has to tell is in the job's log (unbuffered: its timestamps
 #      are the lines' own), each 429 with its headers, the first errors of each JSON-RPC code in full, an "rpc ·" line
 #      a minute with the calls a second, the latency mean / p50 / p90, the limiter's limits and its ceiling, the
 #      time on the wire / waiting for the limiter / in backoff, and each coin's line (its first hole too).
-#   4. The run's new trades are the artifact trades-<run id> (30 days); then memebot/copystudy.py on every run's
-#      trades: the summary into the log and the job's summary page, copystudy.json in the artifact copystudy-<run id>.
-#      The earlier runs' copystudy-<run id> reports are pulled into looks/ first: each was a look at held-out data,
-#      and the study's Bonferroni bound covers them all (copystudy.py --looks).
-# THE PACE: the limiter allows 3.6 getTransaction a second (36 calls / 10 s per method), fewer when one connection's
-# latency binds (the "rpc ·" lines say which: LATENCY-BOUND when one connection, at its mean latency under the
-# limiter's spacing, does under 90 % of what the limiter allows now; a heavy tail costs, the p50 hides it), so the
-# time budget binds, never --max-calls: a 300-minute run reads up to about 60 000 transactions; at the first
-# probe's guess of about 415 calls a coin (very uncertain: 10 to 1400) that is about 140 coins (the log's "pace"
-# lines and wallets.json's "pace" say how many coins an hour and where the run will end). 1200 coins take several runs:
-# dispatch it again after each one (the coins fetched before are skipped, the trades accumulate for 30 days).
-# Probe first with 20-30 coins and max_minutes long enough for them (about 2 minutes a coin): 3 is too few to measure
-# the mean transactions a coin (a heavy tail).
+#   4. The run's new trades are the artifact trades-<run id> (30 days); then, on the chain's LAST run only (a lone run,
+#      runs 1; or one the chain stops: the node, the target, nothing left; or one whose fetch failed),
+#      memebot/copystudy.py on every run's trades (--max-tx the same N as the fetch's): the summary into the log and the
+#      job's summary page, copystudy.json in the artifact copystudy-<run id>-<attempt> (each attempt's report kept as
+#      its own look: a re-run attempt never replaces the look its first attempt published). The earlier runs'
+#      copystudy-<run id>-<attempt> reports are pulled into looks/ first: each was a look at held-out data, and the
+#      study's Bonferroni bound covers them all (copystudy.py --looks); every one, or no study (pull --strict: a
+#      listing, a run or a download not read fails the looks step, and the study steps need it, said on the summary
+#      page: a study with fewer earlier looks than there were would count too small an M). Why only the last run: each
+#      study of a chain's partial sample would be one more look the final bound must cover (runs=5: 5 x 42 = 210
+#      combinations, z 3.675 instead of 3.241, every bound and smallest edge 13 % wider) and no step of the chain reads
+#      it; a run that dispatches a next one only fetches (its summary page says the study waits). If that dispatch fails
+#      or a later run is cancelled, no study runs until someone dispatches again with runs=1: the trades are uploaded,
+#      nothing is lost. The study's tapes reach back to the oldest pulled coin (fetch_tapes --hours from the oldest
+#      non-probe summary's t0 + 1 h, 336 h at most: memebot.yml keeps its tapes 14 days) in tapes_study/ (tapes/ stays
+#      the fetch's `hours` sampling pool); the trades are kept 30 days, so a coin created before the downloaded tapes
+#      start is left out of BOTH parts by copystudy.py (counted: its tape is gone, and it is always among the oldest,
+#      the first part's).
+#   5. THE CHAIN: with runs N > 1 (12 at most), a run on the default branch (pull takes only the default branch's
+#      trades; the looks of every branch's dispatched runs: a study on a branch is a look all the same) that was not
+#      cancelled, whose fetch step succeeded and was not stopped by the node (401 / 403, a 429 streak: wallets.json's
+#      "Blocked") and that was not a probe dispatches this workflow again on the same ref with every input the same but
+#      runs N - 1 (explain too: a handful of calls again; gh workflow run, as memebot.yml does), unless the coins done
+#      in the runs' trades that the study can still use (created within the tapes' 14 days, less the chain's remaining
+#      runs: wallets.py fetch --runs, its report's done_total; the trades are kept 30 days, the study leaves an older
+#      coin out) reached max_coins or no watched coin is left (memebot/wallets.py chain reads wallets.json only, right
+#      after the fetch, so the study knows whether this is the last run; a report it cannot read chains anyway). The
+#      dispatch is the job `chain`, the only one with actions: write (the wallets job's token reads only), after the
+#      wallets job, and only when this run's trades and reports were uploaded (a failed upload stops the chain, said in
+#      the log: dispatch again with the runs left after reading it); a re-run attempt of a run that already dispatched
+#      never dispatches again (the earlier attempts' dispatch steps, read through the API: only a real dispatch
+#      concludes one "success"). Off the default branch, runs > 1 is said in the log and on the summary page, and the
+#      run is the only one. The next run waits in this workflow's own concurrency group (wallets, never the bot's) until
+#      this one has ended: cancel-in-progress is false, a queued run never cancels a running one (a second dispatch
+#      while one waits replaces the waiting one: GitHub keeps one pending run a group).
+# THE CAP (max_tx 200): the probe of run 46510588267 read 25 coins in 2 h (12 coins/h); their transactions that did
+# not fail in the window were heavy-tailed: 5, 9, 1, 3, 1, 1341, 3, 666, 752, 1, 6, 73, 15, 61, 73, 2, 206, 20, 99, 4,
+# 12, 4, 1, 371 and 24444 (iMoney alone about 7 hours), and 80 % of them (3907 of 4859) carried no trade of the mint.
+# Capped at 200, the same 25 cost 1593 getTransaction (sum of min(x, 200)), about 65 a coin instead of about 1100. A
+# live copier can follow the same rule as the coin trades ("copy only buys among a coin's first 200 transactions"):
+# it is the same for every coin and both parts of the split, blind to how the coin did. What it costs the study: a
+# busy coin is cut after its first seconds (its summary says "cap: 200 transactions" and covered_to, final: never
+# fetched again with this cap), and memebot/copystudy.py continues its curve past covered_to on the bot's own tape
+# readings of that mint (what the live bot itself saw), so a copy is not left blind there; the wallets' buys after
+# the cap are not seen at all. The cap is part of the data: a run with another max_tx fetches again every coin read
+# under another cap that is still in its `hours` pool (cut at another N, or complete under another one, quiet or busy:
+# by its run, never by its activity; a hole before the cap is final only after holes_final's tries), and the study
+# (copystudy.py --max-tx, the same input) uses only the coins read under its N: one rule for every coin and both
+# parts; the older coins of another cap's run are left out whole (its Data line says how many, by part of the split).
+# THE PACE: the public node states 10 calls / 10 s per method (x-ratelimit-method-limit; the probe found it by 100 x
+# 429, each a 10 s Retry-After: 14 % of its time in backoff). At 9 per 10 s, spread evenly, the fetch makes about 1
+# call a second with no 429 (the "rpc ·" lines say what the node states, the limits, the time waiting and whether
+# one connection's latency or the limiter binds), so the time budget binds, never --max-calls: at about 65 calls a
+# coin a 300-minute run reads about 250 coins, and 1200 coins take about 5 chained runs (runs=5; the coins fetched
+# before are skipped, the trades accumulate for 30 days; the log's "pace" lines and wallets.json's "pace" say how many
+# coins an hour and where the run will end). Probe first with 20-30 coins and max_minutes long enough for them: 3 is
+# too few to measure the mean calls a coin (a heavy tail).
 # Read-only: it never pushes (contents: read), never fetches or writes the meme-data branch, never runs the live bot
-# or its recorder, never publishes on the live channel (MEMEBOT_LIVE=0) and never changes config.json; it has its own
-# concurrency group (never the bot's). No wallet, no key, no order: the RPC calls only read the public chain. A copy
-# rule that passes is a hint for a person to judge, paper on paper.
+# or its recorder, never publishes on the live channel (MEMEBOT_LIVE=0) and never changes config.json; its only write
+# is the next run's dispatch (actions: write, in the job chain only); it has its own concurrency group (never the
+# bot's). No wallet, no key, no order: the RPC calls only read the public chain. A copy rule that passes is a hint for
+# a person to judge, paper on paper.
 
 on:
   workflow_dispatch:
@@ -66,20 +120,34 @@ on:
         description: "Minutes of RPC fetching at most (300 at most: the job's limit)"
         required: false
         default: "300"
+      max_tx:
+        description: "Transactions that did not fail read per coin at most, the oldest first (a busier coin is cut)"
+        required: false
+        default: "200"
+      runs:
+        description: "Runs in a chain: each one dispatches the next with runs - 1 (12 at most; never after a probe)"
+        required: false
+        default: "1"
+      explain:
+        description: 'Optional: one transaction shown byte by byte, "sig=SIG" or "curve=C slot=S prefix=P"'
+        required: false
+        default: ""
 
 permissions:
-  actions: read
+  actions: read                            # the artifacts; the chain's dispatch is the job chain's own (write)
   contents: read
 
 concurrency:
-  group: wallets
-  cancel-in-progress: false
+  group: wallets                           # its own, never the bot's
+  cancel-in-progress: false                # a queued run (the chain's next) never cancels the running one
 
 jobs:
   wallets:
     runs-on: ubuntu-latest
     timeout-minutes: 355                   # the fetch stops itself by max_minutes (at most 300); the rest is for the
                                            # downloads, the study and the uploads
+    outputs:
+      next: ${{ steps.go.outputs.next }}   # the chain's next runs, set only once this run's uploads succeeded
     env:
       MEMEBOT_LIVE: "0"                    # never the live channel
       MEMEBOT_REC: "0"                     # never a new tape
@@ -113,15 +181,32 @@ jobs:
           python3 memebot/wallets.py pull --repo "$GITHUB_REPOSITORY" --workflow wallets.yml --out trades \
             --manifest pulled.json
 
-      - name: The earlier studies (the artifacts copystudy-<run id>, each one a look at held-out data)
+      # every look, or no study: --strict fails the step when any listing, run or download was not read, and the
+      # study steps need its outcome 'success' (a study with fewer earlier looks than there were would count too
+      # small a Bonferroni M: anti-conservative); continue-on-error, so the fetch still runs and the trades still
+      # pile up. --branch '*': a study on a branch is a look at the same held-out coins all the same
+      - name: The earlier studies (the artifacts copystudy-<run id>-<attempt>, each one a look at held-out data)
+        id: looks
         if: ${{ inputs.probe == '0' || inputs.probe == '' }}
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 memebot/wallets.py pull --repo "$GITHUB_REPOSITORY" --workflow wallets.yml --prefix copystudy \
-            --out looks --manifest pulled_looks.json
+            --branch '*' --out looks --manifest pulled_looks.json --strict
+
+      # a handful of calls, its output only in this log; it never stops the run (the fetch goes on whatever it found)
+      - name: Explain one transaction (input explain, if set)
+        if: ${{ inputs.explain != '' }}
+        env:
+          EXPLAIN: ${{ inputs.explain }}
+        run: |
+          python3 memebot/wallets.py explain --spec "$EXPLAIN" \
+            || echo "::warning::the explain step found or read nothing (see above); the fetch goes on"
+          sleep 11                         # its calls leave the node's 10 s window before the fetch's first
 
       - name: The wallets (memebot/wallets.py fetch, Solana's public RPC)
+        id: fetch
         if: steps.tapes.outputs.count != '0'
         env:
           MAX_COINS: ${{ inputs.max_coins }}
@@ -129,15 +214,39 @@ jobs:
           SEED: ${{ inputs.seed }}
           PROBE: ${{ inputs.probe }}
           MAX_MINUTES: ${{ inputs.max_minutes }}
+          MAX_TX: ${{ inputs.max_tx }}
+          RUNS: ${{ inputs.runs }}
         run: |
           M=$(python3 -c 'import sys; print(max(1.0, min(float(sys.argv[1] or 300), 300.0)))' "${MAX_MINUTES:-300}") \
             || M=300
           python3 memebot/wallets.py fetch --tapes tapes --out trades --tag "$GITHUB_RUN_ID" \
             --window-s "${WINDOW_S:-600}" --max-coins "${MAX_COINS:-1200}" --seed "${SEED:-7}" \
-            --max-minutes "$M" --max-calls 150000 --probe "${PROBE:-0}" --report wallets.json \
-            --md "$GITHUB_STEP_SUMMARY"
+            --max-minutes "$M" --max-calls 150000 --max-tx "${MAX_TX:-200}" --probe "${PROBE:-0}" \
+            --runs "${RUNS:-1}" --report wallets.json --md "$GITHUB_STEP_SUMMARY"
+
+      # THE CHAIN (the header's 5.): decided here, from wallets.json alone, so the study runs on the chain's last run
+      # only; the dispatch itself is the job chain, after this job's uploads
+      - name: The chain (memebot/wallets.py chain, from wallets.json)
+        id: chain
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' && (inputs.probe == '0' || inputs.probe == '') && github.ref_name == github.event.repository.default_branch }}
+        env:
+          RUNS: ${{ inputs.runs }}
+        run: |
+          python3 memebot/wallets.py chain --report wallets.json --runs "${RUNS:-1}" --github-output "$GITHUB_OUTPUT"
+
+      # the chain step above is skipped off the default branch: say so, or runs > 1 is ignored without a word
+      - name: No chain off the default branch (runs > 1 on another ref)
+        if: ${{ !cancelled() && (inputs.probe == '0' || inputs.probe == '') && inputs.runs != '' && inputs.runs != '0' && inputs.runs != '1' && github.ref_name != github.event.repository.default_branch }}
+        env:
+          RUNS: ${{ inputs.runs }}
+        run: |
+          echo "::notice::runs=$RUNS is not chained on $GITHUB_REF_NAME: the chain runs on the default branch" \
+            "only (pull takes only its trades); this run is the only one"
+          echo "runs=$RUNS is not chained on $GITHUB_REF_NAME (the chain runs on the default branch only): this" \
+            "run is the only one" >> "$GITHUB_STEP_SUMMARY"
 
       - name: This run's trades (artifact trades-<run id>, kept 30 days)
+        id: trades_up
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -147,24 +256,168 @@ jobs:
           if-no-files-found: ignore
           overwrite: true                  # a re-run attempt pulled this run's first trades and uploads both
 
-      # the summary goes to the log (stdout) and to the job's summary page (--md); the progress lines to stderr
-      - name: The copy study (memebot/copystudy.py, every run's trades)
-        if: ${{ !cancelled() && (inputs.probe == '0' || inputs.probe == '') }}
+      # back to the oldest pulled coin (its tape: a cut coin is continued on it), 14 days at most (memebot.yml keeps
+      # its tapes that long); tapes/ stays the fetch's sampling pool of `hours`
+      - name: The study's tapes (the bot's tapes back to the oldest coin in trades/)
+        id: stapes
+        if: ${{ !cancelled() && (inputs.probe == '0' || inputs.probe == '') && (steps.chain.outputs.next == '' || steps.chain.outputs.next == '0') && steps.looks.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURS: ${{ inputs.hours }}
+          MAX_TX: ${{ inputs.max_tx }}
         run: |
-          python3 memebot/copystudy.py --trades trades --tapes tapes --split 0.7 --looks looks --out copystudy.json \
-            --md "$GITHUB_STEP_SUMMARY"
+          # the oldest coin the study can use: never a probe's, never one read only under another cap (the study
+          # leaves it out: copystudy.best_summary, wallets.fits_cap), which would widen the download for nothing
+          OUT=$(python3 - "${HOURS:-96}" "${MAX_TX:-200}" <<'EOF'
+          import math, os, sys, time
+          sys.path.insert(0, "memebot")
+          import wallets
+          h = float(sys.argv[1] or 96)
+          n = int(float(sys.argv[2] or 200))
+          s, _ = wallets.read_trades("trades", trades=False) if os.path.isdir("trades") else ({}, {})
+          t0 = [wallets.num(x.get("t0")) for v in s.values() for x in v
+                if not x.get("probe") and wallets.fits_cap(x, n)]
+          t0 = [t for t in t0 if t is not None]
+          need = (time.time() - min(t0)) / 3600.0 + 1.0 if t0 else 0.0   # a job that covered it ended after it
+          H = min(max(math.ceil(need), math.ceil(h)), wallets.TAPES_KEEP_H)   # the tapes' 14 days
+          print(H, 1 if need > h else 0)
+          EOF
+          ) || OUT="${HOURS:-96} 0"
+          read -r H WIDER <<< "$OUT"
+          echo "the study's tapes: the last $H h (the oldest coin in trades/ needs them: $WIDER)"
+          if [ "$WIDER" = 1 ]; then
+            if python3 memebot/fetch_tapes.py fetch --repo "$GITHUB_REPOSITORY" --workflow memebot.yml --hours "$H" \
+                 --max-mb 6000 --out tapes_study --manifest fetched_study.json; then
+              echo "dir=tapes_study" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::the study's tapes ($H h) could not be downloaded: tapes/ instead (the coins created" \
+                "before them are left out of both parts, counted)"
+            fi
+          fi
 
-      - name: The reports (artifact copystudy-<run id>, kept 30 days)
+      # the summary goes to the log (stdout) and to the job's summary page (--md); the progress lines to stderr
+      - name: The copy study (memebot/copystudy.py, every run's trades; the chain's last run only)
+        if: ${{ !cancelled() && (inputs.probe == '0' || inputs.probe == '') && (steps.chain.outputs.next == '' || steps.chain.outputs.next == '0') && steps.looks.outcome == 'success' }}
+        env:
+          TAPES: ${{ steps.stapes.outputs.dir }}
+          MAX_TX: ${{ inputs.max_tx }}
+        run: |
+          python3 memebot/copystudy.py --trades trades --tapes "${TAPES:-tapes}" --max-tx "${MAX_TX:-200}" --split 0.7 \
+            --looks looks --out copystudy.json --md "$GITHUB_STEP_SUMMARY"
+
+      # the chain's last run without every earlier look read: no study, said (never a study on too small an M)
+      - name: No copy study without every earlier look (the looks step did not succeed)
+        if: ${{ !cancelled() && (inputs.probe == '0' || inputs.probe == '') && (steps.chain.outputs.next == '' || steps.chain.outputs.next == '0') && steps.looks.outcome != 'success' }}
+        env:
+          LOOKS: ${{ steps.looks.outcome }}
+        run: |
+          echo "::warning::no copy study: the earlier looks (copystudy-<run id>-<attempt>) could not all be read" \
+            "(the looks step: $LOOKS; pulled_looks.json); a study without them would undercount its Bonferroni m." \
+            "Dispatch again."
+          echo "no copy study: the earlier looks (copystudy-<run id>-<attempt>) could not all be read (the looks" \
+            "step: $LOOKS; pulled_looks.json); a study without them would undercount its Bonferroni m. Dispatch" \
+            "again with runs=1." >> "$GITHUB_STEP_SUMMARY"
+
+      # one artifact an attempt (the review's ops/R5-4): a re-run attempt that studies again is a new look, and the
+      # look its first attempt published (log, summary page) must stay pullable; one name per run with overwrite
+      # replaced it, and every later study counted one look too few (the trades-<run id> upload above carries both
+      # attempts' trades: it keeps one name)
+      - name: The reports (artifact copystudy-<run id>-<attempt>, kept 30 days)
+        id: reports_up
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: copystudy-${{ github.run_id }}
+          name: copystudy-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             copystudy.json
             wallets.json
             fetched.json
+            fetched_study.json
             pulled.json
             pulled_looks.json
           retention-days: 30
           if-no-files-found: ignore
-          overwrite: true                  # a re-run attempt of the same run id replaces its first attempt's
+          overwrite: false                 # never another attempt's: each attempt has its own name
+
+      # the chain's go, last: this run's trades and reports uploaded (a next run without them would sample this run's
+      # coins again and miss its look)
+      - name: The chain's go (this run's uploads succeeded)
+        id: go
+        if: ${{ !cancelled() && steps.chain.outputs.next != '' && steps.chain.outputs.next != '0' }}
+        env:
+          NEXT: ${{ steps.chain.outputs.next }}
+          TRADES_UP: ${{ steps.trades_up.outcome }}
+          REPORTS_UP: ${{ steps.reports_up.outcome }}
+        run: |
+          # the summary page's word on the study comes from here, once the go is known (a "waits" line written
+          # before the uploads were checked contradicted a chain that stopped)
+          if [ "$TRADES_UP" = success ] && [ "$REPORTS_UP" = success ]; then
+            echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+            echo "the copy study waits for the chain's last run ($NEXT more): a study of a partial sample would be" \
+              "one more look at held-out data the final bound must cover" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::the chain stops here: this run's uploads did not succeed (trades $TRADES_UP, reports" \
+              "$REPORTS_UP); dispatch again with runs=$NEXT after reading them"
+            echo "the chain stops here (this run's uploads: trades $TRADES_UP, reports $REPORTS_UP) and no copy study" \
+              "ran: dispatch again with runs=$NEXT after reading them" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  # THE CHAIN's dispatch (the header's 5.): its own job, the only one whose token may write (actions: write); after
+  # the wallets job (whatever its study did), never for a cancelled run
+  chain:
+    needs: wallets
+    if: ${{ !cancelled() && needs.wallets.outputs.next != '' && needs.wallets.outputs.next != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write                       # gh workflow run (and the earlier attempts' jobs: read)
+    steps:
+      # a re-run attempt of a run whose earlier attempt already dispatched the next run never dispatches again (a
+      # second chain); one whose earlier attempts never did (a failed fetch, a failed upload, a failed dispatch, an
+      # attempt that could not read its earlier ones) still may. Its own step, so that the step below concludes
+      # "success" only after a real dispatch: a "none" here is "skipped" there, never read as a dispatch later
+      - name: An earlier attempt's dispatch (a re-run never dispatches twice)
+        id: before
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NEXT: ${{ needs.wallets.outputs.next }}
+        run: |
+          A=${GITHUB_RUN_ATTEMPT:-1}
+          for ((a = 1; a < A; a++)); do
+            if ! got=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$a/jobs" --jq \
+                '.jobs[].steps[]? | select(.name | startswith("The next run of the chain")) | select(.conclusion == "success") | .name'); then
+              echo "::warning::attempt $a of this run could not be read: no dispatch (never a second chain); re-run," \
+                "or dispatch again with runs=$NEXT if none was"
+              exit 0
+            fi
+            if [ -n "$got" ]; then
+              echo "attempt $a of this run already dispatched the chain's next run: none again"
+              exit 0
+            fi
+          done
+          echo "go=1" >> "$GITHUB_OUTPUT"
+
+      - name: The next run of the chain (gh workflow run wallets.yml, runs - 1)
+        if: ${{ steps.before.outputs.go == '1' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}  # no checkout here: gh's repository
+          NEXT: ${{ needs.wallets.outputs.next }}
+          HOURS: ${{ inputs.hours }}
+          MAX_COINS: ${{ inputs.max_coins }}
+          WINDOW_S: ${{ inputs.window_s }}
+          SEED: ${{ inputs.seed }}
+          PROBE: ${{ inputs.probe }}
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+          MAX_TX: ${{ inputs.max_tx }}
+          EXPLAIN: ${{ inputs.explain }}
+        run: |
+          ARGS=(-f runs="$NEXT")
+          # every input as this run had it (an empty one is left out: the next run takes its default, as this one did)
+          for kv in "hours=$HOURS" "max_coins=$MAX_COINS" "window_s=$WINDOW_S" "seed=$SEED" "probe=$PROBE" \
+                    "max_minutes=$MAX_MINUTES" "max_tx=$MAX_TX" "explain=$EXPLAIN"; do
+            if [ -n "${kv#*=}" ]; then ARGS+=(-f "$kv"); fi
+          done
+          gh workflow run wallets.yml --ref "$GITHUB_REF_NAME" "${ARGS[@]}"
+          echo "the next run of the chain is dispatched (runs $NEXT)"

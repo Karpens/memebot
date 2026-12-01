@@ -3,10 +3,14 @@
 public RPC, for the copy-trading study (memebot/copystudy.py). Research on paper: no wallet, no money, no order.
 
     python3 memebot/wallets.py fetch --tapes DIR --out DIR [--window-s 600] [--max-coins 1200] [--seed 7]
-                                     [--max-minutes 300] [--max-calls 100000] [--probe K] [--tag NAME]
-                                     [--rpc URL] [--encoding json|jsonParsed] [--md FILE]
+                                     [--max-minutes 300] [--max-calls 100000] [--max-tx 200] [--probe K] [--tag NAME]
+                                     [--rpc URL] [--encoding json|jsonParsed] [--md FILE] [--runs N]
     python3 memebot/wallets.py pull --out DIR [--repo OWNER/NAME] [--workflow wallets.yml] [--manifest FILE]
                                     [--prefix trades|copystudy]
+    python3 memebot/wallets.py explain --sig SIGNATURE [--mint MINT]
+    python3 memebot/wallets.py explain --curve CURVE --slot SLOT [--sig-prefix P] [--mint MINT] [--max-pages 10]
+    python3 memebot/wallets.py explain --spec "sig=... | curve=... slot=... prefix=..."      (the workflow's input)
+    python3 memebot/wallets.py chain --report wallets.json --runs N [--github-output FILE]   (the workflow's chain)
 
 WHY: the owner's TikTok showed a memecoin app's "Weekly Top Trades" leaderboard: wallets that made a lot on new coins.
 The idea is to copy their buys. The bot's tapes (memebot/recorder.py) carry no wallet at all (PumpPortal's free
@@ -22,14 +26,14 @@ money, skill or not, and the losers' coins would be missing. "Watched" is the st
 BASE-A): a create line on the tapes that newpairs.coin_from_create lets through with the run's settings (not mayhem
 mode, a symbol, a pump.fun curve) and no "dec" skip line (a full watch list). The pick reads the create lines only
 (the mint, its curve, the time, the creator): nothing that happened after the create can steer it. Coins already
-in --out (a summary line that is complete, or final: over the per-coin transaction cap; fetched with at least this
-run's --window-s and --slack-s: is_done) are skipped, so a run resumes where an earlier one stopped, also across runs
-when their artifacts are unpacked into --out (the workflow's pull step); a coin cut by the budget, the page cap, a
-missing or undecodable transaction or a history the node lacks is fetched again from scratch next time (the study
-dedupes its trades), except a coin whose fetches read the whole window but a hole: the same first hole twice, or
-holes three times (holes_final; a v2 transaction, a node that never has one: a retry would stop there again), which
-is final and used up to its first hole. A coin whose window
-is not over yet (created less than --window-s + 60 s ago) waits for a later run.
+in --out (a summary line that is complete, or final: cut by the per-coin transaction cap alone; read under this run's
+--max-tx, fits_cap; fetched with at least this run's --window-s and --slack-s: is_done) are skipped, so a run resumes
+where an earlier one stopped, also across runs when their artifacts are unpacked into --out (the workflow's pull
+step); a coin cut by the budget, the page cap, a missing or undecodable transaction or a history the node lacks is
+fetched again from scratch next time (the study dedupes its trades), except a coin whose fetches read the whole window
+(or up to the cap) but a hole: the same first hole twice, or holes three times (holes_final; a v2 transaction, a node
+that never has one: a retry would stop there again), which is final and used up to its first hole. A coin whose
+window is not over yet (created less than --window-s + 60 s ago) waits for a later run.
 
 THE RPC (https://api.mainnet-beta.solana.com, public, GitHub Actions only; never from a developer's sandbox):
   getSignaturesForAddress(bonding curve, {limit 1000, before}) newest first, page by page, back past the coin's
@@ -40,6 +44,19 @@ THE RPC (https://api.mainnet-beta.solana.com, public, GitHub Actions only; never
   window to page from (_jump; a coin is never dropped for what it did later); then getTransaction(sig, {encoding,
   maxSupportedTransactionVersion 1, commitment "confirmed"}) for each signature in [create - --slack-s, create +
   --window-s] that did not fail (the list's "err": failed ones are counted, never fetched), the oldest first.
+  THE CAP (--max-tx, 200): the first 200 of them that did not fail, the window's oldest first, and the others of the
+  200th's second (blockTime is whole seconds and the node's order inside a slot is its own: the study never gets half a
+  second; at most 200 more, else that second is dropped whole: _fetch_txs), then "cap: 200 transactions", final for this
+  cap (a run with another --max-tx reads the coin again, quiet or busy: by its run, never by its activity; a hole
+  before the cap is final only through holes_final: is_done, fits_cap; every summary says its "max_tx") and
+  covered_to the next second with a transaction. Why 200: the probe of run 46510588267 read 12 coins an hour; the 25
+  coins' transactions that did not fail were heavy-tailed (1 to 24444; iMoney alone about 7 hours) and 80 % of them
+  (3907 of 4859) had no trade of the mint; capped at 200 the same 25 cost 1593 getTransaction (sum of min(x, 200)),
+  about 65 a coin instead of about 1100. A live copier can follow the same rule as
+  the coin trades ("copy only buys among a coin's first 200 transactions"): outcome-blind, the same for every coin and
+  both parts of the split. Its cost: a busy coin is cut after its first seconds; memebot/copystudy.py continues its
+  curve past covered_to on the bot's own tape readings (summary: "cap" {n, t (the cap's second), rest (read past N to
+  end it), whole, next_t, unread}).
   VERSIONS: Solana's v1 transaction format (SIMD-0385, live on mainnet since epoch 1035, 2026-09-15) carries most
   pump.fun trades now (76 % in the first probe); a node answers a transaction newer than the request's
   maxSupportedTransactionVersion with JSON-RPC -32015, so 1 is asked (--tx-version; legacy and v0 come back as
@@ -50,10 +67,20 @@ THE RPC (https://api.mainnet-beta.solana.com, public, GitHub Actions only; never
   comes back is read: no cut). A JSON-RPC error with a code is the node's answer for that signature (never asked
   again: "missing", its code counted), a transient one that outlasts the tries too; a call out of tries without a
   JSON-RPC answer (network errors, 5xx, 429) is asked again like a null.
-  The public node's published limits are about 100 requests / 10 s per IP, 40 / 10 s per method, 40 concurrent
-  connections and 40 new connections / 10 s. Kept well under: one request at a time on one kept-alive HTTPS
-  connection, at most --per-ip (60) and --per-method (36) calls in any 10 s, spread evenly (one call of a method
-  every 10 s / its limit: no bursts) and --min-gap-s (0.1 s) between two; an HTTP 429 (or a JSON-RPC 429) waits its
+  THE NODE'S LIMITS are in the headers of every answer it gives (run 46510588267: "x-ratelimit-method-limit: 10,
+  x-ratelimit-method-remaining: -1, x-ratelimit-rps-limit: 250, x-ratelimit-conn-limit: 40, x-ratelimit-tier: free,
+  retry-after: 10"; Solana's documentation spoke of 100 / 10 s per IP and 40 per method). Read from every answer
+  that has them, a 200's too (rate_headers, RateLimiter.learn): a stated method limit L is met at L - 1 calls of that
+  method in any 10 s (min with --per-method; never under 1; its ceiling too), a stated rps limit the same for all
+  methods (the 250 is far above our 60: the method limit binds), a stated remaining <= 0 holds the next call of the
+  method until our oldest call of it is 10 s old. The 10 s window is an ASSUMPTION (Solana's documented counting;
+  the probe's own numbers agree: its 11 calls in 10 s were "remaining -1" of 10 and "239" of 250). The stated limits
+  are said once when first heard and whenever they change, and in every "rpc ·" line. On the public node that is 9
+  getTransaction in 10 s, about 1 call a second with no 429 (the probe: 0.70 calls a second, 100 x 429 in 2 h, each
+  a 10 s Retry-After: 14 % of the run in backoff, 31 % waiting for the limiter). A node that states nothing is met
+  as before. Always: one request at a time on one kept-alive HTTPS connection, at most --per-ip (60) and
+  --per-method (36) calls in any 10 s, spread evenly (one call of a method every 10 s / its limit: no bursts) and
+  --min-gap-s (0.1 s) between two; an HTTP 429 (or a JSON-RPC 429) waits its
   Retry-After (else 1, 2, 4 ... 60 s, with jitter) and lowers both limits by 30 % (once in 30 s at most unless they
   were raised since: a burst is one signal; never under 8 calls / 10 s) and remembers where it came (the ceiling);
   each 10 s without a 429 raises them a sixth of the configured ones again up to 85 % of the ceiling, then +1 a
@@ -65,11 +92,12 @@ THE RPC (https://api.mainnet-beta.solana.com, public, GitHub Actions only; never
   error codes; 5xx, time-outs (--timeout-s 30) and transient JSON-RPC errors (node behind, block not yet available)
   are tried again (--tries 6). A total budget of calls (--max-calls) and of wall time (--max-minutes) ends the run
   cleanly between two calls: the coin in progress gets a summary that says "budget" and how far it got. THE LOG: each
-  429 (the headers, the body's start, our own calls in the 10 s before it, the limits before and after), the first
-  answers of each JSON-RPC error code in full, and a "rpc ·" line every minute (calls a second, the latency mean /
-  p50 / p90 / max of the answers that are not 429 and of the network errors, the limits now and lowest and the
-  ceiling, the bytes in, the time on the wire / waiting for the limiter / in backoff, and whether one connection's
-  latency (LATENCY-BOUND: a second connection would help) or the limiter binds: Rpc.bound).
+  429 (the headers, the body's start, our own calls in the 10 s before it, the limits before and after, the stated
+  limit), the first answers of each JSON-RPC error code in full, the node's stated limits when first heard and when
+  they change, and a "rpc ·" line every minute (calls a second, the latency mean / p50 / p90 / max of the answers
+  that are not 429 and of the network errors, the limits now and lowest and the ceiling, what the node states and
+  how much is left, the bytes in, the time on the wire / waiting for the limiter / in backoff, and whether one
+  connection's latency (LATENCY-BOUND: a second connection would help) or the limiter binds: Rpc.bound).
 
 THE DECODER (decode_tx): pump.fun's program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P emits a TradeEvent for every
 buy and sell: the 8-byte Anchor discriminator sha256("event:TradeEvent")[:8], then mint (32 bytes), sol_amount u64
@@ -105,6 +133,15 @@ creator, ...: never needed here, and never an exact length required). It comes t
   index is past the keys (and not in the log either). An undecodable transaction is a hole: like a missing one it
   cuts the coin (covered_to, not complete, fetched again next run). The probe prints the structure (keys, lengths,
   never the blobs) of the first two transactions of each version, and every run that of the first few not understood.
+  THE DUMPS: a hole's own blobs (a TradeEvent of the mint that does not parse, an event CPI of the mint whose program
+  is not resolved) are printed raw in every run, probe or not: the signature in full, the slot, the blob's length
+  against EVENT_LEN, which check failed (event_check: too short, the is_buy byte, a reserve of 0) and its first 300
+  bytes in hex, 20 a run at most (the probe's Gc8bCfM7EqgMQajB said "does not parse (2)" and nothing more).
+  explain (--sig, or --curve --slot [--sig-prefix]: the signatures of the curve in that slot, paged back from a
+  block just after it, never past it, --max-pages at most) reads one transaction again with the fetch's options and
+  prints the decoder's verdict (for --mint, or every mint in it), the skeleton, every pump.fun instruction (top-level
+  and inner) and every "Program data:" blob in hex with its TradeEvent check and its fields as read at the
+  documented offsets, the log and the mint's token balances: a hole read without the transaction at hand.
 
 THE OUTPUT: OUT/<tag>/trades.jsonl (tag: --tag, else the UTC time), appended coin by coin, one JSON object a line:
   {"k":"trade","mint","sig","slot","t","wallet","buy","sol","tokens","vsol","vtok","rsol","path","ix","pos"[,"x":1]}
@@ -117,10 +154,13 @@ THE OUTPUT: OUT/<tag>/trades.jsonl (tag: --tag, else the UTC time), appended coi
    "create_t","first_slot","first_t","tag","fetched"}
       one per coin fetched: t0 the tape's create time (when the bot's feed received it), [lo, hi] the window asked,
       complete true when every transaction in it was read, else why ("budget: calls" / "budget: time" (a hole before
-      it: "... (after missing N)"), "cap: N transactions" (final: never fetched again; "cap: N transactions; missing
-      M" when holes came before it), "pages", "missing N", "undecodable N" (final after holes_final's tries),
-      "blocked", "error: ...": all but the cap are fetched again by a later run) and covered_to: every trade before
-      that blockTime is in the file (the study cuts the coin's window there); create_slot / create_t the account's
+      it: "... (after missing N)"), "cap: N transactions" (final for a run with the same cap N: never fetched again;
+      "cap: N transactions; missing M" when holes came before it: final only through holes_final's tries, as a
+      "missing" one), "pages", "missing N", "undecodable N" (final after holes_final's tries), "blocked",
+      "error: ...": all but the cap are fetched again by a later run) and covered_to: every trade before that
+      blockTime is in the file (the study cuts the coin's window there); max_tx the cap N it was fetched under (the
+      data's identity: a run or a study with another N reads it again or leaves it out, is_done / fits_cap);
+      create_slot / create_t the account's
       first transaction when the history start was reached; besides (counts only, the study reads none of them):
       versions {legacy, 0, 1, ...}, undecodable {why: n}, nulls {asked_again, recovered, still_missing, not_asked},
       errors {JSON-RPC code: n}, flags {shape note: n}, tx_version (the maxSupportedTransactionVersion at the end),
@@ -131,6 +171,14 @@ they chain with the trade before: the curve's real SOL before this trade + its S
 end, and the first raw transactions of each kind in OUT/<tag>/probe_raw.jsonl: the first run checks the decoder on
 the real chain before a big fetch. A probe's summaries say "probe": true: never done (the full run fetches those coins
 again) and never in the study, so a decoder found wrong on the real chain leaves nothing behind.
+
+chain: the workflow's chain (wallets.yml, input runs): from this run's report the next run's runs (chain_next): none
+after the last run (runs 1; 12 at most), after a probe, after a fetch the node stopped (Blocked: 401 / 403, a 429
+streak), when no watched coin is left or the coins done in the runs' trades that the study can still use (the
+report's "done_total": created within the tapes' 14 days, TAPES_KEEP_H, less RUN_H for each of the chain's remaining
+runs: the final study's tapes reach back that far at most and it leaves an older coin out, so the 30 days of trades
+must not count one; "done_all" every done coin) reached max_coins ("target"); a report that cannot be read chains
+anyway.
 
 pull: the earlier runs' artifacts trades-<run id> (or, --prefix copystudy, the earlier studies' reports: copystudy.py
 --looks counts each as a look at held-out data) of --workflow (wallets.yml) into OUT/<run id>/ through GitHub's REST
@@ -198,9 +246,11 @@ PATHS = ("event_log", "event_cpi", "fallback")
 TX_KINDS = ("trade", "no_trade", "failed", "undecodable", "missing")
 USER_AGENT = "memebot-research"                       # a generic client name, nothing about the user
 PAGE_LIMIT = 1000                                     # getSignaturesForAddress's largest page
-FINAL_WHY = ("cap",)                                  # over the transaction cap is done: a retry would stop there too
-                                                      # ("pages" is not: a coin busy AFTER its window must not be
-                                                      # dropped for good by what it did later; fetch_coin)
+FINAL_WHY = ("cap",)                                  # over the transaction cap is done: a retry at the same cap would
+                                                      # stop there too; but a hole before the cap ("cap: N
+                                                      # transactions; missing M") is final only through holes_final,
+                                                      # as any hole ("pages" is not: a coin busy AFTER its window must
+                                                      # not be dropped for good by what it did later; fetch_coin)
 JUMP_AFTER_S = 3600.0                                 # a first page this far past the window: jump (fetch_coin)
 JUMP_PAD_S = 30.0                                     # the jump lands this long after the window's end
 SLOT_S = 0.4                                          # a slot is about 400 ms (the jump's estimate only)
@@ -229,6 +279,29 @@ HOLE_MAX = 3                                          # or with any hole this of
                                                       # the chain's or the node's, a retry would stop there again
 LATENCY_BOUND = 0.9                                   # the pace line's verdict: one connection does less than this
                                                       # share of what the limiter allows now -> LATENCY-BOUND
+# the node's own word on its limits, in the headers of every answer (run 46510588267's 429s: method-limit 10,
+# method-remaining -1 after our 11th getTransaction in 10 s, rps-limit 250 with rps-remaining 239 = 250 - our 11,
+# conn-limit 40, tier free, retry-after 10): the header -> the key rate_headers gives it
+RATE_HEADERS = (("x-ratelimit-method-limit", "method_limit"), ("x-ratelimit-method-remaining", "method_remaining"),
+                ("x-ratelimit-rps-limit", "rps_limit"), ("x-ratelimit-rps-remaining", "rps_remaining"),
+                ("x-ratelimit-conn-limit", "conn_limit"), ("x-ratelimit-conn-remaining", "conn_remaining"),
+                ("x-ratelimit-tier", "tier"))
+HEADER_MARGIN = 1                                     # a stated limit L is met at L - 1 calls a window (our clock and
+                                                      # the node's differ by the network's jitter)
+SAY_LIMITS = 20                                       # "the node states its limits" lines a run at most
+DUMPS = 20                                            # raw dumps of event blobs that do not parse, a run at most
+HEX_BYTES = 300                                       # a dump shows this many bytes of a blob at most (hex)
+EXPLAIN_BLOBS = 40                                    # explain: blobs shown at most (instructions, Program data)
+EXPLAIN_LOGS = 120                                    # explain: log lines shown at most
+EXPLAIN_PAGES = 10                                    # explain --curve --slot: signature pages at most
+EXPLAIN_SIGS = 10                                     # explain --curve --slot: transactions explained at most
+RUNS_CAP = 12                                         # the workflow's chain: runs at most (chain_next)
+TAPES_KEEP_H = 336                                    # memebot.yml keeps its tapes 14 days: the study's tapes reach
+                                                      # back this far at most (wallets.yml), so an older coin counts
+                                                      # toward the chain's target never (fetch: done_total)
+RUN_H = 6.0                                           # a chained run's hours at most (its 355-minute job and the
+                                                      # downloads): the study comes this much later a run still to go
+CAP_RE = re.compile(r"^cap: (\d+) transactions")
 
 DEFAULTS = {
     "window_s": 600.0,          # trades in [create - slack_s, create + window_s] are fetched
@@ -248,7 +321,8 @@ DEFAULTS = {
     "backoff_s": 1.0,           # 1, 2, 4 ... after a failure (without Retry-After)
     "max_backoff_s": 60.0,
     "max_429": 12,              # this many 429 in a row stop the run
-    "max_tx": 5000,             # transactions read per coin at most (a busier coin is cut there: "cap")
+    "max_tx": 200,              # transactions that did not fail read per coin at most, the oldest first, and the rest
+                                # of the last one's second (a busier coin is cut there: "cap"; _fetch_txs)
     "max_pages": 100,           # signature pages per coin at most (100 000 signatures)
     "encoding": "json",
 }
@@ -356,6 +430,54 @@ def parse_trade_event(data):
             "ts": ts, "vsol": vsol, "vtok": vtok, "rsol": rsol, "rtok": rtok, "core": data[:EVENT_LEN]}
 
 
+def event_check(data):
+    """Which of parse_trade_event's checks a blob fails -> text, or None when it parses (the two agree on every
+    input: a test). The run's log printed "a TradeEvent of the mint that does not parse" and nothing more (run
+    46510588267, Gc8bCfM7EqgMQajB): too short, is_buy not 0 / 1 or no reserves could not be told apart."""
+    if not isinstance(data, (bytes, bytearray)):
+        return "not bytes"
+    data = bytes(data)
+    if data[:8] != TRADE_DISC:
+        return "not a TradeEvent (discriminator %s)" % data[:8].hex()
+    if len(data) < EVENT_LEN:
+        return "too short: %d bytes, EVENT_LEN %d" % (len(data), EVENT_LEN)
+    if data[56] not in (0, 1):
+        return "is_buy byte 0x%02x at offset 56 (not 0 or 1)" % data[56]
+    vsol, vtok = struct.unpack_from("<QQ", data, 97)
+    zero = [n for n, v in (("virtual SOL", vsol), ("virtual token", vtok)) if v <= 0]
+    if zero:
+        return "%s reserves 0 (offsets 97 / 105)" % " and ".join(zero)
+    return None
+
+
+def event_fields(data):
+    """A TradeEvent-tagged blob's fields read at the documented offsets whatever the checks say, as far as the blob
+    goes (explain: a layout that moved shows where): {"mint", "sol", "tok", "is_buy_byte", "user", "ts", "vsol",
+    "vtok", "rsol", "rtok", "bytes_after"}."""
+    data = bytes(data) if isinstance(data, (bytes, bytearray)) else b""
+    f = {"length": len(data)}
+    if len(data) >= 40:
+        f["mint"] = b58encode(data[8:40])
+    if len(data) >= 56:
+        f["sol"], f["tok"] = struct.unpack_from("<QQ", data, 40)
+    if len(data) >= 57:
+        f["is_buy_byte"] = data[56]
+    if len(data) >= 89:
+        f["user"] = b58encode(data[57:89])
+    if len(data) >= 97:
+        f["ts"], = struct.unpack_from("<q", data, 89)
+    if len(data) >= EVENT_LEN:
+        f["vsol"], f["vtok"], f["rsol"], f["rtok"] = struct.unpack_from("<QQQQ", data, 97)
+        f["bytes_after"] = len(data) - EVENT_LEN
+    return f
+
+
+def hexdump(raw, most=HEX_BYTES):
+    """A blob's first `most` bytes as hex, and how many more there are."""
+    raw = bytes(raw) if isinstance(raw, (bytes, bytearray)) else b""
+    return raw[:most].hex() + (" ... (+%d bytes)" % (len(raw) - most) if len(raw) > most else "")
+
+
 def event_bytes(mint, sol, tok, buy, user, ts, vsol, vtok, rsol, rtok, extra=b""):
     """A TradeEvent's bytes from its fields (keys as base58 text): the tests' synthetic chain, and the layout written
     down once more in code."""
@@ -381,6 +503,10 @@ def _list(x):
 
 def _int(x):
     return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _int_or(x, default):
+    return x if _int(x) else default
 
 
 def account_keys(tx):
@@ -620,7 +746,8 @@ def decode_tx(tx, mint, curve=None):
     order the program emitted them (each with its path); version: version_key; notes: the shape notes only counted
     (shape_notes). Never raises."""
     out = {"kind": "undecodable", "trades": [], "why": None, "slot": None, "t": None, "foreign": 0, "other_mint": 0,
-           "dupes": 0, "truncated": False, "tags": collections.Counter(), "version": version_key(tx), "notes": []}
+           "dupes": 0, "truncated": False, "tags": collections.Counter(), "version": version_key(tx), "notes": [],
+           "bad": []}
     try:
         return _decode(tx, mint, curve, out)
     except Exception as e:                              # noqa: BLE001 - garbage from the network never raises
@@ -662,12 +789,13 @@ def _decode(tx, mint, curve, out):
     cpi, f1 = _cpi_events(tx, keys, out["tags"], unresolved, unreadable)
     logs, f2, out["truncated"] = _log_events(meta.get("logMessages"))
     out["foreign"] = f1 + f2
-    events, bad = [], 0
+    events, bad = [], []                                # bad: (path, bytes) of the mint's blobs that do not parse
     seen = collections.Counter()
     for raw in cpi:
         ev = parse_trade_event(raw)
         if ev is None:
-            bad += _mint_of(raw) == mint
+            if _mint_of(raw) == mint:
+                bad.append(("event_cpi", raw))
             continue
         if ev["mint"] != mint:
             out["other_mint"] += 1
@@ -678,7 +806,8 @@ def _decode(tx, mint, curve, out):
     for raw in logs:
         ev = parse_trade_event(raw)
         if ev is None:
-            bad += _mint_of(raw) == mint
+            if _mint_of(raw) == mint:
+                bad.append(("event_log", raw))
             continue
         if ev["mint"] != mint:
             out["other_mint"] += 1
@@ -689,25 +818,30 @@ def _decode(tx, mint, curve, out):
             out["dupes"] += 1
             continue
         events.append(_trade_of(ev, "event_log"))
-    lost = 0
+    lost = []
     for raw in unresolved:                              # an event CPI whose program index is past the keys: its
         ev = parse_trade_event(raw)                     # program is not known; the mint's is a hole unless the log
         if ev is None:                                  # (the program's own lines) has the same event
-            lost += _mint_of(raw) == mint
+            if _mint_of(raw) == mint:
+                lost.append(("unresolved", raw))
             continue
         if ev["mint"] != mint:
             continue
         if in_log[ev["core"]] > 0:
             in_log[ev["core"]] -= 1
             continue
-        lost += 1
+        lost.append(("unresolved", raw))
+    # the blobs of a hole are kept ("bad": (path, bytes)): the fetch dumps them into the log (_dump_bad), the bytes
+    # and which check failed (event_check), so a hole can be read without the transaction
     if lost:
-        out.update(kind="undecodable", trades=[], why="an event CPI of the mint whose program is not resolved (%d, "
-                                                      "an index past the %d keys)" % (lost, len(keys)))
+        out.update(kind="undecodable", trades=[], bad=lost,
+                   why="an event CPI of the mint whose program is not resolved (%d, an index past the %d keys)" % (
+                       len(lost), len(keys)))
         return out
     if bad:                                             # one of the mint's events not read: the trades are not all
-        out.update(kind="undecodable", trades=[], why="a TradeEvent of the mint that does not parse (%d%s)" % (
-            bad, ", besides %d that do" % len(events) if events else ""))
+        out.update(kind="undecodable", trades=[], bad=bad,
+                   why="a TradeEvent of the mint that does not parse (%d%s)" % (
+                       len(bad), ", besides %d that do" % len(events) if events else ""))
         return out
     # the event CPIs cannot be read (pump.fun emits its events that way only now): inner instructions absent, or the
     # program's data not base58. When the mint's tokens moved, a trade can hide there: a hole, never "no_trade" (a
@@ -844,10 +978,26 @@ class RateLimiter(object):
     back over it every cycle: about 7 a minute, and its "60 in 300 s" stop ended the run); a passing burst costs
     about three minutes. (The first probe's limiter counted only real results and raised one step a 100 of them: 80 %
     of the answers were JSON-RPC errors, and five cuts in its first minute left it at 4 calls in 10 s for 38
-    minutes.)"""
+    minutes.)
+    THE NODE'S WORD (learn, from the x-ratelimit-* headers of every answer that has them, a 200 as well as a 429:
+    rate_headers): the probe of run 46510588267 found its limit by 429s (36 configured, a ceiling of 11 learned, 100
+    x 429 in 2 h, each a 10 s Retry-After: 14 % of the run in backoff) although every answer said it: "method-limit
+    10, method-remaining -1". A stated method limit L makes that method's limit min(configured, the slow-start /
+    congestion-avoidance one above, L - margin, never under 1) per window, and its ceiling (it never climbs past
+    it: limit_for); a stated rps limit the same for all methods together (ip_limit; the public node's 250 is far
+    above our 60: the method limit binds). The window is `window` (10 s): ASSUMED, it is Solana's documented
+    counting, and the probe's own numbers agree (its 11 calls in 10 s were "remaining -1" of 10 and "remaining 239"
+    of 250). The margin of 1 absorbs the jitter between our clock and the node's (latency varies: two calls 1.1 s
+    apart here can arrive 0.9 s apart there). A stated remaining <= 0 (the node counts its window full: the jitter,
+    or another client behind the same IP) holds the next call of that method (rps: of any) until OUR oldest call of
+    it in the window is `window` old: the node's window has then let one of ours go. Spread evenly, 9 calls in 10 s
+    are one every 1.1 s: about 0.9 getTransaction a second with no 429 on the public node. A node that states
+    nothing is met exactly as before (the cuts, the raises, the ceiling: limit_for is per_method then); the 429
+    backoff, the streak stop and the 401 / 403 stop (Rpc) are the same for both."""
 
     def __init__(self, per_ip=60, per_method=36, window=10.0, min_gap=0.1, clock=time.monotonic, sleep=time.sleep,
-                 floor=8, even=True, cut_window=30.0, quiet=None, steps=6, near=0.85, probe_s=30.0):
+                 floor=8, even=True, cut_window=30.0, quiet=None, steps=6, near=0.85, probe_s=30.0,
+                 margin=HEADER_MARGIN):
         self.per_ip, self.per_method, self.window, self.min_gap = int(per_ip), int(per_method), float(window), \
             float(min_gap)
         self.max_ip, self.max_method = self.per_ip, self.per_method
@@ -874,6 +1024,15 @@ class RateLimiter(object):
         self.last_429 = None                    # the last 429 (cut or not)
         self.last_raise = None
         self.low_ip, self.low_method = self.per_ip, self.per_method
+        self.margin = max(0, int(margin))
+        self.stated = {}                        # method -> the node's stated limit (calls a window: method-limit)
+        self.stated_ip = None                   # the node's stated limit of all methods together (rps-limit)
+        self.conn_limit, self.tier = None, None  # the log's only
+        self.heard = {}                         # method -> the node's last readable headers (rate_headers)
+        self.hold_by = {}                       # method -> no call of it before this time (it said 0 left)
+        self.hold_all = None                    # no call at all before this time (rps: 0 left)
+        self.holds = 0                          # remaining <= 0 answers (each one a hold)
+        self.held = 0.0                         # seconds of waiting the holds added past our own rules (in `waited`)
 
     def _trim(self, now):
         for q in [self.all] + list(self.by.values()):
@@ -886,19 +1045,45 @@ class RateLimiter(object):
         self._trim(now)
         return len(self.by[method]), len(self.all)
 
-    def delay(self, method, now):
-        """Seconds until a call of `method` may go at `now` (0: now)."""
+    def cap_for(self, method):
+        """A method's ceiling: the configured limit, or less when the node states its own (L - margin, at least 1)."""
+        L = self.stated.get(method)
+        return self.max_method if L is None else max(1, min(self.max_method, L - self.margin))
+
+    def limit_for(self, method):
+        """Calls of `method` in any window now: the slow-start / congestion-avoidance limit (per_method), never past
+        what the node states for it (cap_for). A node that states nothing: per_method, as before."""
+        return max(1, min(self.per_method, self.cap_for(method)))
+
+    def ip_limit(self):
+        """Calls of all methods in any window now: per_ip, never past the node's stated rps limit less the margin."""
+        if self.stated_ip is None:
+            return self.per_ip
+        return max(1, min(self.per_ip, self.stated_ip - self.margin))
+
+    def _hold(self, method, now):
+        h = self.hold_by.get(method)
+        h = h if h is not None and h > now else None
+        a = self.hold_all if self.hold_all is not None and self.hold_all > now else None
+        return max([x for x in (h, a) if x is not None] or [now])
+
+    def delay(self, method, now, holds=True):
+        """Seconds until a call of `method` may go at `now` (0: now); holds False: as if the node had never said "0
+        left" (what the holds add: `held`)."""
         self._trim(now)
         d = 0.0
-        if len(self.all) >= self.per_ip:
-            d = max(d, self.all[len(self.all) - self.per_ip] + self.window - now)
+        lim_ip, lim_m = self.ip_limit(), self.limit_for(method)
+        if len(self.all) >= lim_ip:
+            d = max(d, self.all[len(self.all) - lim_ip] + self.window - now)
         q = self.by[method]
-        if len(q) >= self.per_method:
-            d = max(d, q[len(q) - self.per_method] + self.window - now)
+        if len(q) >= lim_m:
+            d = max(d, q[len(q) - lim_m] + self.window - now)
         if self.last is not None:
-            d = max(d, self.last + max(self.min_gap, self.window / self.per_ip if self.even else 0.0) - now)
+            d = max(d, self.last + max(self.min_gap, self.window / lim_ip if self.even else 0.0) - now)
         if self.even and self.last_by.get(method) is not None:
-            d = max(d, self.last_by[method] + self.window / self.per_method - now)
+            d = max(d, self.last_by[method] + self.window / lim_m - now)
+        if holds:
+            d = max(d, self._hold(method, now) - now)
         return max(0.0, d)
 
     def wait(self, method, deadline=None):
@@ -912,8 +1097,70 @@ class RateLimiter(object):
                 return
             if deadline is not None and now + d > deadline:
                 raise Budget("time")
+            free = self.delay(method, now, holds=False)
             self.sleep(d)
             self.waited += d
+            self.held += max(0.0, d - free)             # what the node's "0 left" added to our own spacing
+
+    def learn(self, method, h, now=None):
+        """The node's word on its limits (rate_headers of one answer to `method`) -> what in its stated limits (of a
+        method, of all methods, the connections, the tier) is new or changed, as texts ([]: nothing): the log says so
+        (Rpc). A remaining <= 0 holds the next call of that method (rps: of any) until our own oldest call of it in
+        the window is a window old (none: a window from now)."""
+        if not h:
+            return []
+        now = self.clock() if now is None else now
+        self._trim(now)
+        self.heard[method] = dict(h)
+        changes = []
+        for key, old, name in (("method_limit", self.stated.get(method), method), ("rps_limit", self.stated_ip,
+                                                                                    "all methods"),
+                               ("conn_limit", self.conn_limit, "connections"), ("tier", self.tier, "tier")):
+            v = h.get(key)
+            if v is None or v == old:
+                continue
+            changes.append("%s %s first heard" % (name, v) if old is None else "%s %s -> %s" % (name, old, v))
+            if key == "method_limit":
+                self.stated[method] = int(v)
+            elif key == "rps_limit":
+                self.stated_ip = int(v)
+            elif key == "conn_limit":
+                self.conn_limit = int(v)
+            else:
+                self.tier = v
+        r = h.get("method_remaining")
+        if r is not None and r <= 0:
+            q = self.by[method]
+            until = (q[0] if q else now) + self.window
+            self.hold_by[method] = max(self.hold_by.get(method) or until, until)
+            self.holds += 1
+        r = h.get("rps_remaining")
+        if r is not None and r <= 0:
+            until = (self.all[0] if self.all else now) + self.window
+            self.hold_all = max(self.hold_all or until, until)
+            self.holds += 1
+        return changes
+
+    def stated_text(self, remaining=True):
+        """What the node states, and what we make of it, in one line ("" when it states nothing)."""
+        if not (self.stated or self.stated_ip is not None or self.conn_limit is not None or self.tier is not None):
+            return ""
+        parts = []
+        for m in sorted(self.stated):
+            r = self.heard.get(m, {}).get("method_remaining") if remaining else None
+            parts.append("%s %d a window%s -> ours at most %d (now %d)" % (
+                m, self.stated[m], " (%d left)" % r if r is not None else "", self.cap_for(m), self.limit_for(m)))
+        if self.stated_ip is not None:
+            last = [x.get("rps_remaining") for x in self.heard.values() if x.get("rps_remaining") is not None]
+            parts.append("all methods %d a window%s -> ours %d" % (
+                self.stated_ip, " (%d left)" % last[-1] if last and remaining else "", self.ip_limit()))
+        if self.conn_limit is not None:
+            parts.append("%d connections (we use 1)" % self.conn_limit)
+        if self.tier is not None:
+            parts.append("tier %s" % self.tier)
+        if self.holds:
+            parts.append("%d answers said 0 left (held %.0f s)" % (self.holds, self.held))
+        return "; ".join(parts) + " (a window of %g s: assumed, Solana's documented counting)" % self.window
 
     def slow(self):
         """A 429: both limits cut by 30 % (never under the floor), at most once in cut_window unless they were raised
@@ -966,13 +1213,45 @@ class RateLimiter(object):
         return {"per_ip": self.per_ip, "per_method": self.per_method, "lowest_per_ip": self.low_ip,
                 "lowest_per_method": self.low_method, "max_per_ip": self.max_ip, "max_per_method": self.max_method,
                 "cuts": self.slowed, "raises": self.raised, "429": self.n429, "waited_s": round(self.waited, 1),
-                "ceiling": [self.ceil_method, self.ceil_ip] if self.ceil_method is not None else None}
+                "ceiling": [self.ceil_method, self.ceil_ip] if self.ceil_method is not None else None,
+                "stated": dict(self.stated), "stated_ip": self.stated_ip, "conn_limit": self.conn_limit,
+                "tier": self.tier, "effective": {m: self.limit_for(m) for m in sorted(set(self.stated) | set(self.by))},
+                "ip_limit": self.ip_limit(), "holds": self.holds, "held_s": round(self.held, 1)}
 
 
 def retry_after(headers):
     """An HTTP Retry-After in seconds (0 to 600), or None (absent, an HTTP date, garbage)."""
     v = num(_dict(headers).get("retry-after"))
     return v if v is not None and 0 <= v <= 600 else None
+
+
+INT_RE = re.compile(r"^-?\d{1,9}$")
+
+
+def rate_headers(headers):
+    """The node's x-ratelimit-* headers (RATE_HEADERS) -> {"method_limit", "method_remaining", "rps_limit",
+    "rps_remaining", "conn_limit", "conn_remaining", "tier"}: the ones present and readable only ({} when none). A
+    limit is an integer >= 1 ("unlimited", garbage and 0 are left out: never a limit of 0), a remaining any integer
+    (-1: one over), the tier short text. Header names in any case."""
+    hd = {str(k).lower(): v for k, v in _dict(headers).items()}
+    out = {}
+    for name, k in RATE_HEADERS:
+        v = hd.get(name)
+        if v is None:
+            continue
+        if k == "tier":
+            t = str(v).strip()[:20]
+            if t:
+                out[k] = t
+            continue
+        t = str(v).strip()
+        if not INT_RE.match(t):
+            continue
+        n = int(t)
+        if k.endswith("_limit") and n < 1:
+            continue
+        out[k] = n
+    return out
 
 
 class HttpTransport(object):
@@ -1045,7 +1324,10 @@ class Rpc(object):
     fake clock in the tests (the limiter and the deadline share it). say(text): the log (fetch sets it): each 429, the
     first SAY_ERRORS answers of each JSON-RPC error code in full, an "rpc ·" line every TICK_S. tx_version:
     getTransaction's maxSupportedTransactionVersion (switched at most once a run: _fetch_txs, on a -32015 naming a
-    higher one). Latency: the transport's time per call (the last 500 of each method), bytes: the answers' sizes."""
+    higher one). Latency: the transport's time per call (the last 500 of each method), bytes: the answers' sizes.
+    Every HTTP answer's x-ratelimit-* headers (a 200's too, a 429's, a 5xx's) go to the limiter (RateLimiter.learn):
+    the stated limits are said once when first heard and whenever they change (SAY_LIMITS lines at most), and in
+    every "rpc ·" line."""
 
     def __init__(self, url=PUBLIC_RPC, transport=None, limiter=None, max_calls=None, max_s=None,
                  clock=time.monotonic, sleep=time.sleep, tries=6, backoff_s=1.0, max_backoff_s=60.0, max_429=12,
@@ -1083,6 +1365,9 @@ class Rpc(object):
         self.errors = collections.Counter()             # JSON-RPC error codes
         self.error_text = {}                            # code -> the first full message
         self.log_429 = []                               # the first 429s, for the report
+        self.heard = 0                                  # answers with x-ratelimit-* headers
+        self.limit_lines = 0                            # "the node states its limits" lines said
+        self.limit_changes = 0                          # times the stated limits changed (the first hearing too)
 
     def budget(self):
         """None while the budget lasts, else "calls" / "time"."""
@@ -1137,6 +1422,7 @@ class Rpc(object):
             self.wire_s += took
             self.bytes_in += len(raw) if isinstance(raw, (bytes, bytearray, str)) else 0
             self.http[st] += 1
+            self._heard(method, hd)                     # the node's word on its limits, whatever the status
             if st != 429:                               # a 429 comes back fast: never in the latency (it pulls p50
                 self._latency(method, took)             # down); the JSON-RPC 429 below neither
             self._tick()
@@ -1204,6 +1490,21 @@ class Rpc(object):
             self.lat[method].pop()
             self.lat_n[method] -= 1
 
+    def _heard(self, method, hd):
+        """An answer's x-ratelimit-* headers -> the limiter; a new or changed stated limit is said (SAY_LIMITS)."""
+        h = rate_headers(hd)
+        if not h or not callable(getattr(self.limiter, "learn", None)):
+            return
+        self.heard += 1
+        changes = self.limiter.learn(method, h)
+        if changes:
+            self.limit_changes += 1
+            if self.limit_lines < SAY_LIMITS:
+                self.limit_lines += 1
+                self._say("rpc · the node states its limits (%s, on a %s answer at +%.1f s): %s" % (
+                    "; ".join(changes), method, self.clock() - self.t_start,
+                    self.limiter.stated_text(remaining=False)))
+
     def _answered(self):
         self.streak_429 = 0
         if callable(getattr(self.limiter, "ok", None)):
@@ -1233,19 +1534,26 @@ class Rpc(object):
             self.recent_429.popleft()
         ra = retry_after(hd)
         n = getattr(self.limiter, "n429", 0) or sum(1 for _ in self.recent_429)
+        node = _dict(getattr(self.limiter, "heard", {})).get(method) or {}
+        lim_for = getattr(self.limiter, "limit_for", None)
         rec = {"t": round(now - self.t_start, 1), "method": method, "status": status, "retry_after": ra,
                "ours_10s": [n_m, n_all], "limits": [before, (self.limiter.per_method, self.limiter.per_ip)],
-               "cut": bool(cut), "streak": self.streak_429}
+               "cut": bool(cut), "streak": self.streak_429, "node": dict(node),
+               "limit": lim_for(method) if callable(lim_for) else None}
         if len(self.log_429) < 50:
             self.log_429.append(rec)
         if n <= SAY_429 or n % 50 == 0:
             heads = ", ".join("%s: %s" % (h, str(v)[:80]) for h, v in sorted(_dict(hd).items()))[:800]
             self._say("rpc · 429 #%d at +%.1f s: %s %s · our calls in the 10 s before: %d of this method, %d in "
-                      "all · limits %d/%d -> %d/%d per 10 s%s · streak %d · Retry-After %s · headers {%s} · "
+                      "all · limits %d/%d -> %d/%d per 10 s%s%s · streak %d · Retry-After %s · headers {%s} · "
                       "body %s" % (
                           n, now - self.t_start, method, status, n_m, n_all, before[0], before[1],
                           self.limiter.per_method, self.limiter.per_ip, " (cut)" if cut else " (no cut: same burst)",
-                          self.streak_429, "-" if ra is None else "%g s" % ra, heads, _snippet(raw, 200)[2:] or "-"))
+                          (" · %s at most %d per 10 s by the node's stated %d" % (
+                              method, rec["limit"], self.limiter.stated[method]))
+                          if rec["limit"] is not None and method in _dict(getattr(self.limiter, "stated", {}))
+                          else "", self.streak_429, "-" if ra is None else "%g s" % ra, heads,
+                          _snippet(raw, 200)[2:] or "-"))
         if self.streak_429 >= self.max_429:
             raise Blocked("%d answers in a row were 429 (too many requests): the run stops rather than hammer the "
                           "node" % self.streak_429)
@@ -1285,8 +1593,10 @@ class Rpc(object):
         lm = self.limiter
         if len(xs) < 20:
             return None
-        allowed = lm.per_method / lm.window
-        gap = max(lm.window / lm.per_method, lm.window / lm.per_ip, lm.min_gap) if getattr(lm, "even", True) else \
+        per_m = lm.limit_for(method) if callable(getattr(lm, "limit_for", None)) else lm.per_method
+        per_ip = lm.ip_limit() if callable(getattr(lm, "ip_limit", None)) else lm.per_ip
+        allowed = per_m / lm.window                     # what binds NOW: a cut, or the node's stated limit
+        gap = max(lm.window / per_m, lm.window / per_ip, lm.min_gap) if getattr(lm, "even", True) else \
             lm.min_gap                                  # the spacing the limiter puts between two of its calls
         one = 1.0 / max(1e-9, sum(max(x, gap) for x in xs) / len(xs))
         share = one / allowed
@@ -1309,7 +1619,11 @@ class Rpc(object):
                 getattr(lm, "low_method", lm.per_method), getattr(lm, "low_ip", lm.per_ip), lm.slowed,
                 getattr(lm, "raised", 0), getattr(lm, "n429", self.http.get(429, 0)),
                 ("; ceiling %d/%d" % (lm.ceil_method, lm.ceil_ip)) if getattr(lm, "ceil_method", None) else ""),
-            "waited %.0f s, backoff %.0f s" % (lm.waited, self.backoff_total),
+            "waited %.0f s, backoff %.0f s" % (lm.waited, self.backoff_total)]
+        st = lm.stated_text() if callable(getattr(lm, "stated_text", None)) else ""
+        if st:
+            parts.append("the node states: " + st)
+        parts += [
             "time on the wire %.0f %%, waiting for the limiter %.0f %%, in backoff %.0f %%" % (
                 100.0 * self.wire_s / el, 100.0 * lm.waited / el, 100.0 * self.backoff_total / el)]
         for m in sorted(self.lat):
@@ -1347,7 +1661,12 @@ class Rpc(object):
                 "error_text": {str(k): v for k, v in self.error_text.items()},
                 "tx_version": self.tx_version,
                 "version_switch": list(self.version_switch[:2]) if self.version_switch else None,
-                "first_429": self.log_429}
+                "first_429": self.log_429, "heard": self.heard, "limit_changes": self.limit_changes,
+                "stated": dict(getattr(lm, "stated", {}) or {}), "stated_ip": getattr(lm, "stated_ip", None),
+                "conn_limit": getattr(lm, "conn_limit", None), "tier": getattr(lm, "tier", None),
+                "effective": (lm.limits().get("effective") if callable(getattr(lm, "limits", None)) else None),
+                "holds": getattr(lm, "holds", 0), "held_s": round(getattr(lm, "held", 0.0), 1),
+                "stated_text": lm.stated_text() if callable(getattr(lm, "stated_text", None)) else ""}
 
 
 def _snippet(raw, n=160):
@@ -1457,16 +1776,51 @@ def read_trades(folder, trades=True):
     return dict(summaries), dict(found)
 
 
-def is_done(s, window_s=None, slack_s=None):
-    """A summary that needs no new fetch: complete, or over the transaction cap (a retry would stop there again), and
-    (window_s / slack_s given: this run's) fetched with at least this window after the create and from at least this
-    far before it: a run with a longer --window-s fetches the shorter ones again, never mixes them in silently. A
-    probe's never is (the probe checks the decoder: the full run fetches its coins again, and the study never uses
-    it)."""
+def fits_cap(s, max_tx=None):
+    """A summary read under the cap max_tx itself (None: any cap): the cap is part of the data's identity, since the
+    copier's rule "copy only buys among a coin's first N transactions" must be the same N for every coin and both
+    parts of the study's split. Cut by a cap ("cap: N transactions ...", summ["cap"]): that cap exactly (a coin cut at
+    5000 holds buys past the 200th, one cut at 200 lacks the 5000 run's); otherwise (complete, or cut by a budget, a
+    hole, ...) fetched under max_tx itself (its "max_tx"; an older summary has none: never fits a given cap). Never
+    "a coin of another cap's run that stayed under max_tx transactions" (the review's study/R2): which of that run's
+    coins survived would then depend on the coin's own activity (its quiet ones kept, its busy ones dropped), and the
+    dropped ones are the oldest, the first part of the study's create-time split, so selection would run on a part
+    stripped of busy coins while the held-out part keeps its capped busy ones. Whole runs, never single coins: another
+    cap's coin is read again by a fetch at max_tx while it is in that run's pool (a quiet one costs about its txs in
+    calls), else left out of the study, quiet and busy alike (by its run and create time, never by its activity). A
+    complete coin under the same cap may hold more than max_tx (the rest of the max_tx-th one's second).
+    copystudy.best_summary uses the same test."""
+    if max_tx is None:
+        return True
+    if not isinstance(s, dict):
+        return False
+    n = int(max_tx)
+    m = CAP_RE.match(str(s.get("why") or ""))
+    if m:
+        return int(m.group(1)) == n
+    got = s.get("max_tx")
+    return bool(_int(got) and got == n)
+
+
+def is_done(s, window_s=None, slack_s=None, max_tx=None):
+    """A summary that needs no new fetch: complete, or cut by the transaction cap alone (a retry at the same cap would
+    stop there again: "cap: N transactions" with nothing after it; one with a hole before the cap, "cap: N
+    transactions; missing M", is not: holes_final decides, as for any hole, and a decoder fix (DECODER_REV) reads it
+    again), and (window_s / slack_s given: this run's) fetched with at least this window after the create and from at
+    least this far before it: a run with a longer --window-s fetches the shorter ones again, never mixes them in
+    silently; the same for the cap (max_tx given: this run's, fits_cap): only a read under this cap is done, so a coin
+    cut at 200 is fetched again by a run with --max-tx 5000, and any coin read under 5000 (cut there, or complete,
+    quiet or busy: by its run, never by its activity) is fetched again by a run with 200 (one cut at 5000 holds buys
+    past the 200th: another rule; about 2 N calls; a quiet one about its txs). A probe's never is (the probe checks
+    the decoder: the full run fetches its coins again, and the study never uses it)."""
     if not isinstance(s, dict) or s.get("probe"):
         return False
     why = str(s.get("why") or "")
-    if not (s.get("complete") is True or why.split(":")[0] in FINAL_WHY):
+    if s.get("complete") is not True:
+        m = CAP_RE.match(why)
+        if why.split(":")[0] not in FINAL_WHY or m is None or why[m.end():].strip():
+            return False                                # not cut by the cap alone (a hole before it: holes_final)
+    if not fits_cap(s, max_tx):
         return False
     return _covers(s, window_s, slack_s)
 
@@ -1482,20 +1836,28 @@ def _covers(s, window_s=None, slack_s=None):
     return True
 
 
-def holes_final(ss, window_s=None, slack_s=None):
+def holes_final(ss, window_s=None, slack_s=None, max_tx=None):
     """A coin's summaries (one per run) -> True when it needs no new fetch although it is not complete: its fetches
-    read every transaction of the window but some (why "missing ..." / "undecodable ...": no budget, block or cap
-    ended them) HOLE_SAME times with the same first hole (the chain's or the node's: a v2 or another shape the decoder
-    does not know, a transaction the node never has), or HOLE_MAX times with any, by this decoder (DECODER_REV) with
-    at least this window and slack, never a probe's. Without it such a coin came first again in every run's seeded
-    order and was read again from scratch, forever, before any new coin. The study uses it up to its covered_to (the
-    first hole) as it would anyway: copystudy.best_summary."""
+    read every transaction of the window (or up to the cap: "cap: N transactions; missing M") but some (why "missing
+    ..." / "undecodable ...": no budget or block ended them) HOLE_SAME times with the same first hole (the chain's or
+    the node's: a v2 or another shape the decoder does not know, a transaction the node never has), or HOLE_MAX times
+    with any, by this decoder (DECODER_REV) with at least this window and slack and (max_tx given: this run's) under
+    this cap (fits_cap), never a probe's. Without it such a coin came first again in every run's seeded order and was
+    read again from scratch, forever, before any new coin; with it a capped coin with a hole costs about N calls a try,
+    HOLE_MAX tries at most, and a decoder fix (DECODER_REV) reads it again. A budget's cut "(after missing N)" never
+    counts (startswith, never "in"). The study uses it up to its covered_to (the first hole) as it would anyway:
+    copystudy.best_summary."""
     firsts = collections.Counter()
     n = 0
     for s in ss or ():
         if not isinstance(s, dict) or s.get("probe") or s.get("complete") is True or s.get("decoder") != DECODER_REV:
             continue
+        if not fits_cap(s, max_tx):
+            continue
         why = str(s.get("why") or "")
+        m = CAP_RE.match(why)
+        if m:
+            why = why[m.end():].lstrip("; ")            # the holes before the cap: the same rule as any hole
         if not (why.startswith("missing") or why.startswith("undecodable")) or not _covers(s, window_s, slack_s):
             continue
         n += 1
@@ -1507,8 +1869,8 @@ def holes_final(ss, window_s=None, slack_s=None):
 
 # ---------------------------------------------------------------- one coin
 
-def fetch_coin(rpc, coin, window_s=600.0, slack_s=120.0, max_tx=5000, max_pages=100, encoding="json", show=None,
-               raw_keep=None, note=None, seen=None, null_tries=NULL_TRIES):
+def fetch_coin(rpc, coin, window_s=600.0, slack_s=120.0, max_tx=DEFAULTS["max_tx"], max_pages=100, encoding="json",
+               show=None, raw_keep=None, note=None, seen=None, null_tries=NULL_TRIES):
     """Every trade of one coin in [t0 - slack_s, t0 + window_s] -> (trade lines, its summary line). Budget and Blocked
     end it early: the summary says so (and how far it got: covered_to) and the exception goes on to the caller, in
     the summary's "_stop". show(text): the probe's verbose lines; raw_keep(kind, tx): the probe's raw dumps; note(text):
@@ -1528,7 +1890,7 @@ def fetch_coin(rpc, coin, window_s=600.0, slack_s=120.0, max_tx=5000, max_pages=
             "first_t": None, "versions": {}, "undecodable": {}, "errors": {}, "flags": {},
             "nulls": {"asked_again": 0, "recovered": 0, "still_missing": 0, "not_asked": 0},
             "tx_version": getattr(rpc, "tx_version", TX_VERSION), "seconds": 0.0, "hole": None,
-            "decoder": DECODER_REV}
+            "decoder": DECODER_REV, "cap": None, "max_tx": int(max_tx)}
     lines = []
     stop = None
     sigs = []
@@ -1695,7 +2057,7 @@ def _switch_version(rpc, ex, say, sig):
 def _blank(kind, why, version="-"):
     """An outcome without a transaction (the decoder's shape): a null, an error, a version not served."""
     return {"kind": kind, "trades": [], "why": why, "slot": None, "t": None, "foreign": 0, "other_mint": 0,
-            "dupes": 0, "truncated": False, "tags": collections.Counter(), "version": version, "notes": []}
+            "dupes": 0, "truncated": False, "tags": collections.Counter(), "version": version, "notes": [], "bad": []}
 
 
 def _vtag(v):
@@ -1717,16 +2079,32 @@ def _fetch_txs(rpc, coin, sigs, summ, lines, max_tx, encoding, show, raw_keep, n
     to it once (_switch_version) and asks again at once; any other -32015 is "undecodable". covered_to: the blockTime
     of the first transaction not read (cut by the cap or the budget, missing, undecodable, or still waiting to be
     asked again when the coin ends: one asked again and answered is read, never a cut): every trade before it is in
-    the file. At the cap the first asks stop but the ones waiting are still asked again. why: the budget / a block
-    first, else the cap ("cap: N transactions; missing M": final), else the holes ("missing M, undecodable U"); the
-    first hole (the oldest) in summ["hole"] {"sig", "pos", "kind"} (holes_final). chain: the reserves chain over the
-    final lines in their place (a recovered one too: only a real hole breaks it). show: the probe's lines (and the
-    structure of the first SKELETONS transactions of each version); note: every run's (the structure of the first few
-    not understood)."""
+    the file. why: the budget / a block first, else the cap ("cap: N transactions"; "cap: N transactions; missing M"
+    when a hole came before it: final only through holes_final, as a "missing" one), else the holes
+    ("missing M, undecodable U"); the first hole (the oldest) in summ["hole"] {"sig", "pos", "kind", "slot"}
+    (holes_final; fetch's coin line prints its signature in full, its slot and the coin's curve: the workflow's
+    explain input, "sig=..." or "curve=... slot=...", is copied from the log, for a hole no DUMP line shows too).
+    chain: the reserves chain over the final lines in their place (a recovered one too: only a real hole breaks it).
+    show: the probe's lines (and the structure of the first SKELETONS transactions of each version); note: every
+    run's (the structure of the first few not understood, and DUMPS raw dumps of the blobs of a hole: _dump_bad).
+    THE CAP (max_tx) counts the first asks of the transactions that did not fail (a failed one, "err" in the
+    signature list, is counted and never fetched, never toward the cap: a coin sniped by 8000 failing bots is not
+    "busy"), in the list's order: the window's oldest first (the pages come newest first and are reversed whole).
+    It is a rule a live copier can follow as the coin trades ("copy only buys among a coin's first N transactions"),
+    the same for every coin, blind to how the coin did. blockTime is whole seconds and the node's order of the
+    transactions WITHIN a slot is its own, so the cap never ends inside a second: past the N-th transaction the
+    others of ITS second are read too (summ["cap"]["rest"], at most N more), and covered_to is the blockTime of the
+    first transaction not read: a later second, so every transaction that did not fail with a blockTime before
+    covered_to was read (the study's cut is "before covered_to"). Should that second hold more than N more (no coin
+    seen comes near: about 400 trades a second would be the program's compute limit per account), the cut falls at
+    that second instead (covered_to = its blockTime, summ["cap"]["whole"] false): the read part of it is in the file,
+    but the study drops it, never half a second. At the cap the first asks stop; the ones waiting are still asked
+    again (a null in the cap's second cuts there if it stays null)."""
     mint, curve = coin["mint"], coin["curve"]
     seen = seen if seen is not None else collections.Counter()
     nulls = summ["nulls"]
-    fetched = 0
+    fetched = 0                                         # first asks of transactions that did not fail (the cap's)
+    cap_t, rest = None, 0                               # the N-th one's blockTime; read past N to finish its second
     prev = None                                         # the last trade with reserves: does the next one chain?
     prev_pos = -1                                       # its place
     wpos = {}                                           # signature -> place of the ones waiting to be asked again
@@ -1744,10 +2122,10 @@ def _fetch_txs(rpc, coin, sigs, summ, lines, max_tx, encoding, show, raw_keep, n
         b = bt if bt is not None else summ["lo"]
         summ["covered_to"] = b if summ["covered_to"] is None else min(summ["covered_to"], b)
 
-    def hole(pos, sig, bt, kind):
+    def hole(pos, sig, bt, kind, slot=None):
         cut(bt)
         if state["hole"] is None or pos < state["hole"]["pos"]:
-            state["hole"] = {"sig": sig, "pos": pos, "kind": kind}
+            state["hole"] = {"sig": sig, "pos": pos, "kind": kind, "slot": slot}
 
     def finish(ex=None):
         nulls["not_asked"] = len(waiting)
@@ -1784,11 +2162,22 @@ def _fetch_txs(rpc, coin, sigs, summ, lines, max_tx, encoding, show, raw_keep, n
                 summ["tx_kinds"]["failed"] += 1
                 continue
             if fetched >= max_tx:
-                state["cap"] = "cap: %d transactions" % max_tx
-                cut(bt)
-                pending[k:] = [p for p in pending[k:] if p[2] > 0]     # no more first asks; the waiting ones still
-                continue
+                if bt == cap_t and rest < max_tx:
+                    rest += 1                           # the rest of the N-th one's second: never half a second
+                else:
+                    state["cap"] = "cap: %d transactions" % max_tx
+                    cut(bt)                             # a later second; or (over the bound) this one, dropped whole
+                    left = [p for p in pending[k:] if p[2] == 0]
+                    n_failed = sum(1 for p in left if p[1].get("err") is not None)
+                    summ["failed_tx"] += n_failed       # the window's failed ones are all counted, cap or not
+                    summ["tx_kinds"]["failed"] += n_failed
+                    summ["cap"] = {"n": max_tx, "t": cap_t, "rest": rest, "whole": bt != cap_t, "next_t": bt,
+                                   "unread": 1 + len(left) - n_failed}  # the ones that did not fail, never read
+                    pending[k:] = [p for p in pending[k:] if p[2] > 0]     # no more first asks; the waiting still
+                    continue
             fetched += 1
+            if fetched == max_tx:
+                cap_t = bt
         tx, err = None, None
         try:
             for again in (False, True):
@@ -1855,7 +2244,7 @@ def _fetch_txs(rpc, coin, sigs, summ, lines, max_tx, encoding, show, raw_keep, n
             summ["cpi_tags"][tg] += c
         if d["kind"] == "missing":
             summ["missing"] += 1
-            hole(pos, sig, bt, "missing")
+            hole(pos, sig, bt, "missing", d["slot"])
         shown = False
         if show and tx is not None and seen["version " + d["version"]] < SKELETONS:
             seen["version " + d["version"]] += 1
@@ -1864,11 +2253,12 @@ def _fetch_txs(rpc, coin, sigs, summ, lines, max_tx, encoding, show, raw_keep, n
         if d["kind"] == "undecodable":
             why = str(d["why"] or "?")
             _bump(summ["undecodable"], why[:100])
-            hole(pos, sig, bt, "undecodable")
+            hole(pos, sig, bt, "undecodable", d["slot"])
             head = "undecodable " + why.split("(")[0].strip()[:60]
             if tx is not None and not shown and seen[head] < 3:
                 seen[head] += 1
                 say("wallets · %s %s: %s" % (head, sig[:16], skeleton(tx, d)))
+            _dump_bad(say, seen, sig, d, mint)
         if raw_keep is not None:
             raw_keep(d["kind"] if d["kind"] != "trade" else d["trades"][0]["path"], sig, tx)
         for ix, t in enumerate(d["trades"]):
@@ -1900,6 +2290,27 @@ def _fetch_txs(rpc, coin, sigs, summ, lines, max_tx, encoding, show, raw_keep, n
             show("    %s %s slot %s: %s%s" % (sig[:12], _vtag(d["version"]), d["slot"], d["kind"],
                                              (" (%s)" % d["why"]) if d["why"] else ""))
     return finish(None)
+
+
+def _dump_bad(say, seen, sig, d, mint):
+    """The raw blobs of a hole (decode_tx's "bad": the mint's TradeEvent-tagged blobs that do not parse, and its
+    event CPIs whose program is not resolved) into the log, probe and full runs alike: the signature in full, the
+    slot, the blob's path and length against EVENT_LEN, which check failed (event_check) and its first HEX_BYTES
+    bytes in hex; DUMPS a run at most (seen["dumps"]: the run's count; seen["dumps_left_out"] the blobs past the
+    bound, both in fetch's report "dumps" and its summary line: one bad coin or a decoder break). The skeleton never
+    shows a blob; without the bytes nobody could tell why the probe's Gc8bCfM7EqgMQajB "does not parse" (run
+    46510588267)."""
+    bad = d.get("bad") or []
+    for j, (path, raw) in enumerate(bad):
+        if seen["dumps"] >= DUMPS:
+            seen["dumps_left_out"] += 1
+            continue
+        seen["dumps"] += 1
+        chk = event_check(raw) if path != "unresolved" or parse_trade_event(raw) is None else \
+            "parses, but its program index is past the keys (the program is not known)"
+        say("wallets · DUMP %d/%d · %s blob %d of %d of mint %s · signature %s · slot %s · %d bytes (EVENT_LEN %d)"
+            " · check: %s · hex %s" % (seen["dumps"], DUMPS, path, j + 1, len(bad), mint, sig, d.get("slot"),
+                                       len(raw), EVENT_LEN, chk, hexdump(raw)))
 
 
 def _chains(a, b):
@@ -1938,22 +2349,40 @@ def _std_note(t):
 # ---------------------------------------------------------------- the fetch
 
 def fetch(tapes, out, window_s=600.0, max_coins=1200, seed=7, max_minutes=300.0, max_calls=100000, probe=0, rpc=None,
-          tag=None, now=None, say=_print, cfg=None, slack_s=120.0, max_tx=5000, max_pages=100, encoding="json"):
-    """The whole fetch (the module's doc) -> its report dict. rpc: an Rpc (the tests' fake transport and clock)."""
+          tag=None, now=None, say=_print, cfg=None, slack_s=120.0, max_tx=DEFAULTS["max_tx"], max_pages=100,
+          encoding="json", runs=1):
+    """The whole fetch (the module's doc) -> its report dict. rpc: an Rpc (the tests' fake transport and clock).
+    runs: the chain's runs input of this run (this one and the ones still to go): done_total counts only the done
+    coins the chain's final study can still use (the review's ops/R5-1): created after keep_from, the tapes' 14 days
+    (TAPES_KEEP_H) back from when that study runs (RUN_H a run still to go). The trades are kept 30 days, the study
+    leaves out every coin created before its downloaded tapes start (copystudy.load), so counting them all stopped a
+    chain re-dispatched 14 to 30 days after an earlier one as "target reached" after one run, the study judging a
+    fraction of the target. done_all: every done coin (the log)."""
     now = time.time() if now is None else float(now)
     tag = tag or time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(now))
     coins, _, counts = tape_coins(tapes, cfg)
     summaries, _ = read_trades(out, trades=False) if os.path.isdir(out) else ({}, {})
-    done = {m for m, ss in summaries.items() if any(is_done(s, window_s, slack_s) for s in ss)}
-    holed = {m for m, ss in summaries.items() if m not in done and holes_final(ss, window_s, slack_s)}
+    done = {m for m, ss in summaries.items() if any(is_done(s, window_s, slack_s, max_tx) for s in ss)}
+    holed = {m for m, ss in summaries.items() if m not in done and holes_final(ss, window_s, slack_s, max_tx)}
     done |= holed                                       # their hole again and again: never read again (holes_final)
+    left_runs = max(0, min(int(runs or 1), RUNS_CAP) - 1)
+    keep_from = now - (TAPES_KEEP_H - RUN_H * left_runs) * 3600.0     # older: the final study's tapes never reach it
+
+    def t0_of(m):                                       # the tape's create time, else the earliest summary's
+        t = num((coins.get(m) or {}).get("t0"))
+        return t if t is not None else min((num(x.get("t0")) for x in summaries.get(m, [])
+                                            if num(x.get("t0")) is not None), default=None)
+
+    def usable(ms):                                     # the done coins the final study can still use
+        return sum(1 for m in ms if (t0_of(m) or 0.0) >= keep_from)
     fresh = {m for m, c in coins.items() if c["skip"] is None and c["t0"] + window_s + 60.0 > now}
     watched = [m for m, c in coins.items() if c["skip"] is None and m not in fresh]
     n = int(probe) if probe else int(max_coins)
     pick = sample(watched, n, seed, done)
     rep = {"tag": tag, "tapes": tapes, "out": out, "settings": {
         "window_s": window_s, "slack_s": slack_s, "max_coins": max_coins, "seed": seed, "max_minutes": max_minutes,
-        "max_calls": max_calls, "probe": probe, "max_tx": max_tx, "max_pages": max_pages, "encoding": encoding},
+        "max_calls": max_calls, "probe": probe, "max_tx": max_tx, "max_pages": max_pages, "encoding": encoding,
+        "runs": runs, "keep_from": iso(keep_from)},
         "tape": counts, "watched": len(watched), "too_fresh": len(fresh),
         "done_before": len(done & set(watched)), "final_with_holes": len(holed & set(watched)), "picked": len(pick),
         "coins": [],
@@ -1966,6 +2395,7 @@ def fetch(tapes, out, window_s=600.0, max_coins=1200, seed=7, max_minutes=300.0,
         "of them final with a hole: the same one in %d fetches, or holes in %d); %d picked uniformly at random (seed "
         "%s)%s" % (len(watched), counts.get("skipped", 0), len(fresh), rep["done_before"], rep["final_with_holes"],
                    HOLE_SAME, HOLE_MAX, len(pick), seed, " · PROBE: every transaction shown" if probe else ""))
+    rep.update(done_total=usable(done), done_all=len(done), left=len(set(watched) - done), target=int(max_coins))
     if not pick:
         rep["stopped"] = "nothing to fetch"
         return rep
@@ -2030,8 +2460,12 @@ def fetch(tapes, out, window_s=600.0, max_coins=1200, seed=7, max_minutes=300.0,
             tot["partial"][re.sub(r"\s*\d+", "", str(summ["why"]).split(":")[0]).strip() or "?"] += 1
         rep["coins"].append({k: summ[k] for k in ("mint", "symbol", "sigs", "txs", "trades", "pages", "calls",
                                                   "complete", "why", "seconds", "versions", "undecodable", "nulls",
-                                                  "errors")})
+                                                  "errors", "cap", "covered_to")})
         rep["pace"] = pace(rep["coins"], rpc, t_start, len(pick))
+        if not probe and (is_done(summ, window_s, slack_s, max_tx) or
+                          holes_final(summaries.get(m, []) + [summ], window_s, slack_s, max_tx)):
+            done.add(m)                                 # the chain's count (chain_next): done in all the runs
+        rep.update(done_total=usable(done), done_all=len(done), left=len(set(watched) - done))
         # every coin's line, in every run: the job's log is all a run can be read by (its artifacts may not be)
         hl = summ.get("hole")
         say("wallets · %d/%d coins: %s %s — %d signatures in the window (%d failed, never fetched), %d "
@@ -2041,27 +2475,32 @@ def fetch(tapes, out, window_s=600.0, max_coins=1200, seed=7, max_minutes=300.0,
                 summ["calls"], summ["seconds"], summ["chain"][0], summ["chain"][1], _nulls_text(summ["nulls"]),
                 (" · errors %s" % _kv(summ["errors"])) if summ["errors"] else "",
                 (" · undecodable: %s" % _kv(summ["undecodable"])) if summ["undecodable"] else "",
-                "" if summ["complete"] else " · NOT COMPLETE: %s" % summ["why"],
-                (" · first hole: %s at place %d of %d, %s" % (hl["kind"], hl["pos"], summ["sigs"], hl["sig"][:16]))
-                if hl else "", pace_text(rep["pace"])))
+                "" if summ["complete"] else " · NOT COMPLETE: %s" % summ["why"] + _cap_text(summ),
+                (" · first hole: %s at place %d of %d, signature %s, slot %s, curve %s" % (
+                    hl["kind"], hl["pos"], summ["sigs"], hl["sig"], hl.get("slot"), c["curve"])) if hl else "",
+                pace_text(rep["pace"])))
         if stop is not None:
             break
     rep["stopped"] = str(stop) if stop is not None else None
     rep["stopped_kind"] = type(stop).__name__ if stop is not None else None
     rep["rpc"] = rpc.stats()
+    # the hole blobs dumped and the ones the bound left unprinted (_dump_bad): one bad coin or a decoder break
+    rep["dumps"] = {"shown": seen["dumps"], "left_out": seen["dumps_left_out"], "max": DUMPS}
     if hasattr(rpc, "pace_line"):
         say("rpc · at the end: " + rpc.pace_line())
     for f in ("partial", "versions", "undecodable", "errors", "flags", "nulls"):
         tot[f] = dict(tot[f])
     rep["fetched"] = len(rep["coins"])
     rep["file"] = path
+    rep["capped"] = sum(1 for c in rep["coins"] if str(c.get("why") or "").startswith("cap"))
     say(summary_text(rep))
     return rep
 
 
 def pace(coins, rpc, t_start, picked):
-    """How fast this run goes and where it ends (the time budget, not the calls, binds on the public node: at most
-    3.6 getTransaction a second at --per-method 36, fewer when one connection's latency binds): {"coins", "minutes",
+    """How fast this run goes and where it ends (the time budget, not the calls, binds on the public node: 0.9
+    getTransaction a second at its stated 10 a method in 10 s, 3.6 at --per-method 36 on a node that states nothing,
+    fewer when one connection's latency binds): {"coins", "minutes",
     "coins_per_hour", "tx_per_coin" (getTransaction answers a coin, its pages besides), "calls_per_coin",
     "minutes_left", "projected" (the coins done when the deadline comes at this pace, at most the ones picked),
     "calls_per_s", "latency" (getTransaction's p50 / p90 / max), "limits" (per_method / per_ip now and lowest)}."""
@@ -2076,13 +2515,15 @@ def pace(coins, rpc, t_start, picked):
         proj = int(min(picked, done + per_h * left / 60.0))
     lm = rpc.limiter
     la = rpc.latency("getTransaction") if hasattr(rpc, "latency") else {}
+    per_m = lm.limit_for("getTransaction") if callable(getattr(lm, "limit_for", None)) else lm.per_method
+    per_ip = lm.ip_limit() if callable(getattr(lm, "ip_limit", None)) else lm.per_ip
     return {"coins": done, "minutes": round(mins, 1), "coins_per_hour": rnd(per_h, 1),
             "tx_per_coin": rnd(txs / done, 1) if done else None, "calls_per_coin": rnd(calls / done, 1) if done else None,
             "minutes_left": rnd(left, 1), "projected": proj, "picked": picked,
             "calls_per_s": rnd(rpc.calls / (mins * 60.0), 2) if mins > 0 else None, "latency": la,
             "bound": rpc.bound("getTransaction") if hasattr(rpc, "bound") else None,
-            "limits": [lm.per_method, lm.per_ip, getattr(lm, "low_method", lm.per_method),
-                       getattr(lm, "low_ip", lm.per_ip)]}
+            "limits": [per_m, per_ip, min(per_m, getattr(lm, "low_method", lm.per_method)),
+                       min(per_ip, getattr(lm, "low_ip", lm.per_ip))]}
 
 
 def pace_text(p):
@@ -2098,6 +2539,18 @@ def pace_text(p):
                 if b else "", ("%d/%d (lowest %d/%d)" % tuple(lim)) if lim else "-",
                 "-" if p["minutes_left"] is None else "%.0f" % p["minutes_left"],
                 "-" if p["projected"] is None else p["projected"], p["picked"]))
+
+
+def _cap_text(summ):
+    """A capped coin's line: how far the chain covers it (the study continues it on the tapes from there)."""
+    c = summ.get("cap")
+    if not c:
+        return ""
+    t0 = num(summ.get("t0")) or 0.0
+    return " (the cap's second %s, +%d read to its end%s; covered to %s; %d that did not fail not read)" % (
+        "%+.0f s" % (c["t"] - t0) if num(c.get("t")) is not None else "?", c.get("rest", 0),
+        "" if c.get("whole") else ": over the bound, that second dropped whole",
+        "%+.0f s" % (summ["covered_to"] - t0) if num(summ.get("covered_to")) is not None else "?", c.get("unread", 0))
 
 
 def _kv(d):
@@ -2122,6 +2575,8 @@ def _nulls_text(n, always=False):
 
 def summary_text(rep):
     tot = rep["totals"]
+    dm = rep.get("dumps") or {}                         # _dump_bad's count: shown, and left out by the DUMPS bound
+    st = rep.get("settings") or {}
     tk, pa = tot["tx_kinds"], tot["paths"]
     ch = tot["chain"]
     r = rep.get("rpc") or {}
@@ -2148,7 +2603,19 @@ def summary_text(rep):
                 r.get("per_ip", "-"), r.get("lowest_per_method", "-"), r.get("lowest_per_ip", "-"),
                 r.get("tx_version", "-"), (" (switched from %s by the node's -32015)" % vs[0]) if vs else "",
                 (" · STOPPED: %s" % rep["stopped"]) if rep.get("stopped") else "")) + (
-        " · %s" % pace_text(rep.get("pace")) if rep.get("pace") else "")
+        " · %s" % pace_text(rep.get("pace")) if rep.get("pace") else "") + (
+        " · %d coins cut by the cap of %s transactions" % (rep.get("capped", 0), rep["settings"].get("max_tx"))
+        if rep.get("capped") else "") + (
+        " · %d coins done in the runs' trades that the study can still use (created since %s: the tapes' %d h less "
+        "%g h for each of the chain's %d runs still to go; the chain's target %s; %s done in all the runs' trades), "
+        "%d watched coins not yet" % (
+            rep["done_total"], st.get("keep_from", "?"), TAPES_KEEP_H, RUN_H,
+            max(0, min(_int_or(st.get("runs"), 1), RUNS_CAP) - 1), rep.get("target"), rep.get("done_all", "?"),
+            rep.get("left", 0)) if rep.get("done_total") is not None else "") + (
+        " · the node states: %s" % r["stated_text"] if r.get("stated_text") else "") + (
+        " · %d hole blobs dumped, %d more left out (DUMPS %d a run)" % (dm.get("shown", 0), dm.get("left_out", 0),
+                                                                        DUMPS)
+        if dm.get("shown") or dm.get("left_out") else "")
 
 
 def fetch_markdown(rep):
@@ -2158,6 +2625,267 @@ def fetch_markdown(rep):
     out.append("Coins picked uniformly at random from the tapes' watched coins (seed %s), never by outcome; window "
                "%g s after each create." % (rep["settings"]["seed"], rep["settings"]["window_s"]))
     return "\n".join(out) + "\n\n"
+
+
+# ---------------------------------------------------------------- explain: one transaction, byte by byte
+
+WSOL = "So11111111111111111111111111111111111111112"
+SPEC_KEYS = ("sig", "curve", "slot", "prefix", "mint")
+
+
+def parse_spec(text):
+    """The workflow's explain input, "sig=SIG [mint=MINT]" or "curve=CURVE slot=SLOT [prefix=P] [mint=MINT]" (spaces
+    or commas between) -> {key: value}; ValueError for anything else (an unknown key, a key or signature that is not
+    base58 of its length, a slot that is not a number): the text never reaches a shell."""
+    out = {}
+    for tok in re.split(r"[\s,]+", str(text or "").strip()):
+        if not tok:
+            continue
+        k, eq, v = tok.partition("=")
+        k = k.strip().lower()
+        if not eq or k not in SPEC_KEYS or k in out:
+            raise ValueError("explain: %r is not one of %s=VALUE (each once)" % (tok[:40], "/".join(SPEC_KEYS)))
+        v = v.strip()
+        raw = b58decode(v) if k != "slot" else None
+        if k == "slot":
+            if not v.isdigit() or len(v) > 12:
+                raise ValueError("explain: slot=%r is not a slot number" % v[:20])
+            v = int(v)
+        elif k == "prefix":
+            if not v or len(v) > 88 or raw is None:
+                raise ValueError("explain: prefix=%r is not the start of a base58 signature" % v[:20])
+        elif k == "sig":
+            if raw is None or len(raw) != 64:
+                raise ValueError("explain: sig=%r is not a base58 signature (64 bytes)" % v[:20])
+        elif raw is None or len(raw) != 32:
+            raise ValueError("explain: %s=%r is not a base58 key (32 bytes)" % (k, v[:20]))
+        out[k] = v
+    if "sig" not in out and not ("curve" in out and "slot" in out):
+        raise ValueError("explain: give sig=SIGNATURE, or curve=CURVE slot=SLOT [prefix=P]")
+    return out
+
+
+def _blob_line(n, where, raw, extra=""):
+    """explain's line for one blob: where it is, its length, its tag, as a TradeEvent (the check; the fields as read
+    at the documented offsets), its first HEX_BYTES bytes."""
+    tag = EVENT_CPI_TAGS.get(raw[:8])
+    body = raw[8:] if tag else raw
+    ev = ""
+    if body[:8] == TRADE_DISC:
+        chk = event_check(body)
+        f = event_fields(body)
+        ev = " · TradeEvent: %s · fields as read: %s" % (
+            "parses" if chk is None else "DOES NOT PARSE: " + chk,
+            ", ".join("%s %s" % (k, f[k]) for k in ("mint", "sol", "tok", "is_buy_byte", "user", "ts", "vsol", "vtok",
+                                                     "rsol", "rtok", "bytes_after") if k in f))
+    return "explain · %d · %s%s · %d bytes%s · head %s%s · hex %s" % (
+        n, where, extra, len(raw), " · event-CPI tag (%s)" % tag if tag else "", body[:8].hex(), ev, hexdump(raw))
+
+
+def explain_tx(tx, sig, mint=None):
+    """One getTransaction answer, explained -> the lines: the transaction (slot, time, version, fee, error), the
+    decoder's verdict for the mint (for every TradeEvent's mint and every token balance's mint when none is given),
+    the skeleton, every top-level and inner instruction of the pump.fun program (or of a program index past the
+    keys) and every "Program data:" blob (with the program running when it was printed) in hex (HEX_BYTES each,
+    EXPLAIN_BLOBS in all), the log (EXPLAIN_LOGS lines, the data lines shown above) and the mint's token balances."""
+    if not isinstance(tx, dict):
+        return ["explain · %s: no transaction (%s)" % (sig, "null: the node does not have it" if tx is None else
+                                                       _shape(tx))]
+    meta = _dict(tx.get("meta"))
+    msg = _dict(_dict(tx.get("transaction")).get("message"))
+    keys = account_keys(tx)
+    lines = ["explain · %s · slot %s · blockTime %s (%s) · version %s · fee %s · err %s · %d account keys" % (
+        sig, tx.get("slot"), tx.get("blockTime"), iso(num(tx.get("blockTime"))) or "?", version_key(tx),
+        meta.get("fee"), json.dumps(meta.get("err"))[:200], len(keys))]
+    blobs = []                                          # (where, raw bytes)
+    for i, ins in enumerate(_list(msg.get("instructions"))):
+        ins = _dict(ins)
+        pid = _program(ins, keys)
+        raw = b58decode(ins.get("data")) if isinstance(ins.get("data"), str) else None
+        if pid in (PUMP_PROGRAM, None) and raw is not None:
+            blobs.append(("top-level instruction %d to %s" % (i, "pump.fun" if pid else "a program index past the "
+                                                                                        "keys"), raw))
+    groups = sorted([g for g in _list(meta.get("innerInstructions")) if isinstance(g, dict)],
+                    key=lambda g: num(g.get("index")) if num(g.get("index")) is not None else 1e18)
+    for g in groups:
+        for j, ins in enumerate(_list(g.get("instructions"))):
+            ins = _dict(ins)
+            pid = _program(ins, keys)
+            if pid not in (PUMP_PROGRAM, None):
+                continue
+            raw = b58decode(ins.get("data")) if isinstance(ins.get("data"), str) else None
+            where = "inner instruction %s.%d (stack %s) to %s" % (g.get("index"), j, ins.get("stackHeight"),
+                                                                 "pump.fun" if pid else "a program index past the keys")
+            if raw is None:
+                lines.append("explain · %s: data not base58 (%s)" % (where, type(ins.get("data")).__name__))
+                continue
+            blobs.append((where, raw))
+    stack, logs = [], []
+    for line in _list(meta.get("logMessages")):
+        if not isinstance(line, str):
+            continue
+        m = LOG_INVOKE.match(line)
+        if m:
+            stack.append(m.group(1))
+        else:
+            m = LOG_DONE.match(line)
+            if m and m.group(1) in stack:
+                while stack and stack.pop() != m.group(1):
+                    pass
+        if line.startswith("Program data: "):
+            for chunk in line[len("Program data: "):].split():
+                raw = b64decode(chunk)
+                run = stack[-1] if stack else None
+                if raw is not None:
+                    blobs.append(("Program data while %s ran" % ("pump.fun" if run == PUMP_PROGRAM else
+                                                                 (run or "no program")), raw))
+            continue
+        logs.append(line)
+    mints = [mint] if mint else []
+    if not mints:
+        for _, raw in blobs:
+            body = raw[8:] if raw[:8] in EVENT_CPI_TAGS else raw
+            mm = _mint_of(body)
+            if mm and mm not in mints:
+                mints.append(mm)
+        for b in _list(meta.get("preTokenBalances")) + _list(meta.get("postTokenBalances")):
+            mm = _dict(b).get("mint")
+            if isinstance(mm, str) and mm != WSOL and mm not in mints:
+                mints.append(mm)
+    first = None
+    for mm in mints[:5]:
+        d = decode_tx(tx, mm)
+        first = first or d
+        lines.append("explain · the decoder, as a trade of mint %s: %s%s · %d trades%s" % (
+            mm, d["kind"], " (%s)" % d["why"] if d["why"] else "", len(d["trades"]),
+            " · its %d blobs that do not parse are shown below" % len(d["bad"]) if d["bad"] else ""))
+        for t in d["trades"]:
+            lines.append("explain ·   %s %s %s %.9f SOL %s tokens · after: vsol %s vtok %s rsol %s%s" % (
+                t["path"], "BUY" if t["buy"] else "SELL", t["wallet"], t["sol"], "{:,.6f}".format(t["tokens"]),
+                _g(t["vsol"]), _g(t["vtok"]), _g(t["rsol"]), " · completes the curve" if t["x"] else ""))
+        for mo in ("pre", "post"):
+            bal = ["%s %s" % (_dict(b).get("owner"), _dict(_dict(b).get("uiTokenAmount")).get("amount"))
+                   for b in _list(meta.get(mo + "TokenBalances")) if _dict(b).get("mint") == mm]
+            lines.append("explain ·   %sTokenBalances of the mint (owner amount): %s" % (mo, "; ".join(bal) or "none"))
+    if not mints:
+        lines.append("explain · no mint: no TradeEvent and no token balance in it")
+    lines.append("explain · " + skeleton(tx, first))
+    for n, (where, raw) in enumerate(blobs[:EXPLAIN_BLOBS]):
+        lines.append(_blob_line(n + 1, where, raw))
+    if len(blobs) > EXPLAIN_BLOBS:
+        lines.append("explain · %d more blobs not shown (EXPLAIN_BLOBS %d)" % (len(blobs) - EXPLAIN_BLOBS,
+                                                                                 EXPLAIN_BLOBS))
+    for line in logs[:EXPLAIN_LOGS]:
+        lines.append("explain · log: " + line[:300])
+    if len(logs) > EXPLAIN_LOGS:
+        lines.append("explain · %d more log lines not shown" % (len(logs) - EXPLAIN_LOGS))
+    return lines
+
+
+def find_in_slot(rpc, curve, slot, prefix=None, max_pages=EXPLAIN_PAGES, say=None):
+    """The curve's signatures in `slot` (those starting with `prefix` when given) -> (entries, pages read). Paged
+    backwards from a block just after the slot when the node has one (getBlock of slot + 1 .. + 4 with
+    transactionDetails "signatures": `before` takes any signature, the node pages from its slot), else from now;
+    never past the slot (a page whose oldest entry is older ends it, as does the history's start), max_pages
+    pages at most."""
+    before = None
+    for sl in range(int(slot) + 1, int(slot) + 5):
+        try:
+            blk = rpc.call("getBlock", [sl, {"transactionDetails": "signatures", "rewards": False,
+                                             "maxSupportedTransactionVersion": getattr(rpc, "tx_version", TX_VERSION),
+                                             "commitment": "confirmed"}])
+        except RpcError:
+            continue                                    # a skipped slot: the next one
+        before = next((x for x in _list(_dict(blk).get("signatures")) if isinstance(x, str) and b58decode(x)), None)
+        if before:
+            break
+    jumped = before is not None
+    found, pages = [], 0
+    while pages < max_pages:
+        opts = {"limit": PAGE_LIMIT, "commitment": "confirmed"}
+        if before:
+            opts["before"] = before
+        page = rpc.call("getSignaturesForAddress", [curve, opts])
+        pages += 1
+        page = [e for e in _list(page) if isinstance(e, dict) and isinstance(e.get("signature"), str)]
+        for e in page:
+            if e.get("slot") == slot and (not prefix or e["signature"].startswith(prefix)):
+                found.append(e)
+        if not page or len(page) < PAGE_LIMIT or not _int(page[-1].get("slot")) or page[-1]["slot"] < slot:
+            break
+        before = page[-1]["signature"]
+    if say is not None:
+        say("explain · %d signatures of curve %s in slot %s%s (%d pages%s)" % (
+            len(found), curve, slot, " starting %s" % prefix if prefix else "", pages,
+            ", from a block just after the slot" if jumped else ", from now"))
+    return found, pages
+
+
+def explain(rpc, sig=None, mint=None, curve=None, slot=None, prefix=None, say=_print, max_pages=EXPLAIN_PAGES,
+            max_sigs=EXPLAIN_SIGS, encoding="json"):
+    """wallets.py explain: one transaction (sig) or the curve's in a slot (curve, slot, prefix) read again and shown
+    (explain_tx) -> 0, or 1 when none was found or read. One getTransaction each, with the fetch's own options
+    (maxSupportedTransactionVersion, "confirmed"; a -32015 naming a higher version switches once and asks again)."""
+    sigs = [sig] if sig else []
+    if not sigs:
+        found, _ = find_in_slot(rpc, curve, slot, prefix, max_pages, say)
+        sigs = [e["signature"] for e in found][:max_sigs]
+        if not sigs:
+            return 1
+    code = 0
+    for sg in sigs:
+        tx, err = None, None
+        for again in (False, True):
+            try:
+                tx, err = rpc.call("getTransaction", [sg, {"encoding": encoding, "commitment": "confirmed",
+                                                           "maxSupportedTransactionVersion":
+                                                               getattr(rpc, "tx_version", TX_VERSION)}]), None
+                break
+            except RpcError as ex:
+                err = ex
+                if again or getattr(ex, "code", None) != VERSION_NOT_SUPPORTED or not _switch_version(rpc, ex, say,
+                                                                                                         sg):
+                    break
+        if err is not None:
+            say("explain · %s: the node answered %s" % (sg, err))
+            code = 1
+            continue
+        for line in explain_tx(tx, sg, mint):
+            say(line)
+        code = code if tx is not None else 1
+    return code
+
+
+def chain_next(rep, runs):
+    """The workflow's chain: this run's report (wallets.json; None when it cannot be read) and its runs input ->
+    (the next run's runs, 0 for none, why). Never past RUNS_CAP runs; none after the last one, after a probe, after
+    a fetch the node stopped (Blocked: 401 / 403, a 429 streak, 60 x 429 in 5 minutes: never hammered from a new
+    job), when nothing was left to fetch or the coins done in the runs' trades that the study can still use (the
+    report's done_total: created within the tapes' 14 days, less the chain's remaining runs; fetch) reached
+    max_coins (the target); a report that cannot be read chains anyway (the fetch step succeeded: it ran)."""
+    try:
+        n = int(str(runs).strip())
+    except ValueError:
+        return 0, "runs %r is not a number: no next run" % (runs,)
+    n = min(n, RUNS_CAP)
+    if n <= 1:
+        return 0, "the last run of the chain (runs %d)" % n
+    if not isinstance(rep, dict):
+        return n - 1, "the report could not be read: chained anyway"
+    st = _dict(rep.get("settings"))
+    if st.get("probe"):
+        return 0, "a probe never chains"
+    if rep.get("stopped_kind") == "Blocked":
+        return 0, "the node stopped the fetch (%s): no next run" % str(rep.get("stopped"))[:200]
+    if rep.get("stopped") == "nothing to fetch" or rep.get("left") == 0:
+        return 0, "no watched coin left to fetch"
+    done, target = rep.get("done_total"), rep.get("target", st.get("max_coins"))
+    if isinstance(done, int) and isinstance(target, int) and done >= target:
+        return 0, "%d coins done in the runs' trades that the study can still use: the target of %d is reached" % (
+            done, target)
+    return n - 1, "%s coins done of %s, %s watched coins not yet" % (done if done is not None else "?",
+                                                                     target if target is not None else "?",
+                                                                     rep.get("left", "?"))
 
 
 # ---------------------------------------------------------------- pull: the earlier runs' trades
@@ -2173,9 +2901,12 @@ def artifact_re(prefix):
 def pull(api, repo, out, workflow="wallets.yml", branch=None, say=print, warn=None, skip_run=None, prefix="trades"):
     """The artifacts <prefix>-<run id> of --workflow's own runs (prefix "trades": the trades; "copystudy": the earlier
     studies' reports, each one a look at held-out data for copystudy.py --looks), each into OUT/<run id>/ (one
-    already there is kept: it was pulled before; a re-run attempt pulls its own run's first artifact too and goes on
-    from it, its upload then replacing that artifact with both). Only the workflow's workflow_dispatch / schedule runs
-    of this repository on its default branch (fetch_tapes.not_the_bot). -> the manifest."""
+    already there is kept: it was pulled before; a re-run attempt pulls its own run's first trades too and goes on
+    from them, its upload then replacing trades-<run id> with both). The reports are copystudy-<run id>-<attempt>
+    (the review's ops/R5-4), each into OUT/<run id>-<attempt>/ and kept next to the earlier attempt's: a re-run
+    attempt that studies again is one more look, and the one its first attempt published must stay counted (an older
+    copystudy-<run id> goes into OUT/<run id>/ as before). Only the workflow's workflow_dispatch / schedule runs of
+    this repository on its default branch (fetch_tapes.not_the_bot), any branch with branch "*". -> the manifest."""
     name_re = artifact_re(prefix)
     warn = warn or (lambda msg: say("warning: " + msg))
     man = {"repo": repo, "workflow": workflow, "pulled": [], "kept": [], "skipped": [], "failed": []}
@@ -2197,7 +2928,12 @@ def pull(api, repo, out, workflow="wallets.yml", branch=None, say=print, warn=No
             raise
         warn("no workflow %s in %s (HTTP 404): its runs are matched by path only" % (workflow, repo))
     best = {}
-    for a in api.pages("/repos/%s/actions/artifacts" % repo, "artifacts", warn=warn):
+
+    def cut_short(msg):                                 # a listing stopped after its page bound: some not seen
+        man["truncated"] = msg
+        warn(msg)
+
+    for a in api.pages("/repos/%s/actions/artifacts" % repo, "artifacts", warn=cut_short):
         m = name_re.match(str(a.get("name") or ""))
         if not m or a.get("expired"):
             continue
@@ -2277,16 +3013,22 @@ def main(argv=None, rpc=None, api=None, now=None, say=_print):
     f.add_argument("--rpc", default=PUBLIC_RPC)
     f.add_argument("--encoding", choices=("json", "jsonParsed"), default="json")
     f.add_argument("--slack-s", default="120")
-    f.add_argument("--max-tx", default="5000", help="transactions per coin at most (a busier coin is cut: 'cap')")
+    f.add_argument("--max-tx", default=str(DEFAULTS["max_tx"]),
+                   help="transactions that did not fail per coin at most, the oldest first, and the rest of the last "
+                        "one's second (a busier coin is cut there: 'cap', final)")
     f.add_argument("--max-pages", default="100")
     f.add_argument("--per-ip", default="60", help="calls in any 10 s at most (the public node allows about 100)")
-    f.add_argument("--per-method", default="36", help="calls of one method in any 10 s (the public node: 40)")
+    f.add_argument("--per-method", default="36", help="calls of one method in any 10 s at most (a node that states "
+                                                      "its own limit in x-ratelimit-method-limit is met at that "
+                                                      "less 1: the public node's 10)")
     f.add_argument("--min-gap-s", default="0.1")
     f.add_argument("--floor", default="8", help="a 429 never cuts a limit under this many calls in 10 s")
     f.add_argument("--tx-version", default=str(TX_VERSION), help="getTransaction's maxSupportedTransactionVersion "
                                                                  "(1: v1, v0 and legacy; a -32015 naming a higher "
                                                                  "one switches to it once)")
     f.add_argument("--timeout-s", default="30")
+    f.add_argument("--runs", default="1", help="the chain's runs input (this run and the ones still to go): the "
+                                                "report's done_total counts only the coins the final study can use")
     f.add_argument("--report", help="write the fetch's report (JSON) here")
     f.add_argument("--md", help="append a Markdown section here (e.g. $GITHUB_STEP_SUMMARY)")
     p = sub.add_parser("pull", help="the earlier runs' trades-<run id> artifacts into OUT/<run id>/")
@@ -2299,11 +3041,70 @@ def main(argv=None, rpc=None, api=None, now=None, say=_print):
                                       "attempt's trades and goes on from them)")
     p.add_argument("--manifest")
     p.add_argument("--prefix", choices=PREFIXES, default="trades", help="the artifacts: trades-<run id> (default) or "
-                                                                         "copystudy-<run id> (the earlier looks)")
+                                                                         "copystudy-<run id>-<attempt> (the earlier "
+                                                                         "looks, one an attempt)")
+    p.add_argument("--strict", action="store_true", help="exit 1 when anything was not read (the listing, a run, a "
+                                                         "download, a listing cut at its page bound): the looks, "
+                                                         "whose count the study's Bonferroni bound needs whole")
+    e = sub.add_parser("explain", help="one transaction read again and shown byte by byte (the decoder's verdict, "
+                                       "the skeleton, every pump.fun instruction and Program data blob in hex)")
+    e.add_argument("--sig", help="the transaction's signature")
+    e.add_argument("--mint", help="the coin (default: every TradeEvent's and token balance's mint in it)")
+    e.add_argument("--curve", help="the coin's bonding curve: with --slot, its transactions in that slot")
+    e.add_argument("--slot")
+    e.add_argument("--sig-prefix", help="with --curve --slot: only the signatures that start so")
+    e.add_argument("--spec", help='the workflow\'s input: "sig=SIG [mint=M]" or "curve=C slot=S [prefix=P] [mint=M]"')
+    e.add_argument("--rpc", default=PUBLIC_RPC)
+    e.add_argument("--tx-version", default=str(TX_VERSION))
+    e.add_argument("--encoding", choices=("json", "jsonParsed"), default="json")
+    e.add_argument("--max-pages", default=str(EXPLAIN_PAGES))
+    e.add_argument("--max-sigs", default=str(EXPLAIN_SIGS))
+    e.add_argument("--max-calls", default="60")
+    c = sub.add_parser("chain", help="the workflow's chain: the next run's runs from this run's report (0: none)")
+    c.add_argument("--report", required=True, help="this run's fetch report (wallets.json)")
+    c.add_argument("--runs", required=True, help="this run's runs input (capped at %d)" % RUNS_CAP)
+    c.add_argument("--github-output", help="append next=N here ($GITHUB_OUTPUT)")
     a = ap.parse_args(argv)
     for k in ("MEMEBOT_LIVE", "MEMEBOT_FEEDS", "MEMEBOT_REC"):    # never online as the bot, never a tape of its own
         os.environ[k] = "0"
     gha = os.environ.get("GITHUB_ACTIONS") == "true"
+    if a.cmd == "chain":
+        try:
+            with open(a.report, encoding="utf-8") as fh:
+                rep = json.load(fh)
+        except (OSError, ValueError):
+            rep = None
+        n, why = chain_next(rep, a.runs)
+        say("wallets · chain: %s -> %s" % (why, "the next run with runs %d" % n if n else "no next run"))
+        if a.github_output:
+            with open(a.github_output, "a", encoding="utf-8") as fh:
+                fh.write("next=%d\n" % n)
+        return 0
+    if a.cmd == "explain":
+        spec = {}
+        try:
+            spec = parse_spec(a.spec) if a.spec else {}
+        except ValueError as ex:
+            ap.error(str(ex))
+        sig, mint = spec.get("sig", a.sig), spec.get("mint", a.mint)
+        curve, prefix = spec.get("curve", a.curve), spec.get("prefix", a.sig_prefix)
+        slot = spec.get("slot", _pos(ap, "slot", a.slot, int) if a.slot is not None else None)
+        for name, v, n in (("sig", sig, 64), ("mint", mint, 32), ("curve", curve, 32)):
+            if v is not None and (b58decode(v) is None or len(b58decode(v)) != n):
+                ap.error("--%s: not a base58 %s" % (name, "signature" if n == 64 else "key"))
+        if not sig and not (curve and slot is not None):
+            ap.error("explain needs --sig, or --curve and --slot (or --spec)")
+        txv = _pos(ap, "tx-version", a.tx_version, int, 0)
+        rpc = rpc or Rpc(a.rpc, max_calls=_pos(ap, "max-calls", a.max_calls, int, 1), max_s=600.0, tx_version=txv)
+        if getattr(rpc, "say", None) is None:
+            rpc.say = say
+        try:
+            return explain(rpc, sig, mint, curve, slot, prefix, say=say,
+                           max_pages=_pos(ap, "max-pages", a.max_pages, int, 1),
+                           max_sigs=_pos(ap, "max-sigs", a.max_sigs, int, 1), encoding=a.encoding)
+        except (Budget, Blocked, RpcError) as ex:
+            say(("::warning::" if gha else "warning: ") + "explain stopped: %s: %s" % (type(ex).__name__, ex))
+            return 1
     if a.cmd == "pull":
         if not a.repo or not re.match(r"^[\w.-]+/[\w.-]+$", a.repo):
             ap.error("--repo OWNER/NAME (or $GITHUB_REPOSITORY) is needed (got %r)" % a.repo)
@@ -2313,14 +3114,22 @@ def main(argv=None, rpc=None, api=None, now=None, say=_print):
         api = api or fetch_tapes.Api(token, a.api)
         try:
             man = pull(api, a.repo, a.out, a.workflow, a.branch, say=say,
+                       warn=lambda m: say(("::warning::" if gha else "warning: ") + m),
                        skip_run=a.skip_run if a.skip_run and str(a.skip_run).isdigit() else None, prefix=a.prefix)
         except fetch_tapes.ApiError as e:
-            say(("::warning::" if gha else "warning: ") + "the earlier trades could not be listed (%s): this run "
-                "starts from none" % e)
+            say(("::warning::" if gha else "warning: ") + "the earlier %s artifacts could not be listed (%s): this "
+                "run starts from none" % (a.prefix, e))
             man = {"error": str(e)}
         if a.manifest:
             with open(a.manifest, "w", encoding="utf-8") as fh:
                 json.dump(man, fh, indent=1)
+        # --strict (the looks, the review's ops/R5-2): a pull that missed any of them fails, so the workflow never
+        # studies with fewer earlier looks than there were (a smaller Bonferroni M: anti-conservative)
+        lost = man.get("error") or man.get("failed") or man.get("truncated")
+        if a.strict and lost:
+            say(("::error::" if gha else "error: ") + "not every %s artifact was read (%s): --strict" % (
+                a.prefix, man.get("error") or man.get("truncated") or "; ".join(man["failed"])[:300]))
+            return 1
         return 0
     window = _pos(ap, "window-s", a.window_s, float, 1.0)
     txv = _pos(ap, "tx-version", a.tx_version, int, 0)
@@ -2333,12 +3142,14 @@ def main(argv=None, rpc=None, api=None, now=None, say=_print):
                                          min_gap=_pos(ap, "min-gap-s", a.min_gap_s),
                                          floor=_pos(ap, "floor", a.floor, int, 1)),
                      timeout_s=_pos(ap, "timeout-s", a.timeout_s, float, 1.0), tx_version=txv)
+    # an odd runs input never fails the fetch: the chain step judges it (chain_next: no next run), here the last run
+    runs = int(str(a.runs).strip()) if str(a.runs).strip().isdigit() else 1
     rep = fetch(a.tapes, a.out, window, _pos(ap, "max-coins", a.max_coins, int),
                 _pos(ap, "seed", a.seed, int, -2 ** 62), _pos(ap, "max-minutes", a.max_minutes, float, 0.1),
                 _pos(ap, "max-calls", a.max_calls, int, 1),
                 _pos(ap, "probe", a.probe, int), rpc, a.tag, now=now, say=say,
                 slack_s=_pos(ap, "slack-s", a.slack_s), max_tx=_pos(ap, "max-tx", a.max_tx, int, 1),
-                max_pages=_pos(ap, "max-pages", a.max_pages, int, 1), encoding=a.encoding)
+                max_pages=_pos(ap, "max-pages", a.max_pages, int, 1), encoding=a.encoding, runs=runs)
     if a.report:
         with open(a.report, "w", encoding="utf-8") as fh:
             json.dump(study.json_safe(rep), fh, indent=1)

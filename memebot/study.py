@@ -956,12 +956,36 @@ def build_view(tp, mk, creators, variants, fire_check=True):
 
 # ---------------------------------------------------------------- fills and costs
 
-def fill_index(cv, t, poll_s, mode="next"):
+def fill_index(cv, t, poll_s, mode="next", side=None):
     """The index of the curve state an order sent at t fills against: mode "next", the first reading at or after t
     when it came within poll_s (the poll that answered next; a reading, never index 0, the create's own state, even
     for an order sent at the create itself), else the last state at or before t (change-only: the curve had not
-    moved); mode "at", always the last state at or before t."""
+    moved); mode "at", always the last state at or before t; mode "join" (memebot/copystudy.py: a chain curve
+    continued on its tape), "at" before the curve's chain_end (the chain records every trade: the state then is
+    exact) and from it on the worse of the two tape readings around t for the order's side: the last state at or
+    before t and the next reading within poll_s ("next"'s), a "buy" at the dearer, a "sell" at the cheaper (by the
+    price; a completion's haircut, the x0.85 stress, is not weighed; side None: the next reading, "next"'s rule).
+    Neither reading alone is the safe side on a change-only poll: the one before t is up to a poll stale (cheap under
+    buying pressure, dear in a dump), the next one up to a poll late (dear in a rise, cheap in a dump: a take sold
+    into a rise, a fill in a dump would be optimistic on it); the true state between them is bounded by the two
+    while the curve moves one way."""
     ts = cv.ts
+    if mode == "join":
+        ce = getattr(cv, "chain_end", None)
+        if ce is None or t < ce - EPS:
+            mode = "at"
+        elif side in ("buy", "sell"):
+            a = bisect.bisect_right(ts, t + EPS) - 1
+            b = max(1, bisect.bisect_left(ts, t - EPS))
+            if not (b < len(ts) and ts[b] <= t + poll_s + EPS) or b == a:
+                return a
+            if a < 0:
+                return b
+            if side == "buy":
+                return b if cv.px[b] > cv.px[a] else a
+            return b if cv.px[b] < cv.px[a] else a
+        else:
+            mode = "next"
     if mode == "next":
         i = max(1, bisect.bisect_left(ts, t - EPS))
         if i < len(ts) and ts[i] <= t + poll_s + EPS:
@@ -1363,7 +1387,7 @@ def simulate(cv, mk, dec_t, pol, sim):
     if early and ts[1] > t_send + EPS and (mk.hole_from(t_send) < ts[1] - EPS or any(
             g < ts[1] - EPS for g, _ in cv.gaps)):
         unk, unk_why = t_send, "lost before the first reading"
-    fi = fill_index(cv, t_send, sim.poll_s, sim.mode)
+    fi = fill_index(cv, t_send, sim.poll_s, sim.mode, "buy")
     if fi < 0:
         return None, "no state"
     if early and fi < 1:
@@ -1440,7 +1464,7 @@ def simulate(cv, mk, dec_t, pol, sim):
             continue
         frac, why = dec
         t_out = t + sim.l_out
-        fx = fill_index(cv, t_out, sim.poll_s, sim.mode)
+        fx = fill_index(cv, t_out, sim.poll_s, sim.mode, "sell")
         fx = max(fx, pos.j)
         t_fx = max(t_out, ts[fx])
         hc = 1.0

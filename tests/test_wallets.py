@@ -20,6 +20,7 @@ import os
 import random
 import shutil
 import tempfile
+import time
 import unittest
 import unittest.mock
 import urllib.parse
@@ -283,6 +284,50 @@ class Decoder(unittest.TestCase):
         t["meta"]["postTokenBalances"] = [{"accountIndex": 0, "mint": MINT, "owner": key("s"),
                                            "uiTokenAmount": {"amount": "5000000", "decimals": 6}}]
         self.assertEqual(w.decode_tx(t, MINT, key("curve"))["kind"], "undecodable")
+
+    def test_event_check_names_the_check_and_agrees_with_the_parser(self):
+        """The probe of run 46510588267: one hole said "a TradeEvent of the mint that does not parse (2)" and nothing
+        more. event_check says which check fails (too short, is_buy, the reserves); it refuses exactly what
+        parse_trade_event refuses, on every blob; the decoder keeps the hole's blobs (its "bad") for the log."""
+        c = Curve()
+        sol, tok = c.buy(10 ** 9)
+        ev = event(MINT, key("s"), True, sol, tok, c)
+        self.assertIsNone(w.event_check(ev))
+        side = bytearray(ev)
+        side[56] = 2
+        nosol = bytearray(ev)
+        nosol[97:105] = b"\0" * 8
+        notok = bytearray(ev)
+        notok[105:113] = b"\0" * 8
+        for raw, want in ((ev[:100], "too short: 100 bytes, EVENT_LEN 129"),
+                          (bytes(side), "is_buy byte 0x02 at offset 56 (not 0 or 1)"),
+                          (bytes(nosol), "virtual SOL reserves 0 (offsets 97 / 105)"),
+                          (bytes(notok), "virtual token reserves 0 (offsets 97 / 105)"),
+                          (b"\x01" * 140, "not a TradeEvent (discriminator 0101010101010101)")):
+            self.assertEqual(w.event_check(raw), want)
+            self.assertIsNone(w.parse_trade_event(raw))
+        rng = random.Random(5)
+        for _ in range(3000):                          # the two agree on any blob
+            b = bytearray(ev[:rng.choice((8, 40, 100, 128, 129, 129, 160))])
+            for _ in range(rng.randint(0, 3)):
+                if len(b) > 8:
+                    b[rng.randrange(8, len(b))] = rng.choice((0, 1, 2, 255))
+            if rng.random() < 0.3 and len(b) >= 113:
+                b[97 + 8 * rng.randint(0, 1):105 + 8 * rng.randint(0, 1)] = b"\0" * 8
+            self.assertEqual(w.event_check(bytes(b)) is None, w.parse_trade_event(bytes(b)) is not None, bytes(b).hex())
+        f = w.event_fields(bytes(side))
+        self.assertEqual((f["mint"], f["is_buy_byte"], f["vsol"], f["bytes_after"], f["length"]),
+                         (MINT, 2, c.vsol, 0, 129))
+        self.assertEqual(w.event_fields(ev[:60]), {"length": 60, "mint": MINT, "sol": sol, "tok": tok,
+                                                   "is_buy_byte": 1})
+        self.assertEqual(w.hexdump(b"\xab" * 400), "ab" * 300 + " ... (+100 bytes)")
+        self.assertEqual(w.hexdump(b"\x01\x02"), "0102")
+        d = w.decode_tx(v1(tx([ev, bytes(side)])), MINT, key("curve"))
+        self.assertEqual((d["kind"], [(p, bytes(r)) for p, r in d["bad"]]),
+                         ("undecodable", [("event_cpi", bytes(side))]))
+        d = w.decode_tx(v1(tx([bytes(side)], mode="log")), MINT, key("curve"))
+        self.assertEqual([p for p, _ in d["bad"]], ["event_log"])
+        self.assertEqual(w.decode_tx(v1(tx([ev])), MINT)["bad"], [])
 
     def test_event_cpis_that_cannot_be_read_are_a_hole_when_the_mint_moved(self):
         """The review's decoder F2: pump.fun emits its events as CPIs only now. When the decoder cannot read them (no
@@ -1005,6 +1050,210 @@ class Client(unittest.TestCase):
         self.assertIsNone(w.retry_after({}))
 
 
+class StatedNode(object):
+    """The public node of run 46510588267, made up: every request (a 429 too) counted in sliding 10 s windows, per
+    method and in all, a 429 (Retry-After 10, the node's JSON body) above `limit` of a method or `rps` in all, and
+    its limits stated in the headers of EVERY answer (quiet: none: the node our limiter knew before). jitter: each
+    request arrives up to that many seconds late (the network): two of our calls 1.1 s apart can arrive closer."""
+
+    def __init__(self, clk, limit=10, rps=250, latency=0.3, jitter=0.0, quiet=False, seed=3):
+        self.clk, self.limit, self.rps, self.lat, self.jit, self.quiet = clk, limit, rps, latency, jitter, quiet
+        self.rng = random.Random(seed)
+        self.by = collections.defaultdict(collections.deque)
+        self.all = collections.deque()
+        self.log = []                                   # (arrival, method, 429?, method remaining)
+
+    def __call__(self, body):
+        req = json.loads(body)
+        m = req["method"]
+        arr = self.clk() + self.rng.uniform(0.0, self.jit)
+        for q in (self.all, self.by[m]):
+            while q and q[0] <= arr - 10.0:
+                q.popleft()
+        self.by[m].append(arr)
+        self.all.append(arr)
+        n_m, n_all = len(self.by[m]), len(self.all)
+        over = n_m > self.limit or n_all > self.rps
+        self.clk.t += self.lat
+        self.log.append((arr, m, over, self.limit - n_m))
+        hd = {} if self.quiet else {
+            "x-ratelimit-method-limit": str(self.limit), "x-ratelimit-method-remaining": str(self.limit - n_m),
+            "x-ratelimit-rps-limit": str(self.rps), "x-ratelimit-rps-remaining": str(self.rps - n_all),
+            "x-ratelimit-conn-limit": "40", "x-ratelimit-conn-remaining": "39", "x-ratelimit-tier": "free",
+            "x-ratelimit-endpoint-limit": "unlimited", "content-type": "application/json"}
+        if over:
+            hd["retry-after"] = "10"
+            return 429, hd, b'{"jsonrpc":"2.0","error":{"code": 429,"message":"Too many requests for a specific RPC ' \
+                            b'call"}, "id": 1 }'
+        return 200, hd, answer({"slot": 1}, req["id"])[2]
+
+
+class Headers(unittest.TestCase):
+    """The node's own word on its limits (x-ratelimit-*, every answer): the probe of run 46510588267 learned a ceiling
+    of 11 by 100 x 429 (each a 10 s Retry-After: 14 % of the run in backoff) from a node that said "method-limit 10"
+    in every answer. Now its stated limit less 1 is met, spread evenly: about 0.9 getTransaction a second, no 429."""
+
+    PROBE = {"access-control-allow-origin": "*", "retry-after": "10", "x-ratelimit-conn-limit": "40",
+             "x-ratelimit-conn-remaining": "39", "x-ratelimit-connrate-limit": "40",
+             "x-ratelimit-connrate-remaining": "39", "x-ratelimit-endpoint-limit": "unlimited",
+             "x-ratelimit-endpoint-remaining": "-19313", "x-ratelimit-method-limit": "10",
+             "x-ratelimit-method-remaining": "-1", "x-ratelimit-pubsub-limit": "5", "x-ratelimit-rps-limit": "250",
+             "x-ratelimit-rps-remaining": "239", "x-ratelimit-tier": "free", "x-rpc-node": "pit186"}
+
+    def test_the_headers_are_read_from_the_probes_429(self):
+        self.assertEqual(w.rate_headers(self.PROBE), {"method_limit": 10, "method_remaining": -1, "rps_limit": 250,
+                                                      "rps_remaining": 239, "conn_limit": 40, "conn_remaining": 39,
+                                                      "tier": "free"})
+        self.assertEqual(w.rate_headers({"X-RateLimit-Method-Limit": " 7 "}), {"method_limit": 7})
+        for junk in ({}, None, "x", {"content-type": "application/json"}, {"x-ratelimit-method-limit": "unlimited"},
+                     {"x-ratelimit-method-limit": "0"}, {"x-ratelimit-method-limit": "-3"},
+                     {"x-ratelimit-rps-limit": "1e3"}, {"x-ratelimit-method-limit": "9" * 12}):
+            self.assertEqual(w.rate_headers(junk), {}, junk)
+        self.assertEqual(w.rate_headers({"x-ratelimit-method-remaining": "-4"}), {"method_remaining": -4})
+
+    def run_node(self, minutes=60, **kw):
+        clk = Clock()
+        said = []
+        node = StatedNode(clk, **kw)
+        lim = w.RateLimiter(per_ip=60, per_method=36, clock=clk, sleep=clk.sleep)       # the CLI's defaults
+        rpc = w.Rpc("https://rpc.example", transport=node, limiter=lim, clock=clk, sleep=clk.sleep,
+                    max_s=minutes * 60.0, say=said.append)
+        i = 0
+        with self.assertRaises(w.Budget):
+            while True:
+                i += 1
+                try:
+                    rpc.call("getSignaturesForAddress" if i % 10 == 0 else "getTransaction", ["s"])
+                except w.RpcError:
+                    pass
+        n429 = sum(1 for x in node.log if x[2])
+        tx_s = sum(1 for x in node.log if x[1] == "getTransaction" and not x[2]) / (minutes * 60.0)
+        return rpc, lim, node, said, n429, tx_s
+
+    def test_a_stated_limit_of_10_is_met_with_no_429(self):
+        """An hour against a node that answers 429 above 10 calls of a method in 10 s and says so in every answer's
+        headers, with our CLI defaults (36 / 60): no 429 at all, 0.9 getTransaction a second (9 in 10 s, spread
+        evenly), the other method within its own 9; with up to 0.5 s of network jitter too (the node then counts 10
+        now and then, says "0 left", and our next call of the method waits for our oldest to leave its window: the
+        even spacing already does, no wait is added). The same node stating nothing: the 429s our limiter learned by
+        (about one a minute, the probe's 100 in 2 h) and a slower pace."""
+        for jitter in (0.0, 0.5):
+            rpc, lim, node, said, n429, tx_s = self.run_node(jitter=jitter)
+            self.assertEqual(n429, 0, jitter)
+            self.assertAlmostEqual(tx_s, 0.9, delta=0.01)
+            self.assertEqual((lim.limit_for("getTransaction"), lim.limit_for("getSignaturesForAddress"),
+                              lim.ip_limit()), (9, 9, 60))
+            self.assertEqual((lim.per_method, lim.per_ip, lim.slowed), (36, 60, 0))     # no cut: no 429
+            self.assertEqual(lim.stated, {"getTransaction": 10, "getSignaturesForAddress": 10})
+            self.assertEqual((lim.stated_ip, lim.conn_limit, lim.tier), (250, 40, "free"))
+            self.assertLess(lim.held, 1.0)
+            if jitter:
+                self.assertGreater(lim.holds, 100)                      # "0 left" heard ...
+                self.assertEqual(min(x[3] for x in node.log), 0)        # ... never one over
+            ticks = [x for x in said if x.startswith("rpc · +")]
+            self.assertIn("the node states: getSignaturesForAddress 10 a window", ticks[-1])
+            self.assertRegex(ticks[-1], r"getTransaction 10 a window \([01] left\) -> ours at most 9 \(now 9\); all "
+                                        r"methods 250 a window \(\d+ left\) -> ours 60")
+            self.assertIn("40 connections (we use 1); tier free", ticks[-1])
+            self.assertIn("a window of 10 s: assumed", ticks[-1])
+            self.assertIn("the limiter allows 0.9/s now", ticks[-1])
+            st = rpc.stats()
+            self.assertEqual((st["stated"], st["stated_ip"], st["n429"], st["effective"]["getTransaction"]),
+                             ({"getTransaction": 10, "getSignaturesForAddress": 10}, 250, 0, 9))
+            p = w.pace([{"calls": 10, "txs": 9}], rpc, 1000.0, 5)
+            self.assertEqual(p["limits"], [9, 60, 9, 60])
+        # said once a method when first heard, never again while they stay the same
+        lines = [x for x in said if "the node states its limits" in x]
+        self.assertEqual(len(lines), 2)
+        self.assertIn("rpc · the node states its limits (getTransaction 10 first heard; all methods 250 first heard; "
+                      "connections 40 first heard; tier free first heard, on a getTransaction answer at +0.3 s): "
+                      "getTransaction 10 a window -> ours at most 9 (now 9)", lines[0])
+        self.assertIn("(getSignaturesForAddress 10 first heard, on a getSignaturesForAddress answer", lines[1])
+        rpc, lim, node, said, n429, tx_s = self.run_node(quiet=True)
+        self.assertGreater(n429, 20)                                    # what the probe met: found by 429s
+        self.assertLess(tx_s, 0.85)
+        self.assertEqual((lim.stated, lim.stated_ip, lim.holds), ({}, None, 0))
+        self.assertFalse(any("node states" in x for x in said))
+
+    def test_a_stated_rps_limit_under_ours_binds(self):
+        """The review's tests F7: every test above states an rps limit (250, 1000) far above our 60, so ip_limit
+        ignoring it passed them all. A node stating 20 in all (and 100 a method): ours is 19 a window, no 429, and the
+        node never counts more than 19 of our calls in any 10 s."""
+        rpc, lim, node, said, n429, tx_s = self.run_node(minutes=10, limit=100, rps=20)
+        self.assertEqual((n429, lim.ip_limit(), lim.stated_ip), (0, 19, 20))
+        arr = sorted(x[0] for x in node.log)
+        self.assertGreater(len(arr), 500)                               # about 1.9 a second for 600 s
+        self.assertLessEqual(max(sum(1 for b in arr if a - 10.0 < b <= a) for a in arr), 19)
+
+    def test_a_stated_remaining_of_0_waits_for_our_oldest_call(self):
+        """A remaining <= 0 (the node counts its window full) holds the next call of that method until OUR oldest
+        call of it in the window is 10 s old; another method is not held (rps: every method is)."""
+        clk = Clock()
+        hd = lambda r: {"x-ratelimit-method-limit": "100", "x-ratelimit-method-remaining": str(r)}
+        script = [(200, hd(5), answer(1)[2]), (200, hd(4), answer(1)[2]), (200, hd(0), answer(1)[2])] + \
+            [answer(1)] * 3
+        rpc = rpc_with(Scripted(script), clk, per_ip=60, per_method=36)
+        times = []
+        for m in ("getTransaction",) * 3 + ("getSignaturesForAddress", "getTransaction"):
+            rpc.call(m, ["x"])
+            times.append(clk.t)
+        first = times[0]
+        self.assertAlmostEqual(times[3] - times[2], 10.0 / 60, delta=1e-6)     # the other method: not held
+        self.assertAlmostEqual(times[4], first + 10.0, delta=1e-6)              # our oldest getTransaction + 10 s
+        self.assertEqual(rpc.limiter.holds, 1)
+        # what the hold added: past our own next slot (the 3rd call + 10 / 36 s, the 4th + 10 / 60 s)
+        self.assertAlmostEqual(rpc.limiter.held, 10.0 - (2 * 10.0 / 36 + 2 * 10.0 / 60), delta=1e-6)
+        self.assertEqual(rpc.limiter.limit_for("getTransaction"), 36)          # a stated 100: our 36 binds
+        clk = Clock()
+        rps0 = {"x-ratelimit-rps-limit": "250", "x-ratelimit-rps-remaining": "0"}
+        rpc = rpc_with(Scripted([answer(1), (200, rps0, answer(1)[2])]), clk, per_ip=60, per_method=36)
+        rpc.call("getTransaction", ["x"])
+        t1 = clk.t
+        rpc.call("getBlock", [1])
+        rpc.call("getSignaturesForAddress", ["c"])                               # any method waits
+        self.assertAlmostEqual(clk.t, t1 + 10.0, delta=1e-6)
+
+    def test_a_node_that_states_nothing_is_met_as_before(self):
+        """No x-ratelimit-* header (or only garbage): nothing stated, the limits are the slow-start / congestion-
+        avoidance ones exactly as before (the timeline tests above run unchanged), never a "node states" line; a
+        stated limit above the configured one never raises ours; one that changes is said and followed; a 429 on a
+        node that states its limits still waits its Retry-After and says the stated limit."""
+        clk = Clock()
+        said = []
+        junk = {"x-ratelimit-method-limit": "unlimited", "x-ratelimit-tier": "", "content-type": "x"}
+        rpc = rpc_with(Scripted([(200, junk, answer(1)[2])] * 5), clk, per_ip=60, per_method=36, say=said.append)
+        for _ in range(5):
+            rpc.call("getTransaction", ["x"])
+        lm = rpc.limiter
+        self.assertEqual((lm.stated, lm.stated_ip, lm.limit_for("getTransaction"), lm.ip_limit(), lm.stated_text()),
+                         ({}, None, 36, 60, ""))
+        self.assertNotIn("the node states", rpc.pace_line())
+        self.assertFalse(any("node states" in x for x in said))
+        lim = w.RateLimiter(per_ip=60, per_method=36, clock=clk, sleep=clk.sleep)
+        lim.slow()
+        self.assertEqual((lim.limit_for("getTransaction"), lim.ip_limit()), (lim.per_method, lim.per_ip))
+        self.assertEqual(lim.learn("getTransaction", {"method_limit": 100, "rps_limit": 1000}),
+                         ["getTransaction 100 first heard", "all methods 1000 first heard"])
+        self.assertEqual((lim.limit_for("getTransaction"), lim.cap_for("getTransaction"), lim.ip_limit()),
+                         (25, 36, 42))                                  # never above ours (here: after a cut)
+        self.assertEqual(lim.learn("getTransaction", {"method_limit": 100}), [])
+        self.assertEqual(lim.learn("getTransaction", {"method_limit": 5}), ["getTransaction 100 -> 5"])
+        self.assertEqual(lim.limit_for("getTransaction"), 4)
+        self.assertEqual(lim.learn("getTransaction", {"method_limit": 1}), ["getTransaction 5 -> 1"])
+        self.assertEqual(lim.limit_for("getTransaction"), 1)            # never under 1
+        self.assertEqual(lim.limit_for("getBlock"), 25)                 # a method it states nothing for
+        # a 429 from a node that states its limits: its Retry-After, the line says the stated limit
+        clk = Clock()
+        said = []
+        st = {"x-ratelimit-method-limit": "10", "x-ratelimit-method-remaining": "-1", "retry-after": "10"}
+        rpc = rpc_with(Scripted([(429, st, b"{}"), answer(1)]), clk, say=said.append)
+        self.assertEqual(rpc.call("getTransaction", ["x"]), 1)
+        self.assertIn(10.0, clk.slept)
+        (line,) = [x for x in said if "429 #" in x]
+        self.assertIn("getTransaction at most 9 per 10 s by the node's stated 10", line)
+        self.assertEqual(rpc.stats()["first_429"][0]["node"]["method_remaining"], -1)
+
+
 # ---------------------------------------------------------------- a made-up ledger behind a fake RPC
 
 class Ledger(object):
@@ -1193,7 +1442,7 @@ class Fetching(unittest.TestCase):
     def test_a_history_that_ends_on_a_full_page(self):
         led = Ledger()
         mint, curve = led.coin(5, T0, [(2.0 + 0.1 * i, key("f%d" % (i % 9)), True, 10 ** 6) for i in range(999)])
-        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600)
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=5000)
         self.assertEqual(sum(1 for m, _ in led.calls if m == "getSignaturesForAddress"), 2)   # the second one empty
         self.assertTrue(s["complete"])
         self.assertEqual(s["create_slot"], led.sigs[curve][0]["slot"])
@@ -1235,7 +1484,7 @@ class Fetching(unittest.TestCase):
         self.assertEqual(s["tx_kinds"]["missing"], 1)
         self.assertEqual([x["sig"] for x in lines], [sg for sg in sigs if sg != sigs[4]])   # the recovered one in its
         self.assertEqual(s["chain"], [4, 5])                    # place: it chains; only the real hole (sig 4) breaks
-        self.assertEqual(s["hole"], {"sig": sigs[4], "pos": 4, "kind": "missing"})
+        self.assertEqual(s["hole"], {"sig": sigs[4], "pos": 4, "kind": "missing", "slot": led.sigs[curve][4]["slot"]})
 
     def test_a_recovered_null_is_read_never_a_cut(self):
         """The review's integrity F1 and F2: a null that comes back on the ask again is read: covered_to is the first
@@ -1306,7 +1555,10 @@ class Fetching(unittest.TestCase):
     def test_the_cap_still_asks_the_waiting_nulls_again(self):
         """The review's integrity F3: at the per-coin cap the first asks stop, but a null waiting to be asked again is
         still asked (the cap is final: a null never asked again stayed a cut forever); and a cap reached after a hole
-        still says "cap" (final: the review's decoder F1, 5000 calls a run on a coin that could never finish)."""
+        still says "cap", but it is final only through holes_final (the review's wallets W1: the trades between the
+        hole and the cap were read and thrown away for good, and a decoder fix never read the coin again; at a cap of
+        200 a try costs about 200 calls and holes_final bounds the tries, so the decoder F1's 5000 calls a run forever
+        no longer applies)."""
         led = Ledger()
         mint, curve = led.coin(99, T0, [(2.0 + 10 * i, key("k%d" % i), True, 10 ** 7) for i in range(30)])
         sigs = [e["signature"] for e in led.sigs[curve]]
@@ -1322,7 +1574,9 @@ class Fetching(unittest.TestCase):
         lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=10)
         self.assertEqual((s["why"], s["covered_to"]), ("cap: 10 transactions; undecodable 1",
                                                       led.sigs[curve][4]["blockTime"]))
-        self.assertTrue(w.is_done(s, 600, 120))
+        self.assertFalse(w.is_done(s, 600, 120))
+        self.assertFalse(w.holes_final([s], 600, 120))                   # once: read again
+        self.assertTrue(w.holes_final([s] * w.HOLE_SAME, 600, 120))      # the same hole again: final
 
     def test_an_rpc_error_is_never_a_null_and_never_asked_again_in_a_loop(self):
         """The first probe: an RpcError was taken for a null (asked again, then "missing (null)"): 259 "nulls" were
@@ -1365,8 +1619,8 @@ class Fetching(unittest.TestCase):
         self.assertEqual(s["covered_to"], led.sigs[curve][3]["blockTime"])
         self.assertFalse(w.is_done(s))
         self.assertEqual(len(lines), 4)
-        self.assertEqual((s["hole"], s["decoder"]), ({"sig": sigs[3], "pos": 3, "kind": "undecodable"},
-                                                     w.DECODER_REV))
+        self.assertEqual((s["hole"], s["decoder"]), ({"sig": sigs[3], "pos": 3, "kind": "undecodable",
+                                                      "slot": led.sigs[curve][3]["slot"]}, w.DECODER_REV))
 
     def test_a_coin_with_the_same_hole_again_is_final(self):
         """The review's decoder F1: a coin whose hole is the chain's (a transaction the decoder never reads) came first
@@ -1423,6 +1677,108 @@ class Fetching(unittest.TestCase):
         self.assertFalse(w.holes_final([s_("missing 1"), s_("missing 1")], 900, 120))      # a longer window: again
         self.assertFalse(w.holes_final([], 600, 120))
 
+    def test_a_hole_before_the_cap_is_final_only_through_holes_final(self):
+        """The review's wallets W1: 300 trades 0.5 s apart, the 12th transaction always null. Under a cap of 200 its
+        summary says "cap: 200 transactions; missing 1" and covered_to the hole; is_done took that as final at once,
+        so the trades read between the hole and the cap were thrown away for good and a decoder fix (DECODER_REV)
+        never read the coin again. Now the hole decides through holes_final, as for an uncapped coin: read again until
+        the same hole came HOLE_SAME times (under this cap, by this decoder); a budget's "(after missing N)" never
+        counts. The same coin at 5000: "missing 1", read again, as before."""
+        led = Ledger()
+        mint, curve = led.coin(140, T0, [(2.0 + 0.5 * i, key("w1-%d" % i), True, 10 ** 7) for i in range(300)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        led.null[sigs[11]] = "always"
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=200)
+        self.assertEqual((s["why"], s["covered_to"]), ("cap: 200 transactions; missing 1",
+                                                      led.sigs[curve][11]["blockTime"]))
+        self.assertEqual((len(lines), sum(1 for x in lines if x["t"] < s["covered_to"])), (200, 11))
+        self.assertEqual(s["hole"]["sig"], sigs[11])
+        self.assertFalse(w.is_done(s, 600, 120, 200))                    # was True: final at the hole
+        self.assertFalse(w.holes_final([s], 600, 120, 200))             # once: read again
+        self.assertTrue(w.holes_final([s] * w.HOLE_SAME, 600, 120, 200))
+        self.assertFalse(w.holes_final([s] * w.HOLE_SAME, 600, 120, 100))       # another cap's tries: not this run's
+        self.assertFalse(w.holes_final([dict(s, decoder="an-older-rev")] * 3, 600, 120, 200))   # a fix reads it
+        self.assertFalse(w.holes_final([dict(s, why="budget: time (after missing 1)", cap=None)] * 3, 600, 120, 200))
+        self.assertTrue(w.is_done(dict(s, why="cap: 200 transactions"), 600, 120, 200))  # the cap alone: final
+        lines, s5 = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=5000)
+        self.assertEqual((s5["why"], s5["max_tx"]), ("missing 1", 5000))
+        self.assertFalse(w.is_done(s5, 600, 120, 5000))
+        # through fetch(): read again in the next run, then final with the same hole twice
+        tapes, out = os.path.join(self.dir, "tapes"), os.path.join(self.dir, "trades")
+        write_tapes(tapes, [(mint, curve, T0)])
+        quiet = lambda x: None
+        picked = []
+        for tag in ("r1", "r2", "r3"):
+            rep = w.fetch(tapes, out, window_s=600, max_tx=200, rpc=self.rpc(led), tag=tag, now=T0 + 10 ** 5,
+                          say=quiet)
+            picked.append(rep["picked"])
+        self.assertEqual(picked, [1, 1, 0])
+        self.assertEqual(rep["final_with_holes"], 1)
+
+    def test_another_caps_hole_tries_never_make_a_coin_final_for_this_cap(self):
+        """The audit of the wallets W1 fix: holes_final(..., max_tx) at both of fetch()'s call sites. 300 trades, the
+        12th transaction always null: two runs at 5000 read it "missing 1" with the same first hole (final at 5000),
+        then a run at 200. Those two tries are another cap's (their reads hold buys past the 200th, the study at N 200
+        leaves them out), so the run at 200 reads the coin (picked 1, final_with_holes 0: the done set's call site;
+        without max_tx there it was final with no read under 200, lost to the study for good, "fetched under another
+        cap"), and its own read with the hole is one try under 200, not the third (the loop's call site: the chain's
+        done count leaves it out); the same hole twice under 200 is final."""
+        led = Ledger()
+        mint, curve = led.coin(142, T0, [(2.0 + 0.5 * i, key("w1c-%d" % i), True, 10 ** 7) for i in range(300)])
+        led.null[led.sigs[curve][11]["signature"]] = "always"
+        tapes, out = os.path.join(self.dir, "tapes"), os.path.join(self.dir, "trades")
+        write_tapes(tapes, [(mint, curve, T0)])
+        quiet = lambda x: None
+
+        def go(tag, max_tx):
+            return w.fetch(tapes, out, window_s=600, max_tx=max_tx, rpc=self.rpc(led), tag=tag, now=T0 + 10 ** 5,
+                           say=quiet)
+        r = go("a", 5000)
+        self.assertEqual((r["picked"], r["coins"][0]["why"], r["done_total"]), (1, "missing 1", 0))
+        r = go("b", 5000)
+        self.assertEqual((r["picked"], r["coins"][0]["why"], r["done_total"]), (1, "missing 1", 1))
+        r = go("b2", 5000)
+        self.assertEqual((r["picked"], r["final_with_holes"]), (0, 1))     # final at 5000
+        r = go("c", 200)
+        self.assertEqual((r["picked"], r["final_with_holes"], r["done_before"]), (1, 0, 0))
+        self.assertEqual(r["coins"][0]["why"], "cap: 200 transactions; missing 1")
+        self.assertEqual((r["done_total"], r["left"]), (0, 1))             # one try under 200, not the third
+        r = go("d", 200)
+        self.assertEqual((r["picked"], r["done_total"], r["left"]), (1, 1, 0))     # the same hole twice under 200
+        r = go("e", 200)
+        self.assertEqual((r["picked"], r["final_with_holes"]), (0, 1))
+
+    def test_the_cap_is_this_runs_through_fetch(self):
+        """The review's tests F7 and stats F4: the cap-aware done set through fetch() itself. A coin cut at 5 is done
+        for a run at 5 (no call), fetched again by a run at 50 (complete: 31 transactions); a coin read complete at
+        50 is not done for a run at 5 (its buys past the 5th are another rule), so the chain's done_total counts only
+        the reads under this run's cap."""
+        led = Ledger()
+        mint, curve = led.coin(141, T0, [(2.0 + i, key("f7-%d" % i), True, 10 ** 7) for i in range(30)])
+        tapes, out = os.path.join(self.dir, "tapes"), os.path.join(self.dir, "trades")
+        write_tapes(tapes, [(mint, curve, T0)])
+        quiet = lambda x: None
+
+        def go(tag, max_tx, folder=out):
+            return w.fetch(tapes, folder, window_s=600, max_tx=max_tx, rpc=self.rpc(led), tag=tag, now=T0 + 10 ** 5,
+                           say=quiet)
+        r = go("a", 5)
+        self.assertEqual((r["fetched"], r["done_total"], r["coins"][0]["why"]), (1, 1, "cap: 5 transactions"))
+        n_calls = len(led.calls)
+        r = go("b", 5)
+        self.assertEqual((r["picked"], r["done_total"], r["left"]), (0, 1, 0))
+        self.assertEqual(len(led.calls), n_calls)                        # nothing asked again
+        r = go("c", 50)
+        self.assertEqual((r["picked"], r["fetched"], r["done_before"]), (1, 1, 0))
+        with open(os.path.join(out, "c", "trades.jsonl")) as fh:
+            got = [json.loads(x) for x in fh]
+        self.assertEqual(sum(1 for x in got if x["k"] == "trade"), 31)
+        self.assertEqual(got[-1]["complete"], True)
+        out2 = os.path.join(self.dir, "trades2")
+        go("d", 50, out2)
+        r = go("e", 5, out2)
+        self.assertEqual((r["picked"], r["done_before"], r["coins"][0]["why"]), (1, 0, "cap: 5 transactions"))
+
     def test_the_per_coin_cap(self):
         led = Ledger()
         mint, curve = led.coin(4, T0, [(2.0 + i, key("c%d" % i), True, 10 ** 7) for i in range(30)])
@@ -1430,6 +1786,266 @@ class Fetching(unittest.TestCase):
         self.assertEqual((s["complete"], s["why"], len(lines)), (False, "cap: 10 transactions", 10))
         self.assertEqual(s["covered_to"], led.sigs[curve][10]["blockTime"])
         self.assertTrue(w.is_done(s))                    # a retry would stop at the same cap
+        self.assertEqual(w.DEFAULTS["max_tx"], 200)       # the probe's 25 coins: about 65 calls a coin, not 1100
+
+    def test_the_cap_reads_the_oldest_first_never_counts_a_failed_one_and_never_ends_inside_a_second(self):
+        """The cap is a rule a live copier can follow ("copy only buys among a coin's first N transactions"): the
+        window's oldest first, a failed signature (its err in the list) never fetched and never counted, and never
+        half a second (blockTime is whole seconds; the node's order within a slot is its own): past the N-th, the
+        others of its second are read too, and covered_to is the next second with a transaction: every one that did
+        not fail before it was read."""
+        led = Ledger()
+        rows = [(1.0 + i, key("o%d" % i), True, 10 ** 7) for i in range(8)]                 # +1 .. +8 s
+        rows += [(9.0 + 0.1 * j, key("q%d" % j), True, 10 ** 7) for j in range(4)]           # four in the second +9 s
+        rows += [(12.0 + i, key("z%d" % i), True, 10 ** 7) for i in range(10)]               # +12 s on
+        mint, curve = led.coin(130, T0, rows, failed=(2, 5, 13))                            # +3 s, +6 s, +13 s fail
+        entries = led.sigs[curve]
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=10)
+        gets = [p[0] for m, p in led.calls if m == "getTransaction"]
+        ok = [e for e in entries if e["err"] is None]
+        self.assertEqual(gets, [e["signature"] for e in ok[:11]])  # the 10 oldest that did not fail + the rest of +9 s
+        slots = [next(e["slot"] for e in entries if e["signature"] == g) for g in gets]
+        self.assertEqual(slots, sorted(slots))                     # in time order
+        self.assertEqual((s["why"], s["complete"], s["failed_tx"], len(lines)), ("cap: 10 transactions", False, 3, 11))
+        self.assertEqual(s["cap"], {"n": 10, "t": T0 + 9, "rest": 1, "whole": True, "next_t": T0 + 12, "unread": 9})
+        self.assertEqual(s["tx_kinds"]["failed"], 3)                      # the one past the cap too
+        self.assertEqual(s["covered_to"], T0 + 12)
+        read = {x["sig"] for x in lines}
+        self.assertEqual(sorted(e["signature"] for e in ok if e["blockTime"] < s["covered_to"]), sorted(read))
+        self.assertTrue(all(x["t"] < s["covered_to"] for x in lines))     # nothing read is dropped by the study
+        self.assertTrue(w.is_done(s, 600, 120) and w.is_done(s, 600, 120, 10))
+        self.assertFalse(w.is_done(s, 600, 120, 20))                      # a run with a higher cap reads it again
+        self.assertFalse(w.is_done(s, 600, 120, 5))                       # ... and one with a lower cap (the stats F4)
+        self.assertEqual((s["max_tx"], s["txs"]), (10, 11))               # the cap it was read under, in the summary
+        whole = dict(s, complete=True, why=None, cap=None)               # complete under the cap 10, 11 read
+        self.assertTrue(w.is_done(whole, 600, 120, 10))
+        self.assertFalse(w.is_done(whole, 600, 120, 5))                   # buys past the 5th: another rule
+        # study/R2: another cap's read is another run's, quiet or busy: never kept by its activity (its txs)
+        self.assertFalse(w.is_done(whole, 600, 120, 5000))
+        old = {k: v for k, v in whole.items() if k != "max_tx"}           # an older summary says no cap
+        self.assertFalse(w.is_done(old, 600, 120, 10))                    # 11 read: a cap of 10 might have cut it
+        self.assertFalse(w.is_done(dict(old, txs=10), 600, 120, 10) or w.is_done(old, 600, 120, 11))
+        self.assertIn("(the cap's second +9 s, +1 read to its end; covered to +12 s; 9 that did not fail not read)",
+                      w._cap_text(s))
+        # the N-th one alone in its second: no rest, the next second is the cut
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=6)
+        self.assertEqual((s["cap"]["rest"], s["cap"]["t"], s["covered_to"], len(lines)), (0, T0 + 7, T0 + 8, 6))
+        # past the N-th only failed ones and its own second: nothing was cut, complete
+        led2 = Ledger()
+        mint2, curve2 = led2.coin(131, T0, [(1.0, key("a"), True, 10 ** 7), (2.0, key("b"), True, 10 ** 7),
+                                            (2.2, key("c"), True, 10 ** 7), (5.0, key("d"), True, 10 ** 7)],
+                                  failed=(3,))
+        lines, s = w.fetch_coin(self.rpc(led2), coin_dict(mint2, curve2, T0), window_s=600, max_tx=3)
+        self.assertEqual((s["complete"], s["why"], s["cap"], len(lines), s["failed_tx"]), (True, None, None, 4, 1))
+
+    def test_a_cap_second_over_the_bound_is_dropped_whole(self):
+        """A second holding more than N more past the N-th (no coin seen comes near; the bound keeps a coin's cost
+        at 2 N): the cut falls at that second (covered_to its blockTime): what was read of it is in the file, the
+        study's "before covered_to" drops it whole, never half of it."""
+        led = Ledger()
+        rows = [(1.0, key("a"), True, 10 ** 7)] + [(2.0 + 0.05 * j, key("b%d" % j), True, 10 ** 7) for j in range(10)]
+        mint, curve = led.coin(132, T0, rows)
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=3)
+        self.assertEqual(s["cap"], {"n": 3, "t": T0 + 2, "rest": 3, "whole": False, "next_t": T0 + 2, "unread": 6})
+        self.assertEqual((s["covered_to"], len(lines)), (T0 + 2, 6))
+        self.assertEqual(sum(1 for x in lines if x["t"] < s["covered_to"]), 2)        # the dev buy and +1 s
+        self.assertEqual(sum(1 for m, _ in led.calls if m == "getTransaction"), 6)
+        self.assertIn("over the bound, that second dropped whole", w._cap_text(s))
+
+    def test_the_cap_counts_only_the_oldest_across_pages(self):
+        """2400 signatures, two of three failed (a sniped coin): three pages, and the cap reads the oldest ten that did
+        not fail (and the rest of the tenth's second), never a newer one first."""
+        led = Ledger()
+        rows = [(1.0 + 0.2 * i, key("p%d" % (i % 50)), True, 10 ** 6) for i in range(2400)]
+        mint, curve = led.coin(133, T0, rows, failed=[i for i in range(2400) if i % 3])
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, max_tx=10)
+        self.assertEqual(s["pages"], 3)
+        ok = [e for e in led.sigs[curve] if e["err"] is None]
+        n = 10 + sum(1 for e in ok[10:] if e["blockTime"] == ok[9]["blockTime"])
+        self.assertEqual([p[0] for m, p in led.calls if m == "getTransaction"], [e["signature"] for e in ok[:n]])
+        self.assertEqual((s["failed_tx"], s["covered_to"], s["cap"]["unread"]), (1600, ok[n]["blockTime"],
+                                                                              len(ok) - n))
+
+    def spoil(self, led, sig, how):
+        """A ledger transaction's TradeEvent made one that does not parse (how: short, side, vsol, long, unresolved:
+        its program index past the keys) -> the blob."""
+        ins = led.txs[sig]["meta"]["innerInstructions"][0]["instructions"][0]
+        raw = w.b58decode(ins["data"])
+        tag, ev = raw[:8], bytearray(raw[8:])
+        if how == "short":
+            ev = ev[:100]
+        elif how == "side":
+            ev[56] = 7
+        elif how == "vsol":
+            ev[97:105] = b"\0" * 8
+        elif how == "long":
+            ev[56] = 2
+            ev += (bytes(range(256)) * 2)[:271]
+        elif how == "unresolved":
+            ins["programIdIndex"] = 99
+        ins["data"] = w.b58encode(tag + bytes(ev))
+        return bytes(ev)
+
+    def test_the_blobs_of_a_hole_are_dumped_with_their_check(self):
+        """The probe's Gc8bCfM7EqgMQajB "does not parse (2)" said nothing more: now each blob of a hole is in the log
+        (probe and full runs): the signature in full, the slot, its length against EVENT_LEN, the check that failed,
+        its first 300 bytes in hex; 20 a run at most."""
+        led = Ledger()
+        mint, curve = led.coin(134, T0, [(2.0 + i, key("d%d" % i), True, 10 ** 7) for i in range(26)])
+        sigs = [e["signature"] for e in led.sigs[curve]]
+        blobs = {}
+        for i, how in [(1, "short"), (2, "vsol"), (3, "long"), (4, "unresolved")] + [(i, "side") for i in range(5, 26)]:
+            blobs[sigs[i]] = self.spoil(led, sigs[i], how)
+        said, seen = [], collections.Counter()
+        lines, s = w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, note=said.append, seen=seen)
+        self.assertEqual((s["tx_kinds"]["undecodable"], s["covered_to"]), (25, led.sigs[curve][1]["blockTime"]))
+        dumps = [x for x in said if x.startswith("wallets · DUMP ")]
+        self.assertEqual((len(dumps), seen["dumps"], seen["dumps_left_out"]), (20, 20, 5))
+        for k, x in enumerate(dumps):
+            self.assertTrue(x.startswith("wallets · DUMP %d/20 · " % (k + 1)), x[:40])
+            self.assertIn("signature %s · slot %d" % (sigs[k + 1], led.sigs[curve][k + 1]["slot"]), x)
+            self.assertIn("of mint %s" % mint, x)
+        self.assertIn("event_cpi blob 1 of 1 of mint", dumps[0])
+        self.assertIn("· 100 bytes (EVENT_LEN 129) · check: too short: 100 bytes, EVENT_LEN 129 · hex %s" % (
+            blobs[sigs[1]].hex()), dumps[0])
+        self.assertTrue(dumps[0].endswith(blobs[sigs[1]].hex()))
+        self.assertIn("check: virtual SOL reserves 0 (offsets 97 / 105)", dumps[1])
+        self.assertIn("· 400 bytes (EVENT_LEN 129) · check: is_buy byte 0x02 at offset 56 (not 0 or 1) · hex %s ... "
+                      "(+100 bytes)" % blobs[sigs[3]][:300].hex(), dumps[2])
+        self.assertIn("unresolved blob 1 of 1", dumps[3])
+        self.assertIn("check: parses, but its program index is past the keys", dumps[3])
+        self.assertIn("check: is_buy byte 0x07", dumps[4])
+        # a second coin in the same run: the run's bound is spent
+        led.calls = []
+        w.fetch_coin(self.rpc(led), coin_dict(mint, curve, T0), window_s=600, note=said.append, seen=seen)
+        self.assertEqual(len([x for x in said if x.startswith("wallets · DUMP ")]), 20)
+        # a full run (not a probe) dumps them too
+        tapes = os.path.join(self.dir, "tapes")
+        self.write_tapes(tapes, [(mint, curve, T0)])
+        said = []
+        rep = w.fetch(tapes, os.path.join(self.dir, "full"), window_s=600, rpc=self.rpc(led), tag="f",
+                      now=T0 + 10 ** 5, say=said.append)
+        self.assertEqual(len([x for x in said if x.startswith("wallets · DUMP ")]), 20)
+        # the review's rpc/R4-2: the blobs past the bound were counted and never read: the report and the run's
+        # summary line say how many (one bad coin or a decoder break: whether DECODER_REV must move)
+        self.assertEqual(rep["dumps"], {"shown": 20, "left_out": 5, "max": 20})
+        self.assertIn("20 hole blobs dumped, 5 more left out (DUMPS 20 a run)", w.summary_text(rep))
+        self.assertIn("20 hole blobs dumped, 5 more left out (DUMPS 20 a run)", said[-1])
+        self.assertIn("5 more left out", w.fetch_markdown(rep))
+
+    def test_a_full_runs_log_gives_the_explain_input_of_a_hole_no_dump_shows(self):
+        """The review's rpc/R4-1: the workflow says the explain input comes from the log's "first hole" and DUMP lines,
+        but a full run's coin line printed only the hole signature's first 16 characters and the mint's first 8 (no
+        curve, no slot), and parse_spec needs the whole signature, or the curve and the slot: a missing hole, or an
+        undecodable one with no blob ("no meta"), could not be explained from the log. Now the coin line carries the
+        signature in full, its slot and the curve, and both specs built from it parse."""
+        for how in ("missing", "no meta"):
+            led = Ledger()
+            mint, curve = led.coin(160, T0, [(0.5 * i, key("x%d" % i), True, 10 ** 8) for i in range(30)])
+            sigs = [e["signature"] for e in led.sigs[curve]]
+            if how == "missing":
+                led.null[sigs[11]] = "always"
+            else:
+                led.txs[sigs[11]]["meta"] = None
+            tapes = os.path.join(self.dir, "tapes-" + how.replace(" ", "_"))
+            self.write_tapes(tapes, [(mint, curve, T0)])
+            said = []
+            w.fetch(tapes, os.path.join(self.dir, "out-" + how.replace(" ", "_")), window_s=600, rpc=self.rpc(led),
+                    tag="r", now=T0 + 10 ** 5, say=said.append)
+            self.assertFalse(any(x.startswith("wallets · DUMP ") for x in said))      # no blob: no DUMP line
+            slot = led.sigs[curve][11]["slot"]
+            line = next(x for x in said if x.startswith("wallets · 1/1 coins:"))
+            kind = "missing" if how == "missing" else "undecodable"
+            self.assertIn("first hole: %s at place 11 of 31, signature %s, slot %d, curve %s" % (kind, sigs[11], slot,
+                                                                                               curve), line)
+            self.assertEqual(w.parse_spec("sig=%s" % sigs[11]), {"sig": sigs[11]})
+            self.assertEqual(w.parse_spec("curve=%s slot=%d prefix=%s" % (curve, slot, sigs[11][:16])),
+                             {"curve": curve, "slot": slot, "prefix": sigs[11][:16]})
+
+    def test_the_report_counts_the_coins_done_for_the_chain(self):
+        """wallets.json says how many coins are done in all the runs' trades and how many watched ones are not yet:
+        the workflow's chain stops at max_coins (chain_next)."""
+        led = Ledger()
+        coins = []
+        for i in range(4):
+            mint, curve = led.coin(140 + i, T0 + 1000 * i, [(3.0 + j, key("cc%d" % j), True, 10 ** 7)
+                                                            for j in range(3)])
+            coins.append((mint, curve, T0 + 1000 * i))
+        tapes = os.path.join(self.dir, "tapes")
+        self.write_tapes(tapes, coins)
+        out = os.path.join(self.dir, "t")
+        quiet = lambda x: None
+        r1 = w.fetch(tapes, out, window_s=600, max_coins=3, rpc=self.rpc(led), tag="a", now=T0 + 10 ** 5, say=quiet)
+        self.assertEqual((r1["done_total"], r1["left"], r1["target"], r1["fetched"]), (3, 1, 3, 3))
+        self.assertIn("3 coins done in the runs' trades that the study can still use (created since %s: the tapes' "
+                      "336 h less 6 h for each of the chain's 0 runs still to go; the chain's target 3; 3 done in all "
+                      "the runs' trades), 1 watched coins not yet" % w.iso(T0 + 10 ** 5 - 336 * 3600.0),
+                      w.summary_text(r1))
+        self.assertEqual(w.chain_next(r1, 4)[0], 0)                     # the target is reached
+        r2 = w.fetch(tapes, out, window_s=600, max_coins=10, rpc=self.rpc(led), tag="b", now=T0 + 10 ** 5, say=quiet)
+        self.assertEqual((r2["done_before"], r2["done_total"], r2["left"], r2["fetched"]), (3, 4, 0, 1))
+        r3 = w.fetch(tapes, out, window_s=600, max_coins=10, rpc=self.rpc(led), tag="c", now=T0 + 10 ** 5, say=quiet)
+        self.assertEqual((r3["stopped"], r3["done_total"], r3["left"]), ("nothing to fetch", 4, 0))
+        self.assertEqual(w.chain_next(r3, 4), (0, "no watched coin left to fetch"))
+        rp = w.fetch(tapes, os.path.join(self.dir, "p"), window_s=600, probe=2, rpc=self.rpc(led), tag="p",
+                     now=T0 + 10 ** 5, say=quiet)
+        self.assertEqual((rp["done_total"], rp["left"]), (0, 4))         # a probe's coins are never done
+
+    def test_the_chains_target_counts_only_the_coins_the_study_can_still_use(self):
+        """The review's ops/R5-1: done_total counted every done coin of the pulled trades (kept 30 days), while the
+        final study leaves out every coin created before its downloaded tapes start (14 days at most): a chain
+        dispatched again 20 days after an earlier one stopped after its first run as "target reached", the study
+        judging only that run's coins. Five coins done 20 days ago, then a run of a 5-run chain on new tapes whose
+        budget leaves watched coins unfetched: the old five count for nothing, the chain goes on, and done_total is
+        what copystudy.load keeps on the new tapes."""
+        cs = load("memebot", "copystudy")
+        led = Ledger()
+        old_t = T0 - 20 * 86400
+
+        def tapes_at(folder, coins, base):
+            os.makedirs(folder, exist_ok=True)
+            lines = [{"k": "start", "t": base - 100, "v": 2, "cfg": {}}, {"k": "sol", "t": base - 99, "usd": 150.0}]
+            for i, (mint, curve, t0) in enumerate(coins):
+                lines.append({"k": "create", "t": t0, "m": mint, "symbol": "C%d" % i, "name": "Coin %d" % i,
+                              "creator": key("dev-of-%s" % mint), "initialBuy": 0, "solAmount": 0,
+                              "bondingCurveKey": curve, "vSolInBondingCurve": 30.0, "vTokensInBondingCurve": 1.073e9,
+                              "marketCapSol": 27.96, "is_mayhem_mode": False, "pool": "pump", "_rx": t0})
+                for k in range(1, 6):
+                    lines.append({"k": "c", "t": t0 + k, "m": mint, "s": 1000 + k, "vs": int(30.1e9),
+                                  "vt": int(30 * 1.073e9 / 30.1 * 1e6), "rs": int(0.1e9)})
+            with open(os.path.join(folder, time.strftime("%Y-%m-%dT%H.jsonl", time.gmtime(base))), "w") as fh:
+                for x in sorted(lines, key=lambda x: x["t"]):
+                    fh.write(json.dumps(x) + "\n")
+            return os.path.dirname(folder)
+
+        def coins(n, base, salt):
+            got = []
+            for i in range(n):
+                m, c = led.coin(salt + i, base + 1000 * i, [(3.0 + j, key("%d-%d" % (salt, j)), True, 10 ** 7)
+                                                           for j in range(3)])
+                got.append((m, c, base + 1000 * i))
+            return got
+
+        out = os.path.join(self.dir, "trades")
+        quiet = lambda x: None
+        t_old = tapes_at(os.path.join(self.dir, "tapes_old", "1-1"), coins(5, old_t, 500), old_t)
+        t_new = tapes_at(os.path.join(self.dir, "tapes_new", "2-1"), coins(10, T0, 600), T0)
+        r1 = w.fetch(t_old, out, window_s=600, max_coins=5, rpc=self.rpc(led), tag="111", now=old_t + 10 ** 5,
+                     say=quiet)
+        self.assertEqual((r1["fetched"], r1["done_total"]), (5, 5))
+        r2 = w.fetch(t_new, out, window_s=600, max_coins=8, rpc=self.rpc(led, max_calls=16), tag="222",
+                     now=T0 + 10 ** 5, say=quiet, runs=5)
+        self.assertGreater(r2["left"], 0)                                 # watched coins the budget left unfetched
+        self.assertEqual(r2["done_all"], 5 + r2["done_total"])           # the old five are done, never counted
+        self.assertEqual(r2["settings"]["keep_from"], w.iso(T0 + 10 ** 5 - (336 - 4 * 6) * 3600.0))
+        n, why = w.chain_next(r2, "5")
+        self.assertEqual(n, 4, why)                                       # the chain goes on
+        _, counts, _ = cs.load(out, t_new, max_tx=200)
+        self.assertEqual(counts["usable"], r2["done_total"])
+        self.assertEqual(counts["unusable"].get("created before the downloaded tapes"), 5)
+        # the workflow passes the chain's runs to the fetch
+        with open(os.path.join(ROOT, ".github", "workflows", "wallets.yml"), encoding="utf-8") as fh:
+            self.assertIn('--runs "${RUNS:-1}"', fh.read())
 
     def write_tapes(self, folder, coins, ran=()):
         write_tapes(folder, coins, ran)
@@ -1818,6 +2434,162 @@ class Sampling(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class Explain(unittest.TestCase):
+    """wallets.py explain: one transaction read again (one getTransaction) and shown byte by byte: the decoder's
+    verdict, the skeleton, every pump.fun instruction and Program data blob in hex with its TradeEvent check, the
+    log; or the curve's transactions in a slot, found by paging back only as far as that slot."""
+
+    def setUp(self):
+        env = unittest.mock.patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+
+    def probe_like(self, led, n=150):
+        """A coin whose third transaction is the probe's hole: an event CPI of the mint with is_buy 2 beside a
+        tagless pump.fun inner instruction, a log with its own Program data and instruction lines."""
+        mint, curve = led.coin(n, T0, [(2.0 + i, key("x%d" % i), True, 10 ** 7) for i in range(4)])
+        sig = led.sigs[curve][2]["signature"]
+        t = led.txs[sig]
+        ins = t["meta"]["innerInstructions"][0]["instructions"]
+        raw = bytearray(w.b58decode(ins[0]["data"]))
+        raw[8 + 56] = 2
+        ins[0]["data"] = w.b58encode(bytes(raw))
+        ins.append({"programIdIndex": 2, "accounts": [1], "data": w.b58encode(w.EVENT_CPI_TAG_LE), "stackHeight": 2})
+        t["meta"]["logMessages"].insert(2, "Program data: " + base64.b64encode(b"\x01\x02\x03").decode())
+        led.txs[sig] = v1(t)
+        led.txs[sig]["transaction"]["message"]["accountKeys"][1] = curve
+        return mint, curve, sig, bytes(raw)
+
+    def test_explain_one_signature(self):
+        led = Ledger()
+        mint, curve, sig, raw = self.probe_like(led)
+        said = []
+        code = w.main(["explain", "--sig", sig, "--mint", mint], rpc=rpc_with(led, Clock()), say=said.append)
+        self.assertEqual(code, 0)
+        self.assertEqual([m for m, _ in led.calls], ["getTransaction"])            # one call
+        self.assertEqual(led.calls[0][1][1], {"encoding": "json", "commitment": "confirmed",
+                                              "maxSupportedTransactionVersion": 1})
+        text = "\n".join(said)
+        for part in ("explain · %s · slot " % sig, "· version 1 ·",
+                     "the decoder, as a trade of mint %s: undecodable (a TradeEvent of the mint that does not parse "
+                     "(1)) · 0 trades · its 1 blobs that do not parse are shown below" % mint,
+                     "explain · skeleton · version 1",
+                     "pump.fun inner heads e445a52e51cb9a1d+ x1, e445a52e51cb9a1d+bddb7fd34ee661ee x1",
+                     "inner instruction 0.0 (stack 2) to pump.fun · 137 bytes · event-CPI tag (le) · head "
+                     "bddb7fd34ee661ee · TradeEvent: DOES NOT PARSE: is_buy byte 0x02 at offset 56 (not 0 or 1)",
+                     "fields as read: mint %s, sol " % mint, "is_buy_byte 2, user ",
+                     "bytes_after 0 · hex " + raw.hex(),
+                     "inner instruction 0.1 (stack 2) to pump.fun · 8 bytes · event-CPI tag (le) · head  · hex "
+                     "e445a52e51cb9a1d", "Program data while pump.fun ran · 3 bytes · head 010203 · hex 010203",
+                     "top-level instruction 0 to pump.fun", "explain · log: Program log: Instruction: Buy",
+                     "postTokenBalances of the mint"):
+            self.assertIn(part, text)
+        # no --mint: every TradeEvent's mint is tried
+        said = []
+        self.assertEqual(w.main(["explain", "--sig", sig], rpc=rpc_with(led, Clock()), say=said.append), 0)
+        self.assertTrue(any("the decoder, as a trade of mint %s: undecodable" % mint in x for x in said))
+        # a signature the node does not have: said, exit 1
+        led.txs.pop(sig)
+        said = []
+        self.assertEqual(w.main(["explain", "--sig", sig], rpc=rpc_with(led, Clock()), say=said.append), 1)
+        self.assertIn("no transaction (null: the node does not have it)", said[-1])
+
+    def test_explain_a_curve_slot_and_prefix(self):
+        """--curve --slot --sig-prefix (the log's "first hole" line has them): the curve busy long after the slot
+        (2500 later transactions) is paged from a block just after the slot (getBlock: one page, not three), never
+        past it; without such a block (a node with no getBlock) from now, at most --max-pages pages."""
+        led = JumpLedger()
+        rows = [(2.0 + i, key("y%d" % i), True, 10 ** 7) for i in range(4)]
+        mint, curve = led.clocked(151, T0, rows, after=2500)
+        e = led.sigs[curve][2]
+        sig, raw = e["signature"], None
+        said = []
+        code = w.main(["explain", "--spec", "curve=%s slot=%d prefix=%s" % (curve, e["slot"], sig[:16])],
+                      rpc=rpc_with(led, Clock()), say=said.append)
+        self.assertEqual(code, 0)
+        kinds = collections.Counter(m for m, _ in led.calls)
+        self.assertEqual((kinds["getBlock"], kinds["getSignaturesForAddress"], kinds["getTransaction"]), (1, 1, 1))
+        self.assertEqual([p for m, p in led.calls if m == "getTransaction"][0][0], sig)
+        self.assertIn("explain · 1 signatures of curve %s in slot %d starting %s (1 pages, from a block just after "
+                      "the slot)" % (curve, e["slot"], sig[:16]), said)
+        self.assertTrue(any(x.startswith("explain · %s · slot %d" % (sig, e["slot"])) for x in said))
+        led2 = Ledger()
+        mint2, curve2 = led2.coin(152, T0, rows, after=2500)
+        e2 = led2.sigs[curve2][1]
+        said = []
+        code = w.main(["explain", "--curve", curve2, "--slot", str(e2["slot"]), "--max-pages", "2"],
+                      rpc=rpc_with(led2, Clock()), say=said.append)
+        self.assertEqual(code, 1)                                               # two pages do not reach it
+        self.assertEqual(sum(1 for m, _ in led2.calls if m == "getSignaturesForAddress"), 2)
+        led2.calls = []
+        code = w.main(["explain", "--curve", curve2, "--slot", str(e2["slot"])], rpc=rpc_with(led2, Clock()),
+                      say=said.append)
+        self.assertEqual(code, 0)
+        self.assertEqual(sum(1 for m, _ in led2.calls if m == "getSignaturesForAddress"), 3)
+        self.assertEqual([p[0] for m, p in led2.calls if m == "getTransaction"], [e2["signature"]])
+
+    def test_the_spec(self):
+        c, s_ = key("c"), w.b58encode(hashlib.sha256(b"s").digest() * 2)
+        self.assertEqual(w.parse_spec("curve=%s slot=474694448 prefix=Gc8bCfM7EqgMQajB" % c),
+                         {"curve": c, "slot": 474694448, "prefix": "Gc8bCfM7EqgMQajB"})
+        self.assertEqual(w.parse_spec(" sig=%s, mint=%s " % (s_, c)), {"sig": s_, "mint": c})
+        for bad in ("", "slot=5", "curve=%s" % c, "sig=abc", "curve=%s slot=x1" % c, "curve=0OIl slot=1",
+                    "curve=%s slot=1 who=me" % c, "sig=%s sig=%s" % (s_, s_), "sig=%s; rm -rf /" % s_,
+                    "curve=%s slot=1 prefix=0" % c):
+            with self.assertRaises(ValueError, msg=bad):
+                w.parse_spec(bad)
+        for argv in (["explain"], ["explain", "--sig", "abc"], ["explain", "--spec", "slot=1"],
+                     ["explain", "--curve", c], ["explain", "--curve", c, "--slot", "x"]):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
+                w.main(argv, rpc=rpc_with(Ledger(), Clock()), say=lambda x: None)
+            self.assertEqual(cm.exception.code, 2, argv)
+
+
+class Chain(unittest.TestCase):
+    """The workflow's chain (wallets.yml's last steps): the next run's runs from this run's report."""
+
+    def test_chain_next(self):
+        rep = {"settings": {"probe": 0, "max_coins": 1200}, "stopped": "time", "stopped_kind": "Budget",
+               "done_total": 250, "left": 20000, "target": 1200}
+        self.assertEqual(w.chain_next(rep, "5"), (4, "250 coins done of 1200, 20000 watched coins not yet"))
+        self.assertEqual(w.chain_next(rep, "2")[0], 1)
+        self.assertEqual(w.chain_next(rep, "1"), (0, "the last run of the chain (runs 1)"))
+        self.assertEqual(w.chain_next(rep, "0")[0], 0)
+        self.assertEqual(w.chain_next(rep, "50")[0], 11)                # 12 runs at most
+        self.assertEqual(w.chain_next(rep, "x")[0], 0)
+        self.assertEqual(w.chain_next(None, "3"), (2, "the report could not be read: chained anyway"))
+        self.assertEqual(w.chain_next(dict(rep, settings={"probe": 25}), "3"), (0, "a probe never chains"))
+        n, why = w.chain_next(dict(rep, stopped="HTTP 403 from the RPC node: it refuses this client",
+                                   stopped_kind="Blocked"), "3")
+        self.assertEqual(n, 0)
+        self.assertIn("403", why)
+        n, why = w.chain_next(dict(rep, stopped="12 answers in a row were 429", stopped_kind="Blocked"), "3")
+        self.assertEqual(n, 0)
+        self.assertEqual(w.chain_next(dict(rep, done_total=1200), "3")[0], 0)
+        self.assertEqual(w.chain_next(dict(rep, stopped="nothing to fetch", left=0), "3")[0], 0)
+        self.assertEqual(w.chain_next({"settings": {"max_coins": 1200}, "target": 1200, "done_total": 250, "left": 0,
+                                       "stopped": None}, "3")[0], 0)   # no watched coin left, whatever stopped it
+        self.assertEqual(w.chain_next({"settings": {}}, "3")[0], 2)    # an old report: chained anyway
+
+    def test_the_command_line(self):
+        d = tempfile.mkdtemp(prefix="wallets-chain-")
+        self.addCleanup(shutil.rmtree, d, True)
+        env = unittest.mock.patch.dict(os.environ)
+        env.start()
+        self.addCleanup(env.stop)
+        rep, out = os.path.join(d, "wallets.json"), os.path.join(d, "out")
+        with open(rep, "w") as fh:
+            json.dump({"settings": {"probe": 0}, "done_total": 10, "left": 5, "target": 1200}, fh)
+        said = []
+        self.assertEqual(w.main(["chain", "--report", rep, "--runs", "3", "--github-output", out], say=said.append), 0)
+        self.assertEqual(said, ["wallets · chain: 10 coins done of 1200, 5 watched coins not yet -> the next run with "
+                                "runs 2"])
+        self.assertEqual(w.main(["chain", "--report", os.path.join(d, "none.json"), "--runs", "1", "--github-output",
+                                 out], say=said.append), 0)
+        with open(out) as fh:
+            self.assertEqual(fh.read(), "next=2\nnext=0\n")
+
+
 class FakeGitHub(object):
     """GitHub's REST API, made up: the artifact list, the workflow, its runs, each artifact's zip (a redirect)."""
 
@@ -1851,6 +2623,40 @@ def _zip(files):
         for n, t in files.items():
             z.writestr(n, t)
     return buf.getvalue()
+
+
+class FakeLooks(object):
+    """GitHub's API as wallets.pull calls it (get_json / pages / download), made up for the earlier looks: each
+    artifact (name, look id) a copystudy.json of 42 combinations, each run on its branch (a workflow_dispatch of
+    wallets.yml in o/r), the downloads in `bad` an HTTP 502, the listing an HTTP 502 (listing) or cut at its page
+    bound (cut: pages' own warning)."""
+
+    def __init__(self, arts, branches, bad=(), listing=False, cut=False):
+        self.arts, self.branches, self.bad, self.listing, self.cut = list(arts), branches, set(bad), listing, cut
+
+    def get_json(self, path):
+        if path == "/repos/o/r":
+            return {"default_branch": "main"}, {}
+        if "/actions/workflows/" in path:
+            return {"id": 77, "path": ".github/workflows/wallets.yml"}, {}
+        rid = int(path.rsplit("/", 1)[1])
+        return {"id": rid, "workflow_id": 77, "path": ".github/workflows/wallets.yml", "event": "workflow_dispatch",
+                "head_repository": {"full_name": "o/r"}, "head_branch": self.branches[rid]}, {}
+
+    def pages(self, path, key, warn=None):
+        if self.listing:
+            raise w.fetch_tapes.ApiError(502, path, "Bad Gateway")
+        for name, _ in self.arts:
+            yield {"id": name, "name": name, "expired": False, "created_at": "2026-11-26T10:00:00Z",
+                   "archive_download_url": "dl/" + name}
+        if self.cut and warn:
+            warn("stopped after 100 pages of %s (10000 items): the rest is not read" % path)
+
+    def download(self, url):
+        name = url[len("dl/"):]
+        if name in self.bad:
+            raise w.fetch_tapes.ApiError(502, url, "Bad Gateway")
+        return _zip({"copystudy.json": json.dumps({"look": {"id": dict(self.arts)[name], "combos": 42}})})
 
 
 class Pull(unittest.TestCase):
@@ -1900,6 +2706,91 @@ class Pull(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_strict_pull_fails_when_any_look_is_not_read(self):
+        """The review's ops/R5-2: the looks pull failed open (a listing that could not be read: exit 0 and "this run
+        starts from none"; a download that failed: a plain "warning:" line and exit 0; a listing cut at its page
+        bound: a warning), and the study then ran on the looks that came, a Bonferroni M too small (3 earlier looks
+        lost: M 42 instead of 168, z 3.241 instead of 3.617: anti-conservative). --strict (the workflow's looks step,
+        which the study steps need) exits 1 on each of the three, said as an error; a failed download is a ::warning::
+        annotation under GitHub Actions; every look read: 0. Without --strict (the trades pull) it still fails open."""
+        cs = load("memebot", "copystudy")
+        arts, on_main = [("copystudy-11", "a"), ("copystudy-12", "b")], {11: "main", 12: "main"}
+        d = tempfile.mkdtemp(prefix="wallets-strict-")
+        try:
+            def go(api, strict, tag):
+                said, out, man = [], os.path.join(d, tag), os.path.join(d, tag + ".json")
+                with unittest.mock.patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+                    code = w.main(["pull", "--repo", "o/r", "--prefix", "copystudy", "--out", out, "--manifest", man]
+                                  + (["--strict"] if strict else []), api=api, say=said.append)
+                with open(man, encoding="utf-8") as fh:
+                    return code, json.load(fh), said, sorted(cs.read_looks(out))
+
+            for name, api, mark in (("listing", FakeLooks(arts, on_main, listing=True), "error"),
+                                    ("download", FakeLooks(arts, on_main, bad={"copystudy-12"}), "failed"),
+                                    ("cut", FakeLooks(arts, on_main, cut=True), "truncated")):
+                code, man, said, _ = go(api, False, name + "-open")
+                self.assertEqual(code, 0, name)
+                self.assertTrue(man.get(mark), (name, man))
+                code, man, said, got = go(api, True, name + "-strict")
+                self.assertEqual(code, 1, name)
+                self.assertTrue(man.get(mark), (name, man))
+                self.assertTrue(said[-1].startswith("::error::not every copystudy artifact was read ("), said[-1])
+                self.assertTrue(said[-1].endswith("): --strict"), said[-1])
+                if name == "download":
+                    self.assertEqual(got, ["a"])
+                    self.assertIn("::warning::copystudy-12 not downloaded: ApiError: HTTP 502 from dl/copystudy-12: "
+                                  "Bad Gateway", said)
+                    self.assertEqual(man["failed"], ["copystudy-12: ApiError: HTTP 502 from dl/copystudy-12: "
+                                                     "Bad Gateway"])
+            code, man, said, got = go(FakeLooks(arts, on_main), True, "whole")
+            self.assertEqual((code, got, man["failed"]), (0, ["a", "b"], []))
+            self.assertNotIn("error", man)
+            self.assertNotIn("truncated", man)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_a_look_on_another_branch_is_pulled_with_any_branch(self):
+        """The review's ops/R5-3: a study on another branch (dispatched there: no chain, the copy study runs) is a look
+        at the default branch's held-out coins all the same, and the looks pull took the default branch's runs only
+        (fetch_tapes.not_the_bot): the default branch's next study never counted it. The workflow's looks pull passes
+        --branch '*' (Workflow.test_every_earlier_look_or_no_study); here pull itself: without a branch the other
+        branch's report is left out, with "*" it is read and counted."""
+        cs = load("memebot", "copystudy")
+        api = FakeLooks([("copystudy-11", "a"), ("copystudy-13", "c")], {11: "main", 13: "try-x"})
+        d = tempfile.mkdtemp(prefix="wallets-branch-")
+        try:
+            man = w.pull(api, "o/r", os.path.join(d, "main"), say=lambda m: None, prefix="copystudy")
+            self.assertEqual(man["skipped"], ["copystudy-13: a run on the branch try-x (the bot's is main)"])
+            self.assertEqual(sorted(cs.read_looks(os.path.join(d, "main"))), ["a"])
+            man = w.pull(api, "o/r", os.path.join(d, "any"), branch="*", say=lambda m: None, prefix="copystudy")
+            self.assertEqual((man["skipped"], len(man["pulled"])), ([], 2))
+            self.assertEqual(sorted(cs.read_looks(os.path.join(d, "any"))), ["a", "c"])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_each_attempts_report_is_its_own_look(self):
+        """The review's ops/R5-4: the reports were one artifact a run (copystudy-<run id>, overwrite: true), so a
+        re-run attempt that studied again (its held-out coins and look id differ: it fetched more) replaced the look
+        its first attempt had published, and every later study counted one look too few. The workflow uploads
+        copystudy-<run id>-<attempt> (Workflow.test_every_earlier_look_or_no_study); pull reads each attempt into
+        OUT/<run id>-<attempt>/ side by side and read_looks counts both; two attempts with the same id (the same coins
+        judged the same way) are one look; an older copystudy-<run id> is still read."""
+        cs = load("memebot", "copystudy")
+        arts = [("copystudy-400", "W"), ("copystudy-500-1", "X"), ("copystudy-500-2", "Y"),
+                ("copystudy-501-1", "Z"), ("copystudy-501-2", "Z")]
+        api = FakeLooks(arts, {400: "main", 500: "main", 501: "main"})
+        d = tempfile.mkdtemp(prefix="wallets-attempts-")
+        try:
+            out = os.path.join(d, "looks")
+            man = w.pull(api, "o/r", out, say=lambda m: None, prefix="copystudy")
+            self.assertEqual([p["name"] for p in man["pulled"]], [n for n, _ in arts])
+            self.assertEqual(sorted(os.listdir(out)), ["400", "500-1", "500-2", "501-1", "501-2"])
+            looks = cs.read_looks(out)
+            self.assertEqual(sorted(looks), ["W", "X", "Y", "Z"])
+            self.assertEqual(sum(lk["combos"] for lk in looks.values()), 4 * 42)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
 
 class CommandLine(unittest.TestCase):
     def setUp(self):
@@ -1934,6 +2825,19 @@ class CommandLine(unittest.TestCase):
                 with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as cm:
                     w.main(bad, say=lambda s: None)
                 self.assertEqual(cm.exception.code, 2, bad)
+            # --max-tx: 200 by default, the flag's when given (the review's tests F7)
+            led3 = Ledger()
+            mint3, curve3 = led3.coin(51, T0, [(2.0 + 0.5 * i, key("cl%d" % i), True, 10 ** 7) for i in range(300)])
+            write_tapes(os.path.join(d, "tapes3"), [(mint3, curve3, T0)])
+            for extra, why in (([], "cap: 200 transactions"), (["--max-tx", "7"], "cap: 7 transactions")):
+                tag = "cap%d" % len(extra)
+                code = w.main(["fetch", "--tapes", os.path.join(d, "tapes3"), "--out", os.path.join(d, "t3"),
+                               "--tag", tag] + extra, rpc=rpc_with(led3, Clock()), now=T0 + 10 ** 5,
+                              say=lambda s: None)
+                self.assertEqual(code, 0)
+                with open(os.path.join(d, "t3", tag, "trades.jsonl")) as fh:
+                    summ = [json.loads(x) for x in fh][-1]
+                self.assertEqual((summ["k"], summ["why"], summ["max_tx"]), ("coin", why, int(why.split()[1])))
             # a node that refuses everything: exit 1, said
             said = []
             code = w.main(["fetch", "--tapes", os.path.join(d, "tapes"), "--out", os.path.join(d, "t2"), "--tag", "x"],
@@ -1964,9 +2868,9 @@ class Workflow(unittest.TestCase):
         self.assertEqual(list(on), ["workflow_dispatch"])
         self.assertEqual({k: v["default"] for k, v in on["workflow_dispatch"]["inputs"].items()},
                          {"hours": "96", "max_coins": "1200", "window_s": "600", "seed": "7", "probe": "0",
-                          "max_minutes": "300"})
-        self.assertEqual(doc["permissions"], {"actions": "read", "contents": "read"})
-        self.assertEqual(doc["concurrency"]["group"], "wallets")
+                          "max_minutes": "300", "max_tx": "200", "runs": "1", "explain": ""})
+        self.assertEqual(doc["permissions"], {"actions": "read", "contents": "read"})     # the review's workflow W6
+        self.assertEqual(doc["concurrency"], {"group": "wallets", "cancel-in-progress": False})
         job = doc["jobs"]["wallets"]
         self.assertLessEqual(job["timeout-minutes"], 360)
         self.assertGreaterEqual(job["timeout-minutes"], 300 + 30)
@@ -1980,22 +2884,301 @@ class Workflow(unittest.TestCase):
         self.assertIn("always()", str(tr.get("if")))
         py = next(s for s in job["steps"] if str(s.get("uses", "")).startswith("actions/setup-python"))
         self.assertEqual(py["with"]["python-version"], "3.12")
+        names = [str(s.get("name", "")) for s in job["steps"]]
+        step = lambda word: job["steps"][next(i for i, n in enumerate(names) if word in n)]
+        at = lambda word: next(i for i, n in enumerate(names) if word in n)
+        fetch, ex, chain = step("The wallets"), step("Explain"), step("The chain (")
+        study, stapes, go = step("The copy study ("), step("The study's tapes"), step("The chain's go")
+        self.assertEqual(fetch["id"], "fetch")
+        self.assertIn('--max-tx "${MAX_TX:-200}"', fetch["run"])
+        self.assertEqual(fetch["env"]["MAX_TX"], "${{ inputs.max_tx }}")
+        # explain: its own step before the fetch, only when set, never stopping the run
+        self.assertLess(at("Explain"), at("The wallets"))
+        self.assertEqual(ex["if"], "${{ inputs.explain != '' }}")
+        self.assertIn('memebot/wallets.py explain --spec "$EXPLAIN"', ex["run"])
+        self.assertIn("|| echo", ex["run"])
+        # the chain: decided right after the fetch, from wallets.json alone, before the study (the review's stats F3,
+        # wallets W5, workflow W1, tests F4: the study runs on the chain's last run only, every intermediate study
+        # would be one more look); only after a fetch that succeeded, never cancelled, never a probe, on the default
+        # branch only (workflow W3: pull takes only its trades and looks)
+        self.assertEqual(at("The chain ("), at("The wallets") + 1)
+        self.assertLess(at("The chain ("), at("The copy study ("))
+        for part in ("!cancelled()", "steps.fetch.outcome == 'success'", "inputs.probe == '0'",
+                     "github.ref_name == github.event.repository.default_branch"):
+            self.assertIn(part, chain["if"])
+        self.assertIn("python3 memebot/wallets.py chain --report wallets.json --runs", chain["run"])
+        self.assertIn('--github-output "$GITHUB_OUTPUT"', chain["run"])
+        for st_ in (study, stapes):
+            for part in ("!cancelled()", "inputs.probe == '0'", "steps.chain.outputs.next == ''",
+                         "steps.chain.outputs.next == '0'"):
+                self.assertIn(part, st_["if"])
+        # the summary page's "the study waits" comes from the chain's go, once the uploads are known (the audit: a
+        # step before them wrote it for a chain that then stopped); a note when runs > 1 off the default branch
+        self.assertFalse(any("The copy study waits" in n for n in names))
+        note = step("No chain off the default branch")
+        for part in ("inputs.runs != '1'", "github.ref_name != github.event.repository.default_branch"):
+            self.assertIn(part, note["if"])
+        self.assertIn('>> "$GITHUB_STEP_SUMMARY"', note["run"])
+        # the study's N is the fetch's (stats F4 / workflow W7); its tapes reach back to the oldest pulled coin
+        # (stats F1 / wallets W4 / workflow W2 / tests F1), tapes/ stays the fetch's pool
+        self.assertIn('--max-tx "${MAX_TX:-200}"', study["run"])
+        self.assertEqual(study["env"], {"TAPES": "${{ steps.stapes.outputs.dir }}", "MAX_TX": "${{ inputs.max_tx }}"})
+        self.assertIn('--tapes "${TAPES:-tapes}"', study["run"])
+        self.assertLess(at("The study's tapes"), at("The copy study ("))
+        self.assertEqual(w.TAPES_KEEP_H, 336)                            # memebot.yml's 14 days of tapes
+        for part in ("wallets.read_trades(\"trades\"", "min(t0)", "wallets.TAPES_KEEP_H", "--out tapes_study",
+                     "--hours \"$H\"", 'echo "dir=tapes_study" >> "$GITHUB_OUTPUT"', 'not x.get("probe")',
+                     "wallets.fits_cap(x, n)",
+                     '"${MAX_TX:-200}" <<\'EOF\''):
+            self.assertIn(part, stapes["run"], part)
+        self.assertEqual(stapes["env"]["MAX_TX"], "${{ inputs.max_tx }}")
+        # the uploads have ids; the chain's go is the wallets job's last step and needs both (workflow W5)
+        self.assertEqual((step("This run's trades")["id"], step("The reports")["id"]), ("trades_up", "reports_up"))
+        self.assertEqual(at("The chain's go"), len(names) - 1)
+        self.assertEqual(go["env"], {"NEXT": "${{ steps.chain.outputs.next }}",
+                                     "TRADES_UP": "${{ steps.trades_up.outcome }}",
+                                     "REPORTS_UP": "${{ steps.reports_up.outcome }}"})
+        self.assertIn('[ "$TRADES_UP" = success ] && [ "$REPORTS_UP" = success ]', go["run"])
+        self.assertIn('echo "next=$NEXT" >> "$GITHUB_OUTPUT"', go["run"])
+        self.assertEqual(job["outputs"], {"next": "${{ steps.go.outputs.next }}"})
+        self.assertIn("fetched_study.json", step("The reports")["with"]["path"])
+        self.assertFalse(any("gh workflow run" in str(s_.get("run", "")) for s_ in job["steps"]))
+        # the dispatch: its own job, the only token that may write (workflow W6), after the wallets job, never twice
+        # for one run (workflow W4: a re-run attempt reads its earlier attempts' steps first)
+        cj = doc["jobs"]["chain"]
+        self.assertEqual((cj["needs"], cj["permissions"], cj["runs-on"]), ("wallets", {"actions": "write"},
+                                                                          "ubuntu-latest"))
+        self.assertLessEqual(cj["timeout-minutes"], 10)
+        for part in ("!cancelled()", "needs.wallets.outputs.next != ''", "needs.wallets.outputs.next != '0'"):
+            self.assertIn(part, cj["if"])
+        chk, nxt = cj["steps"]                    # the audit of W4: the check its own step, the dispatch gated on it
+        self.assertTrue(nxt["name"].startswith("The next run of the chain"))
+        self.assertFalse(chk["name"].startswith("The next run of the chain"))  # its success is never a dispatch
+        self.assertEqual((chk["id"], nxt["if"]), ("before", "${{ steps.before.outputs.go == '1' }}"))
+        self.assertNotIn("exit 0", nxt["run"])     # the dispatch step concludes "success" only by dispatching
+        self.assertEqual(nxt["env"]["GH_TOKEN"], "${{ github.token }}")
+        self.assertEqual(nxt["env"]["GH_REPO"], "${{ github.repository }}")
+        self.assertEqual(nxt["env"]["NEXT"], "${{ needs.wallets.outputs.next }}")
+        self.assertIn('gh workflow run wallets.yml --ref "$GITHUB_REF_NAME"', nxt["run"])
+        self.assertIn('ARGS=(-f runs="$NEXT")', nxt["run"])
+        for part in ("GITHUB_RUN_ATTEMPT", 'actions/runs/$GITHUB_RUN_ID/attempts/$a/jobs',
+                     'startswith("The next run of the chain")', '.conclusion == "success"', 'echo "go=1"'):
+            self.assertIn(part, chk["run"])
+        self.assertNotIn("gh workflow run", chk["run"])
+        for name in on["workflow_dispatch"]["inputs"]:                      # every input passed on, runs - 1
+            if name != "runs":
+                self.assertIn('"%s=$%s"' % (name, name.upper()), nxt["run"], name)
+                self.assertEqual(nxt["env"][name.upper()], "${{ inputs.%s }}" % name)
+        self.assertNotIn("memebot.yml", nxt["run"])                         # never the bot's workflow
+    def steps(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML is not installed")
+        if not shutil.which("bash"):
+            self.skipTest("no bash")
+        doc = yaml.safe_load(self.text)
+        return doc["jobs"]["wallets"]["steps"], doc["jobs"]["chain"]["steps"]
+
+    def bash(self, script, env):
+        """A step's run as GitHub runs it (bash --noprofile --norc -eo pipefail) -> its exit code."""
+        import subprocess
+        return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script], env=env,
+                              capture_output=True, text=True).returncode
+
+    def test_a_skipped_dispatch_is_never_read_as_one_by_a_later_attempt(self):
+        """The audit of the workflow W4 fix: the check's "no dispatch" ends ("could not be read", "already
+        dispatched") were an exit 0 of the dispatch step itself, so it concluded "success" and a later attempt read
+        that as a dispatch. Attempt 1's gh workflow run fails (nothing dispatched); attempt 2 cannot read attempt 1
+        (an API error: no dispatch, never a second chain); attempt 3 dispatched nothing either ("attempt 2 ...
+        already dispatched: none again", false). Now the check is its own step and the dispatch step concludes
+        "success" only by dispatching: attempt 3 dispatches, attempt 4 never again. gh is a fake reading the
+        attempts' jobs through the real jq."""
+        _, (chk, nxt) = self.steps()
+        if not shutil.which("jq"):
+            self.skipTest("no jq")
+        d = tempfile.mkdtemp(prefix="wallets-rerun-")
+        self.addCleanup(shutil.rmtree, d, True)
+        os.makedirs(os.path.join(d, "bin"))
+        gh = os.path.join(d, "bin", "gh")
+        with open(gh, "w") as fh:
+            fh.write('#!/bin/bash\n'
+                     'if [ "$1" = api ]; then\n'
+                     '  a=$(echo "$2" | sed -n "s#.*/attempts/\\([0-9]*\\)/jobs#\\1#p")\n'
+                     '  f="$FAKE/attempt$a.json"\n'
+                     '  [ -f "$f" ] && [ ! -f "$FAKE/unreadable$a" ] || { echo "HTTP 502" >&2; exit 1; }\n'
+                     '  [ "$3" = --jq ] && jq -r "$4" "$f"; exit 0\n'
+                     'fi\n'
+                     'if [ "$1" = workflow ] && [ "$2" = run ]; then\n'
+                     '  [ -z "$FAIL_RUN" ] || { echo "HTTP 500" >&2; exit 1; }\n'
+                     '  echo "$*" >> "$FAKE/dispatched"; exit 0\n'
+                     'fi\n'
+                     'exit 3\n')
+        os.chmod(gh, 0o755)
+
+        def attempt(n, fail_run=False, unreadable=()):
+            for a in range(1, n):
+                flag = os.path.join(d, "unreadable%d" % a)
+                if a in unreadable:
+                    open(flag, "w").close()
+                elif os.path.exists(flag):
+                    os.remove(flag)
+            out = os.path.join(d, "out%d" % n)
+            open(out, "w").close()
+            env = dict(os.environ, PATH=os.path.join(d, "bin") + os.pathsep + os.environ.get("PATH", ""), FAKE=d,
+                       GITHUB_RUN_ATTEMPT=str(n), GITHUB_RUN_ID="99", GITHUB_REPOSITORY="o/r", GITHUB_REF_NAME="main",
+                       GITHUB_OUTPUT=out, NEXT="3", HOURS="96", MAX_COINS="1200", WINDOW_S="", SEED="7", PROBE="0",
+                       MAX_MINUTES="300", MAX_TX="200", EXPLAIN="", FAIL_RUN="1" if fail_run else "")
+            c1 = self.bash(chk["run"], env)
+            with open(out) as fh:
+                go = "go=1" in fh.read().split()
+            concl = "skipped"
+            if c1 == 0 and go:                                    # the dispatch step's if: steps.before.outputs.go
+                concl = "success" if self.bash(nxt["run"], env) == 0 else "failure"
+            with open(os.path.join(d, "attempt%d.json" % n), "w") as fh:
+                json.dump({"jobs": [{"name": "wallets", "steps": [{"name": "The wallets", "conclusion": "success"}]},
+                                    {"name": "chain", "steps": [
+                                        {"name": chk["name"], "conclusion": "success" if c1 == 0 else "failure"},
+                                        {"name": nxt["name"], "conclusion": concl}]}]}, fh)
+            return concl
+
+        def dispatched():
+            if not os.path.exists(os.path.join(d, "dispatched")):
+                return 0
+            with open(os.path.join(d, "dispatched")) as fh:
+                return fh.read().count("workflow run")
+        self.assertEqual((attempt(1, fail_run=True), dispatched()), ("failure", 0))
+        self.assertEqual((attempt(2, unreadable=(1,)), dispatched()), ("skipped", 0))
+        self.assertEqual((attempt(3), dispatched()), ("success", 1))       # was: none, attempt 2 taken for one
+        self.assertEqual((attempt(4), dispatched()), ("skipped", 1))       # never a second chain
+        with open(os.path.join(d, "dispatched")) as fh:
+            self.assertIn("-f runs=3", fh.read())
+
+    def test_the_summary_says_the_study_waits_only_when_the_chain_goes(self):
+        """The audit: "The copy study waits for the chain's last run" was written to the summary page before the go
+        step checked the uploads; after a failed upload the page said the study waits while the chain had stopped.
+        Now the go step writes it, only when it gives the chain its next, and says the stop otherwise."""
+        steps, _ = self.steps()
+        go = next(s_ for s_ in steps if str(s_.get("name", "")).startswith("The chain's go"))
+        self.assertEqual(self.body.count("the copy study waits for the chain's last run"), 1)
+        d = tempfile.mkdtemp(prefix="wallets-go-")
+        self.addCleanup(shutil.rmtree, d, True)
+        for trades_up, reports_up in (("success", "success"), ("failure", "success"), ("success", "failure")):
+            out, page = os.path.join(d, "out"), os.path.join(d, "page")
+            for p in (out, page):
+                open(p, "w").close()
+            env = dict(os.environ, GITHUB_OUTPUT=out, GITHUB_STEP_SUMMARY=page, NEXT="4", TRADES_UP=trades_up,
+                       REPORTS_UP=reports_up)
+            self.assertEqual(self.bash(go["run"], env), 0)
+            with open(out) as fh:
+                got = fh.read()
+            with open(page) as fh:
+                text = fh.read()
+            ok = trades_up == reports_up == "success"
+            self.assertEqual("next=4" in got, ok)
+            self.assertEqual("the copy study waits for the chain's last run (4 more)" in text, ok)
+            self.assertEqual("the chain stops here" in text, not ok)
+
+    def test_the_study_tapes_reach_back_to_the_oldest_coin_the_study_uses(self):
+        """The audit of the stats F1 / workflow W2 fix: the study's tapes step downloads back to the oldest pulled
+        coin (its --hours: that coin's age + 1 h, never below `hours`, at most 336, the tapes' 14 days). A coin read
+        only under another cap (an earlier run's 5000) is left out of the study (copystudy.best_summary), so it must
+        not widen that download (up to 336 h and --max-mb 6000) for coins nobody judges; a probe's never counts.
+        The step's own Python, run here."""
+        steps, _ = self.steps()
+        stapes = next(s_ for s_ in steps if str(s_.get("name", "")).startswith("The study's tapes"))
+        script = stapes["run"].split("<<'EOF'\n", 1)[1].split("\nEOF\n", 1)[0]
+        import subprocess
+        import sys
+        import time
+        d = tempfile.mkdtemp(prefix="wallets-stapes-")
+        self.addCleanup(shutil.rmtree, d, True)
+        os.symlink(os.path.join(ROOT, "memebot"), os.path.join(d, "memebot"))
+        now = time.time()
+
+        def coin(mint, age_h, **kw):
+            s_ = {"k": "coin", "mint": mint, "t0": now - age_h * 3600.0, "window_s": 600.0, "lo": 0, "hi": 0}
+            s_.update(kw)
+            return s_
+
+        def hours(n, coins):
+            os.makedirs(os.path.join(d, "trades", "r"), exist_ok=True)
+            with open(os.path.join(d, "trades", "r", "trades.jsonl"), "w") as fh:
+                for c in coins:
+                    fh.write(json.dumps(c) + "\n")
+            r = subprocess.run([sys.executable, "-", "96", str(n)], input=script, cwd=d, capture_output=True,
+                               text=True, env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return r.stdout.split()
+        coins = [coin("a", 50.0, complete=False, why="cap: 200 transactions", max_tx=200, txs=200),
+                 coin("b", 199.5, complete=True, max_tx=5000, txs=1341),            # read only under 5000
+                 coin("p", 300.0, complete=True, max_tx=200, txs=12, probe=True)]   # a probe's: never
+        self.assertEqual(hours(200, coins), ["96", "0"])                 # was 201: b widened it for nothing
+        self.assertEqual(hours(5000, coins), ["201", "1"])               # under 5000 b is the oldest the study uses
+        self.assertEqual(hours(200, coins + [coin("e", 400.5, complete=True, max_tx=200, txs=40)]), ["336", "1"])
+        self.assertEqual(hours(200, []), ["96", "0"])
+
+    def step_text(self, title):
+        """One step of the wallets job as written (its comment lines left out), from its "- name: <title>" on."""
+        i = self.body.index("      - name: " + title)
+        j = self.body.find("\n      - name: ", i + 1)
+        return self.body[i:j if j > 0 else len(self.body)]
+
+    def test_every_earlier_look_or_no_study(self):
+        """The review's ops/R5-2: the looks step had no id and the study never asked how it went, while pull failed
+        open (a listing or a download not read: exit 0): the study ran on fewer earlier looks than there were, a
+        Bonferroni M too small. Now the looks pull is --strict, the study's tapes and the study need its outcome
+        'success' (a skipped one is not: an earlier step failed), and a step says on the summary page why no study
+        ran; continue-on-error, so a failed pull never stops the fetch. ops/R5-3: a study on another branch is a look
+        all the same: the looks pull reads every branch (--branch '*'), the trades pull the default branch's only.
+        ops/R5-4: the reports are one artifact an attempt (copystudy-<run id>-<attempt>), never overwritten: a re-run
+        attempt's upload replaced the look its first attempt had published."""
+        looks = self.step_text("The earlier studies")
+        for part in ("id: looks", "continue-on-error: true", "--prefix copystudy", "--out looks",
+                     "--manifest pulled_looks.json", "--strict", "--branch '*'"):
+            self.assertIn(part, looks)
+        self.assertNotIn("--branch", self.step_text("The earlier runs' trades"))
+        self.assertLess(self.body.index("id: looks"), self.body.index("memebot/wallets.py fetch"))
+        for title in ("The study's tapes", "The copy study ("):
+            self.assertIn("steps.looks.outcome == 'success'", self.step_text(title))
+        no = self.step_text("No copy study without every earlier look")
+        for part in ("!cancelled()", "steps.chain.outputs.next == ''", "steps.looks.outcome != 'success'",
+                     "echo \"::warning::no copy study", '>> "$GITHUB_STEP_SUMMARY"'):
+            self.assertIn(part, no)
+        self.assertIn("pull takes only its trades", self.step_text("No chain off the default branch"))
+        reports = self.step_text("The reports")
+        self.assertIn("name: copystudy-${{ github.run_id }}-${{ github.run_attempt }}", reports)
+        self.assertNotIn("overwrite: true", reports)
+        self.assertIn("overwrite: true", self.step_text("This run's trades"))  # the trades: one name, both attempts
 
     def test_read_only_and_wired(self):
-        for word in ("meme-data", "git push", "git commit", "gh workflow run", "contents: write", "actions: write",
-                     "group: memebot", "memebot/bot.py"):
+        for word in ("meme-data", "git push", "git commit", "contents: write", "group: memebot", "memebot/bot.py",
+                     "cancel-in-progress: true", "gh workflow run memebot"):
             self.assertNotIn(word, self.body)
-        for word in ("workflow_dispatch:", "contents: read", "actions: read", 'MEMEBOT_LIVE: "0"',
+        # the chain's dispatch, of this workflow only
+        self.assertEqual(self.body.count('gh workflow run wallets.yml --ref "$GITHUB_REF_NAME"'), 1)
+        self.assertEqual(set(__import__("re").findall(r"gh workflow run [\w.-]+", self.body)),
+                         {"gh workflow run wallets.yml"})
+        for word in ("workflow_dispatch:", "contents: read", 'MEMEBOT_LIVE: "0"',
                      'PYTHONUNBUFFERED: "1"', 'PYTHONDONTWRITEBYTECODE: "1"',
                      "memebot/fetch_tapes.py fetch", "--workflow memebot.yml", "memebot/wallets.py pull",
                      "--workflow wallets.yml", "memebot/wallets.py fetch --tapes tapes --out trades",
-                     '--tag "$GITHUB_RUN_ID"', "memebot/copystudy.py --trades trades --tapes tapes",
+                     '--tag "$GITHUB_RUN_ID"', 'memebot/copystudy.py --trades trades --tapes "${TAPES:-tapes}"',
                      '--md "$GITHUB_STEP_SUMMARY"', "name: trades-${{ github.run_id }}",
                      "path: trades/${{ github.run_id }}/", "retention-days: 30",
-                     "--prefix copystudy", "--out looks", "--looks looks"):
+                     "--prefix copystudy", "--out looks", "--looks looks", "actions: write", "group: wallets",
+                     "cancel-in-progress: false", '--max-tx "${MAX_TX:-200}"', "memebot/wallets.py chain",
+                     "memebot/wallets.py explain"):
             self.assertIn(word, self.body)
-        reports = self.body[self.body.index("name: copystudy-${{ github.run_id }}"):]
-        self.assertIn("overwrite: true", reports)                    # a re-run attempt replaces its own report
+        for word in ("THE CAP (max_tx 200)", "sum of min(x, 200)", "about 65 a coin", "1593", "3907 of 4859",
+                     "on the chain's LAST run only", "210 combinations, z 3.675 instead of 3.241",
+                     "a coin created before the downloaded tapes start is left out of BOTH parts",
+                     "The cap is part of the data", "a run on the default branch",
+                     "a re-run attempt of a run that already dispatched never dispatches again",
+                     "copystudy.py continues its curve past covered_to on the bot's own tape",
+                     "a 300-minute run reads about 250 coins", "1200 coins take about 5 chained runs",
+                     "x-ratelimit-method-limit", "THE CHAIN"):
+            self.assertIn(word, " ".join(self.text.replace("#", " ").split()))
         self.assertLess(self.body.index("--prefix copystudy"), self.body.index("memebot/copystudy.py --trades"))
         for line in self.text.splitlines():            # inputs through env, never pasted into a script
             if "${{ inputs." in line and "if:" not in line:
