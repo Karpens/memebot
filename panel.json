@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T11:25:47Z",
+ "updated": "2026-12-01T11:26:15Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -21,21 +21,16 @@
   "start_equity": 100.0,
   "started": "2026-11-30T23:00:00Z",
   "scans": 0,
-  "flagged": 1849,
-  "checked": 1849,
+  "flagged": 1850,
+  "checked": 1850,
   "filtered": 0,
-  "lines": 8381,
+  "lines": 8384,
   "last_rug": {
-   "coin": "SERVE",
+   "coin": "zcashcat",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "MISSFITS",
-   "why": "snipe",
-   "t": "2026-12-01T11:21:57Z"
-  },
   {
    "coin": "Luna",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "SERVE",
    "why": "snipe",
    "t": "2026-12-01T11:25:13Z"
+  },
+  {
+   "coin": "zcashcat",
+   "why": "snipe",
+   "t": "2026-12-01T11:26:14Z"
   }
  ],
  "curve": [
-  [
-   1796088360,
-   100.0
-  ],
   [
    1796088420,
    100.0
@@ -2472,6 +2468,10 @@
   [
    1796124308,
    100.0
+  ],
+  [
+   1796124368,
+   100.0
   ]
  ],
  "position_pct": 10.0,
@@ -2480,33 +2480,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-01T11:04:11Z",
-   "time": "12:04:11",
-   "agent": "SCANNER",
-   "coin": "NI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006222 is not 30 + real SOL 0.0008304 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2033 odd readings from 188 coins tonight",
-   "n": 8182
-  },
-  {
-   "t": "2026-12-01T11:04:32Z",
-   "time": "12:04:32",
-   "agent": "SCANNER",
-   "coin": "Jewnsen",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.402 is not 30 + real SOL 0.3016 (off -27.9 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 2047 odd readings from 189 coins tonight",
-   "n": 8183
-  },
-  {
-   "t": "2026-12-01T11:04:38Z",
-   "time": "12:04:38",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 12.0 a minute · 0 watched · 38 rejected (serial launcher 23, snipe not bought: last min of th 14, odd curve reading: virtual SOL i 1)",
-   "n": 8184
-  },
   {
    "t": "2026-12-01T11:04:56Z",
    "time": "12:04:56",
@@ -4279,6 +4252,33 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 2 rejected (serial launcher 1, mayhem mode 1)",
    "n": 8381
+  },
+  {
+   "t": "2026-12-01T11:26:14Z",
+   "time": "12:26:14",
+   "agent": "SCANNER",
+   "coin": "zcashcat",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 63 SOL",
+   "n": 8382
+  },
+  {
+   "t": "2026-12-01T11:26:14Z",
+   "time": "12:26:14",
+   "agent": "LEARNER",
+   "coin": "zcashcat",
+   "action": "shadow",
+   "text": "SHADOW zcashcat · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000047223 (curve maths, every cost) · same exits, outside the book",
+   "n": 8383
+  },
+  {
+   "t": "2026-12-01T11:26:14Z",
+   "time": "12:26:14",
+   "agent": "EXECUTOR",
+   "coin": "zcashcat",
+   "action": "shadow",
+   "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "n": 8384
   }
  ],
  "nights": [
@@ -4407,7 +4407,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 0.5 s · 31 watched · ws off · odd curve readings 2082 (191 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 0.5 s · 32 watched · ws off · odd curve readings 2082 (191 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4415,24 +4415,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 78,
-    "last_event_age_s": 34.3,
+    "events": 80,
+    "last_event_age_s": 1.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1103,
-    "last_event_age_s": 1.3,
+    "events": 1163,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 70,
-    "last_event_age_s": 33.7,
+    "events": 72,
+    "last_event_age_s": 1.1,
     "errors": 4,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4445,9 +4445,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 2082,
   "odd_coins": 191
  },
@@ -4496,23 +4496,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1188,
+   "sent": 1218,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1191,
+   "sent": 1221,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "zcashcat",
+   "name": "zcashcat",
+   "mint": "ANRpZ1kJyBMnvgyuhGyWiHofV59gXi2HQoyV29XEpump",
+   "age_s": 1,
+   "sol_in": 0.45,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 2.0,
+   "mcap_sol": 63.6,
+   "dev_pct": 35.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "shadowed: followed, not bought",
+   "why": "followed, not bought"
+  },
+  {
+   "symbol": "↑",
+   "name": "upcat",
+   "mint": "BvUFdtyJXLimFWiLtDHhYyVkHhipi5Sg8QGuJHwdsAmr",
+   "age_s": 20,
+   "sol_in": 5.03,
+   "buys": 16,
+   "sells": 9,
+   "rise_pct": 32.7,
+   "mcap_sol": 45.1,
+   "dev_pct": 9.9,
+   "big_sell": 1.66,
+   "x": "https://x.com/StepCoinsol8/status/2127725827274190911",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "SERVE",
    "name": "Soft Serve Dogs",
    "mint": "73LB2qkMrA5T7LqEZesUTv5vjfQ8RcdVB49qKSPndvpT",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4530,12 +4566,12 @@
    "symbol": "UP",
    "name": "Upward",
    "mint": "X94gc8yU1Vpz6hNvKF4k8pp2ZwDCGthrzHMdVwtpump",
-   "age_s": 34,
-   "sol_in": 16.6,
-   "buys": 7,
-   "sells": 13,
-   "rise_pct": 139.6,
-   "mcap_sol": 68.3,
+   "age_s": 62,
+   "sol_in": 18.58,
+   "buys": 13,
+   "sells": 21,
+   "rise_pct": 160.3,
+   "mcap_sol": 74.2,
    "dev_pct": 1.0,
    "big_sell": 1.32,
    "x": "https://x.com/GoUpwardx",
@@ -4548,12 +4584,12 @@
    "symbol": "DISPUMP",
    "name": "DISPUMP",
    "mint": "J1XmCff6nRm4XBN7gKucEGfkPzPoHDs5HxHXC69hpump",
-   "age_s": 47,
-   "sol_in": 3.8,
-   "buys": 3,
+   "age_s": 75,
+   "sol_in": 4.78,
+   "buys": 7,
    "sells": 2,
-   "rise_pct": 26.9,
-   "mcap_sol": 35.5,
+   "rise_pct": 34.4,
+   "mcap_sol": 37.6,
    "dev_pct": 0.0,
    "big_sell": 2.09,
    "x": "https://x.com/Dispumpdotfun",
@@ -4566,10 +4602,10 @@
    "symbol": "RUMOR",
    "name": "Rumor",
    "mint": "CJ5jnqJkvWfKNgrtGVHgRtJpUKcpdHiPhrHjDLBMpAGW",
-   "age_s": 69,
+   "age_s": 97,
    "sol_in": -1.23,
    "buys": 29,
-   "sells": 15,
+   "sells": 16,
    "rise_pct": -7.7,
    "mcap_sol": 28.4,
    "dev_pct": 5.0,
@@ -4584,7 +4620,7 @@
    "symbol": "TRCR",
    "name": "tracer",
    "mint": "23WwFtQkEdkz3mbfsGQ9irjcDcfKDjtJ7DnoC811pump",
-   "age_s": 81,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4602,7 +4638,7 @@
    "symbol": "CUNA",
    "name": "Luna Cat",
    "mint": "2NiqYAmB7rmTFDLCjnDCxZLYLTNDtFhk3SNHFRHppump",
-   "age_s": 93,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4620,7 +4656,7 @@
    "symbol": "Diego",
    "name": "Diego",
    "mint": "6NbchuNAVRXw1DBRwaFU5G1pan95ccqmFYrafXN9PyzF",
-   "age_s": 104,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4638,43 +4674,42 @@
    "symbol": "PVP",
    "name": "Player Vs Player",
    "mint": "2F7mkBD4nbqWtSwfC2oN4JabFR5qvoiYjk11GiKYrE8R",
-   "age_s": 115,
-   "sol_in": -0.79,
+   "age_s": 143,
+   "sol_in": -3.06,
    "buys": 4,
-   "sells": 8,
-   "rise_pct": -4.7,
-   "mcap_sol": 32.4,
+   "sells": 9,
+   "rise_pct": -17.7,
+   "mcap_sol": 28.0,
    "dev_pct": 9.9,
-   "big_sell": 1.99,
+   "big_sell": 2.27,
    "x": "https://x.com/nonanon124/status/2127725260296589461",
    "tg": false,
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "Luna",
-   "name": "Luna",
-   "mint": "Gvw3U4evafxSrPNVjeaqNs2ykYY21dFCV1fSFf8Xpump",
-   "age_s": 165,
-   "sol_in": 1.39,
-   "buys": 87,
-   "sells": 80,
-   "rise_pct": 8.5,
-   "mcap_sol": 37.7,
-   "dev_pct": 11.1,
-   "big_sell": 8.55,
-   "x": "https://x.com/Zeeko__Dev/status/2127725128783896848",
-   "tg": false,
-   "web": "https://x.com/i/status/2127496614478790823",
-   "status": "shadowed: followed, not bought",
-   "why": "followed, not bought"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "zcashcat",
+   "mint": "ANRpZ1kJyBMnvgyuhGyWiHofV59gXi2HQoyV29XEpump",
+   "status": "open",
+   "kind": "only",
+   "why": "shadow only: the owner's setting",
+   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+   "opened": "2026-12-01T11:26:14Z",
+   "cost": 10.0,
+   "pnl_pct": -1.5,
+   "tier": "scalp",
+   "score": 0,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.04
+  },
   {
    "symbol": "SERVE",
    "mint": "73LB2qkMrA5T7LqEZesUTv5vjfQ8RcdVB49qKSPndvpT",
@@ -5152,7 +5187,7 @@
   "wins": 1156,
   "win_rate": 21.7,
   "mean_pnl_pct": -6.62,
-  "open": 3,
+  "open": 4,
   "learner": {
    "n": 16,
    "wins": 3,
@@ -5178,11 +5213,11 @@
    "mean_pnl_pct": -8.68
   },
   "shadow_only": {
-   "followed": 1849,
+   "followed": 1850,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 1810
+   "risk_would": 1811
   }
  }
 }
