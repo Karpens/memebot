@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T11:48:11Z",
+ "updated": "2026-12-01T11:48:45Z",
  "mode": "paper · shadow only",
  "start_balance": 100.0,
  "balance": 100.0,
@@ -24,7 +24,7 @@
   "flagged": 1892,
   "checked": 1892,
   "filtered": 0,
-  "lines": 8578,
+  "lines": 8579,
   "last_rug": {
    "coin": "GENNY READ",
    "pass": true
@@ -2481,15 +2481,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-01T11:25:20Z",
-   "time": "12:25:20",
-   "agent": "LEARNER",
-   "coin": "DISPUMP",
-   "action": "shadow",
-   "text": "SHADOW DISPUMP would have made +5.9% (TP +10%) · learned x0.5 · hour:day now avg -8.1% over 300",
-   "n": 8379
-  },
-  {
    "t": "2026-12-01T11:25:42Z",
    "time": "12:25:42",
    "agent": "LEARNER",
@@ -4279,6 +4270,15 @@
    "action": "shadow",
    "text": "SHADOW GENNY READ would have made -7.0% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -8.3% over 300",
    "n": 8578
+  },
+  {
+   "t": "2026-12-01T11:48:26Z",
+   "time": "12:48:26",
+   "agent": "LEARNER",
+   "coin": "TWCN",
+   "action": "shadow",
+   "text": "SHADOW TWCN would have made -9.7% (5 min, only -6%) · learned x0.5 · hour:day now avg -8.1% over 300",
+   "n": 8579
   }
  ],
  "nights": [
@@ -4407,7 +4407,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll 0.5 s · 33 watched · ws off · odd curve readings 2083 (192 coins, never a price) · live 1s",
+  "feed": "pumpportal down · curve poll 1 s · 33 watched · ws off · odd curve readings 2083 (192 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4416,15 +4416,15 @@
     "name": "pumpportal",
     "connected": false,
     "events": 165,
-    "last_event_age_s": 199.6,
-    "errors": 7,
+    "last_event_age_s": 233.6,
+    "errors": 8,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3854,
-    "last_event_age_s": 0.3,
+    "events": 3882,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
@@ -4432,7 +4432,7 @@
     "name": "metadata",
     "connected": true,
     "events": 147,
-    "last_event_age_s": 199.5,
+    "last_event_age_s": 233.5,
     "errors": 7,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4445,7 +4445,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.8,
+  "creates_per_min": 0.8,
   "watching": 0,
   "followed": 0,
   "odd_readings": 2083,
@@ -4490,19 +4490,19 @@
     "avg": -9.7
    }
   ],
-  "shadows": 5564,
+  "shadows": 5565,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2618,
+   "sent": 2655,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2621,
+   "sent": 2658,
    "errors": 0,
    "last_error": null
   }
@@ -4515,19 +4515,23 @@
   {
    "symbol": "TWCN",
    "mint": "E6P2j4jNuLAcpga47hHXTgyoRsUFVrgtQ45iUoLrpump",
-   "status": "open",
+   "status": "closed",
    "kind": "only",
    "why": "shadow only: the owner's setting",
    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
    "opened": "2026-12-01T11:43:26Z",
    "cost": 10.0,
-   "pnl_pct": -6.5,
+   "pnl_pct": -9.7,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
    "fill": "curve",
    "age_s": 0,
-   "sol_in": 0.0
+   "sol_in": 0.0,
+   "closed": "2026-12-01T11:48:26Z",
+   "exit": "5 min, only -6%",
+   "pnl": -0.97,
+   "weight": 0.5
   },
   {
    "symbol": "GENNY READ",
@@ -4927,35 +4931,14 @@
    "exit": "curve quiet for 3 min (no trade)",
    "pnl": -0.66,
    "weight": 0.5
-  },
-  {
-   "symbol": "Bibi",
-   "mint": "7HuJzYzyW78AZbYLovWqYvnMDwdNsNHuvgxXCHNd2HqE",
-   "status": "closed",
-   "kind": "only",
-   "why": "shadow only: the owner's setting",
-   "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-   "opened": "2026-12-01T11:37:33Z",
-   "cost": 10.0,
-   "pnl_pct": -6.6,
-   "tier": "scalp",
-   "score": 0,
-   "steps": 0,
-   "fill": "curve",
-   "age_s": 0,
-   "sol_in": 0.0,
-   "closed": "2026-12-01T11:40:33Z",
-   "exit": "curve quiet for 3 min (no trade)",
-   "pnl": -0.66,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 5372,
+  "n": 5373,
   "wins": 1160,
   "win_rate": 21.6,
   "mean_pnl_pct": -6.63,
-  "open": 1,
+  "open": 0,
   "learner": {
    "n": 16,
    "wins": 3,
@@ -4969,7 +4952,7 @@
    "mean_pnl_pct": -7.26
   },
   "only": {
-   "n": 3024,
+   "n": 3025,
    "wins": 611,
    "win_rate": 20.2,
    "mean_pnl_pct": -6.12
