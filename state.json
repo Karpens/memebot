@@ -121,87 +121,6 @@
   "started": "2026-11-30T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-01T13:00:00Z",
-    "time": "14:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape 2026-12-01T12 · 470 lines (0 curve readings) · 0.1 MB · 0 coins",
-    "n": 8581
-   },
-   {
-    "t": "2026-12-01T14:00:00Z",
-    "time": "15:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape 2026-12-01T13 · 469 lines (0 curve readings) · 0.1 MB · 0 coins",
-    "n": 8582
-   },
-   {
-    "t": "2026-12-01T15:00:00Z",
-    "time": "16:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape 2026-12-01T14 · 470 lines (0 curve readings) · 0.1 MB · 0 coins",
-    "n": 8583
-   },
-   {
-    "t": "2026-12-01T16:00:00Z",
-    "time": "17:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape 2026-12-01T15 · 470 lines (0 curve readings) · 0.1 MB · 0 coins",
-    "n": 8584
-   },
-   {
-    "t": "2026-12-01T16:47:33Z",
-    "time": "17:47:33",
-    "agent": "RISK",
-    "coin": null,
-    "action": "shadow",
-    "text": "SHADOW ONLY (the owner's setting, np_shadow_only): every entry the bot would make is followed as a shadow trade (its real size, the curve fill with every cost, the same exits) and learned at x0.5, none is bought · the paper balance stays $100.00 · RISK's limits for the booked balance (the night stop, the trades and positions a night, the pause, the SIZER's floor) do not stop it, the session's and a job's last minutes do · at most 40 shadows open",
-    "n": 8585
-   },
-   {
-    "t": "2026-12-01T16:47:33Z",
-    "time": "17:47:33",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-    "n": 8586
-   },
-   {
-    "t": "2026-12-01T16:48:11Z",
-    "time": "17:48:11",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "feed",
-    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-    "n": 8587
-   },
-   {
-    "t": "2026-12-01T16:48:14Z",
-    "time": "17:48:14",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest FOMOCOIN: no curve reading yet",
-    "n": 8588
-   },
-   {
-    "t": "2026-12-01T16:48:14Z",
-    "time": "17:48:14",
-    "agent": "LEARNER",
-    "coin": null,
-    "action": "snipe",
-    "text": "snipe mode: every coin that passes the cheap checks is followed as a shadow (shadow only: none is bought) on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
-    "n": 8589
-   },
-   {
     "t": "2026-12-01T16:48:14Z",
     "time": "17:48:14",
     "agent": "SCANNER",
@@ -5519,6 +5438,87 @@
     "action": "scan",
     "text": "new pairs · 8.8 a minute · 0 watched · 16 rejected (serial launcher 10, mayhem mode 4, no symbol or name 2)",
     "n": 9180
+   },
+   {
+    "t": "2026-12-01T17:16:03Z",
+    "time": "18:16:03",
+    "agent": "SCANNER",
+    "coin": "HEXNEW",
+    "action": "flag",
+    "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+    "n": 9181
+   },
+   {
+    "t": "2026-12-01T17:16:03Z",
+    "time": "18:16:03",
+    "agent": "LEARNER",
+    "coin": "HEXNEW",
+    "action": "shadow",
+    "text": "SHADOW HEXNEW · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021041 (curve maths, every cost) · same exits, outside the book",
+    "n": 9182
+   },
+   {
+    "t": "2026-12-01T17:16:03Z",
+    "time": "18:16:03",
+    "agent": "EXECUTOR",
+    "coin": "HEXNEW",
+    "action": "shadow",
+    "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+    "n": 9183
+   },
+   {
+    "t": "2026-12-01T17:16:04Z",
+    "time": "18:16:04",
+    "agent": "LEARNER",
+    "coin": "fomo",
+    "action": "shadow",
+    "text": "SHADOW fomo would have made -7.6% (5 min, only -4%) · learned x0.5 · np:buys:90+ now avg -9.1% over 300",
+    "n": 9184
+   },
+   {
+    "t": "2026-12-01T17:16:13Z",
+    "time": "18:16:13",
+    "agent": "SCANNER",
+    "coin": "TESS",
+    "action": "flag",
+    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+    "n": 9185
+   },
+   {
+    "t": "2026-12-01T17:16:13Z",
+    "time": "18:16:13",
+    "agent": "LEARNER",
+    "coin": "TESS",
+    "action": "shadow",
+    "text": "SHADOW TESS · not bought (shadow only: the owner's setting) · followed as if bought: $10.00 at 0.0000021111 (curve maths, every cost) · same exits, outside the book",
+    "n": 9186
+   },
+   {
+    "t": "2026-12-01T17:16:13Z",
+    "time": "18:16:13",
+    "agent": "EXECUTOR",
+    "coin": "TESS",
+    "action": "shadow",
+    "text": "SHADOW ONLY: followed, not bought (owner's setting) · 10% of $100.00 = $10.00 · RISK would not have booked it: night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+    "n": 9187
+   },
+   {
+    "t": "2026-12-01T17:16:16Z",
+    "time": "18:16:16",
+    "agent": "SCANNER",
+    "coin": "JEWLON",
+    "action": "odd",
+    "text": "odd curve reading: virtual SOL 0.0235 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2431 odd readings from 204 coins tonight",
+    "n": 9188
+   },
+   {
+    "t": "2026-12-01T17:16:17Z",
+    "time": "18:16:17",
+    "agent": "LEARNER",
+    "coin": "SLOP",
+    "action": "shadow",
+    "text": "SHADOW SLOP would have made -6.9% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.5% over 300",
+    "n": 9189
    }
   ],
   "trades": [],
@@ -5526,21 +5526,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 2032,
-  "checked": 2032,
+  "flagged": 2034,
+  "checked": 2034,
   "filtered": 0,
-  "lines": 9180,
+  "lines": 9189,
   "flags": [
-   {
-    "coin": "Drake",
-    "why": "snipe",
-    "t": "2026-12-01T17:13:27Z"
-   },
-   {
-    "coin": "GRINX",
-    "why": "snipe",
-    "t": "2026-12-01T17:13:31Z"
-   },
    {
     "coin": "FORTFINITE",
     "why": "snipe",
@@ -5570,6 +5560,16 @@
     "coin": "Anthropic",
     "why": "snipe",
     "t": "2026-12-01T17:15:05Z"
+   },
+   {
+    "coin": "HEXNEW",
+    "why": "snipe",
+    "t": "2026-12-01T17:16:03Z"
+   },
+   {
+    "coin": "TESS",
+    "why": "snipe",
+    "t": "2026-12-01T17:16:13Z"
    }
   ],
   "curve": [
@@ -7975,16 +7975,16 @@
    ]
   ],
   "last_rug": {
-   "coin": "Anthropic",
+   "coin": "TESS",
    "pass": true
   },
   "np_said": 1796145330.189063,
   "shadow_only": {
-   "followed": 2032,
+   "followed": 2034,
    "not_followed": 0,
    "cap": 0,
    "dropped": 0,
-   "risk_would": 1993
+   "risk_would": 1995
   },
   "only_book": {
    "closed": 39,
@@ -7993,8 +7993,8 @@
    "cooldown_until": 1796081221.118258
   },
   "odd": {
-   "readings": 2399,
-   "coins": 203,
+   "readings": 2431,
+   "coins": 204,
    "followed": 0,
    "mints": [
     "7asxNXAK6eoGqH9y5CoTvLRh3k3hw8fZBya5tTRAAdvD",
@@ -8199,18 +8199,19 @@
     "32ofAybo4xsTkaKGEVBNbPfaGsqbodVDe1eaQkrYd28M",
     "7WpxZZcUdw5R6N2V26aeCB78JsdrSNBAB6mRxZEtLjyJ",
     "EjMFSjEP16NksHAtEVVPqCmgSqKpfDU8h586mT9V1GgB",
-    "8RQLSjxxMJYqAQL3TwGBKfw9aDZhvm7cbuxYkf4rmLFc"
+    "8RQLSjxxMJYqAQL3TwGBKfw9aDZhvm7cbuxYkf4rmLFc",
+    "3KSkEkCsv7tYAcN2pXGECBwykBrMUDzjs16r86H9KNny"
    ]
   },
   "shadow_only_stat": {
-   "n": 2026,
+   "n": 2028,
    "wins": 390,
-   "sum": -10130.1
+   "sum": -10144.6
   },
   "shadow": {
-   "n": 2026,
+   "n": 2028,
    "wins": 390,
-   "sum": -10130.1
+   "sum": -10144.6
   },
   "risk_said": {
    "why": "last 5 min of this job: no new entries (the next job takes over)",
@@ -15087,9 +15088,9 @@
   }
  },
  "shadow": {
-  "n": 5502,
+  "n": 5504,
   "wins": 1193,
-  "sum": -36942.4,
+  "sum": -36956.9,
   "by": {
    "learner": {
     "n": 16,
@@ -15102,9 +15103,9 @@
     "sum": -16927.3
    },
    "only": {
-    "n": 3154,
+    "n": 3156,
     "wins": 644,
-    "sum": -19817.3
+    "sum": -19831.8
    },
    "only_book": {
     "n": 64,
@@ -15113,48 +15114,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "fomo",
-    "mint": "DZVHrpVvm9vbZSh69Uoma4SZYf3nSvjG7krRmSwpump",
-    "status": "closed",
-    "kind": "only",
-    "why": "shadow only: the owner's setting",
-    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-    "opened": "2026-12-01T17:08:55Z",
-    "cost": 10.0,
-    "pnl_pct": -22.4,
-    "tier": "scalp",
-    "score": 2,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 3.09,
-    "closed": "2026-12-01T17:09:15Z",
-    "exit": "dump: 3.0 SOL sold",
-    "pnl": -2.24,
-    "weight": 0.5
-   },
-   {
-    "symbol": "DARKAGE",
-    "mint": "82cMGJSk3hVENto9mFrtwJhrhdKSugysJ3QAes5kpump",
-    "status": "closed",
-    "kind": "only",
-    "why": "shadow only: the owner's setting",
-    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
-    "opened": "2026-12-01T17:09:47Z",
-    "cost": 10.0,
-    "pnl_pct": -14.9,
-    "tier": "scalp",
-    "score": 2.5,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 19.89,
-    "closed": "2026-12-01T17:09:55Z",
-    "exit": "stop -11%",
-    "pnl": -1.49,
-    "weight": 0.5
-   },
    {
     "symbol": "GOT",
     "mint": "5S8Chzm7chumeUXR6ghsoMJMcxBonteTdMwtP5wCpump",
@@ -15532,20 +15491,62 @@
     "exit": "dump: 3.4 SOL sold",
     "pnl": -2.46,
     "weight": 0.5
+   },
+   {
+    "symbol": "fomo",
+    "mint": "5VFZcxZGLFrh3LThaVXq7zrngWyhhyAAExeFU5Swpump",
+    "status": "closed",
+    "kind": "only",
+    "why": "shadow only: the owner's setting",
+    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+    "opened": "2026-12-01T17:11:04Z",
+    "cost": 10.0,
+    "pnl_pct": -7.6,
+    "tier": "scalp",
+    "score": 2,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 2.85,
+    "closed": "2026-12-01T17:16:04Z",
+    "exit": "5 min, only -4%",
+    "pnl": -0.76,
+    "weight": 0.5
+   },
+   {
+    "symbol": "SLOP",
+    "mint": "4tsvHVYGiyeCYJsr8tESaf6TqQMXrQMuV9RncY7JJBf1",
+    "status": "closed",
+    "kind": "only",
+    "why": "shadow only: the owner's setting",
+    "risk_would": "night at -28%: 0 open and one more order could take it past -30% in one dump wave",
+    "opened": "2026-12-01T17:13:16Z",
+    "cost": 10.0,
+    "pnl_pct": -6.9,
+    "tier": "scalp",
+    "score": 0,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 0.0,
+    "closed": "2026-12-01T17:16:17Z",
+    "exit": "curve quiet for 3 min (no trade)",
+    "pnl": -0.69,
+    "weight": 0.5
    }
   ],
   "open": [
-   "fomo",
    "BEN",
    "PQC",
-   "SLOP",
    "Drake",
    "GRINX",
    "FORTFINITE",
    "ALFRED",
    "HOLOLI",
    "SWOONX",
-   "Anthropic"
+   "Anthropic",
+   "HEXNEW",
+   "TESS"
   ],
   "open_only": 11
  },
@@ -15596,7 +15597,7 @@
     "avg": -9.5
    }
   ],
-  "shadows": 5694,
+  "shadows": 5696,
   "memory": "snipe"
  }
 }
