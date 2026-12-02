@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:39:02Z",
+ "updated": "2026-12-02T15:39:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 71.5,
@@ -24,7 +24,7 @@
   "flagged": 340,
   "checked": 340,
   "filtered": 0,
-  "lines": 6948,
+  "lines": 6949,
   "last_rug": {
    "coin": "GROKTIMUS",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796189904,
-   71.5
-  ],
   [
    1796189964,
    71.5
@@ -2472,6 +2468,10 @@
   [
    1796225890,
    71.5
+  ],
+  [
+   1796225950,
+   71.5
   ]
  ],
  "position_pct": 10.0,
@@ -4711,15 +4711,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-02T15:10:52Z",
-   "time": "16:10:52",
-   "agent": "LEARNER",
-   "coin": "BOI",
-   "action": "shadow",
-   "text": "SHADOW BOI would have made -16.3% (stop -12%) · learned x0.5 · np:sol:3-6 now avg -11.4% over 300",
-   "n": 6749
-  },
-  {
    "t": "2026-12-02T15:10:53Z",
    "time": "16:10:53",
    "agent": "SCANNER",
@@ -6509,6 +6500,15 @@
    "action": "shadow",
    "text": "SHADOW MURNIB would have made -15.2% (stop -11%) · learned x0.5 · np:buys:90+ now avg -9.4% over 300",
    "n": 6948
+  },
+  {
+   "t": "2026-12-02T15:39:20Z",
+   "time": "16:39:20",
+   "agent": "LEARNER",
+   "coin": "Trenchkit",
+   "action": "shadow",
+   "text": "SHADOW Trenchkit · not bought (night at -29%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $7.15 at 0.0000023234 (curve maths, every cost) · same exits, outside the book",
+   "n": 6949
   }
  ],
  "nights": [
@@ -6665,7 +6665,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 1768 (250 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1768 (250 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6673,24 +6673,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2180,
-    "last_event_age_s": 8.9,
+    "events": 2185,
+    "last_event_age_s": 2.8,
     "errors": 8,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27500,
-    "last_event_age_s": 2.8,
+    "events": 27524,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1149,
-    "last_event_age_s": 8.9,
+    "events": 1152,
+    "last_event_age_s": 2.7,
     "errors": 109,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -6703,9 +6703,9 @@
   "exit_ms": 30.5,
   "exit_last_ms": 118,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 5.2,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 1768,
   "odd_coins": 250
  },
@@ -6754,23 +6754,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16275,
+   "sent": 16310,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16275,
+   "sent": 16310,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WRAPPED",
+   "name": "X Wrapped",
+   "mint": "EGUDg16W5YuhnTZS5wHuxoTes57oL1b8SdwHJ2LsfxDo",
+   "age_s": 2,
+   "sol_in": 1.4,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 7.9,
+   "mcap_sol": 43.3,
+   "dev_pct": 17.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/Nate_Esparza/status/2128151882300571658",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "test",
+   "name": "test",
+   "mint": "6SkBksKrt8CCGseRkr7w1SZ8HfdtPmiLE17Nrg8KGsHm",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "Trenchkit",
+   "name": "Trenchkit",
+   "mint": "BnWUXGrLm4rqi5vDGepHPcKUVuiAYYM97SrDJ3wjpump",
+   "age_s": 15,
+   "sol_in": 0.07,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.4,
+   "mcap_sol": 30.0,
+   "dev_pct": 3.4,
+   "big_sell": 0.89,
+   "x": "https://x.com/Trenchkitpf",
+   "tg": false,
+   "web": "https://trenchkit.dev/",
+   "status": "rejected: snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
+   "symbol": "OCIN",
+   "name": "Buffet Ocin",
+   "mint": "7ZNHtKFqsghJg5xkCGMQytRsYf9iXmvk4VfmzpDbP6hq",
+   "age_s": 32,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.8,
+   "dev_pct": 6.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/DanielKuhn77510/status/2128151751069216782",
+   "tg": "https://t.me",
+   "web": "https://x.com/DanielKuhn77510/status/2128151751069216782",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "Ozosnel",
    "name": "Santa's Horse",
    "mint": "2eCeGQGu82SXBo6cHbu2qjRx7JmDY9zqDsREB3Depump",
-   "age_s": 8,
+   "age_s": 41,
    "sol_in": -3.73,
    "buys": 1,
    "sells": 4,
@@ -6788,7 +6860,7 @@
    "symbol": "MURNIB",
    "name": "Murnib",
    "mint": "51tvkgVjr5EtNKtzm59jXkrtFxbgUW2GW3KkvaAepump",
-   "age_s": 49,
+   "age_s": 82,
    "sol_in": 0.11,
    "buys": 1,
    "sells": 2,
@@ -6806,7 +6878,7 @@
    "symbol": "att",
    "name": "attention",
    "mint": "ABM912TNDEsQzrtTDvoKHwpxyjfdjzd9b5f9ghLrCNLh",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6824,7 +6896,7 @@
    "symbol": "?",
    "name": "",
    "mint": "4hNnUbeKfhhNHsZ5wN6Gh4gCHnCosudXazFGmg7Jmfun",
-   "age_s": 99,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6842,10 +6914,10 @@
    "symbol": "Solkit",
    "name": "Solkit",
    "mint": "5oh7Wxg1sgiuV7KCN6G7tsPeWRJqTG1V1fxrRuJUpump",
-   "age_s": 113,
+   "age_s": 146,
    "sol_in": 1.13,
-   "buys": 15,
-   "sells": 13,
+   "buys": 16,
+   "sells": 14,
    "rise_pct": 6.6,
    "mcap_sol": 40.4,
    "dev_pct": 15.2,
@@ -6860,11 +6932,11 @@
    "symbol": "LUNAR",
    "name": "The Lunar Archive",
    "mint": "D8EFeF5bPprePb83ZkW6BkGE7yVKQ1zXRhE2wDHRpump",
-   "age_s": 137,
-   "sol_in": -2.2,
+   "age_s": 170,
+   "sol_in": -2.22,
    "buys": 18,
-   "sells": 24,
-   "rise_pct": -12.9,
+   "sells": 25,
+   "rise_pct": -13.0,
    "mcap_sol": 29.4,
    "dev_pct": 9.6,
    "big_sell": 5.52,
@@ -6878,7 +6950,7 @@
    "symbol": "Scammas",
    "name": "Scammas",
    "mint": "3nafoXWS6k2a9MygyQqUMUpLpXxMbgeX3mJa1eF5pump",
-   "age_s": 138,
+   "age_s": 171,
    "sol_in": -0.48,
    "buys": 3,
    "sells": 4,
@@ -6891,48 +6963,29 @@
    "web": "https://x.com/search?q=Scammas&src=typed_query",
    "status": "rejected: snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave",
    "why": "snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "BUFO",
-   "name": "The Antropic Buddy",
-   "mint": "2zpbhGjWiUPEp4oLG7XDwRNSu2o2QRqs2EaFsQKBrUCJ",
-   "age_s": 149,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 22 more coins in 60 min",
-   "why": "serial launcher: 22 more coins in 60 min"
-  },
-  {
-   "symbol": "JOHN",
-   "name": "John Cleese",
-   "mint": "Z5cq2VitYaK2Fk6zjiTwjfLucK8TWA9TuFQ2Q47pump",
-   "age_s": 152,
-   "sol_in": -2.0,
-   "buys": 1,
-   "sells": 8,
-   "rise_pct": -12.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.7,
-   "big_sell": 0.72,
-   "x": "https://x.com/elonmusk/status/2128151292757627293",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "Trenchkit",
+   "mint": "BnWUXGrLm4rqi5vDGepHPcKUVuiAYYM97SrDJ3wjpump",
+   "status": "open",
+   "kind": "risk",
+   "why": "night at -29%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-02T15:39:20Z",
+   "cost": 7.15,
+   "pnl_pct": -8.4,
+   "tier": "scalp",
+   "score": 0,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.89
+  },
   {
    "symbol": "att",
    "mint": "ABM912TNDEsQzrtTDvoKHwpxyjfdjzd9b5f9ghLrCNLh",
@@ -6942,7 +6995,7 @@
    "risk_would": null,
    "opened": "2026-12-02T15:37:58Z",
    "cost": 7.15,
-   "pnl_pct": -3.7,
+   "pnl_pct": -3.6,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -7376,7 +7429,7 @@
   "wins": 1778,
   "win_rate": 19.9,
   "mean_pnl_pct": -6.78,
-  "open": 1,
+  "open": 2,
   "learner": {
    "n": 16,
    "wins": 3,
