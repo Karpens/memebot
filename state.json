@@ -167,24 +167,6 @@
    {
     "t": "2026-12-02T23:00:00Z",
     "time": "00:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "start",
-    "text": "night 2026-12-03 · start $71.50 · 8 agents · 00:00 → 00:00",
-    "n": 1
-   },
-   {
-    "t": "2026-12-02T23:00:00Z",
-    "time": "00:00:00",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape 2026-12-02T22 · 2226 lines (1553 curve readings) · 0.4 MB · 102 coins",
-    "n": 2
-   },
-   {
-    "t": "2026-12-02T23:00:00Z",
-    "time": "00:00:00",
     "agent": "SCANNER",
     "coin": null,
     "action": "scan",
@@ -5563,6 +5545,24 @@
     "action": "scan",
     "text": "new pairs · 7.2 a minute · 0 watched · 23 rejected (mayhem mode 13, snipe not bought: night at open  5, snipe not bought: pause after a  4)",
     "n": 600
+   },
+   {
+    "t": "2026-12-02T23:53:45Z",
+    "time": "00:53:45",
+    "agent": "LEARNER",
+    "coin": "ㅤ",
+    "action": "shadow",
+    "text": "SHADOW ㅤ would have made -7.4% (curve quiet for 3 min (no trade)) · learned x0.5 · np:dev:8+ now avg -10.8% over 300",
+    "n": 601
+   },
+   {
+    "t": "2026-12-02T23:53:59Z",
+    "time": "00:53:59",
+    "agent": "LEARNER",
+    "coin": "HMON",
+    "action": "shadow",
+    "text": "SHADOW HMON · not bought (pause after a losing streak) · followed as if bought: $5.17 at 0.000002019 (curve maths, every cost) · same exits, outside the book",
+    "n": 602
    }
   ],
   "trades": [
@@ -7580,7 +7580,7 @@
   "flagged": 37,
   "checked": 36,
   "filtered": 0,
-  "lines": 600,
+  "lines": 602,
   "flags": [
    {
     "coin": "CHEECAT",
@@ -7839,6 +7839,10 @@
    [
     1796255580,
     51.71
+   ],
+   [
+    1796255640,
+    51.71
    ]
   ],
   "last_rug": {
@@ -7948,9 +7952,9 @@
    ]
   },
   "shadow": {
-   "n": 138,
+   "n": 139,
    "wins": 23,
-   "sum": -1187.0
+   "sum": -1194.4
   },
   "reenter": {
    "5hRUhSWNxxDEMYr2daewGv7WpWLVmyyif5pZPmsLpump": 1796252750.208249,
@@ -19946,9 +19950,9 @@
   }
  },
  "shadow": {
-  "n": 10542,
+  "n": 10543,
   "wins": 2102,
-  "sum": -68960.2,
+  "sum": -68967.6,
   "by": {
    "learner": {
     "n": 16,
@@ -19956,9 +19960,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 5909,
+    "n": 5910,
     "wins": 1196,
-    "sum": -38303.1
+    "sum": -38310.5
    },
    "only": {
     "n": 4617,
@@ -19972,27 +19976,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "LSOL",
-    "mint": "HZWkyCwmcJxSja9k2NxYLvv4h7kNHYJV6mj4aPW8pump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -27%: 1 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-02T23:46:20Z",
-    "cost": 5.25,
-    "pnl_pct": -15.7,
-    "tier": "scalp",
-    "score": 2,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 19.63,
-    "closed": "2026-12-02T23:46:24Z",
-    "exit": "stop -11%",
-    "pnl": -0.82,
-    "weight": 0.5
-   },
    {
     "symbol": "FADE",
     "mint": "BRwFQ5d4xW1EAYdvXdK3ibBN8MHXMY1g9jUnTzcmpump",
@@ -20391,16 +20374,37 @@
     "exit": "TP +10%",
     "pnl": 0.43,
     "weight": 0.5
+   },
+   {
+    "symbol": "ㅤ",
+    "mint": "B8sePbNbzPCixjQycYCf3GMskXHDomq8V48EBVpqpump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -28%: 1 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-02T23:50:44Z",
+    "cost": 5.19,
+    "pnl_pct": -7.4,
+    "tier": "scalp",
+    "score": 2,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 0.0,
+    "closed": "2026-12-02T23:53:45Z",
+    "exit": "curve quiet for 3 min (no trade)",
+    "pnl": -0.38,
+    "weight": 0.5
    }
   ],
   "open": [
    "DAN CLANCY",
-   "ㅤ",
    "JEWINU",
    "CHADGPT",
    "MEMETEAM",
    "$WOJREN",
-   "WTF"
+   "WTF",
+   "HMON"
   ],
   "open_only": 0
  },
@@ -20451,7 +20455,7 @@
     "avg": -11.7
    }
   ],
-  "shadows": 10734,
+  "shadows": 10735,
   "memory": "snipe"
  }
 }
