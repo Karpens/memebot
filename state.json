@@ -143,42 +143,6 @@
   "started": "2026-12-01T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-02T17:04:00Z",
-    "time": "18:04:00",
-    "agent": "SCANNER",
-    "coin": "CI",
-    "action": "odd",
-    "text": "odd curve reading: virtual SOL 0.02388 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2047 odd readings from 298 coins tonight",
-    "n": 7617
-   },
-   {
-    "t": "2026-12-02T17:04:33Z",
-    "time": "18:04:33",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-    "n": 7618
-   },
-   {
-    "t": "2026-12-02T17:04:34Z",
-    "time": "18:04:34",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "feed",
-    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-    "n": 7619
-   },
-   {
-    "t": "2026-12-02T17:04:48Z",
-    "time": "18:04:48",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (no symbol or name 1)",
-    "n": 7620
-   },
-   {
     "t": "2026-12-02T17:05:08Z",
     "time": "18:05:08",
     "agent": "RISK",
@@ -5541,6 +5505,42 @@
     "action": "scan",
     "text": "new pairs · 8.2 a minute · 0 watched · 26 rejected (serial launcher 12, snipe not bought: night at open  11, mayhem mode 3)",
     "n": 8216
+   },
+   {
+    "t": "2026-12-02T18:05:26Z",
+    "time": "19:05:26",
+    "agent": "LEARNER",
+    "coin": "JCON",
+    "action": "shadow",
+    "text": "SHADOW JCON would have made -7.6% (curve quiet for 3 min (no trade)) · learned x0.5 · np:age:<30s now avg -8.9% over 300",
+    "n": 8217
+   },
+   {
+    "t": "2026-12-02T18:05:34Z",
+    "time": "19:05:34",
+    "agent": "LEARNER",
+    "coin": "Hikigaeru",
+    "action": "shadow",
+    "text": "SHADOW Hikigaeru · not bought (night at -29%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $7.15 at 0.0000068254 (curve maths, every cost) · same exits, outside the book",
+    "n": 8218
+   },
+   {
+    "t": "2026-12-02T18:05:34Z",
+    "time": "19:05:34",
+    "agent": "LEARNER",
+    "coin": "DCLAUDE",
+    "action": "shadow",
+    "text": "SHADOW DCLAUDE · not bought (night at -29%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $7.15 at 0.0000020675 (curve maths, every cost) · same exits, outside the book",
+    "n": 8219
+   },
+   {
+    "t": "2026-12-02T18:05:40Z",
+    "time": "19:05:40",
+    "agent": "LEARNER",
+    "coin": "Hikigaeru",
+    "action": "shadow",
+    "text": "SHADOW Hikigaeru would have made +37.0% (TP +10%) · learned x0.5 · np:buys:90+ now avg -10.0% over 300",
+    "n": 8220
    }
   ],
   "trades": [
@@ -8857,7 +8857,7 @@
   "flagged": 340,
   "checked": 340,
   "filtered": 0,
-  "lines": 8216,
+  "lines": 8220,
   "flags": [
    {
     "coin": "WTG",
@@ -8901,10 +8901,6 @@
    }
   ],
   "curve": [
-   [
-    1796198679,
-    71.5
-   ],
    [
     1796198739,
     71.5
@@ -11300,6 +11296,10 @@
    [
     1796234673,
     71.5
+   ],
+   [
+    1796234733,
+    71.5
    ]
   ],
   "last_rug": {
@@ -11313,9 +11313,9 @@
    "sum": -1990.3
   },
   "shadow": {
-   "n": 2746,
-   "wins": 458,
-   "sum": -17385.5
+   "n": 2748,
+   "wins": 459,
+   "sum": -17356.1
   },
   "shadow_only": {
    "followed": 280,
@@ -20243,9 +20243,9 @@
   }
  },
  "shadow": {
-  "n": 9432,
-  "wins": 1865,
-  "sum": -62979.6,
+  "n": 9434,
+  "wins": 1866,
+  "sum": -62950.2,
   "by": {
    "learner": {
     "n": 16,
@@ -20253,9 +20253,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 4799,
-    "wins": 959,
-    "sum": -32322.5
+    "n": 4801,
+    "wins": 960,
+    "sum": -32293.1
    },
    "only": {
     "n": 4617,
@@ -20269,48 +20269,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "slomjo",
-    "mint": "35K5D2opp7iJAFzMiBDLXAhTK5Yu3fmtBHB5FN23pump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -29%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-02T17:55:54Z",
-    "cost": 7.15,
-    "pnl_pct": -5.9,
-    "tier": "scalp",
-    "score": 0,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 0.0,
-    "closed": "2026-12-02T18:00:54Z",
-    "exit": "5 min, only -1%",
-    "pnl": -0.42,
-    "weight": 0.5
-   },
-   {
-    "symbol": "Coca-Cola",
-    "mint": "h78GUJ5hMbGdwRgVx3uKsVijXdaS3EsokW2n5rNpump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -29%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-02T18:00:50Z",
-    "cost": 7.15,
-    "pnl_pct": 704.4,
-    "tier": "scalp",
-    "score": 2,
-    "steps": 1,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 4.17,
-    "closed": "2026-12-02T18:00:55Z",
-    "exit": "TP +10%",
-    "pnl": 50.36,
-    "weight": 0.5
-   },
    {
     "symbol": "TIT",
     "mint": "8CevvLLyebxdaK66fqoJxRYkwC3rfYDu8NevHa4bpump",
@@ -20688,14 +20646,56 @@
     "exit": "stop -13%",
     "pnl": -1.21,
     "weight": 0.5
+   },
+   {
+    "symbol": "JCON",
+    "mint": "ENfFtKs94bucPpVLBQyvTd5BzpB4rZ6zZkfEwpaMpump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -29%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-02T18:01:41Z",
+    "cost": 7.15,
+    "pnl_pct": -7.6,
+    "tier": "scalp",
+    "score": 0,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 0.0,
+    "closed": "2026-12-02T18:05:26Z",
+    "exit": "curve quiet for 3 min (no trade)",
+    "pnl": -0.54,
+    "weight": 0.5
+   },
+   {
+    "symbol": "Hikigaeru",
+    "mint": "DXdeLVuD7qYA8iysm28j3aTTewHsEoYUjX2Qi3Wspump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -29%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-02T18:05:34Z",
+    "cost": 7.15,
+    "pnl_pct": 37.0,
+    "tier": "scalp",
+    "score": 2.5,
+    "steps": 1,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 19.96,
+    "closed": "2026-12-02T18:05:40Z",
+    "exit": "TP +10%",
+    "pnl": 2.65,
+    "weight": 0.5
    }
   ],
   "open": [
-   "JCON",
    "NANQ",
    "OLDEARS",
    "FROS",
-   "BRITE"
+   "BRITE",
+   "DCLAUDE"
   ],
   "open_only": 0
  },
@@ -20746,7 +20746,7 @@
     "avg": -11.9
    }
   ],
-  "shadows": 9624,
+  "shadows": 9626,
   "memory": "snipe"
  }
 }
