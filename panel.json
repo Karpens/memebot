@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T11:45:47Z",
+ "updated": "2026-12-02T11:46:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 71.5,
@@ -24,7 +24,7 @@
   "flagged": 340,
   "checked": 340,
   "filtered": 0,
-  "lines": 5236,
+  "lines": 5238,
   "last_rug": {
    "coin": "GROKTIMUS",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796175924,
-   71.5
-  ],
   [
    1796175984,
    71.5
@@ -2472,6 +2468,10 @@
   [
    1796211910,
    71.5
+  ],
+  [
+   1796211970,
+   71.5
   ]
  ],
  "position_pct": 10.0,
@@ -4711,24 +4711,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-02T11:06:21Z",
-   "time": "12:06:21",
-   "agent": "LEARNER",
-   "coin": "BUFFETTINU",
-   "action": "shadow",
-   "text": "SHADOW BUFFETTINU · not bought (night at -29%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $7.15 at 0.0000026226 (curve maths, every cost) · same exits, outside the book",
-   "n": 5037
-  },
-  {
-   "t": "2026-12-02T11:06:32Z",
-   "time": "12:06:32",
-   "agent": "LEARNER",
-   "coin": "MARSCAT",
-   "action": "shadow",
-   "text": "SHADOW MARSCAT would have made -7.0% (curve quiet for 3 min (no trade)) · learned x0.5 · np:dev:0-2 now avg -9.5% over 300",
-   "n": 5038
-  },
-  {
    "t": "2026-12-02T11:06:50Z",
    "time": "12:06:50",
    "agent": "SCANNER",
@@ -6509,6 +6491,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 13 rejected (snipe not bought: night at open  9, mayhem mode 3, odd curve reading: virtual SOL i 1)",
    "n": 5236
+  },
+  {
+   "t": "2026-12-02T11:45:50Z",
+   "time": "12:45:50",
+   "agent": "SCANNER",
+   "coin": "1",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1130 is not 30 + real SOL 0 (off +1100 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1243 odd readings from 167 coins tonight",
+   "n": 5237
+  },
+  {
+   "t": "2026-12-02T11:46:09Z",
+   "time": "12:46:09",
+   "agent": "SCANNER",
+   "coin": "ENCODECAT",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 38.85 is not 30 + real SOL 1.079 (off +7.771 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1244 odd readings from 168 coins tonight",
+   "n": 5238
   }
  ],
  "nights": [
@@ -6659,7 +6659,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1242 (166 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1247 (168 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6667,15 +6667,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 93,
-    "last_event_age_s": 63.6,
+    "events": 97,
+    "last_event_age_s": 12.2,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1746,
+    "events": 1797,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -6683,9 +6683,9 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 75,
-    "last_event_age_s": 63.6,
-    "errors": 7,
+    "events": 78,
+    "last_event_age_s": 11.7,
+    "errors": 8,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -6697,11 +6697,11 @@
   "exit_ms": 30.5,
   "exit_last_ms": 118,
   "launch_to_entry_s": 0.0,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 10,
-  "odd_readings": 1242,
-  "odd_coins": 166
+  "followed": 11,
+  "odd_readings": 1247,
+  "odd_coins": 168
  },
  "learner": {
   "samples": 144,
@@ -6748,23 +6748,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1381,
+   "sent": 1417,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1381,
+   "sent": 1417,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ENCODECAT",
+   "name": "ENCODECAT",
+   "mint": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 38.85 is not 30 + real SOL 1.079 (off +7.771 SOL)",
+   "why": "odd curve reading: virtual SOL 38.85 is not 30 + real SOL 1.079 (off +7.771 SOL)"
+  },
+  {
+   "symbol": "l",
+   "name": "lol",
+   "mint": "6QmXBGaLgFTVhAuGMgBTNqQUah1QBYYs67i96bikpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "LeakIX",
+   "name": "LeakIX",
+   "mint": "9M23KSHKwat26og2Gc6asHg7WhNU7KJnvqiA4fE9wAEN",
+   "age_s": 22,
+   "sol_in": 7.26,
+   "buys": 13,
+   "sells": 7,
+   "rise_pct": 48.7,
+   "mcap_sol": 50.5,
+   "dev_pct": 9.9,
+   "big_sell": 2.08,
+   "x": "https://x.com/nonanon124/status/2128093282370818048",
+   "tg": false,
+   "web": "https://github.com/leakix",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "1",
+   "name": "Epstein $1 Coin",
+   "mint": "8egUP64qoPytbQ5ws57eewbMGXQQVtfjyM6wNmh88msq",
+   "age_s": 31,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "WWAI",
    "name": "JELLYKIT FOUNDER CLAIMED AI GAME",
    "mint": "FBzruqTq86FRUSmZYdibUTjMDkjE74UgYukgc3PXpump",
-   "age_s": 63,
+   "age_s": 97,
    "sol_in": -0.2,
    "buys": 0,
    "sells": 1,
@@ -6782,7 +6854,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "2hKkwbDAHyAzsVfivH6H1wtZArDX5qc3KMB8eZ8Hpump",
-   "age_s": 64,
+   "age_s": 98,
    "sol_in": 0.17,
    "buys": 5,
    "sells": 5,
@@ -6800,7 +6872,7 @@
    "symbol": "l",
    "name": "lol",
    "mint": "CGz28DASh87y3kfo3fcK5c4b5kjHGWvXM1yow8tUpump",
-   "age_s": 65,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6818,7 +6890,7 @@
    "symbol": "WARREN",
    "name": "Warren Currency",
    "mint": "4jgf1r1noQENKja7xxoesotFFsYCQMDaq7y977aypump",
-   "age_s": 89,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6836,7 +6908,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "HDjqRZQdAqnGKgnZ6AfnH6CUCRxdSbuNgEf8ucoppump",
-   "age_s": 100,
+   "age_s": 134,
    "sol_in": 0.28,
    "buys": 7,
    "sells": 2,
@@ -6854,7 +6926,7 @@
    "symbol": "BUFFETT",
    "name": "R.I.P-Buffett",
    "mint": "99zahgDPRFfhe8eBK4QuG2zj9aCZzFezSMAR7dy7pump",
-   "age_s": 103,
+   "age_s": 137,
    "sol_in": 0.51,
    "buys": 1,
    "sells": 0,
@@ -6872,7 +6944,7 @@
    "symbol": "wind",
    "name": "wind",
    "mint": "2Wxus8ccQSwALzzWKQDNi852M84LBC7u7xjfPSMkpump",
-   "age_s": 108,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6890,7 +6962,7 @@
    "symbol": "GENNY READ",
    "name": "JELLYKIT FOUNDER CLAIMED AI GAME",
    "mint": "AffamG7ACCJZKjRNbxuyjtjAxdAeFCnE3L7kTDWDpump",
-   "age_s": 114,
+   "age_s": 148,
    "sol_in": -0.2,
    "buys": 0,
    "sells": 1,
@@ -6908,7 +6980,7 @@
    "symbol": "VALUELESS",
    "name": "Valueless Coin",
    "mint": "BK9XApV5u8BPu5dKJ5YPPFLPevxtAtxj1DvvQo591kYL",
-   "age_s": 124,
+   "age_s": 158,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6926,14 +6998,14 @@
    "symbol": "masayume",
    "name": "まさゆめ",
    "mint": "5GGmQMTterW2papJXj45u2nogoSDukEWoYVDQnNpump",
-   "age_s": 129,
-   "sol_in": 30.66,
-   "buys": 50,
-   "sells": 49,
-   "rise_pct": 263.9,
-   "mcap_sol": 129.0,
+   "age_s": 163,
+   "sol_in": 25.76,
+   "buys": 62,
+   "sells": 61,
+   "rise_pct": 210.7,
+   "mcap_sol": 110.1,
    "dev_pct": 12.0,
-   "big_sell": 4.0,
+   "big_sell": 4.92,
    "x": "https://x.com/barnsrebirth0/status/2128092393937211846?a=sxbsQGZMVA8-jxCX-Ug&s=20",
    "tg": false,
    "web": "https://x.com/ol_yaboulist/status/2127720139542122676?a=JCw5djEBDy9Q2_o7euo&s=20",
@@ -6944,7 +7016,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "Cj3yX9t91Dca2sTUZHFZVfNzr2AzrXA6iZczH5KYpump",
-   "age_s": 137,
+   "age_s": 171,
    "sol_in": 0.22,
    "buys": 7,
    "sells": 4,
@@ -6955,42 +7027,6 @@
    "x": "https://x.com/mrbeast",
    "tg": false,
    "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
-   "status": "rejected: snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "MEMECORE",
-   "name": "MEMECORE",
-   "mint": "7dXmVMUBmDrCSKLw12tSNzpY1WerZ3sEKZ7JeJdCpump",
-   "age_s": 148,
-   "sol_in": 2.6,
-   "buys": 6,
-   "sells": 1,
-   "rise_pct": 17.9,
-   "mcap_sol": 33.6,
-   "dev_pct": 1.0,
-   "big_sell": 0.11,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "BJACK",
-   "name": "Bjack",
-   "mint": "DBJ7te9b8Jg67PpBbr62P7gchSh73r8tipeqvoHTMcbf",
-   "age_s": 149,
-   "sol_in": 0.19,
-   "buys": 7,
-   "sells": 13,
-   "rise_pct": 1.3,
-   "mcap_sol": 28.7,
-   "dev_pct": 0.8,
-   "big_sell": 4.71,
-   "x": "https://x.com/Bjack21XYZ",
-   "tg": false,
-   "web": "https://bjack21.xyz",
    "status": "rejected: snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave",
    "why": "snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave"
   }
