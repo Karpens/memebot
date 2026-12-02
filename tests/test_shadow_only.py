@@ -33,6 +33,7 @@ os.environ["MEMEBOT_FEEDS"] = "0"
 mb = E.mb
 lr = mb.learner
 CONFIG = mb.load_config()                       # today's config.json on the code's defaults
+MODE_NOW = "paper · shadow only" if CONFIG.get("np_shadow_only") is True else "paper"   # the owner's switch today
 ONLY = "SHADOW ONLY: followed, not bought (owner's setting)"
 SHADOWED = "shadowed: followed, not bought"     # the watch list's status of a followed coin (never "rejected")
 
@@ -528,13 +529,14 @@ class Page(unittest.TestCase):
         return mb.panel({"balance": 100.0, "positions": {}}, c, {}, None)
 
     def test_the_panel_says_the_mode(self):
-        self.assertEqual(self.panel(CONFIG)["mode"], "paper · shadow only")             # config.json: on
+        self.assertEqual(self.panel(CONFIG)["mode"], MODE_NOW)                          # config.json: the owner's
         for v, want in ((False, "paper"), (True, "paper · shadow only"), (1, "paper · shadow only"), (0, "paper"),
                         ("yes", "paper"), (None, "paper"), ([1], "paper"), (float("nan"), "paper")):
             with self.subTest(v=v):
                 self.assertEqual(self.panel(dict(CONFIG, np_shadow_only=v))["mode"], want)
         # the switch is the whole book's: the migrated scanner books nothing under it either (Migrated below)
-        self.assertEqual(self.panel(dict(CONFIG, strategies=["migrated"]))["mode"], "paper · shadow only")
+        self.assertEqual(self.panel(dict(CONFIG, strategies=["migrated"], np_shadow_only=True))["mode"],
+                         "paper · shadow only")
         self.assertEqual(self.panel(dict(CONFIG, strategies=["migrated"], np_shadow_only=False))["mode"], "paper")
         self.assertEqual(self.panel({k: v for k, v in CONFIG.items() if k != "np_shadow_only"})["mode"], "paper")
         self.assertFalse(mb.DEFAULTS["np_shadow_only"])                 # the code's default: off
@@ -558,7 +560,8 @@ class Page(unittest.TestCase):
     def test_config_json_the_prompts_and_the_log_say_it(self):
         with open(mb.CONFIG, encoding="utf-8") as fh:
             raw = json.load(fh)
-        self.assertEqual((raw["np_shadow_only"], mb.DEFAULTS["np_shadow_only"]), (True, False))
+        self.assertIsInstance(raw["np_shadow_only"], bool)                # the owner's switch, on or off
+        self.assertFalse(mb.DEFAULTS["np_shadow_only"])
         self.assertEqual((raw["shadow_only_max_open"], mb.DEFAULTS["shadow_only_max_open"]), (40, 40))
         note = raw["_shadow_only"]
         for text in ("voľba majiteľa", "-28 %", "-19 %", "7-9 %", "Nezaúčtuje žiadny obchod", "zostatok sa nemení",
@@ -570,7 +573,8 @@ class Page(unittest.TestCase):
             lines = [x for x in p.splitlines() if "np_shadow_only" in x]
             self.assertEqual(len(lines), 1, path)
             self.assertIn("bot nič nekúpi", lines[0])
-        self.assertTrue(mb.snipe_on(CONFIG) and mb.shadow_only(CONFIG))
+        self.assertTrue(mb.snipe_on(CONFIG))
+        self.assertEqual(mb.shadow_only(CONFIG), CONFIG.get("np_shadow_only") is True)   # the owner's switch
 
 
 class Replays(unittest.TestCase):
@@ -725,7 +729,7 @@ class Reset(unittest.TestCase):
         self.assertEqual(p["curve"], [])
         self.assertEqual(p["log"][-1]["text"], "book reset to $100.00 (paper, owner's choice): was $47.79")
         self.assertEqual(p["nights"][-1]["pnl"], -52.21)
-        self.assertEqual(p["mode"], "paper · shadow only")
+        self.assertEqual(p["mode"], MODE_NOW)
         self.assertEqual(set(p), set(mb.panel(st, CONFIG, {}, None)))
         self.assertEqual(self.out[-1], "RESET: the book is $100.00")
         # the bot goes on from it: a new night at $100, RISK as on a fresh night, the closed one in the history
