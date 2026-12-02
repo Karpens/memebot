@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:17:51Z",
+ "updated": "2026-12-02T08:18:25Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 71.5,
@@ -24,7 +24,7 @@
   "flagged": 340,
   "checked": 340,
   "filtered": 0,
-  "lines": 4207,
+  "lines": 4209,
   "last_rug": {
    "coin": "GROKTIMUS",
    "pass": true
@@ -4543,24 +4543,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-02T07:19:48Z",
-   "time": "08:19:48",
-   "agent": "LEARNER",
-   "coin": "2027",
-   "action": "shadow",
-   "text": "SHADOW 2027 · not bought (night at -29%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $7.15 at 0.0000063459 (curve maths, every cost) · same exits, outside the book",
-   "n": 4008
-  },
-  {
-   "t": "2026-12-02T07:19:49Z",
-   "time": "08:19:49",
-   "agent": "LEARNER",
-   "coin": "2027",
-   "action": "shadow",
-   "text": "SHADOW 2027 would have made +12.9% (TP +10%) · learned x0.5 · np:dev:8+ now avg -10.7% over 300",
-   "n": 4009
-  },
-  {
    "t": "2026-12-02T07:20:41Z",
    "time": "08:20:41",
    "agent": "SCANNER",
@@ -6341,6 +6323,24 @@
    "action": "scan",
    "text": "new pairs · 1.4 a minute · 0 watched · 5 rejected (snipe not bought: night at open  3, serial launcher 1, mayhem mode 1)",
    "n": 4207
+  },
+  {
+   "t": "2026-12-02T08:18:13Z",
+   "time": "09:18:13",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.2 a minute · 0 watched · 4 rejected (mayhem mode 2, serial launcher 1, snipe not bought: night at open  1)",
+   "n": 4208
+  },
+  {
+   "t": "2026-12-02T08:18:22Z",
+   "time": "09:18:22",
+   "agent": "SCANNER",
+   "coin": "QBot",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.03728 is not 30 + real SOL 0 (off -29.96 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1137 odd readings from 130 coins tonight",
+   "n": 4209
   }
  ],
  "nights": [
@@ -6494,7 +6494,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 7 watched · ws off · odd curve readings 1136 (129 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 8 watched · ws off · odd curve readings 1137 (130 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6502,26 +6502,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 557,
-    "last_event_age_s": 42.1,
+    "events": 559,
+    "last_event_age_s": 4.7,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10346,
-    "last_event_age_s": 9.6,
+    "events": 10356,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 284,
-    "last_event_age_s": 59.7,
-    "errors": 16,
-    "last_error": "liquidmine.fun: timeout after 2 s"
+    "connected": false,
+    "events": 285,
+    "last_event_age_s": 0.1,
+    "errors": 17,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -6535,8 +6535,8 @@
   "creates_per_min": 1.4,
   "watching": 0,
   "followed": 3,
-  "odd_readings": 1136,
-  "odd_coins": 129
+  "odd_readings": 1137,
+  "odd_coins": 130
  },
  "learner": {
   "samples": 144,
@@ -6583,23 +6583,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9847,
+   "sent": 9883,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9847,
+   "sent": 9883,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QBot",
+   "name": "QBot",
+   "mint": "3LqgmwiAY7GrEavE68gouX7KcXBn9Bd13iYEPg29DTEz",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 6 more coins in 60 min",
+   "why": "serial launcher: 6 more coins in 60 min"
+  },
+  {
+   "symbol": "Party coin",
+   "name": "Party coin",
+   "mint": "EmJLraaLz8o6yjsrBa7XBnmcMnxJUL56njTosJj8pump",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "ELONMUSKK",
    "name": "ELONGTAVI",
    "mint": "95kUrXN7F5RmgC63wZb4KzUQCAdsL8TnzqNRiBn2eE4X",
-   "age_s": 59,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -6617,7 +6653,7 @@
    "symbol": "SHINOBI",
    "name": "SHADOW SHINOBI",
    "mint": "E2YiMxvwACzC1QU4UHVkj9MsuQ53duap2CRxn1FSpump",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6635,7 +6671,7 @@
    "symbol": "GOAT",
    "name": "Greatest Of All Tokens",
    "mint": "g2pnKMrKQwERtJdskzRz39ncwuJTrFvJWwC8uYspump",
-   "age_s": 121,
+   "age_s": 155,
    "sol_in": -0.84,
    "buys": 13,
    "sells": 17,
@@ -6648,24 +6684,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "SLIPR",
-   "name": "Slipr",
-   "mint": "87Z9NfANwkoJjRLZ88MRncTePNLDhN7Dqkd8nQFDpump",
-   "age_s": 161,
-   "sol_in": 5.0,
-   "buys": 16,
-   "sells": 14,
-   "rise_pct": 35.4,
-   "mcap_sol": 39.4,
-   "dev_pct": 2.1,
-   "big_sell": 2.14,
-   "x": "https://x.com/sliprlol/status/2128040124143608051?a=gxHYuxc0JDc-PUXLa9k&s=20",
-   "tg": false,
-   "web": "https://slipr.lol",
-   "status": "rejected: snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -29%: 0 open and one more order could take it past -30% in one dump wave"
   }
  ],
  "strategies": [
