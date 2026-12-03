@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:39:12Z",
+ "updated": "2026-12-03T16:39:39Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 6935,
+  "lines": 6937,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796279940,
-   50.22
-  ],
   [
    1796280000,
    50.22
@@ -2472,6 +2468,10 @@
   [
    1796315902,
    50.22
+  ],
+  [
+   1796315962,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,24 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T16:20:58Z",
-   "time": "17:20:58",
-   "agent": "LEARNER",
-   "coin": "HBC",
-   "action": "shadow",
-   "text": "SHADOW HBC would have made -9.3% (5 min, only -4%) · learned x0.5 · np:social:x now avg -9.1% over 300",
-   "n": 6736
-  },
-  {
-   "t": "2026-12-03T16:21:00Z",
-   "time": "17:21:00",
-   "agent": "LEARNER",
-   "coin": "GAME",
-   "action": "shadow",
-   "text": "SHADOW GAME would have made -7.6% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:web now avg -9.2% over 300",
-   "n": 6737
-  },
   {
    "t": "2026-12-03T16:21:07Z",
    "time": "17:21:07",
@@ -5959,6 +5941,24 @@
    "action": "migrate",
    "text": "migrated: the curve is complete (pump-amm)",
    "n": 6935
+  },
+  {
+   "t": "2026-12-03T16:39:20Z",
+   "time": "17:39:20",
+   "agent": "LEARNER",
+   "coin": "SQLCAT",
+   "action": "shadow",
+   "text": "SHADOW SQLCAT · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000022786 (curve maths, every cost) · same exits, outside the book",
+   "n": 6936
+  },
+  {
+   "t": "2026-12-03T16:39:29Z",
+   "time": "17:39:29",
+   "agent": "LEARNER",
+   "coin": "SQLCAT",
+   "action": "shadow",
+   "text": "SHADOW SQLCAT would have made -15.8% (stop -11%) · learned x0.5 · np:social:web now avg -9.1% over 300",
+   "n": 6937
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 61 watched · ws off · odd curve readings 3598 (388 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 58 watched · ws off · odd curve readings 3598 (388 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,24 +6139,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 457,
-    "last_event_age_s": 0.3,
+    "events": 459,
+    "last_event_age_s": 10.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6169,
-    "last_event_age_s": 0.5,
+    "events": 6202,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 278,
-    "last_event_age_s": 15.7,
+    "events": 279,
+    "last_event_age_s": 20.3,
     "errors": 29,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6169,9 +6169,9 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 12.6,
+  "creates_per_min": 12.0,
   "watching": 0,
-  "followed": 31,
+  "followed": 27,
   "odd_readings": 3598,
   "odd_coins": 388
  },
@@ -6214,29 +6214,65 @@
     "avg": -11.7
    }
   ],
-  "shadows": 13089,
+  "shadows": 13090,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3375,
+   "sent": 3404,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3375,
+   "sent": 3404,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "cap",
+   "name": "dog wif cap",
+   "mint": "8kEuhtxJZVSmMagNeCF5BJ5V7s6dRwXMwNY1QPMbpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SQLCAT",
+   "name": "SQL CAT",
+   "mint": "3S8pL8vnDaxVwxZeSRgSKMoo3nPacxirJDdj9f96atyH",
+   "age_s": 20,
+   "sol_in": -0.5,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": -3.2,
+   "mcap_sol": 28.9,
+   "dev_pct": 3.4,
+   "big_sell": 1.26,
+   "x": false,
+   "tg": false,
+   "web": "https://pqc.market/coin/3S8pL8vnDaxVwxZeSRgSKMoo3nPacxirJDdj9f96atyH",
+   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
    "symbol": "orange",
    "name": "trump",
    "mint": "BxFKrEPMU8chqAA3tVYmaEZXc41FWpUBdBaGpqGLpump",
-   "age_s": 13,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6254,9 +6290,9 @@
    "symbol": "SQLANA",
    "name": "Solana 2.0",
    "mint": "398CNx65HzX2e93fwoKL73VsPticKyEdo4Uw74yTpump",
-   "age_s": 15,
+   "age_s": 42,
    "sol_in": 0.86,
-   "buys": 4,
+   "buys": 5,
    "sells": 4,
    "rise_pct": 5.6,
    "mcap_sol": 31.5,
@@ -6272,7 +6308,7 @@
    "symbol": "qSOL",
    "name": "Quantum Solana",
    "mint": "9ZUZPcqFLmEgwhprGYYTWuoC7SZ4ynesWNtp2KThTq9C",
-   "age_s": 20,
+   "age_s": 47,
    "sol_in": -2.47,
    "buys": 1,
    "sells": 3,
@@ -6290,14 +6326,14 @@
    "symbol": "FOLD",
    "name": "Tripod Apology",
    "mint": "D7hrWAF2Kzmwq5mRzaYUdVNYkpoT7pgwsZgJkLCuscgq",
-   "age_s": 24,
-   "sol_in": -1.62,
+   "age_s": 51,
+   "sol_in": -4.27,
    "buys": 1,
-   "sells": 3,
-   "rise_pct": -9.2,
-   "mcap_sol": 33.2,
+   "sells": 8,
+   "rise_pct": -23.3,
+   "mcap_sol": 28.1,
    "dev_pct": 13.5,
-   "big_sell": 2.18,
+   "big_sell": 2.28,
    "x": "https://x.com/Ugotpaidinmemes",
    "tg": "https://t.me/Yougotpaidinmemes",
    "web": "https://yougotpaidinmemes.com/fold",
@@ -6308,7 +6344,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "D8KrdXnMqiiYt2gRNYoXVocEkWwKnFgRn8xT8ceakyss",
-   "age_s": 27,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6326,7 +6362,7 @@
    "symbol": "SQLANA",
    "name": "og 20 mins ago same name",
    "mint": "479uDHGu69y35CGVdSREu59sX2p5MUPQ6Y5zksgXxgCM",
-   "age_s": 29,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6344,7 +6380,7 @@
    "symbol": "SQLANA",
    "name": "og 20 mins ago same name",
    "mint": "4arcAL2rK6vm76iQzaYiy4hDVoYHzQ16QttH3bjaTKiT",
-   "age_s": 30,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6362,7 +6398,7 @@
    "symbol": "SQLANA",
    "name": "og 20 mins ago same name",
    "mint": "6q2jChovNBAnHZyTHAZxCfWScmHyMwCxxHSo9JbmEYPA",
-   "age_s": 30,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6380,12 +6416,12 @@
    "symbol": "SQL",
    "name": "SOLANA 2.0",
    "mint": "BfRGavbrwfCKZQGXbGJqT1Ta4J89HpSA69QLHFyWpump",
-   "age_s": 37,
-   "sol_in": -2.48,
-   "buys": 1,
-   "sells": 6,
-   "rise_pct": -14.5,
-   "mcap_sol": 28.9,
+   "age_s": 64,
+   "sol_in": -1.25,
+   "buys": 2,
+   "sells": 7,
+   "rise_pct": -7.5,
+   "mcap_sol": 31.2,
    "dev_pct": 9.6,
    "big_sell": 1.58,
    "x": "https://x.com/FolkPepe200/status/2128528960971506073",
@@ -6398,7 +6434,7 @@
    "symbol": "SPYANG",
    "name": "Jensen Spyang",
    "mint": "8jGsLYaFbxn9U4GfNKC4Q8XeWL888k2Ww8YVaxU7pump",
-   "age_s": 37,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6416,7 +6452,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "5KJ5sbXD8GRH5bgH4wwgeY91P635pAR9vvJWhY2ttyYc",
-   "age_s": 38,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6434,7 +6470,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "2T44rZYJAgUgkPASzUCztNLe1XfSbNt94ucsftcppump",
-   "age_s": 38,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6452,7 +6488,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "4FkM82J7SZSo21cbAwLd2J4AzMhBjKVSJDsRa1257eTd",
-   "age_s": 40,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6470,7 +6506,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "2knNTJEMLZXefKJvhE5qAG3z6Su6ByAEsYRgerH239QE",
-   "age_s": 45,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6488,7 +6524,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "2425sTYMVzR9TaRPBaadPkLvETxPRWgcqGqEwbqsbibx",
-   "age_s": 47,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6506,7 +6542,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "Hs4ZbAT6uzC96JAFPpzzisdt52N9EMMQHu1M1C2tttkG",
-   "age_s": 49,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -6524,7 +6560,7 @@
    "symbol": "SQL",
    "name": "SQLANA OG 2YR OLD HELLO",
    "mint": "GrzHBuDjMk8ukKagAyLbqrXp9fYhJoGjSLY9ceKawaci",
-   "age_s": 52,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6542,7 +6578,7 @@
    "symbol": "MOORAC",
    "name": "MOON RACCOON",
    "mint": "DaR6swGrrwwgpek3uguS6sCVtqmtesECvhLskcSYyurS",
-   "age_s": 60,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6555,42 +6591,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "QM",
-   "name": "Quantum Memes",
-   "mint": "9xnAxXKyoKQHCSAdM4XmF5c586uaF1fFR6QBFaG6pump",
-   "age_s": 66,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.5,
-   "dev_pct": 6.2,
-   "big_sell": 0.0,
-   "x": "https://x.com/intelligentdog9/status/2128528795237777507",
-   "tg": false,
-   "web": "https://pqc.market/coin/9xnAxXKyoKQHCSAdM4XmF5c586uaF1fFR6QBFaG6pump",
-   "status": "rejected: odd curve reading: virtual SOL 0.3867 is not 30 + real SOL 0.02223 (off -29.64 SOL)",
-   "why": "odd curve reading: virtual SOL 0.3867 is not 30 + real SOL 0.02223 (off -29.64 SOL)"
-  },
-  {
-   "symbol": "SQL",
-   "name": "SOLANA 2.0",
-   "mint": "7WvoBRw1V3nXxoPMgmdxP66fpxAbHi8zFaopLTJ7pump",
-   "age_s": 74,
-   "sol_in": 2.51,
-   "buys": 9,
-   "sells": 6,
-   "rise_pct": 16.9,
-   "mcap_sol": 34.9,
-   "dev_pct": 3.4,
-   "big_sell": 30.73,
-   "x": "https://x.com/FolkPepe200/status/2128528960971506073",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/2fRKVpF8cepj64LpRHumJwbY1FZSmebuFG75VyaN4Ah5",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
   }
  ],
  "strategies": [
@@ -6681,6 +6681,27 @@
    "fill": "curve",
    "age_s": 0,
    "sol_in": 0.0
+  },
+  {
+   "symbol": "SQLCAT",
+   "mint": "3S8pL8vnDaxVwxZeSRgSKMoo3nPacxirJDdj9f96atyH",
+   "status": "closed",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T16:39:20Z",
+   "cost": 5.02,
+   "pnl_pct": -15.8,
+   "tier": "scalp",
+   "score": 1,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 1.29,
+   "closed": "2026-12-03T16:39:29Z",
+   "exit": "stop -11%",
+   "pnl": -0.79,
+   "weight": 0.5
   },
   {
    "symbol": "SQLANA",
@@ -7080,31 +7101,10 @@
    "exit": "5 min, only -3%",
    "pnl": -0.4,
    "weight": 0.5
-  },
-  {
-   "symbol": "TCOIN",
-   "mint": "4T61eAqFoZCa1d5EKD8ZVNZus8wV74vt3wrV7C4Upump",
-   "status": "closed",
-   "kind": "risk",
-   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "risk_would": null,
-   "opened": "2026-12-03T16:35:40Z",
-   "cost": 5.02,
-   "pnl_pct": 11.3,
-   "tier": "swing",
-   "score": 3.5,
-   "steps": 2,
-   "fill": "curve",
-   "age_s": 0,
-   "sol_in": 21.25,
-   "closed": "2026-12-03T16:35:51Z",
-   "exit": "TP +20%",
-   "pnl": 0.57,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 12897,
+  "n": 12898,
   "wins": 2565,
   "win_rate": 19.9,
   "mean_pnl_pct": -6.81,
@@ -7116,7 +7116,7 @@
    "mean_pnl_pct": -12.36
   },
   "risk": {
-   "n": 8264,
+   "n": 8265,
    "wins": 1659,
    "win_rate": 20.1,
    "mean_pnl_pct": -6.91
