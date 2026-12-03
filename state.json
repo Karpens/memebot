@@ -165,24 +165,6 @@
   "started": "2026-12-02T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-03T04:25:09Z",
-    "time": "05:25:09",
-    "agent": "RISK",
-    "coin": "RIZZ",
-    "action": "skip",
-    "text": "no entry: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "n": 2302
-   },
-   {
-    "t": "2026-12-03T04:25:34Z",
-    "time": "05:25:34",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-    "n": 2303
-   },
-   {
     "t": "2026-12-03T04:25:35Z",
     "time": "05:25:35",
     "agent": "SCANNER",
@@ -5563,6 +5545,24 @@
     "action": "shadow",
     "text": "SHADOW QC would have made -18.7% (stop -14%) · learned x0.5 · np:buys:90+ now avg -9.6% over 300",
     "n": 2901
+   },
+   {
+    "t": "2026-12-03T05:55:09Z",
+    "time": "06:55:09",
+    "agent": "LEARNER",
+    "coin": "QCAT",
+    "action": "shadow",
+    "text": "SHADOW QCAT · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000019776 (curve maths, every cost) · same exits, outside the book",
+    "n": 2902
+   },
+   {
+    "t": "2026-12-03T05:55:26Z",
+    "time": "06:55:26",
+    "agent": "LEARNER",
+    "coin": "SpaceX",
+    "action": "shadow",
+    "text": "SHADOW SpaceX would have made -30.3% (dump: 4.9 SOL sold) · learned x0.5 · np:sol:3-6 now avg -12.0% over 300",
+    "n": 2903
    }
   ],
   "trades": [
@@ -7635,7 +7635,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 2901,
+  "lines": 2903,
   "flags": [
    {
     "coin": "rip",
@@ -9454,9 +9454,9 @@
    ]
   },
   "shadow": {
-   "n": 1022,
+   "n": 1023,
    "wins": 179,
-   "sum": -8694.9
+   "sum": -8725.2
   },
   "reenter": {
    "5hRUhSWNxxDEMYr2daewGv7WpWLVmyyif5pZPmsLpump": 1796252750.208249,
@@ -21539,9 +21539,9 @@
   }
  },
  "shadow": {
-  "n": 11426,
+  "n": 11427,
   "wins": 2258,
-  "sum": -76468.1,
+  "sum": -76498.4,
   "by": {
    "learner": {
     "n": 16,
@@ -21549,9 +21549,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 6793,
+    "n": 6794,
     "wins": 1352,
-    "sum": -45811.0
+    "sum": -45841.3
    },
    "only": {
     "n": 4617,
@@ -21565,27 +21565,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "Claude AI",
-    "mint": "mKtxyR36rYctEXbLg43a57FhuUnAw22J7kiGL9jpump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-03T05:47:58Z",
-    "cost": 5.02,
-    "pnl_pct": -13.7,
-    "tier": "scalp",
-    "score": 2,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 1.67,
-    "closed": "2026-12-03T05:51:10Z",
-    "exit": "curve quiet for 3 min (no trade)",
-    "pnl": -0.69,
-    "weight": 0.5
-   },
    {
     "symbol": "SpaceX",
     "mint": "GaGWRzXwVgKh8BMJ4c5qKH5nW2jrKsm58RUuw972pump",
@@ -21984,13 +21963,34 @@
     "exit": "stop -14%",
     "pnl": -0.94,
     "weight": 0.5
+   },
+   {
+    "symbol": "SpaceX",
+    "mint": "336y7n6wJWSyr12ZS8ERghmyio5mc8eGbvpD2Ug3pump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-03T05:54:57Z",
+    "cost": 5.02,
+    "pnl_pct": -30.3,
+    "tier": "scalp",
+    "score": 2,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 4.82,
+    "closed": "2026-12-03T05:55:26Z",
+    "exit": "dump: 4.9 SOL sold",
+    "pnl": -1.52,
+    "weight": 0.5
    }
   ],
   "open": [
    "PQ",
    "QCAT",
    "BLACKOUT",
-   "SpaceX"
+   "QCAT"
   ],
   "open_only": 0
  },
@@ -22041,7 +22041,7 @@
     "avg": -12.0
    }
   ],
-  "shadows": 11618,
+  "shadows": 11619,
   "memory": "snipe"
  }
 }
