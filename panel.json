@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T10:50:36Z",
+ "updated": "2026-12-03T10:51:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4678,
+  "lines": 4679,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796259060,
-   50.22
-  ],
   [
    1796259120,
    50.22
@@ -2472,6 +2468,10 @@
   [
    1796295000,
    50.22
+  ],
+  [
+   1796295060,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,15 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T10:06:00Z",
-   "time": "11:06:00",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 4479
-  },
   {
    "t": "2026-12-03T10:06:07Z",
    "time": "11:06:07",
@@ -5959,6 +5950,15 @@
    "action": "shadow",
    "text": "SHADOW PQC would have made -7.2% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:web now avg -9.6% over 300",
    "n": 4678
+  },
+  {
+   "t": "2026-12-03T10:50:48Z",
+   "time": "11:50:48",
+   "agent": "SCANNER",
+   "coin": "ZCAT",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.4549 is not 30 + real SOL 0 (off -29.55 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2090 odd readings from 196 coins tonight",
+   "n": 4679
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 2089 (195 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 2090 (196 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,26 +6139,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 196,
-    "last_event_age_s": 43.0,
+    "events": 199,
+    "last_event_age_s": 1.1,
     "errors": 5,
     "last_error": "TimeoutError: timed out while waiting for handshake response"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2710,
-    "last_event_age_s": 1.2,
+    "events": 2717,
+    "last_event_age_s": 2.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 126,
-    "last_event_age_s": 42.9,
-    "errors": 9,
-    "last_error": "meta.uxento.io: HTTP 404"
+    "connected": false,
+    "events": 127,
+    "last_event_age_s": 12.1,
+    "errors": 10,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -6169,11 +6169,11 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 11,
-  "odd_readings": 2089,
-  "odd_coins": 195
+  "followed": 10,
+  "odd_readings": 2090,
+  "odd_coins": 196
  },
  "learner": {
   "samples": 181,
@@ -6220,23 +6220,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2850,
+   "sent": 2879,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2849,
+   "sent": 2878,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "4gacha",
+   "name": "4gacha",
+   "mint": "BgXdhuJddhK1aAPmAC2wa9PS2LitXDmd4yB6y4Tqpump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 1.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "ZCAT",
+   "name": "zakura cat",
+   "mint": "AQ5msAXJeJvdjMugc4einkwHGXsvXEUhdq7YKrBTkbNB",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 9 more coins in 60 min",
+   "why": "serial launcher: 9 more coins in 60 min"
+  },
+  {
+   "symbol": "4gacha",
+   "name": "4gacha",
+   "mint": "39xJi7fUgCdMzuCFWDvz5SYQWBLa6JYz4XeRBeDTpump",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.2,
+   "dev_pct": 2.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "QTC",
    "name": "QuantumCat",
    "mint": "4zQ2FvfL7oLuRzJj8h9atgV5oZBJhCGZWGsrt3ASGSvz",
-   "age_s": 42,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6254,7 +6308,7 @@
    "symbol": "OG QUANTUM",
    "name": "OG DEV IS BACK",
    "mint": "DJWzPrCQJQ3g8jN9PBZVyY7m4qxqpJGWbdSaoHa4dDBW",
-   "age_s": 67,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6272,7 +6326,7 @@
    "symbol": "OG QUANTUM",
    "name": "OG DEV IS BACK",
    "mint": "3HRri7adBHupcLybX7GcwoydGqtUacvQRYtPRoXKpump",
-   "age_s": 67,
+   "age_s": 95,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6290,7 +6344,7 @@
    "symbol": "OG QUANTUM",
    "name": "OG DEV IS BACK",
    "mint": "GwWV7twP1ooGy6ZMYtTVnCESwZyBkUtqtAzpArzQpump",
-   "age_s": 68,
+   "age_s": 96,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6308,7 +6362,7 @@
    "symbol": "SEDKA",
    "name": "Sedka",
    "mint": "4KEqYJVcMFPC6oWf4zuiLoe7APEaRGT5GPRxPDM4sBQZ",
-   "age_s": 70,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6326,7 +6380,7 @@
    "symbol": "Cupsey",
    "name": "Cupsey",
    "mint": "3rQbGxmh1ZNHtyJZD3NW47DGii97zxfAH6rFSiqVpump",
-   "age_s": 74,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6344,7 +6398,7 @@
    "symbol": "Cupsey",
    "name": "Cupsey",
    "mint": "F6qLYF6Q4WYi44Pt3B9hZdHP5BWE3najmhJ1AbCKpump",
-   "age_s": 106,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6362,7 +6416,7 @@
    "symbol": "QBIT",
    "name": "Hello??? QUANTUM PAD",
    "mint": "7FhU29GQYeiVFYQGUhLEWgfCLudD8zJaudL7E83rsuCM",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6380,7 +6434,7 @@
    "symbol": "HEDGE",
    "name": "Hedgecoin",
    "mint": "HVdZ8ds9BVbSqzQTfKA2hPgoZomTy1a58t3WsiMJpump",
-   "age_s": 137,
+   "age_s": 165,
    "sol_in": -4.45,
    "buys": 4,
    "sells": 14,
@@ -6398,7 +6452,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "KWvkX3bUpSh1Lz5DCrNa37f5cPrGcd7vYERZ667itCG",
-   "age_s": 138,
+   "age_s": 166,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6416,7 +6470,7 @@
    "symbol": "QUANTUM READ",
    "name": "OG QUANTUM DEV IS BACK",
    "mint": "2rBv8uK6brsc8NXBTYH3gmoBfKCN2xjsaZ3wrBshpump",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6434,7 +6488,7 @@
    "symbol": "QUANTUM READ",
    "name": "OG QUANTUM DEV IS BACK",
    "mint": "BgTfZQboD7jLS1tRtP7qvyYXcuudJ1MRcXTrmTBWpump",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6447,42 +6501,6 @@
    "web": false,
    "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
    "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "Quantcum",
-   "name": "OG DEX PAID",
-   "mint": "E7PGXvKWymiYo6KC7mSiVPsWEs9DWzzUgzucTWFFpump",
-   "age_s": 160,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "QCAT",
-   "name": "Schrodinger's Cat",
-   "mint": "2CFwnBqnyMtnfLDEUAbc7LZpuJKyHXwoT9fuiLJKpump",
-   "age_s": 160,
-   "sol_in": 4.33,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 30.9,
-   "mcap_sol": 36.6,
-   "dev_pct": 0.0,
-   "big_sell": 0.02,
-   "x": "https://x.com/NobelPrize/status/2126958598009852183",
-   "tg": false,
-   "web": "https://knowyourmeme.com/memes/schrodingers-cat",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
@@ -6498,7 +6516,7 @@
    "risk_would": null,
    "opened": "2026-12-03T10:49:29Z",
    "cost": 5.02,
-   "pnl_pct": -3.7,
+   "pnl_pct": -3.6,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -6515,7 +6533,7 @@
    "risk_would": null,
    "opened": "2026-12-03T10:48:17Z",
    "cost": 5.02,
-   "pnl_pct": -3.7,
+   "pnl_pct": -3.6,
    "tier": "scalp",
    "score": 0.5,
    "steps": 0,
@@ -6549,7 +6567,7 @@
    "risk_would": null,
    "opened": "2026-12-03T10:47:04Z",
    "cost": 5.02,
-   "pnl_pct": -8.6,
+   "pnl_pct": -8.5,
    "tier": "scalp",
    "score": 0.5,
    "steps": 0,
