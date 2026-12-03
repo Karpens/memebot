@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:25:11Z",
+ "updated": "2026-12-03T04:25:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 2302,
+  "lines": 2306,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -3065,42 +3065,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-03T03:35:06Z",
-   "time": "04:35:06",
-   "agent": "LEARNER",
-   "coin": "Zaar",
-   "action": "shadow",
-   "text": "SHADOW Zaar would have made +13.4% (TP +20%) · learned x0.5 · np:buys:90+ now avg -9.8% over 300",
-   "n": 2103
-  },
-  {
-   "t": "2026-12-03T03:35:11Z",
-   "time": "04:35:11",
-   "agent": "LEARNER",
-   "coin": "Rockstar",
-   "action": "shadow",
-   "text": "SHADOW Rockstar would have made -30.8% (dump: 4.8 SOL sold) · learned x0.5 · np:sol:3-6 now avg -11.9% over 300",
-   "n": 2104
-  },
-  {
-   "t": "2026-12-03T03:35:19Z",
-   "time": "04:35:19",
-   "agent": "LEARNER",
-   "coin": "SOLENA",
-   "action": "shadow",
-   "text": "SHADOW SOLENA would have made -12.7% (curve quiet for 3 min (no trade)) · learned x0.5 · np:buys:90+ now avg -9.9% over 300",
-   "n": 2105
-  },
-  {
-   "t": "2026-12-03T03:35:28Z",
-   "time": "04:35:28",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.6 a minute · 0 watched · 25 rejected (serial launcher 8, mayhem mode 8, snipe not bought: night at open  7)",
-   "n": 2106
-  },
-  {
    "t": "2026-12-03T03:36:07Z",
    "time": "04:36:07",
    "agent": "RISK",
@@ -4863,6 +4827,42 @@
    "action": "skip",
    "text": "no entry: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
    "n": 2302
+  },
+  {
+   "t": "2026-12-03T04:25:34Z",
+   "time": "05:25:34",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 2303
+  },
+  {
+   "t": "2026-12-03T04:25:35Z",
+   "time": "05:25:35",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 2304
+  },
+  {
+   "t": "2026-12-03T04:25:45Z",
+   "time": "05:25:45",
+   "agent": "LEARNER",
+   "coin": "QEPE",
+   "action": "shadow",
+   "text": "SHADOW QEPE · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000033369 (curve maths, every cost) · same exits, outside the book",
+   "n": 2305
+  },
+  {
+   "t": "2026-12-03T04:25:47Z",
+   "time": "05:25:47",
+   "agent": "LEARNER",
+   "coin": "QEPE",
+   "action": "shadow",
+   "text": "SHADOW QEPE would have made +4.5% (TP +10%) · learned x0.5 · np:buys:90+ now avg -9.9% over 300",
+   "n": 2306
   }
  ],
  "nights": [
@@ -5021,13 +5021,7 @@
    }
   }
  ],
- "errors": [
-  "https://lite-api.jup.ag/swap/v1/quote: HTTP 400",
-  "https://lite-api.jup.ag/swap/v1/quote: HTTP 400",
-  "https://lite-api.jup.ag/swap/v1/quote: HTTP 400",
-  "https://lite-api.jup.ag/swap/v1/quote: HTTP 400",
-  "https://lite-api.jup.ag/swap/v1/quote: HTTP 400"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -5041,34 +5035,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 22 watched · ws off · odd curve readings 532 (74 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 532 (74 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 3169,
-    "last_event_age_s": 2.7,
-    "errors": 9,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 5.9,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 40936,
-    "last_event_age_s": 0.7,
+    "connected": true,
+    "events": 5,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1271,
-    "last_event_age_s": 1.5,
-    "errors": 55,
-    "last_error": "brudbot.xyz: timeout after 2 s"
+    "events": 1,
+    "last_event_age_s": 5.8,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -5079,9 +5073,9 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 4.4,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 1,
   "odd_readings": 532,
   "odd_coins": 74
  },
@@ -5099,7 +5093,7 @@
    {
     "label": "snipe · np:dev:2-5",
     "n": 300,
-    "avg": -7.0
+    "avg": -6.9
    },
    {
     "label": "snipe · np:buys:<70",
@@ -5124,281 +5118,68 @@
     "avg": -11.8
    }
   ],
-  "shadows": 11388,
+  "shadows": 11389,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21807,
+   "sent": 13,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21807,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "RIZZ",
-   "name": "The Rizzler",
-   "mint": "976WwaWRJKZ2bDJ52mPhBrXDUfPsoDAZHSNbsqbxidym",
-   "age_s": 2,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/DiscussingFilm/status/2128331736237142291",
-   "tg": "https://t.me",
-   "web": "https://x.com/DiscussingFilm/status/2128331736237142291",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "PQC",
-   "name": "on quantum proof pad????",
-   "mint": "5Gtfqmf5Gw6p99HPQ7HWgcWuDYqEYzMpsKmZ7T9cpump",
-   "age_s": 19,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/watcherguru/status/2128329942144323974",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/4ZKxbtKDv9MF34Mc3AfF1qf7qqquBgwuxV87SAeNDvvj",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "PQC",
-   "name": "on quantum proof pad????",
-   "mint": "2yCB91mfbA8rz71uoD8b9T22tSKzT6QNxAZWxLu8pump",
-   "age_s": 29,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/watcherguru/status/2128329942144323974",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/4ZKxbtKDv9MF34Mc3AfF1qf7qqquBgwuxV87SAeNDvvj",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "PQC",
-   "name": "Post-Quantum Cat",
-   "mint": "CUSR7fWKDHNBybcjA4DQhSAK6Kbp49qa6z8YhcFyhsbP",
-   "age_s": 40,
-   "sol_in": 19.69,
-   "buys": 18,
-   "sells": 18,
-   "rise_pct": 161.1,
-   "mcap_sol": 82.9,
-   "dev_pct": 6.6,
-   "big_sell": 6.62,
-   "x": "https://x.com/ArenaFiBNB/status/2128344544781451290",
-   "tg": false,
-   "web": "https://otcdesks.cash/coin/CUSR7fWKDHNBybcjA4DQhSAK6Kbp49qa6z8YhcFyhsbP",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "Samsung",
-   "name": "SAMSUNG",
-   "mint": "e5ZLydt8SXJBic3EVVkWxa2vh9Su6vc2dnJU61jpump",
-   "age_s": 40,
-   "sol_in": -2.26,
+   "symbol": "QEPE",
+   "name": "Quantum Pepe",
+   "mint": "CMQGJSuCj3nRCaCu2oPDTMj6KNSAa49DDNA4zKEipump",
+   "age_s": 5,
+   "sol_in": 9.85,
    "buys": 4,
-   "sells": 3,
-   "rise_pct": -13.3,
-   "mcap_sol": 28.7,
-   "dev_pct": 8.8,
-   "big_sell": 2.88,
-   "x": "https://x.com/Samsung",
-   "tg": false,
-   "web": "https://www.instagram.com/samsung/",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "NIST",
-   "name": "NIST",
-   "mint": "B1f9tz8jfUXSMdr36MUz5LJivzwgLf7odjtx4hpvB79Q",
-   "age_s": 52,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/dogeofficialceo/status/2128344439412388124",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "BetOnBlak",
-   "name": "BetOnBlack",
-   "mint": "DPrKD137jD57eQhADMkDoXztuDK9UjYWxSiqU2rYpump",
-   "age_s": 56,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PQI",
-   "name": "Post-Quantum Inu",
-   "mint": "7D1CVPZFvSELgBecqsatkyWMZajTokLNLgd3cfUcpump",
-   "age_s": 57,
-   "sol_in": -2.45,
-   "buys": 5,
-   "sells": 6,
-   "rise_pct": -14.3,
-   "mcap_sol": 28.9,
-   "dev_pct": 9.6,
-   "big_sell": 3.03,
-   "x": "https://x.com/akywacky/status/2128344495389626477",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "BotCoin",
-   "name": "MacCoin",
-   "mint": "4x9FGEP3rN7JcBFjUeb1cABVD2Fni8YSLUi52Jo4pump",
-   "age_s": 62,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PQC",
-   "name": "basket has more of them",
-   "mint": "E7ecvXUKZzUHVGtadMMV8szfUAVoEJf16VvvrfLUpump",
-   "age_s": 104,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": "https://x.com/watcherguru/status/2128329942144323974",
-   "tg": false,
-   "web": "https://basketlaunch.xyz",
-   "status": "rejected: odd curve reading: virtual SOL 4.299 is not 30 + real SOL 0.00696 (off -25.71 SOL)",
-   "why": "odd curve reading: virtual SOL 4.299 is not 30 + real SOL 0.00696 (off -25.71 SOL)"
-  },
-  {
-   "symbol": "NACRE",
-   "name": "Nacre Ai",
-   "mint": "AiPLCPem8s1VPWzUg5evCaCwMk4ddVVHzE8vWL3PHw1R",
-   "age_s": 111,
-   "sol_in": 0.12,
-   "buys": 2,
    "sells": 1,
-   "rise_pct": 0.8,
-   "mcap_sol": 28.5,
-   "dev_pct": 0.5,
-   "big_sell": 0.15,
-   "x": "https://x.com/nacrerun",
+   "rise_pct": 73.7,
+   "mcap_sol": 51.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.97,
+   "x": "https://x.com/TheSisypheanDev/status/2128343720739340775",
    "tg": false,
-   "web": "https://nacre.run",
+   "web": "https://archive.4plebs.org/_/search/image/MVRejRVJQn8aomSVMWEHTw/",
    "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
    "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "XDRK",
-   "name": "Captain X Drake",
-   "mint": "GCtYJjmqQBuhRmwmGkNJqk2Lr3BPUgNLsAJetTmHpump",
-   "age_s": 129,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BotCoin",
-   "name": "BOTCOIN",
-   "mint": "4BKCS1kbuNUrg2CN9prDarL8r77KsxnrmkShsCUSpump",
-   "age_s": 137,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BetOnBlak",
-   "name": "BetOnBlack",
-   "mint": "4CPHB3tjxgamoRkk7fVidzBXgdjepM1W9gsnnVq2pump",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "QEPE",
+   "mint": "CMQGJSuCj3nRCaCu2oPDTMj6KNSAa49DDNA4zKEipump",
+   "status": "closed",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T04:25:45Z",
+   "cost": 5.02,
+   "pnl_pct": 4.5,
+   "tier": "scalp",
+   "score": 2.5,
+   "steps": 1,
+   "fill": "curve",
+   "age_s": 1,
+   "sol_in": 7.46,
+   "closed": "2026-12-03T04:25:47Z",
+   "exit": "TP +10%",
+   "pnl": 0.23,
+   "weight": 0.5
+  },
   {
    "symbol": "Samsung",
    "mint": "pCuLoKcEkn9i19M2Sni4yr9dH5KdvC3zJ11E3N4pump",
@@ -5797,32 +5578,11 @@
    "exit": "curve quiet for 3 min (no trade)",
    "pnl": -0.39,
    "weight": 0.5
-  },
-  {
-   "symbol": "TONS",
-   "mint": "HEYHrdNnUAMtierumrmhPJanNU6NpCwkTuARRgKDpump",
-   "status": "closed",
-   "kind": "risk",
-   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "risk_would": null,
-   "opened": "2026-12-03T04:13:00Z",
-   "cost": 5.02,
-   "pnl_pct": -28.1,
-   "tier": "scalp",
-   "score": 0,
-   "steps": 0,
-   "fill": "curve",
-   "age_s": 1,
-   "sol_in": 0.61,
-   "closed": "2026-12-03T04:13:11Z",
-   "exit": "dump: 4.0 SOL sold",
-   "pnl": -1.41,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 11196,
-  "wins": 2209,
+  "n": 11197,
+  "wins": 2210,
   "win_rate": 19.7,
   "mean_pnl_pct": -6.7,
   "open": 0,
@@ -5833,8 +5593,8 @@
    "mean_pnl_pct": -12.36
   },
   "risk": {
-   "n": 6563,
-   "wins": 1303,
+   "n": 6564,
+   "wins": 1304,
    "win_rate": 19.9,
    "mean_pnl_pct": -6.76
   },
