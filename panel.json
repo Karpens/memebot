@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T01:44:07Z",
+ "updated": "2026-12-03T01:44:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 1460,
+  "lines": 1463,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -2421,33 +2421,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-03T01:15:56Z",
-   "time": "02:15:56",
-   "agent": "LEARNER",
-   "coin": "뚝딱감자",
-   "action": "shadow",
-   "text": "SHADOW 뚝딱감자 would have made -15.4% (stop -11%) · learned x0.5 · np:sol:3-6 now avg -11.9% over 300",
-   "n": 1261
-  },
-  {
-   "t": "2026-12-03T01:16:12Z",
-   "time": "02:16:12",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.8 a minute · 0 watched · 18 rejected (snipe not bought: night at open  8, serial launcher 6, mayhem mode 4)",
-   "n": 1262
-  },
-  {
-   "t": "2026-12-03T01:16:22Z",
-   "time": "02:16:22",
-   "agent": "LEARNER",
-   "coin": "NEON",
-   "action": "shadow",
-   "text": "SHADOW NEON would have made -7.7% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:x now avg -9.4% over 300",
-   "n": 1263
-  },
-  {
    "t": "2026-12-03T01:16:22Z",
    "time": "02:16:22",
    "agent": "LEARNER",
@@ -4219,6 +4192,33 @@
    "action": "shadow",
    "text": "SHADOW micktoy · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000020435 (curve maths, every cost) · same exits, outside the book",
    "n": 1460
+  },
+  {
+   "t": "2026-12-03T01:44:09Z",
+   "time": "02:44:09",
+   "agent": "LEARNER",
+   "coin": "Trader",
+   "action": "shadow",
+   "text": "SHADOW Trader · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000020854 (curve maths, every cost) · same exits, outside the book",
+   "n": 1461
+  },
+  {
+   "t": "2026-12-03T01:44:23Z",
+   "time": "02:44:23",
+   "agent": "SCANNER",
+   "coin": "BITDOG",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006759 is not 30 + real SOL 0.001187 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 105 odd readings from 46 coins tonight",
+   "n": 1462
+  },
+  {
+   "t": "2026-12-03T01:44:28Z",
+   "time": "02:44:28",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: night at open  6, serial launcher 2, mayhem mode 2)",
+   "n": 1463
   }
  ],
  "nights": [
@@ -4397,34 +4397,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 104 (45 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 113 (46 coins, never a price) · live 1s",
   "last_scan_ms": null,
-  "watch_ms": 0,
+  "watch_ms": 1,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2280,
-    "last_event_age_s": 2.0,
+    "events": 2283,
+    "last_event_age_s": 12.4,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26224,
-    "last_event_age_s": 1.4,
+    "events": 26241,
+    "last_event_age_s": 2.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 773,
-    "last_event_age_s": 1.9,
-    "errors": 36,
-    "last_error": "gateway.irys.xyz: timeout after 2 s"
+    "connected": false,
+    "events": 775,
+    "last_event_age_s": 7.8,
+    "errors": 37,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4435,11 +4435,11 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 104,
-  "odd_coins": 45
+  "followed": 9,
+  "odd_readings": 113,
+  "odd_coins": 46
  },
  "learner": {
   "samples": 181,
@@ -4486,28 +4486,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11521,
+   "sent": 11551,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11521,
+   "sent": 11551,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BITDOG",
+   "name": "BITDOG",
+   "mint": "EGbrjKMeFtcDzTom91PfuUVCjA2nYLMxGCmFAtBtCSfx",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 41.1,
+   "dev_pct": 18.8,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 0.006759 is not 30 + real SOL 0.001187 (off -29.99 SOL)",
+   "why": "odd curve reading: virtual SOL 0.006759 is not 30 + real SOL 0.001187 (off -29.99 SOL)"
+  },
+  {
+   "symbol": "Comeandsee",
+   "name": "The Chosen",
+   "mint": "EjXA42ZjnenwcDzX3rb4GUKSkQm2r6Kk65Mqsjqapump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Trader",
+   "name": "Social Trader",
+   "mint": "Fx89jMeqJravfXbcHYGM5PVyKQxeptq2vq3q3nNiVRMT",
+   "age_s": 25,
+   "sol_in": 0.32,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 2.1,
+   "mcap_sol": 28.6,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://famous-sorrel-bpq7x.ship.place/",
+   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
    "symbol": "TESLA SI",
    "name": "Tesla Super Intelligence",
    "mint": "HecnpG1LA7dquAx4CLpwmqkrmiTwxhQ7JjweWiBzpump",
-   "age_s": 1,
-   "sol_in": 1.97,
-   "buys": 1,
+   "age_s": 29,
+   "sol_in": 2.2,
+   "buys": 5,
    "sells": 0,
-   "rise_pct": 13.5,
-   "mcap_sol": 31.7,
+   "rise_pct": 15.2,
+   "mcap_sol": 32.2,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/TeslaSI",
@@ -4520,7 +4574,7 @@
    "symbol": "micktoy",
    "name": "mickytoy",
    "mint": "DnFB3k7h44xJvUSW5b3z1rKCBZKnGYfigesxuDxQpump",
-   "age_s": 9,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4538,7 +4592,7 @@
    "symbol": "FIRST",
    "name": "The First Millionaire",
    "mint": "CM5zJd632HsS5s15KF1vKwNRBZ2rE9JUvzmD8Weqpump",
-   "age_s": 12,
+   "age_s": 40,
    "sol_in": 0.11,
    "buys": 3,
    "sells": 0,
@@ -4556,12 +4610,12 @@
    "symbol": "ANON",
    "name": "Anon",
    "mint": "Fn8ehyCksmzMwwkVANA9wpSzRFMPNgFzDsgtaciHpump",
-   "age_s": 70,
-   "sol_in": -0.83,
+   "age_s": 98,
+   "sol_in": -0.92,
    "buys": 2,
-   "sells": 2,
-   "rise_pct": -5.3,
-   "mcap_sol": 28.2,
+   "sells": 3,
+   "rise_pct": -5.9,
+   "mcap_sol": 28.1,
    "dev_pct": 3.4,
    "big_sell": 1.0,
    "x": "https://x.com/anonlaunchcom",
@@ -4574,7 +4628,7 @@
    "symbol": "SICKO",
    "name": "CAUGHTACOLD",
    "mint": "88wSiART1qJcy476Kh47cCYiQsD2ucKdGh7Qxmspump",
-   "age_s": 84,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -4592,7 +4646,7 @@
    "symbol": "MINTBASE",
    "name": "Mintbase",
    "mint": "GfYuNUhfZrRbsikv4H7YK31pw4L3ch8S2M67wLncpump",
-   "age_s": 105,
+   "age_s": 133,
    "sol_in": -0.98,
    "buys": 0,
    "sells": 1,
@@ -4610,7 +4664,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "GhkEav9vtRbFgQFccDoArBG9RLtkvuEEA41Kmgzypump",
-   "age_s": 120,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4628,7 +4682,7 @@
    "symbol": "mop",
    "name": "King mop",
    "mint": "82pMTT4JXtiCYwYVo1bBxLaQvwYEiY78dgPjdW6apump",
-   "age_s": 131,
+   "age_s": 159,
    "sol_in": -0.02,
    "buys": 0,
    "sells": 1,
@@ -4641,30 +4695,29 @@
    "web": "https://archive.4plebs.org/s4s/thread/9986218/",
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "TAR",
-   "name": "Tobby and Rony",
-   "mint": "LxaGLPT438G3MvzRNjW27UcWCJx3b143PiQoK8spump",
-   "age_s": 165,
-   "sol_in": 0.02,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.7,
-   "big_sell": 0.2,
-   "x": "https://x.com/vyrodev/status/2128303367550300206?a=OURZ4EfLqN5bRhDijQI&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "Trader",
+   "mint": "Fx89jMeqJravfXbcHYGM5PVyKQxeptq2vq3q3nNiVRMT",
+   "status": "open",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T01:44:09Z",
+   "cost": 5.02,
+   "pnl_pct": -3.8,
+   "tier": "scalp",
+   "score": 0,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.32
+  },
   {
    "symbol": "micktoy",
    "mint": "DnFB3k7h44xJvUSW5b3z1rKCBZKnGYfigesxuDxQpump",
@@ -5142,7 +5195,7 @@
   "wins": 2160,
   "win_rate": 19.8,
   "mean_pnl_pct": -6.63,
-  "open": 3,
+  "open": 4,
   "learner": {
    "n": 16,
    "wins": 3,
