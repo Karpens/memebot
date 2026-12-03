@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:17:15Z",
+ "updated": "2026-12-03T19:17:45Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 8563,
+  "lines": 8565,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796289420,
-   50.22
-  ],
   [
    1796289480,
    50.22
@@ -2472,6 +2468,10 @@
   [
    1796325382,
    50.22
+  ],
+  [
+   1796325442,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,24 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T18:55:25Z",
-   "time": "19:55:25",
-   "agent": "SCANNER",
-   "coin": "hybrid",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 8364
-  },
-  {
-   "t": "2026-12-03T18:55:29Z",
-   "time": "19:55:29",
-   "agent": "SCANNER",
-   "coin": "QGLOW",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 8365
-  },
   {
    "t": "2026-12-03T18:55:33Z",
    "time": "19:55:33",
@@ -5959,6 +5941,24 @@
    "action": "shadow",
    "text": "SHADOW MYTEST would have made -18.5% (stop -14%) · learned x0.5 · np:buys:90+ now avg -9.2% over 300",
    "n": 8563
+  },
+  {
+   "t": "2026-12-03T19:17:35Z",
+   "time": "20:17:35",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.0 a minute · 0 watched · 18 rejected (snipe not bought: night at open  8, mayhem mode 6, serial launcher 2)",
+   "n": 8564
+  },
+  {
+   "t": "2026-12-03T19:17:37Z",
+   "time": "20:17:37",
+   "agent": "LEARNER",
+   "coin": "Cloudflare",
+   "action": "shadow",
+   "text": "SHADOW Cloudflare · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000021429 (curve maths, every cost) · same exits, outside the book",
+   "n": 8565
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 5189 (589 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 5189 (589 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,15 +6139,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2271,
-    "last_event_age_s": 4.0,
+    "events": 2277,
+    "last_event_age_s": 1.9,
     "errors": 3,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 25845,
+    "events": 25914,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -6155,8 +6155,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1343,
-    "last_event_age_s": 3.7,
+    "events": 1345,
+    "last_event_age_s": 9.0,
     "errors": 124,
     "last_error": "j7m.io: HTTP 404"
    }
@@ -6220,23 +6220,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13468,
+   "sent": 13500,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13468,
+   "sent": 13500,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "rental",
+   "name": "claudiacat",
+   "mint": "2hAEkxvgzrEF6aafRx7Z4k8btZ4Czham1miMbDXZx5MC",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Cloudflare",
+   "name": "Cloudflare",
+   "mint": "GXrVQACoKFXF9i2QTiiFmjkC9Es5i3sgqcgRMpjypump",
+   "age_s": 9,
+   "sol_in": 0.62,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 4.0,
+   "mcap_sol": 31.2,
+   "dev_pct": 3.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/Cloudflare",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
+   "symbol": "Swan",
+   "name": "The Quantum Swan",
+   "mint": "HbKfK4KAFT6qgzVUMQNwkCNjTTN7gEDqbrFgNXGKXpDx",
+   "age_s": 18,
+   "sol_in": -1.41,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": -7.9,
+   "mcap_sol": 34.9,
+   "dev_pct": 15.2,
+   "big_sell": 4.35,
+   "x": "https://x.com/danielkuhn77510/status/2128569272125505678",
+   "tg": false,
+   "web": "https://pqc.market/coin/HbKfK4KAFT6qgzVUMQNwkCNjTTN7gEDqbrFgNXGKXpDx",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "MYTEST",
    "name": "Test",
    "mint": "ENhxWosaFpkAcFDSrYRtYPHsToAqMtXt7Wjg2Xvzpump",
-   "age_s": 4,
+   "age_s": 34,
    "sol_in": 0.47,
    "buys": 1,
    "sells": 1,
@@ -6254,7 +6308,7 @@
    "symbol": "AQA",
    "name": "ArcQubit Quantum Assistant",
    "mint": "7p54VhHSwonqL7sJVXP4VdnnwnNLJyyNZtX58yHDpump",
-   "age_s": 6,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6272,7 +6326,7 @@
    "symbol": "LMEOW",
    "name": "Lmeow",
    "mint": "4EKkuUmvNzeeABp2MpS26TDfNVPz2ucDCBcF7vNyUnVx",
-   "age_s": 29,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6290,7 +6344,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8GZMTqtvvs2GNwn4uzFWNJ1XmngUGst9Hdkrm9L4CpV2",
-   "age_s": 58,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6308,7 +6362,7 @@
    "symbol": "AQA",
    "name": "ArcQubit Quantum Assistant",
    "mint": "Fc3tqxf1xHWYMnAaA3GftasPqaZtCFb6SRUy3wXgpump",
-   "age_s": 77,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6326,9 +6380,9 @@
    "symbol": "Dr. Lab",
    "name": "laBRADOR",
    "mint": "9xcsPjJ91ujpvp61fr1WLPLKHeKtmAoDNyvUJn4mpump",
-   "age_s": 78,
-   "sol_in": 2.8,
-   "buys": 18,
+   "age_s": 108,
+   "sol_in": 2.81,
+   "buys": 19,
    "sells": 20,
    "rise_pct": 19.0,
    "mcap_sol": 35.2,
@@ -6344,7 +6398,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "aYJe1yvsFG8wkawbKqhFZQPrGzbL5tzFfwuvXE2pump",
-   "age_s": 85,
+   "age_s": 115,
    "sol_in": 0.23,
    "buys": 4,
    "sells": 4,
@@ -6362,7 +6416,7 @@
    "symbol": "ABR",
    "name": "Auspicious Blaze Rebirth",
    "mint": "H5gaN51jM5WHwy9FwmRH8gALVMG8QHKBn3z2WmdCDK3Z",
-   "age_s": 90,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6380,7 +6434,7 @@
    "symbol": "Didl",
    "name": "Diddy Party",
    "mint": "HsoumPfB1dRgkusidyAZLQoD3WpGjnUFGDhqdgALpump",
-   "age_s": 109,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6398,7 +6452,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "CtezjdX7swgpYG8q7MEKK5HjbeBMiNGS3Zs5yQHpump",
-   "age_s": 116,
+   "age_s": 146,
    "sol_in": 0.23,
    "buys": 4,
    "sells": 5,
@@ -6416,7 +6470,7 @@
    "symbol": "AQA",
    "name": "ArcQubit Quantum Assistant",
    "mint": "H3YZux8JQZe8vRhCQwSwHA537sZqoqFrXpmPypLYpump",
-   "age_s": 118,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6434,12 +6488,12 @@
    "symbol": "JWAIL",
    "name": "JWAIL",
    "mint": "DU662CuDgBix6p5KKGyVFZCjK3g1eTMS6BVqFFZ8pump",
-   "age_s": 124,
-   "sol_in": 43.14,
-   "buys": 19,
-   "sells": 28,
-   "rise_pct": 430.1,
-   "mcap_sol": 180.7,
+   "age_s": 154,
+   "sol_in": 75.35,
+   "buys": 25,
+   "sells": 39,
+   "rise_pct": 972.2,
+   "mcap_sol": 365.6,
    "dev_pct": 10.1,
    "big_sell": 5.8,
    "x": "https://x.com/politvidchannel/status/2128567872981172355",
@@ -6452,7 +6506,7 @@
    "symbol": "奶蛙",
    "name": "Milk Frog",
    "mint": "9apWknoaB2hE6ToXgxyWUBn6uFBVfHhEvxrEcbScpump",
-   "age_s": 128,
+   "age_s": 158,
    "sol_in": -1.77,
    "buys": 1,
    "sells": 2,
@@ -6470,7 +6524,7 @@
    "symbol": "PAIEBU",
    "name": "Post AI Encryption Bubble",
    "mint": "HC2dLmiBEpT3oyrKAhKDVD8GWSHjGr2rjCGSvLm5pump",
-   "age_s": 134,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6488,7 +6542,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "zLJSfv7peyrAjW8pbCzQ6eMnQXCTuwwXpjeFZdspump",
-   "age_s": 142,
+   "age_s": 172,
    "sol_in": 0.23,
    "buys": 5,
    "sells": 3,
@@ -6506,7 +6560,7 @@
    "symbol": "ANYTHING",
    "name": "Anything Memes",
    "mint": "CjPdZVtWepDfEHS5D7KJq2hiDjrKv95jvwBoEJRZSjZq",
-   "age_s": 144,
+   "age_s": 174,
    "sol_in": -8.74,
    "buys": 3,
    "sells": 6,
@@ -6524,7 +6578,7 @@
    "symbol": "AQA",
    "name": "ArcQubit Quantum Assistant",
    "mint": "6tuhCGffCHzcvvodMvEDYLK256tXZ3w9YGaDNC8ipump",
-   "age_s": 148,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6537,48 +6591,29 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "TikTok US",
-   "name": "TikTok | Official Team",
-   "mint": "q7vqg8CDPY1YSfh9b86iR67qWaEfB9UqZUmaPTppump",
-   "age_s": 165,
-   "sol_in": 0.23,
-   "buys": 5,
-   "sells": 4,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.75,
-   "x": "https://x.com/tiktok_us",
-   "tg": false,
-   "web": "https://www.instagram.com/tiktok/",
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "Swan",
-   "name": "The Quantum Swan",
-   "mint": "9UPGHLD9jCRCrV5eCg4wBh79JvsGvjFtGowe8DRjnin9",
-   "age_s": 174,
-   "sol_in": -6.14,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": -31.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 18.2,
-   "big_sell": 5.65,
-   "x": "https://x.com/BelmontWhale/status/2128568423139451315",
-   "tg": false,
-   "web": "https://pqc.market/coin/9UPGHLD9jCRCrV5eCg4wBh79JvsGvjFtGowe8DRjnin9",
-   "status": "rejected: serial launcher: 13 more coins in 60 min",
-   "why": "serial launcher: 13 more coins in 60 min"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "Cloudflare",
+   "mint": "GXrVQACoKFXF9i2QTiiFmjkC9Es5i3sgqcgRMpjypump",
+   "status": "open",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T19:17:37Z",
+   "cost": 5.02,
+   "pnl_pct": -3.5,
+   "tier": "scalp",
+   "score": 1,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.57
+  },
   {
    "symbol": "MICRO",
    "mint": "3RNUMwRLvQ3Ca4DDehw8g6Pbfkj2yFrufNcxAMvApump",
@@ -6588,7 +6623,7 @@
    "risk_would": null,
    "opened": "2026-12-03T19:10:57Z",
    "cost": 5.02,
-   "pnl_pct": 3.1,
+   "pnl_pct": 0.7,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -7022,7 +7057,7 @@
   "wins": 2699,
   "win_rate": 20.0,
   "mean_pnl_pct": -6.89,
-  "open": 1,
+  "open": 2,
   "learner": {
    "n": 16,
    "wins": 3,
