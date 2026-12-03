@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T10:41:06Z",
+ "updated": "2026-12-03T10:41:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4641,
+  "lines": 4642,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -4161,15 +4161,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-03T09:57:18Z",
-   "time": "10:57:18",
-   "agent": "SCANNER",
-   "coin": "Bill",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1244 is not 30 + real SOL 0 (off +1214 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1766 odd readings from 177 coins tonight",
-   "n": 4442
-  },
-  {
    "t": "2026-12-03T09:57:22Z",
    "time": "10:57:22",
    "agent": "LEARNER",
@@ -5959,6 +5950,15 @@
    "action": "shadow",
    "text": "SHADOW PQC · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000018587 (curve maths, every cost) · same exits, outside the book",
    "n": 4641
+  },
+  {
+   "t": "2026-12-03T10:41:23Z",
+   "time": "11:41:23",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 10 rejected (mayhem mode 5, snipe not bought: night at open  3, serial launcher 1)",
+   "n": 4642
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 15 watched · ws off · odd curve readings 2086 (192 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 14 watched · ws off · odd curve readings 2086 (192 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,15 +6139,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 151,
-    "last_event_age_s": 1.6,
+    "events": 153,
+    "last_event_age_s": 7.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2350,
+    "events": 2361,
     "last_event_age_s": 1.3,
     "errors": 0,
     "last_error": null
@@ -6155,8 +6155,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 95,
-    "last_event_age_s": 34.3,
+    "events": 96,
+    "last_event_age_s": 7.0,
     "errors": 6,
     "last_error": "ardrive.net: too slow (over 2 s)"
    }
@@ -6171,7 +6171,7 @@
   "launch_to_entry_s": 0,
   "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 5,
+  "followed": 3,
   "odd_readings": 2086,
   "odd_coins": 192
  },
@@ -6220,23 +6220,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2243,
+   "sent": 2274,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2242,
+   "sent": 2273,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "LIFE",
+   "name": "Life Before AI",
+   "mint": "ExZ4oMcF87DzaggLeRNAvacscZNLPkamJTwPP6NCpump",
+   "age_s": 7,
+   "sol_in": 2.69,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 17.9,
+   "mcap_sol": 36.1,
+   "dev_pct": 4.7,
+   "big_sell": 0.82,
+   "x": "https://x.com/closed020v/status/2128439452108239166",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "EDGE",
+   "name": "Pump Edge",
+   "mint": "fV5RZprkQH1jLzCRJ6dZF6rwbQ8WgTvcjM7Ef2qpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "The end",
    "name": "The end",
    "mint": "6zrYzzQUaRxujadBdty2ZwSXAtWsYw5m4osxxaMZpump",
-   "age_s": 1,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6254,7 +6290,7 @@
    "symbol": "PQC",
    "name": "Post-Quantum Cryptography",
    "mint": "CNfUMrMFqFfEAqDB9M5kRnUKGaNG6XNuLUQXUwg6y7AQ",
-   "age_s": 34,
+   "age_s": 63,
    "sol_in": 0.04,
    "buys": 2,
    "sells": 0,
@@ -6272,7 +6308,7 @@
    "symbol": "KOFY",
    "name": "Kofy",
    "mint": "D2GGQLg5Bv6t6bjYG9ZrYWFjLk69KLsv5RufeDZkssmr",
-   "age_s": 38,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6290,7 +6326,7 @@
    "symbol": "The end",
    "name": "The end",
    "mint": "5XB1z1qY3HDDUH4s2fDVMXHtHdrm4J1n6z3QFmEqpump",
-   "age_s": 44,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6308,7 +6344,7 @@
    "symbol": "EDGE",
    "name": "Pump Edge",
    "mint": "DUvirW56hLQp34joaMktjzCsebadktSK19CzwddEpump",
-   "age_s": 105,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6326,7 +6362,7 @@
    "symbol": "ISS",
    "name": "iSoleSpeed",
    "mint": "Csf8aLAVy3fEozkqUWp5Uxn6LwNaJHkNfNpM1wAUd4tD",
-   "age_s": 128,
+   "age_s": 157,
    "sol_in": -0.56,
    "buys": 15,
    "sells": 11,
@@ -6344,7 +6380,7 @@
    "symbol": "QuantumCat",
    "name": "Quantum Cat",
    "mint": "Hj1LEN2n8FXGThZKVnwA9hNLxELjeebQkHYUU6UZpump",
-   "age_s": 144,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6357,78 +6393,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Solblue",
-   "name": "Solana blue",
-   "mint": "21Nwgn4jtzjfnabXqLQ7X8ezkLTw4TZHko2wJbSzpump",
-   "age_s": 155,
-   "sol_in": 1.66,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 11.3,
-   "mcap_sol": 31.5,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "QCAT",
-   "name": "Quantum Cat",
-   "mint": "D8jgYnhC2wrypkrCVrKShtCtnG9jMXTrpxvUUsYCcXJH",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/TryQubit",
-   "tg": false,
-   "web": "https://tryqubit.live/",
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "TECHDIV",
-   "name": "TechWorks",
-   "mint": "2kGspjDRjgC5qbmXbuvcdkmxRaK89MfUqRfQJd4gpump",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "QUBIT",
-   "name": "QUANTUM BIT",
-   "mint": "2U6jR99xMG9E3uEJkZ3Z4cwxGeqLDN7cQBcaJ4dspfwn",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/TryQubit",
-   "tg": false,
-   "web": "https://tryqubit.live/",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
