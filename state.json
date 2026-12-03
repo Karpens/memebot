@@ -165,24 +165,6 @@
   "started": "2026-12-02T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-03T09:20:30Z",
-    "time": "10:20:30",
-    "agent": "SCANNER",
-    "coin": "QMUSE",
-    "action": "odd",
-    "text": "odd curve reading: virtual SOL 0.5078 is not 30 + real SOL 0.001007 (off -29.49 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1462 odd readings from 163 coins tonight",
-    "n": 4298
-   },
-   {
-    "t": "2026-12-03T09:20:33Z",
-    "time": "10:20:33",
-    "agent": "LEARNER",
-    "coin": "QUANT",
-    "action": "shadow",
-    "text": "SHADOW QUANT · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000022452 (curve maths, every cost) · same exits, outside the book",
-    "n": 4299
-   },
-   {
     "t": "2026-12-03T09:21:12Z",
     "time": "10:21:12",
     "agent": "LEARNER",
@@ -5563,6 +5545,24 @@
     "action": "shadow",
     "text": "SHADOW NOU would have made -7.6% (curve quiet for 3 min (no trade)) · learned x0.5 · np:social:web now avg -9.4% over 300",
     "n": 4897
+   },
+   {
+    "t": "2026-12-03T11:36:40Z",
+    "time": "12:36:40",
+    "agent": "LEARNER",
+    "coin": "qant",
+    "action": "shadow",
+    "text": "SHADOW qant would have made -16.1% (stop -12%) · learned x0.5 · np:social:x now avg -9.2% over 300",
+    "n": 4898
+   },
+   {
+    "t": "2026-12-03T11:36:53Z",
+    "time": "12:36:53",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "scan",
+    "text": "new pairs · 19.8 a minute · 0 watched · 30 rejected (mayhem mode 20, serial launcher 5, snipe not bought: night at open  5)",
+    "n": 4899
    }
   ],
   "trades": [
@@ -7635,7 +7635,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4897,
+  "lines": 4899,
   "flags": [
    {
     "coin": "rip",
@@ -7679,10 +7679,6 @@
    }
   ],
   "curve": [
-   [
-    1796261820,
-    50.22
-   ],
    [
     1796261880,
     50.22
@@ -10078,13 +10074,17 @@
    [
     1796297760,
     50.22
+   ],
+   [
+    1796297820,
+    50.22
    ]
   ],
   "last_rug": {
    "coin": "TEST",
    "pass": true
   },
-  "np_said": 1796297752.916979,
+  "np_said": 1796297813.916935,
   "np_speed": {
    "first_in": [
     55,
@@ -10190,9 +10190,9 @@
    ]
   },
   "shadow": {
-   "n": 1758,
+   "n": 1759,
    "wins": 324,
-   "sum": -14292.3
+   "sum": -14308.4
   },
   "reenter": {
    "5hRUhSWNxxDEMYr2daewGv7WpWLVmyyif5pZPmsLpump": 1796252750.208249,
@@ -22379,9 +22379,9 @@
   }
  },
  "shadow": {
-  "n": 12162,
+  "n": 12163,
   "wins": 2403,
-  "sum": -82065.5,
+  "sum": -82081.6,
   "by": {
    "learner": {
     "n": 16,
@@ -22389,9 +22389,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 7529,
+    "n": 7530,
     "wins": 1497,
-    "sum": -51408.4
+    "sum": -51424.5
    },
    "only": {
     "n": 4617,
@@ -22405,27 +22405,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "hybrid",
-    "mint": "8LWsQ9YMkgQb1NGou9G6cvLnZX2m9niCiMy8BWyUpump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-03T11:21:43Z",
-    "cost": 5.02,
-    "pnl_pct": -12.1,
-    "tier": "scalp",
-    "score": 0,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 0.1,
-    "closed": "2026-12-03T11:26:43Z",
-    "exit": "5 min, only -7%",
-    "pnl": -0.61,
-    "weight": 0.5
-   },
    {
     "symbol": "$pqPEPE",
     "mint": "2ybf4kghV452zmF91TJKcoVWc3pTaf3fSdQdaymhpump",
@@ -22824,12 +22803,32 @@
     "exit": "curve quiet for 3 min (no trade)",
     "pnl": -0.38,
     "weight": 0.5
+   },
+   {
+    "symbol": "qant",
+    "mint": "7RBJVqwyzMQEyxADqmWBfD89pSx2nipfAEJeE187pump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-03T11:36:05Z",
+    "cost": 5.02,
+    "pnl_pct": -16.1,
+    "tier": "scalp",
+    "score": 0.5,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 0.0,
+    "closed": "2026-12-03T11:36:40Z",
+    "exit": "stop -12%",
+    "pnl": -0.81,
+    "weight": 0.5
    }
   ],
   "open": [
    "TUESWX",
    "CLAUDIO",
-   "qant",
    "EDITED"
   ],
   "open_only": 0
@@ -22881,7 +22880,7 @@
     "avg": -11.6
    }
   ],
-  "shadows": 12354,
+  "shadows": 12355,
   "memory": "snipe"
  }
 }
