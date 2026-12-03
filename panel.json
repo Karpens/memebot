@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:38:41Z",
+ "updated": "2026-12-03T09:39:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4367,
+  "lines": 4369,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796254740,
-   53.28
-  ],
   [
    1796254800,
    53.31
@@ -2472,6 +2468,10 @@
   [
    1796290680,
    50.22
+  ],
+  [
+   1796290740,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,24 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T08:58:15Z",
-   "time": "09:58:15",
-   "agent": "LEARNER",
-   "coin": "IRON",
-   "action": "shadow",
-   "text": "SHADOW IRON · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000034668 (curve maths, every cost) · same exits, outside the book",
-   "n": 4168
-  },
-  {
-   "t": "2026-12-03T08:58:15Z",
-   "time": "09:58:15",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 14 rejected (snipe not bought: night at open  6, mayhem mode 5, serial launcher 2)",
-   "n": 4169
-  },
   {
    "t": "2026-12-03T08:58:16Z",
    "time": "09:58:16",
@@ -5959,6 +5941,24 @@
    "action": "scan",
    "text": "new pairs · 4.2 a minute · 0 watched · 8 rejected (mayhem mode 6, snipe not bought: night at open  2)",
    "n": 4367
+  },
+  {
+   "t": "2026-12-03T09:39:03Z",
+   "time": "10:39:03",
+   "agent": "SCANNER",
+   "coin": "fiat",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 4.76 is not 30 + real SOL 0.4676 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1558 odd readings from 167 coins tonight",
+   "n": 4368
+  },
+  {
+   "t": "2026-12-03T09:39:05Z",
+   "time": "10:39:05",
+   "agent": "SCANNER",
+   "coin": "fiat",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1244 is not 30 + real SOL 0 (off +1214 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1560 odd readings from 168 coins tonight",
+   "n": 4369
   }
  ],
  "nights": [
@@ -6135,7 +6135,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 12 watched · ws off · odd curve readings 1557 (166 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 14 watched · ws off · odd curve readings 1566 (168 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6143,15 +6143,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 3247,
-    "last_event_age_s": 29.1,
+    "events": 3250,
+    "last_event_age_s": 10.1,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 37352,
+    "events": 37390,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -6159,8 +6159,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1403,
-    "last_event_age_s": 58.1,
+    "events": 1405,
+    "last_event_age_s": 10.0,
     "errors": 39,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6173,11 +6173,11 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 1,
-  "odd_readings": 1557,
-  "odd_coins": 166
+  "followed": 3,
+  "odd_readings": 1566,
+  "odd_coins": 168
  },
  "learner": {
   "samples": 181,
@@ -6224,23 +6224,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19990,
+   "sent": 20025,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19995,
+   "sent": 20030,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fiat",
+   "name": "fiat",
+   "mint": "EMsMMEqahW3MQDyBpP2qUYaEBFxihDxrPj2xE2QgQjbX",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/nonanon124/status/2128423647505445016",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "fiat",
+   "name": "fiat",
+   "mint": "75c1hDXuPsw6UHbNec6tAecbnFVXmesKZoo8XicCaAUF",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.6,
+   "dev_pct": 4.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/nonanon124/status/2128423647505445016",
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 4.76 is not 30 + real SOL 0.4676 (off -25.71 SOL)",
+   "why": "odd curve reading: virtual SOL 4.76 is not 30 + real SOL 0.4676 (off -25.71 SOL)"
+  },
+  {
    "symbol": "fg",
    "name": "falling guy",
    "mint": "4jhqyVVMa7CqiUcoMF36MqUKoC1LD8GyxF7pvZ6epump",
-   "age_s": 29,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6258,12 +6294,12 @@
    "symbol": "tgcat",
    "name": "tgcat",
    "mint": "3WSTu6AnzakHdpeUB9YikaraWgbTTBh8y99w1cM9pump",
-   "age_s": 58,
-   "sol_in": 14.26,
-   "buys": 29,
-   "sells": 17,
-   "rise_pct": 98.3,
-   "mcap_sol": 75.2,
+   "age_s": 91,
+   "sol_in": 13.22,
+   "buys": 36,
+   "sells": 26,
+   "rise_pct": 90.0,
+   "mcap_sol": 72.0,
    "dev_pct": 15.2,
    "big_sell": 2.73,
    "x": "https://x.com/News_crypto/status/2128423054178980316",
@@ -6276,7 +6312,7 @@
    "symbol": "LMAO",
    "name": "LMAO",
    "mint": "6MKaDxHEBwNxcihtmKWMXncyrVQBxB881AdUC2ESpump",
-   "age_s": 60,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6294,7 +6330,7 @@
    "symbol": "Gojo",
    "name": "Strongest",
    "mint": "A28bdiH1SqFHESU5QhefF3fLmx4KgenAXrMojENpump",
-   "age_s": 85,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6312,43 +6348,7 @@
    "symbol": "att",
    "name": "attention",
    "mint": "4CAunFXgWpp7WUGLR6LnFqfjcpmRKHKCoBEVVf2Xpump",
-   "age_s": 137,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "DOWN8",
-   "name": "DOWN8",
-   "mint": "4DmvLcmhRq8q5XpHr84xuArF6DrJGHUnfKbrCq5Wpump",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "mayhem",
-   "name": "THE FINAL PVP",
-   "mint": "E82doXWF8RoSu1BXj13f6ruwoqsM9a3X37M4SqL8pump",
-   "age_s": 167,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
