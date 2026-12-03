@@ -165,24 +165,6 @@
   "started": "2026-12-02T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-03T00:42:52Z",
-    "time": "01:42:52",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 7.6 a minute · 0 watched · 25 rejected (snipe not bought: night at open  11, serial launcher 5, mayhem mode 5)",
-    "n": 1007
-   },
-   {
-    "t": "2026-12-03T00:42:56Z",
-    "time": "01:42:56",
-    "agent": "RISK",
-    "coin": "REDMAS",
-    "action": "skip",
-    "text": "no entry: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "n": 1008
-   },
-   {
     "t": "2026-12-03T00:42:56Z",
     "time": "01:42:56",
     "agent": "LEARNER",
@@ -5563,6 +5545,24 @@
     "action": "shadow",
     "text": "SHADOW Barron would have made +4.9% (TP +10%) · learned x0.5 · np:dev:8+ now avg -11.1% over 300",
     "n": 1606
+   },
+   {
+    "t": "2026-12-03T02:07:44Z",
+    "time": "03:07:44",
+    "agent": "LEARNER",
+    "coin": "SANTAPP",
+    "action": "shadow",
+    "text": "SHADOW SANTAPP · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000078646 (curve maths, every cost) · same exits, outside the book",
+    "n": 1607
+   },
+   {
+    "t": "2026-12-03T02:07:46Z",
+    "time": "03:07:46",
+    "agent": "LEARNER",
+    "coin": "SANTAPP",
+    "action": "shadow",
+    "text": "SHADOW SANTAPP would have made -24.0% (dump: 4.8 SOL sold) · learned x0.5 · np:sol:12+ now avg -9.9% over 300",
+    "n": 1608
    }
   ],
   "trades": [
@@ -7635,7 +7635,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 1606,
+  "lines": 1608,
   "flags": [
    {
     "coin": "rip",
@@ -8430,6 +8430,10 @@
    [
     1796263620,
     50.22
+   ],
+   [
+    1796263680,
+    50.22
    ]
   ],
   "last_rug": {
@@ -8542,9 +8546,9 @@
    ]
   },
   "shadow": {
-   "n": 537,
+   "n": 538,
    "wins": 90,
-   "sum": -4894.0
+   "sum": -4918.0
   },
   "reenter": {
    "5hRUhSWNxxDEMYr2daewGv7WpWLVmyyif5pZPmsLpump": 1796252750.208249,
@@ -20582,9 +20586,9 @@
   }
  },
  "shadow": {
-  "n": 10941,
+  "n": 10942,
   "wins": 2169,
-  "sum": -72667.2,
+  "sum": -72691.2,
   "by": {
    "learner": {
     "n": 16,
@@ -20592,9 +20596,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 6308,
+    "n": 6309,
     "wins": 1263,
-    "sum": -42010.1
+    "sum": -42034.1
    },
    "only": {
     "n": 4617,
@@ -20608,27 +20612,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "XMASCAT",
-    "mint": "AQmntjSisiBShvXbhjQChUfGgTyJVFG7sYbkYrUMpump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-03T01:53:40Z",
-    "cost": 5.02,
-    "pnl_pct": -11.3,
-    "tier": "scalp",
-    "score": 0,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 0.89,
-    "closed": "2026-12-03T01:58:40Z",
-    "exit": "5 min, only -6%",
-    "pnl": -0.57,
-    "weight": 0.5
-   },
    {
     "symbol": "ENCRYPTED",
     "mint": "4wkFdJtRYuJFNx5rnBYH6SFFEZ8xZ6QF4jAFKX5opump",
@@ -21027,6 +21010,27 @@
     "exit": "TP +10%",
     "pnl": 0.25,
     "weight": 0.5
+   },
+   {
+    "symbol": "SANTAPP",
+    "mint": "6pkkGHBSUgZ3LyuMzQj4dAh2SoHqXWNtDyLEr4KQpump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-03T02:07:44Z",
+    "cost": 5.02,
+    "pnl_pct": -24.0,
+    "tier": "swing",
+    "score": 3.5,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 1,
+    "sol_in": 28.33,
+    "closed": "2026-12-03T02:07:46Z",
+    "exit": "dump: 4.8 SOL sold",
+    "pnl": -1.21,
+    "weight": 0.5
    }
   ],
   "open": [
@@ -21057,12 +21061,12 @@
     "avg": -7.0
    },
    {
-    "label": "snipe · np:dev:2-5",
+    "label": "snipe · np:buys:<70",
     "n": 300,
     "avg": -7.0
    },
    {
-    "label": "snipe · np:buys:<70",
+    "label": "snipe · np:dev:2-5",
     "n": 300,
     "avg": -7.0
    }
@@ -21084,7 +21088,7 @@
     "avg": -11.9
    }
   ],
-  "shadows": 11133,
+  "shadows": 11134,
   "memory": "snipe"
  }
 }
