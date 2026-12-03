@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T05:14:39Z",
+ "updated": "2026-12-03T05:15:11Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 2614,
+  "lines": 2615,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -1571,6 +1571,10 @@
   ],
   [
    1796274840,
+   50.22
+  ],
+  [
+   1796274900,
    50.22
   ]
  ],
@@ -3260,15 +3264,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T04:43:19Z",
-   "time": "05:43:19",
-   "agent": "LEARNER",
-   "coin": "Offchain",
-   "action": "shadow",
-   "text": "SHADOW Offchain · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000020507 (curve maths, every cost) · same exits, outside the book",
-   "n": 2415
-  },
   {
    "t": "2026-12-03T04:43:21Z",
    "time": "05:43:21",
@@ -5059,6 +5054,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 10 rejected (serial launcher 4, mayhem mode 3, snipe not bought: night at open  2)",
    "n": 2614
+  },
+  {
+   "t": "2026-12-03T05:15:02Z",
+   "time": "06:15:02",
+   "agent": "LEARNER",
+   "coin": "CEZ",
+   "action": "shadow",
+   "text": "SHADOW CEZ · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000055283 (curve maths, every cost) · same exits, outside the book",
+   "n": 2615
   }
  ],
  "nights": [
@@ -5233,7 +5237,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 878 (87 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 878 (87 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -5241,15 +5245,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 257,
-    "last_event_age_s": 4.3,
+    "events": 259,
+    "last_event_age_s": 0.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5750,
+    "events": 5798,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -5257,8 +5261,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 147,
-    "last_event_age_s": 31.7,
+    "events": 149,
+    "last_event_age_s": 0.1,
     "errors": 4,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -5271,9 +5275,9 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 5,
+  "followed": 4,
   "odd_readings": 878,
   "odd_coins": 87
  },
@@ -5322,23 +5326,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3130,
+   "sent": 3164,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3135,
+   "sent": 3169,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PQSC",
+   "name": "Post Quantum Shitcoin",
+   "mint": "Aat3d3uYpf6gNRqVg2qMAc9JVSpt5AGzjqDjRj3fpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 35.8,
+   "dev_pct": 12.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/herrdevs/status/2128357324171673982?a=VUsq1UOazrhua3Ehhgo&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "CEZ",
+   "name": "hsacZ",
+   "mint": "8x1mAa5jTZoUPVyTgFM5SiA68Vppc75MCReBePXfpump",
+   "age_s": 9,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 76.9,
+   "dev_pct": 42.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
    "symbol": "bob coin",
    "name": "bob coin",
    "mint": "9KoZMTAooWXvYPAAfLU4R8XXVinsESM4Ct1xSwPKpump",
-   "age_s": 4,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -5356,12 +5396,12 @@
    "symbol": "PQC",
    "name": "Post-Quantum Cat",
    "mint": "DQN6912csq6HSGLpe4f9odPNsLAYSs1w5hpyNNMcuyn3",
-   "age_s": 32,
-   "sol_in": 8.53,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": 64.9,
-   "mcap_sol": 46.1,
+   "age_s": 64,
+   "sol_in": 8.84,
+   "buys": 8,
+   "sells": 6,
+   "rise_pct": 67.6,
+   "mcap_sol": 46.9,
    "dev_pct": 0.0,
    "big_sell": 0.76,
    "x": "https://x.com/Z2izy/status/2128356157895090501",
@@ -5374,7 +5414,7 @@
    "symbol": "TRIFECT107",
    "name": "TRIFECT107",
    "mint": "3VLNxHWN8kn3BTrj2aYBJnnpisHop5XnkYCAa3tZpump",
-   "age_s": 65,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -5392,7 +5432,7 @@
    "symbol": "BLACKLIFEW",
    "name": "FUCK MY PRETTY LIFE",
    "mint": "ENgYZY2Z6jwGnm1LobeV16BZCQmBUhMAa47B41KRpump",
-   "age_s": 80,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -5410,7 +5450,7 @@
    "symbol": "MELANIAMAS",
    "name": "OFFICIAL MELANIAMAS",
    "mint": "F9V2VQC1NSEPywfQDjdpChXkeCNc1pCNto3aGbjcpump",
-   "age_s": 143,
+   "age_s": 175,
    "sol_in": -0.21,
    "buys": 10,
    "sells": 16,
@@ -5428,7 +5468,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "HGRpb89w7fgEqV9SToqgrf1PMGLcbegrfrBuLCVxpump",
-   "age_s": 147,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -5441,66 +5481,29 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "PQI",
-   "name": "Post-Quantum Inu",
-   "mint": "6NFcUMnQjLzn4YsjZ9kYdHymVpAMUYz73LCRvh9vpump",
-   "age_s": 148,
-   "sol_in": -2.47,
-   "buys": 16,
-   "sells": 29,
-   "rise_pct": -13.7,
-   "mcap_sol": 32.7,
-   "dev_pct": 15.2,
-   "big_sell": 2.21,
-   "x": "https://x.com/herrdevs/status/2128356574385353135?a=ScCwgrFTcUyMhbXDdk4&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "PQC",
-   "name": "Post-Quantum Cat",
-   "mint": "5ZpT3KMNNo9BG4Tdu9AiPALYPKEToqt4DkZovND2zepL",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Z2izy/status/2128356157895090501",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/5ZpT3KMNNo9BG4Tdu9AiPALYPKEToqt4DkZovND2zepL",
-   "status": "rejected: odd curve reading: virtual SOL 1.922 is not 30 + real SOL 0.07952 (off -28.16 SOL)",
-   "why": "odd curve reading: virtual SOL 1.922 is not 30 + real SOL 0.07952 (off -28.16 SOL)"
-  },
-  {
-   "symbol": "quANTum",
-   "name": "quANTum",
-   "mint": "5dDUadBYBi9CWrnurV1aSgKY9ZjW2g8DX2KTzZy2pump",
-   "age_s": 167,
-   "sol_in": -1.21,
-   "buys": 12,
-   "sells": 21,
-   "rise_pct": -7.1,
-   "mcap_sol": 31.7,
-   "dev_pct": 10.2,
-   "big_sell": 3.37,
-   "x": "https://x.com/ZzzzzSol/status/2128356523273314352",
-   "tg": false,
-   "web": "https://pqc.market/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "CEZ",
+   "mint": "8x1mAa5jTZoUPVyTgFM5SiA68Vppc75MCReBePXfpump",
+   "status": "open",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T05:15:02Z",
+   "cost": 5.02,
+   "pnl_pct": -3.7,
+   "tier": "scalp",
+   "score": 0,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.0
+  },
   {
    "symbol": "SpaceX",
    "mint": "CgLFuyWrjYzMo8CKaYXY68DEjPGA7kNg2KvMFqBipump",
@@ -5510,7 +5513,7 @@
    "risk_would": null,
    "opened": "2026-12-03T05:11:33Z",
    "cost": 5.02,
-   "pnl_pct": -3.3,
+   "pnl_pct": -3.4,
    "tier": "scalp",
    "score": 2,
    "steps": 0,
@@ -5978,7 +5981,7 @@
   "wins": 2236,
   "win_rate": 19.8,
   "mean_pnl_pct": -6.66,
-  "open": 3,
+  "open": 4,
   "learner": {
    "n": 16,
    "wins": 3,
