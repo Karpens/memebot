@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T09:48:41Z",
+ "updated": "2026-12-03T09:49:11Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4403,
+  "lines": 4404,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796255340,
-   51.9
-  ],
   [
    1796255400,
    51.9
@@ -2472,6 +2468,10 @@
   [
    1796291280,
    50.22
+  ],
+  [
+   1796291340,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,15 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T09:03:44Z",
-   "time": "10:03:44",
-   "agent": "LEARNER",
-   "coin": "U2FSDGVKX1/FR",
-   "action": "shadow",
-   "text": "SHADOW U2FSDGVKX1/FR would have made -14.9% (stop -10%) · learned x0.5 · np:dev:8+ now avg -10.4% over 300",
-   "n": 4204
-  },
   {
    "t": "2026-12-03T09:04:07Z",
    "time": "10:04:07",
@@ -5959,6 +5950,15 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 4.771 is not 30 + real SOL 0.4789 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1678 odd readings from 170 coins tonight",
    "n": 4403
+  },
+  {
+   "t": "2026-12-03T09:48:43Z",
+   "time": "10:48:43",
+   "agent": "LEARNER",
+   "coin": "kittylick",
+   "action": "shadow",
+   "text": "SHADOW kittylick · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000018857 (curve maths, every cost) · same exits, outside the book",
+   "n": 4404
   }
  ],
  "nights": [
@@ -6135,7 +6135,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 9 watched · ws off · odd curve readings 1680 (170 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 10 watched · ws off · odd curve readings 1691 (170 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6143,15 +6143,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 3290,
-    "last_event_age_s": 1.3,
+    "events": 3292,
+    "last_event_age_s": 17.8,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 38293,
+    "events": 38373,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -6159,8 +6159,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1422,
-    "last_event_age_s": 1.1,
+    "events": 1423,
+    "last_event_age_s": 28.0,
     "errors": 39,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6175,8 +6175,8 @@
   "launch_to_entry_s": 0,
   "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 1680,
+  "followed": 5,
+  "odd_readings": 1691,
   "odd_coins": 170
  },
  "learner": {
@@ -6224,30 +6224,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20629,
+   "sent": 20661,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20634,
+   "sent": 20666,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QNTM/QNTM",
+   "name": "Quantum²",
+   "mint": "9U8HjVecyLcWfJYL1fNk4CjhbiNYQff8XoZxTR9Ppump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "kittylick",
+   "name": "Freaky ah",
+   "mint": "ATGPooBnGwVBp7vVqVeagCGecCABErKnMeFt9EBAWSJK",
+   "age_s": 28,
+   "sol_in": 0.09,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 0.6,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.03,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
    "symbol": "VALUELESS",
    "name": "Valueless Coin",
    "mint": "DPWvZ8agLLZT1FHHH29SHS5aSj8RnmtfDa3TrpWBpump",
-   "age_s": 1,
-   "sol_in": 0.27,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 1.7,
-   "mcap_sol": 32.3,
+   "age_s": 31,
+   "sol_in": -0.21,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": -1.3,
+   "mcap_sol": 31.3,
    "dev_pct": 6.6,
-   "big_sell": 0.0,
+   "big_sell": 0.27,
    "x": "https://x.com/munnyonly/status/2128426137483162018",
    "tg": false,
    "web": false,
@@ -6258,7 +6294,7 @@
    "symbol": "Crapto",
    "name": "Crapto",
    "mint": "BGgaUCZ7Zsr2ZE3YdHMXtgn14aLA3aq678Jx3vzCmBZj",
-   "age_s": 3,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6276,14 +6312,14 @@
    "symbol": "EPEP",
    "name": "Epep",
    "mint": "FAsJERsFJBqCVSiiXi5hatGqSkHhdxFKE5mu8rg3pump",
-   "age_s": 39,
-   "sol_in": 16.03,
-   "buys": 28,
-   "sells": 9,
-   "rise_pct": 92.0,
-   "mcap_sol": 103.0,
+   "age_s": 69,
+   "sol_in": 20.69,
+   "buys": 48,
+   "sells": 17,
+   "rise_pct": 124.4,
+   "mcap_sol": 120.4,
    "dev_pct": 29.9,
-   "big_sell": 2.32,
+   "big_sell": 3.84,
    "x": "https://x.com/riskbetsdev/status/2128399867579859302",
    "tg": false,
    "web": "https://boards.4chan.org/biz/thread/62996966",
@@ -6294,7 +6330,7 @@
    "symbol": "QTMINU",
    "name": "Quantum Inu",
    "mint": "29SJEKAV8t27ngPXMKptNnjtPhN2T5vTt8kGNCJYpump",
-   "age_s": 43,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6312,7 +6348,7 @@
    "symbol": "EDGE",
    "name": "Pump Edge",
    "mint": "HaEnzwANfCt64C9jrMvuxoJp93pid7eYxyJRJ8D6pump",
-   "age_s": 49,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6330,7 +6366,7 @@
    "symbol": "QTMINU",
    "name": "Quantum Inu",
    "mint": "FQBZmf5ACGSHW9z98mmRYPx3jGtFmx4JhqtQqK6Ppump",
-   "age_s": 63,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6348,14 +6384,14 @@
    "symbol": "souper",
    "name": "souper",
    "mint": "ELFdoT4bf3mQGLWQYPWgU8Ki8xBkw6WA6ZHgkKgspump",
-   "age_s": 68,
-   "sol_in": 40.07,
-   "buys": 35,
-   "sells": 33,
-   "rise_pct": 378.0,
-   "mcap_sol": 169.4,
+   "age_s": 98,
+   "sol_in": 35.38,
+   "buys": 53,
+   "sells": 44,
+   "rise_pct": 319.2,
+   "mcap_sol": 148.6,
    "dev_pct": 12.0,
-   "big_sell": 4.75,
+   "big_sell": 6.2,
    "x": false,
    "tg": false,
    "web": "https://souper.space",
@@ -6366,7 +6402,7 @@
    "symbol": "DECINTERN",
    "name": "December Intern",
    "mint": "9D2PLyWDhrnJ9VPw4k1j5aao3kT4m8SYktaL9Mo4pump",
-   "age_s": 84,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6384,7 +6420,7 @@
    "symbol": "QUBIT",
    "name": "The Quantum Dog",
    "mint": "6XZYx8R3JJsMVfHRyq369JfyHSC3S6xLyRRXzeeT1aHf",
-   "age_s": 123,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6397,30 +6433,29 @@
    "web": false,
    "status": "rejected: no bonding curve key",
    "why": "no bonding curve key"
-  },
-  {
-   "symbol": "Quinnie",
-   "name": "Quantum Girl",
-   "mint": "JDv61E66QUUDJ8evxDZadV9UHKAoUb1JjoaZfaHypump",
-   "age_s": 175,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
   "new_pairs"
  ],
  "shadows": [
+  {
+   "symbol": "kittylick",
+   "mint": "ATGPooBnGwVBp7vVqVeagCGecCABErKnMeFt9EBAWSJK",
+   "status": "open",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T09:48:43Z",
+   "cost": 5.02,
+   "pnl_pct": -3.2,
+   "tier": "scalp",
+   "score": 0,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.0
+  },
   {
    "symbol": "EPEP",
    "mint": "FAsJERsFJBqCVSiiXi5hatGqSkHhdxFKE5mu8rg3pump",
@@ -6847,7 +6882,7 @@
   "wins": 2369,
   "win_rate": 19.7,
   "mean_pnl_pct": -6.73,
-  "open": 0,
+  "open": 1,
   "learner": {
    "n": 16,
    "wins": 3,
