@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T12:46:46Z",
+ "updated": "2026-12-03T12:47:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 5235,
+  "lines": 5236,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796266020,
-   50.22
-  ],
   [
    1796266080,
    50.22
@@ -2472,6 +2468,10 @@
   [
    1796301960,
    50.22
+  ],
+  [
+   1796302020,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,15 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T12:06:14Z",
-   "time": "13:06:14",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.0 a minute · 0 watched · 15 rejected (serial launcher 7, mayhem mode 5, snipe not bought: night at open  2)",
-   "n": 5036
-  },
   {
    "t": "2026-12-03T12:06:42Z",
    "time": "13:06:42",
@@ -5959,6 +5950,15 @@
    "action": "scan",
    "text": "new pairs · 11.0 a minute · 0 watched · 37 rejected (serial launcher 17, mayhem mode 9, snipe not bought: night at open  6)",
    "n": 5235
+  },
+  {
+   "t": "2026-12-03T12:47:03Z",
+   "time": "13:47:03",
+   "agent": "LEARNER",
+   "coin": "CATIMP",
+   "action": "shadow",
+   "text": "SHADOW CATIMP would have made -7.9% (curve quiet for 3 min (no trade)) · learned x0.5 · np:dev:0-2 now avg -8.5% over 300",
+   "n": 5236
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 2381 (227 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 2381 (227 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,16 +6139,16 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1114,
-    "last_event_age_s": 30.5,
+    "events": 1116,
+    "last_event_age_s": 10.2,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9007,
-    "last_event_age_s": 0.7,
+    "events": 9024,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
@@ -6156,7 +6156,7 @@
     "name": "metadata",
     "connected": true,
     "events": 624,
-    "last_event_age_s": 29.8,
+    "last_event_age_s": 57.8,
     "errors": 79,
     "last_error": "ardrive.net: too slow (over 2 s)"
    }
@@ -6169,9 +6169,9 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 10.8,
+  "creates_per_min": 10.0,
   "watching": 0,
-  "followed": 20,
+  "followed": 11,
   "odd_readings": 2381,
   "odd_coins": 227
  },
@@ -6214,29 +6214,65 @@
     "avg": -11.7
    }
   ],
-  "shadows": 12468,
+  "shadows": 12469,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10267,
+   "sent": 10297,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10266,
+   "sent": 10296,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QUA",
+   "name": "Quantum Shiba",
+   "mint": "23awJdrEsLGtG4125eCeGwuUJxUfGbuc61FFerSo6FfP",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "Hw4UNX6TodnTW49jNL8QdNWsdfoqfbf1LX3BvuAtpump",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "quantdog",
    "name": "quantdog",
    "mint": "DSyQ7e3q3SGWu9XK1rhswsSrvKdr2vv9gS1hybPhpump",
-   "age_s": 30,
+   "age_s": 58,
    "sol_in": -2.96,
    "buys": 1,
    "sells": 3,
@@ -6254,7 +6290,7 @@
    "symbol": "Curve",
    "name": "Curve",
    "mint": "97ee7x8fDLqPaD4x9SvxANwx8CnvTeGm2M3f8M54pump",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6272,7 +6308,7 @@
    "symbol": "Migrate",
    "name": "Migrate",
    "mint": "CkkgU7FBStUXUk6Me24PvDKQfveXRQEHfsVdYF1ZLMTG",
-   "age_s": 42,
+   "age_s": 70,
    "sol_in": -0.56,
    "buys": 6,
    "sells": 7,
@@ -6290,7 +6326,7 @@
    "symbol": "PRUNCE",
    "name": "Matthew Prunce",
    "mint": "2BQy4iyaeiGcSsywRrQcFqY6U4dwAEQAKN2gR1sypump",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -6308,7 +6344,7 @@
    "symbol": "Curve",
    "name": "Curve",
    "mint": "3Eor4UjckxtdZJy1ikh1bS2yDDGJSNANuZPYSxLfpump",
-   "age_s": 57,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6326,7 +6362,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "8NVULbmz4zbcot8pt9L1NLgNjtnybna7UiiZcCFDpump",
-   "age_s": 65,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6344,7 +6380,7 @@
    "symbol": "COCOA",
    "name": "Cocoa Crawler",
    "mint": "EZctc7z59oWNGbY2ARpAPx8BWhyujy1sZUbmPUcmpump",
-   "age_s": 73,
+   "age_s": 101,
    "sol_in": 1.58,
    "buys": 1,
    "sells": 0,
@@ -6362,7 +6398,7 @@
    "symbol": "BANANA",
    "name": "Banana",
    "mint": "7anLsoBvCyMmxCNgNcb1eES368ofZnQHKDaUstHZdM49",
-   "age_s": 87,
+   "age_s": 115,
    "sol_in": 0.85,
    "buys": 2,
    "sells": 6,
@@ -6380,7 +6416,7 @@
    "symbol": "PI",
    "name": "Pear Inu",
    "mint": "6NCfrzQWCgswtkGhMoBacVctyHVHqLyGShHg2yfQUcv7",
-   "age_s": 93,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6398,7 +6434,7 @@
    "symbol": "CYB",
    "name": "Cyber Duck DAO",
    "mint": "96NAq5jCff9beH26bxSdSRJm8SNLTkMJEVbQtMPHf6F3",
-   "age_s": 96,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6416,12 +6452,12 @@
    "symbol": "Planck",
    "name": "Planck Fun",
    "mint": "43TBfWCs3SB6uHLHj4hfCKsf8jg1MxHSw7ELU2bUpump",
-   "age_s": 98,
-   "sol_in": -3.63,
+   "age_s": 126,
+   "sol_in": -3.73,
    "buys": 1,
-   "sells": 2,
-   "rise_pct": -20.4,
-   "mcap_sol": 28.1,
+   "sells": 3,
+   "rise_pct": -20.9,
+   "mcap_sol": 28.0,
    "dev_pct": 11.9,
    "big_sell": 3.58,
    "x": "https://x.com/Planckdotfun",
@@ -6434,7 +6470,7 @@
    "symbol": "Curve",
    "name": "Curve",
    "mint": "7je5wuSwNp1F4iED9qUG556dVSprj8v1CvtmbpGapump",
-   "age_s": 100,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6452,7 +6488,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "65ZZHEwaNufpZ3BS6wk2tL5oVLJg7jtaKvffZ6oXpump",
-   "age_s": 100,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6470,7 +6506,7 @@
    "symbol": "GRINBY",
    "name": "Grinby",
    "mint": "8zQS4L4uX5ccJQvbUnYmuLgt8rEV5cjYYwgS7dTNiNJ8",
-   "age_s": 108,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6488,12 +6524,12 @@
    "symbol": "VORA",
    "name": "VORA",
    "mint": "2MrUQkdfbpUqQBPE4cSdXXE53po28jHKGnRLvko5pump",
-   "age_s": 113,
-   "sol_in": -1.51,
+   "age_s": 141,
+   "sol_in": -1.58,
    "buys": 3,
-   "sells": 2,
-   "rise_pct": -9.3,
-   "mcap_sol": 28.1,
+   "sells": 4,
+   "rise_pct": -9.8,
+   "mcap_sol": 28.0,
    "dev_pct": 5.4,
    "big_sell": 1.59,
    "x": "https://x.com/voravault/status/2128470412602356015",
@@ -6506,7 +6542,7 @@
    "symbol": "OVER",
    "name": "It is over Nigga",
    "mint": "9EMgJjx8VWAdCapskLZrBAipG5kyzhPtWHFcjYxKpump",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6524,7 +6560,7 @@
    "symbol": "PQI",
    "name": "Post-quantum Inu",
    "mint": "7qSBRG4TvV3kWoLSWnhxiLp3qb4x7wvFfjZ57VurAMaY",
-   "age_s": 123,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6542,7 +6578,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "Cqk2APMuoPfheRyJ6fBc8dypcyUieSE29o7mw9rJpump",
-   "age_s": 127,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6555,42 +6591,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "QI",
-   "name": "Quantum Inu Wrong pair 350k",
-   "mint": "7s5T5yXyq4ek9QQsN1mHKNXcVcKw2KtomDwV5j7SBRH",
-   "age_s": 134,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/arlenellaban/status/2128469746018324649",
-   "tg": "https://t.me/TheQuantumInu",
-   "web": false,
-   "status": "rejected: serial launcher: 29 more coins in 60 min",
-   "why": "serial launcher: 29 more coins in 60 min"
-  },
-  {
-   "symbol": "QI",
-   "name": "Quantum Inu Wrong pair 350k",
-   "mint": "5zS6iZf6ZYyaL8UJgrQU6a78MsU4SeFZJ4p7F7Bps8D8",
-   "age_s": 134,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/arlenellaban/status/2128469746018324649",
-   "tg": "https://t.me/TheQuantumInu",
-   "web": false,
-   "status": "rejected: serial launcher: 28 more coins in 60 min",
-   "why": "serial launcher: 28 more coins in 60 min"
   }
  ],
  "strategies": [
@@ -6606,7 +6606,7 @@
    "risk_would": null,
    "opened": "2026-12-03T12:45:35Z",
    "cost": 5.02,
-   "pnl_pct": -4.1,
+   "pnl_pct": -4.0,
    "tier": "scalp",
    "score": 1.5,
    "steps": 0,
@@ -6623,7 +6623,7 @@
    "risk_would": null,
    "opened": "2026-12-03T12:45:20Z",
    "cost": 5.02,
-   "pnl_pct": -8.1,
+   "pnl_pct": -7.9,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -6634,19 +6634,23 @@
   {
    "symbol": "CATIMP",
    "mint": "BoTxJYNWfN67ATAMG4fzFtfidJww8BLeY2ejTk4DnnCa",
-   "status": "open",
+   "status": "closed",
    "kind": "risk",
    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
    "risk_would": null,
    "opened": "2026-12-03T12:44:03Z",
    "cost": 5.02,
-   "pnl_pct": -4.3,
+   "pnl_pct": -7.9,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
    "fill": "curve",
    "age_s": 0,
-   "sol_in": 0.0
+   "sol_in": 0.0,
+   "closed": "2026-12-03T12:47:03Z",
+   "exit": "curve quiet for 3 min (no trade)",
+   "pnl": -0.4,
+   "weight": 0.5
   },
   {
    "symbol": "quantdog",
@@ -7046,35 +7050,14 @@
    "exit": "TP +10%",
    "pnl": 2.4,
    "weight": 0.5
-  },
-  {
-   "symbol": "FULLSEND",
-   "mint": "E1f3RNQcH1Ut8HtFX2TC1g6Jk5nXSB6kkU87Et4pump",
-   "status": "closed",
-   "kind": "risk",
-   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "risk_would": null,
-   "opened": "2026-12-03T12:35:25Z",
-   "cost": 5.02,
-   "pnl_pct": -15.4,
-   "tier": "swing",
-   "score": 3,
-   "steps": 0,
-   "fill": "curve",
-   "age_s": 0,
-   "sol_in": 6.51,
-   "closed": "2026-12-03T12:35:28Z",
-   "exit": "stop -11%",
-   "pnl": -0.77,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 12276,
+  "n": 12277,
   "wins": 2425,
   "win_rate": 19.8,
   "mean_pnl_pct": -6.75,
-  "open": 3,
+  "open": 2,
   "learner": {
    "n": 16,
    "wins": 3,
@@ -7082,7 +7065,7 @@
    "mean_pnl_pct": -12.36
   },
   "risk": {
-   "n": 7643,
+   "n": 7644,
    "wins": 1519,
    "win_rate": 19.9,
    "mean_pnl_pct": -6.83
