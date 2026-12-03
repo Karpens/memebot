@@ -165,15 +165,6 @@
   "started": "2026-12-02T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-03T07:44:49Z",
-    "time": "08:44:49",
-    "agent": "LEARNER",
-    "coin": "HALVE",
-    "action": "shadow",
-    "text": "SHADOW HALVE · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000036328 (curve maths, every cost) · same exits, outside the book",
-    "n": 3711
-   },
-   {
     "t": "2026-12-03T07:44:50Z",
     "time": "08:44:50",
     "agent": "LEARNER",
@@ -5563,6 +5554,15 @@
     "action": "scan",
     "text": "new pairs · 5.6 a minute · 0 watched · 16 rejected (mayhem mode 10, snipe not bought: night at open  3, odd curve reading: virtual SOL i 2)",
     "n": 4310
+   },
+   {
+    "t": "2026-12-03T09:23:28Z",
+    "time": "10:23:28",
+    "agent": "LEARNER",
+    "coin": "NORESERVE",
+    "action": "shadow",
+    "text": "SHADOW NORESERVE would have made -5.4% (5 min, only -0%) · learned x0.5 · np:social:web now avg -9.7% over 300",
+    "n": 4311
    }
   ],
   "trades": [
@@ -7635,7 +7635,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4310,
+  "lines": 4311,
   "flags": [
    {
     "coin": "rip",
@@ -7679,10 +7679,6 @@
    }
   ],
   "curve": [
-   [
-    1796253840,
-    56.83
-   ],
    [
     1796253900,
     55.39
@@ -10078,6 +10074,10 @@
    [
     1796289780,
     50.22
+   ],
+   [
+    1796289840,
+    50.22
    ]
   ],
   "last_rug": {
@@ -10190,9 +10190,9 @@
    ]
   },
   "shadow": {
-   "n": 1564,
+   "n": 1565,
    "wins": 283,
-   "sum": -12633.1
+   "sum": -12638.5
   },
   "reenter": {
    "5hRUhSWNxxDEMYr2daewGv7WpWLVmyyif5pZPmsLpump": 1796252750.208249,
@@ -10234,7 +10234,7 @@
    "5aUD4PXvV9dMXX6q1geZd5gVeJDPB5n72J98Pin2AE26": 1796255969.202739
   },
   "odd": {
-   "readings": 1468,
+   "readings": 1488,
    "coins": 165,
    "followed": 0,
    "mints": [
@@ -22344,9 +22344,9 @@
   }
  },
  "shadow": {
-  "n": 11968,
+  "n": 11969,
   "wins": 2362,
-  "sum": -80406.3,
+  "sum": -80411.7,
   "by": {
    "learner": {
     "n": 16,
@@ -22354,9 +22354,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 7335,
+    "n": 7336,
     "wins": 1456,
-    "sum": -49749.2
+    "sum": -49754.6
    },
    "only": {
     "n": 4617,
@@ -22370,27 +22370,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "WQC",
-    "mint": "DcK21YrNFYsRGLawuHmGNJkseTQUPG8UCLAThMjcpump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-03T09:13:49Z",
-    "cost": 5.02,
-    "pnl_pct": -24.2,
-    "tier": "scalp",
-    "score": 0.5,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 0.31,
-    "closed": "2026-12-03T09:13:58Z",
-    "exit": "stop -20%",
-    "pnl": -1.22,
-    "weight": 0.5
-   },
    {
     "symbol": "HODL",
     "mint": "64dMnCJ3zvPLZyGJxMMnWw82bcWqs3cdebHJXiLqpump",
@@ -22789,10 +22768,30 @@
     "exit": "curve quiet for 3 min (no trade)",
     "pnl": -0.4,
     "weight": 0.5
+   },
+   {
+    "symbol": "NORESERVE",
+    "mint": "3Pyg3DtB1d4Ls1Vfc3hghJnDPpz7rzqMHxL5npvSpump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-03T09:18:28Z",
+    "cost": 5.02,
+    "pnl_pct": -5.4,
+    "tier": "scalp",
+    "score": 2,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 2.45,
+    "closed": "2026-12-03T09:23:28Z",
+    "exit": "5 min, only -0%",
+    "pnl": -0.27,
+    "weight": 0.5
    }
   ],
   "open": [
-   "NORESERVE",
    "PTP"
   ],
   "open_only": 0
@@ -22844,7 +22843,7 @@
     "avg": -11.7
    }
   ],
-  "shadows": 12160,
+  "shadows": 12161,
   "memory": "snipe"
  }
 }
