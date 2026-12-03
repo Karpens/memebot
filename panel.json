@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:11:22Z",
+ "updated": "2026-12-03T16:11:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 6649,
+  "lines": 6652,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -4161,33 +4161,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-03T15:45:16Z",
-   "time": "16:45:16",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 14.4 a minute · 0 watched · 25 rejected (mayhem mode 20, snipe not bought: night at open  5)",
-   "n": 6450
-  },
-  {
-   "t": "2026-12-03T15:46:22Z",
-   "time": "16:46:22",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 6451
-  },
-  {
-   "t": "2026-12-03T15:46:23Z",
-   "time": "16:46:23",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 6452
-  },
-  {
    "t": "2026-12-03T15:46:33Z",
    "time": "16:46:33",
    "agent": "SCANNER",
@@ -5959,6 +5932,33 @@
    "action": "shadow",
    "text": "SHADOW STU would have made -7.8% (curve quiet for 3 min (no trade)) · learned x0.5 · hour:day now avg -8.6% over 300",
    "n": 6649
+  },
+  {
+   "t": "2026-12-03T16:11:35Z",
+   "time": "17:11:35",
+   "agent": "LEARNER",
+   "coin": "mrbeankins",
+   "action": "shadow",
+   "text": "SHADOW mrbeankins would have made -16.3% (stop -12%) · learned x0.5 · np:buys:90+ now avg -9.4% over 300",
+   "n": 6650
+  },
+  {
+   "t": "2026-12-03T16:11:45Z",
+   "time": "17:11:45",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 6 rejected (serial launcher 2, snipe not bought: night at open  2, mayhem mode 1)",
+   "n": 6651
+  },
+  {
+   "t": "2026-12-03T16:11:51Z",
+   "time": "17:11:51",
+   "agent": "LEARNER",
+   "coin": "HAD&D",
+   "action": "shadow",
+   "text": "SHADOW HAD&D · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000019592 (curve maths, every cost) · same exits, outside the book",
+   "n": 6652
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 3466 (376 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 3466 (376 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,24 +6139,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 170,
-    "last_event_age_s": 5.1,
+    "events": 175,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2303,
-    "last_event_age_s": 3.7,
+    "events": 2316,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 101,
-    "last_event_age_s": 9.1,
+    "events": 103,
+    "last_event_age_s": 0.2,
     "errors": 16,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -6169,9 +6169,9 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 4.8,
-  "watching": 0,
-  "followed": 6,
+  "creates_per_min": 3.6,
+  "watching": 1,
+  "followed": 5,
   "odd_readings": 3466,
   "odd_coins": 376
  },
@@ -6192,7 +6192,7 @@
     "avg": -7.2
    },
    {
-    "label": "snipe · np:social:none",
+    "label": "snipe · np:sol:6-12",
     "n": 300,
     "avg": -7.7
    }
@@ -6214,29 +6214,83 @@
     "avg": -11.9
    }
   ],
-  "shadows": 12972,
+  "shadows": 12973,
   "memory": "snipe"
  },
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1597,
+   "sent": 1631,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1597,
+   "sent": 1631,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "mrbeankis",
+   "name": "mrbeankis",
+   "mint": "6MJATanmQT81gfuYg31M9iYpv7RMgL9wCVpZZu8Npump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.8,
+   "dev_pct": 5.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "HAD&D",
+   "name": "Heroes Almanac",
+   "mint": "4VxruSwREF324HDMjGr6emxz3SVCNi2h6ymtNwQepump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/Heroes_Almanac/status/2128521642792173933",
+   "tg": false,
+   "web": "https://heroesalmanac.com/",
+   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
+  },
+  {
+   "symbol": "FOGLEY",
+   "name": "Fogley",
+   "mint": "5g7yBsozQygHyaBs6XYd5oDHQ1JKM226n48F5PJV1AKo",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.8,
+   "dev_pct": 1.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "KINU",
    "name": "Pumpkinu",
    "mint": "FfcB2MUqsv9GZAzMcd7SbmmVUiWZJKSWvu9RNukVXPLB",
-   "age_s": 5,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6254,14 +6308,14 @@
    "symbol": "mrbeankins",
    "name": "mrbeankins",
    "mint": "G2R4ngV5zo6k4PNJAVv7ugvnY8PQij8Wo8QJ73Gqpump",
-   "age_s": 9,
-   "sol_in": 0.46,
+   "age_s": 41,
+   "sol_in": -1.28,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 2.9,
-   "mcap_sol": 31.7,
+   "sells": 2,
+   "rise_pct": -7.9,
+   "mcap_sol": 28.3,
    "dev_pct": 5.0,
-   "big_sell": 0.0,
+   "big_sell": 1.52,
    "x": false,
    "tg": false,
    "web": false,
@@ -6272,7 +6326,7 @@
    "symbol": "DARKINU",
    "name": "Dark Inu",
    "mint": "ncsV3hRD2WCvuDZTFtwayKHbpFRujE1WfSH1aX5DK1W",
-   "age_s": 53,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6290,7 +6344,7 @@
    "symbol": "Jensen Huang",
    "name": "Jensen Huang is back",
    "mint": "EcN48zArv5VaxWZgWKjW1h6uNgog2n11q6yogNwZyr23",
-   "age_s": 103,
+   "age_s": 135,
    "sol_in": -1.0,
    "buys": 0,
    "sells": 1,
@@ -6303,78 +6357,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "Jensen Huang",
-   "name": "Jensen Huang is back",
-   "mint": "6wsovxq21osnsHT95aEzpTs9A9o4arEsHE5sdF7s81bs",
-   "age_s": 151,
-   "sol_in": -1.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.5,
-   "big_sell": 1.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "ELON",
-   "name": "Eloncoin",
-   "mint": "G3KbPsYwmaEXEaQwUMchrBYBpV5GK7AaH4s4eC2ipump",
-   "age_s": 166,
-   "sol_in": -0.99,
-   "buys": 7,
-   "sells": 9,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 19.92,
-   "x": "https://twitter.com/Shibtoken/status/2128520451542421611",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "Jensen Huang",
-   "name": "Jensen Huang is back",
-   "mint": "F4brzK3TkT6ocRss65RsRVv5GTTNBFE3y978fVA9sH9P",
-   "age_s": 179,
-   "sol_in": -1.0,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.5,
-   "big_sell": 1.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 100.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
@@ -6382,21 +6364,21 @@
  ],
  "shadows": [
   {
-   "symbol": "mrbeankins",
-   "mint": "G2R4ngV5zo6k4PNJAVv7ugvnY8PQij8Wo8QJ73Gqpump",
+   "symbol": "HAD&D",
+   "mint": "4VxruSwREF324HDMjGr6emxz3SVCNi2h6ymtNwQepump",
    "status": "open",
    "kind": "risk",
    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
    "risk_would": null,
-   "opened": "2026-12-03T16:11:14Z",
+   "opened": "2026-12-03T16:11:51Z",
    "cost": 5.02,
    "pnl_pct": -3.8,
    "tier": "scalp",
-   "score": 0,
+   "score": 1.5,
    "steps": 0,
    "fill": "curve",
    "age_s": 0,
-   "sol_in": 0.46
+   "sol_in": 0.0
   },
   {
    "symbol": "DARKINU",
@@ -6424,7 +6406,7 @@
    "risk_would": null,
    "opened": "2026-12-03T16:08:24Z",
    "cost": 5.02,
-   "pnl_pct": -10.2,
+   "pnl_pct": -10.3,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -6441,13 +6423,34 @@
    "risk_would": null,
    "opened": "2026-12-03T16:08:00Z",
    "cost": 5.02,
-   "pnl_pct": -8.6,
+   "pnl_pct": -8.7,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
    "fill": "curve",
    "age_s": 0,
    "sol_in": 0.0
+  },
+  {
+   "symbol": "mrbeankins",
+   "mint": "G2R4ngV5zo6k4PNJAVv7ugvnY8PQij8Wo8QJ73Gqpump",
+   "status": "closed",
+   "kind": "risk",
+   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+   "risk_would": null,
+   "opened": "2026-12-03T16:11:14Z",
+   "cost": 5.02,
+   "pnl_pct": -16.3,
+   "tier": "scalp",
+   "score": 0,
+   "steps": 0,
+   "fill": "curve",
+   "age_s": 0,
+   "sol_in": 0.46,
+   "closed": "2026-12-03T16:11:35Z",
+   "exit": "stop -12%",
+   "pnl": -0.82,
+   "weight": 0.5
   },
   {
    "symbol": "STU",
@@ -6847,31 +6850,10 @@
    "exit": "dump: 21.2 SOL sold",
    "pnl": -3.43,
    "weight": 0.5
-  },
-  {
-   "symbol": "ELON",
-   "mint": "6sRj8qwuHuaZw96fvsycy8HukdzNPMRKcBnyGjkKpump",
-   "status": "closed",
-   "kind": "risk",
-   "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "risk_would": null,
-   "opened": "2026-12-03T16:05:00Z",
-   "cost": 5.02,
-   "pnl_pct": -67.8,
-   "tier": "scalp",
-   "score": 2.5,
-   "steps": 0,
-   "fill": "curve",
-   "age_s": 0,
-   "sol_in": 19.88,
-   "closed": "2026-12-03T16:05:02Z",
-   "exit": "dump: 21.2 SOL sold",
-   "pnl": -3.4,
-   "weight": 0.5
   }
  ],
  "shadow_stats": {
-  "n": 12780,
+  "n": 12781,
   "wins": 2529,
   "win_rate": 19.8,
   "mean_pnl_pct": -6.81,
@@ -6883,7 +6865,7 @@
    "mean_pnl_pct": -12.36
   },
   "risk": {
-   "n": 8147,
+   "n": 8148,
    "wins": 1623,
    "win_rate": 19.9,
    "mean_pnl_pct": -6.92
