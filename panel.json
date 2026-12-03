@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T10:24:44Z",
+ "updated": "2026-12-03T10:25:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 50.22,
@@ -24,7 +24,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 4570,
+  "lines": 4571,
   "last_rug": {
    "coin": "TEST",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796257500,
-   50.22
-  ],
   [
    1796257560,
    50.22
@@ -2472,6 +2468,10 @@
   [
    1796293440,
    50.22
+  ],
+  [
+   1796293500,
+   50.22
   ]
  ],
  "position_pct": 10.0,
@@ -4160,15 +4160,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T09:39:30Z",
-   "time": "10:39:30",
-   "agent": "LEARNER",
-   "coin": "PQB",
-   "action": "shadow",
-   "text": "SHADOW PQB · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000019863 (curve maths, every cost) · same exits, outside the book",
-   "n": 4371
-  },
   {
    "t": "2026-12-03T09:39:34Z",
    "time": "10:39:34",
@@ -5959,6 +5950,15 @@
    "action": "shadow",
    "text": "SHADOW TEST · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000018731 (curve maths, every cost) · same exits, outside the book",
    "n": 4570
+  },
+  {
+   "t": "2026-12-03T10:25:15Z",
+   "time": "11:25:15",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.4 a minute · 0 watched · 13 rejected (snipe not bought: night at open  6, serial launcher 4, odd curve reading: virtual SOL i 1)",
+   "n": 4571
   }
  ],
  "nights": [
@@ -6131,7 +6131,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 2038 (187 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 2047 (187 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -6139,24 +6139,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 88,
-    "last_event_age_s": 23.3,
+    "events": 90,
+    "last_event_age_s": 9.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1150,
-    "last_event_age_s": 0.5,
+    "events": 1222,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 59,
-    "last_event_age_s": 23.0,
+    "events": 60,
+    "last_event_age_s": 9.3,
     "errors": 0,
     "last_error": null
    }
@@ -6169,10 +6169,10 @@
   "exit_ms": 55.0,
   "exit_last_ms": 54,
   "launch_to_entry_s": 0,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.4,
   "watching": 0,
-  "followed": 12,
-  "odd_readings": 2038,
+  "followed": 11,
+  "odd_readings": 2047,
   "odd_coins": 187
  },
  "learner": {
@@ -6220,13 +6220,13 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1198,
+   "sent": 1234,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1197,
+   "sent": 1233,
    "errors": 0,
    "last_error": null
   }
@@ -6235,8 +6235,44 @@
   {
    "symbol": "TEST",
    "name": "test",
+   "mint": "8MP8EX8mNz4oAxQiXwuCa5i65wdyj1TPotApdGFqWNcz",
+   "age_s": 9,
+   "sol_in": -0.0,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "EDGE",
+   "name": "Pump Edge",
+   "mint": "EJynFvnueEDHfHVGNVpc6MfK5fxcLJ6xtT2MoZePpump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "TEST",
+   "name": "test",
    "mint": "48EctfPfHduuPs7AZ6JxAXr6fjXzbuhA32oZSkTztBt5",
-   "age_s": 23,
+   "age_s": 57,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6254,12 +6290,12 @@
    "symbol": "PqSC",
    "name": "Post Quantum Shitcoin",
    "mint": "34tvt2qrwqCLvBqa9Z2Zgso7wcbAtT7Qh99qpQM5ESyz",
-   "age_s": 40,
-   "sol_in": 2.95,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 20.7,
-   "mcap_sol": 33.7,
+   "age_s": 74,
+   "sol_in": 21.68,
+   "buys": 11,
+   "sells": 3,
+   "rise_pct": 196.7,
+   "mcap_sol": 83.0,
    "dev_pct": 0.0,
    "big_sell": 1.5,
    "x": "https://x.com/pumpfun/status/2039059539459256547",
@@ -6272,7 +6308,7 @@
    "symbol": "PqSC",
    "name": "QUANTUM VULNERABLE BONDED!!!!!!",
    "mint": "GL6Eo3qhGBvA9aR9ydPYYFx8yhQ2W6p7kjuUhK3spump",
-   "age_s": 75,
+   "age_s": 109,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6290,7 +6326,7 @@
    "symbol": "PqSC",
    "name": "ERM BONDED IS QUANTUM VULNERABLE",
    "mint": "VehfgeZs5nZyD1BsZEW2x7JndPiQ5Kk1naUetAapump",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6308,7 +6344,7 @@
    "symbol": "PqSC",
    "name": "ERM BONDED IS QUANTUM VULNERABLE",
    "mint": "3k9rTxb2nK2uRZLYFPQQAy1Ag2yXsKkipSwgFn81pump",
-   "age_s": 103,
+   "age_s": 137,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6326,7 +6362,7 @@
    "symbol": "GM👀🐸",
    "name": "G M 👀 🐸",
    "mint": "7yAjRBq7Ryd9uR5BZLgL1NYrrxoVAr2Q6g9kprL63yTg",
-   "age_s": 103,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6344,7 +6380,7 @@
    "symbol": "PqSC",
    "name": "Post Quantum Shitcoin",
    "mint": "E33CcazZu42JNZYzewACDngfVu48bWWGikgTBdZ5n5is",
-   "age_s": 111,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6362,7 +6398,7 @@
    "symbol": "PqSC",
    "name": "NOT PAIRED TO QTC HELLO",
    "mint": "BU9r1Ca5YDfpz3dWCZhbAGHzwa6uPabLEFQ8Cz5Rpump",
-   "age_s": 114,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6380,7 +6416,7 @@
    "symbol": "PqSC",
    "name": "NOT PAIRED TO QTC HELLO",
    "mint": "3FNa5JrmjdjggibsJKi4VkE78GScZM9KT2bQma1Vpump",
-   "age_s": 114,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -6398,12 +6434,12 @@
    "symbol": "QY",
    "name": "QuantYang",
    "mint": "DkQSwGaskmaqeRjH2QYRjN1CjQgYKeDXLbhvtCHEpump",
-   "age_s": 122,
-   "sol_in": 0.25,
-   "buys": 1,
+   "age_s": 156,
+   "sol_in": 0.35,
+   "buys": 2,
    "sells": 0,
-   "rise_pct": 1.7,
-   "mcap_sol": 28.9,
+   "rise_pct": 2.3,
+   "mcap_sol": 29.1,
    "dev_pct": 0.9,
    "big_sell": 0.0,
    "x": false,
@@ -6416,7 +6452,7 @@
    "symbol": "ANSEM",
    "name": "Ansem 🐂 Coin",
    "mint": "DDy8z4pseArZVMmVEwvePPq39AxkSqfwq8bv6PsUYDNp",
-   "age_s": 144,
+   "age_s": 178,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -6429,60 +6465,6 @@
    "web": false,
    "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
    "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "1SOL",
-   "name": "1SOL is 1SOL",
-   "mint": "H2LXxuHSC5Wx945ZusrUx5sKTcQpsSkZYbBSHthpump",
-   "age_s": 151,
-   "sol_in": 3.87,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 27.4,
-   "mcap_sol": 35.6,
-   "dev_pct": 0.0,
-   "big_sell": 0.1,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-   "why": "snipe not bought: night at -30%: 0 open and one more order could take it past -30% in one dump wave"
-  },
-  {
-   "symbol": "PQS",
-   "name": "Post quantum stress",
-   "mint": "AMsoNxfPY53XH1yY5HsP31yh3QWqLqUmFQ1EgWW6pump",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.0,
-   "dev_pct": 2.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PqSC",
-   "name": "ERM BONDED IS QUANTUM VULNERABLE",
-   "mint": "5HQgnpo4pbXhf9PkwwzD1HMTdu3N8ViNz2kn8CZXpump",
-   "age_s": 171,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 9 more coins in 60 min",
-   "why": "serial launcher: 9 more coins in 60 min"
   }
  ],
  "strategies": [
@@ -6549,7 +6531,7 @@
    "risk_would": null,
    "opened": "2026-12-03T10:22:43Z",
    "cost": 5.02,
-   "pnl_pct": -3.8,
+   "pnl_pct": -3.3,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
@@ -6583,7 +6565,7 @@
    "risk_would": null,
    "opened": "2026-12-03T10:22:13Z",
    "cost": 5.02,
-   "pnl_pct": 5.7,
+   "pnl_pct": 4.2,
    "tier": "scalp",
    "score": 0,
    "steps": 0,
