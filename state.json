@@ -165,24 +165,6 @@
   "started": "2026-12-02T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-02T23:22:43Z",
-    "time": "00:22:43",
-    "agent": "LEARNER",
-    "coin": "CLOCKED",
-    "action": "shadow",
-    "text": "SHADOW CLOCKED would have made -8.1% (curve quiet for 3 min (no trade)) · learned x0.5 · np:age:<30s now avg -8.6% over 300",
-    "n": 266
-   },
-   {
-    "t": "2026-12-02T23:23:07Z",
-    "time": "00:23:07",
-    "agent": "EXECUTOR",
-    "coin": "NXSX",
-    "action": "exit",
-    "text": "EXIT NXSX +$0.33 (+6%) · TP +10% · out · 0.1 s after the reading",
-    "n": 267
-   },
-   {
     "t": "2026-12-02T23:23:07Z",
     "time": "00:23:07",
     "agent": "LEARNER",
@@ -5563,6 +5545,24 @@
     "action": "shadow",
     "text": "SHADOW LEAN · not bought (night at -30%: 0 open and one more order could take it past -30% in one dump wave) · followed as if bought: $5.02 at 0.0000025957 (curve maths, every cost) · same exits, outside the book",
     "n": 865
+   },
+   {
+    "t": "2026-12-03T00:29:46Z",
+    "time": "01:29:46",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "scan",
+    "text": "new pairs · 40.6 a minute · 0 watched · 40 rejected (mayhem mode 19, serial launcher 13, snipe not bought: night at open  7)",
+    "n": 866
+   },
+   {
+    "t": "2026-12-03T00:29:59Z",
+    "time": "01:29:59",
+    "agent": "LEARNER",
+    "coin": "LEAN",
+    "action": "shadow",
+    "text": "SHADOW LEAN would have made -15.1% (stop -10%) · learned x0.5 · np:dev:8+ now avg -11.0% over 300",
+    "n": 867
    }
   ],
   "trades": [
@@ -7635,7 +7635,7 @@
   "flagged": 38,
   "checked": 37,
   "filtered": 0,
-  "lines": 865,
+  "lines": 867,
   "flags": [
    {
     "coin": "rip",
@@ -8038,13 +8038,17 @@
    [
     1796257740,
     50.22
+   ],
+   [
+    1796257800,
+    50.22
    ]
   ],
   "last_rug": {
    "coin": "TEST",
    "pass": true
   },
-  "np_said": 1796257725.132498,
+  "np_said": 1796257786.132476,
   "np_speed": {
    "first_in": [
     55,
@@ -8150,9 +8154,9 @@
    ]
   },
   "shadow": {
-   "n": 242,
+   "n": 243,
    "wins": 46,
-   "sum": -2301.7
+   "sum": -2316.8
   },
   "reenter": {
    "5hRUhSWNxxDEMYr2daewGv7WpWLVmyyif5pZPmsLpump": 1796252750.208249,
@@ -20157,9 +20161,9 @@
   }
  },
  "shadow": {
-  "n": 10646,
+  "n": 10647,
   "wins": 2125,
-  "sum": -70074.9,
+  "sum": -70090.0,
   "by": {
    "learner": {
     "n": 16,
@@ -20167,9 +20171,9 @@
     "sum": -197.8
    },
    "risk": {
-    "n": 6013,
+    "n": 6014,
     "wins": 1219,
-    "sum": -39417.8
+    "sum": -39432.9
    },
    "only": {
     "n": 4617,
@@ -20183,27 +20187,6 @@
    }
   },
   "closed": [
-   {
-    "symbol": "INSIDER",
-    "mint": "23rhnmyeJqfi4XChKKHgFTPvBY9VPE3pWJT2k6Sdpump",
-    "status": "closed",
-    "kind": "risk",
-    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
-    "risk_would": null,
-    "opened": "2026-12-03T00:18:41Z",
-    "cost": 5.02,
-    "pnl_pct": -7.3,
-    "tier": "scalp",
-    "score": 2,
-    "steps": 0,
-    "fill": "curve",
-    "age_s": 0,
-    "sol_in": 0.1,
-    "closed": "2026-12-03T00:22:22Z",
-    "exit": "curve quiet for 3 min (no trade)",
-    "pnl": -0.37,
-    "weight": 0.5
-   },
    {
     "symbol": "xSTONK",
     "mint": "FRMs1ciadLdmnB4c6mbb52LjvV6Uk8oxVzrwTHctpump",
@@ -20602,13 +20585,33 @@
     "exit": "dump: 2.8 SOL sold",
     "pnl": -0.98,
     "weight": 0.5
+   },
+   {
+    "symbol": "LEAN",
+    "mint": "9YdHwbiD3u1bxGjNWsj3rzSaRgpdGEytL9mJHAZFpump",
+    "status": "closed",
+    "kind": "risk",
+    "why": "night at -30%: 0 open and one more order could take it past -30% in one dump wave",
+    "risk_would": null,
+    "opened": "2026-12-03T00:29:40Z",
+    "cost": 5.02,
+    "pnl_pct": -15.1,
+    "tier": "scalp",
+    "score": 1.5,
+    "steps": 0,
+    "fill": "curve",
+    "age_s": 0,
+    "sol_in": 0.99,
+    "closed": "2026-12-03T00:29:59Z",
+    "exit": "stop -10%",
+    "pnl": -0.76,
+    "weight": 0.5
    }
   ],
   "open": [
    "POOR",
    "PRESLEY",
-   "HIGHER",
-   "LEAN"
+   "HIGHER"
   ],
   "open_only": 0
  },
@@ -20659,7 +20662,7 @@
     "avg": -11.8
    }
   ],
-  "shadows": 10838,
+  "shadows": 10839,
   "memory": "snipe"
  }
 }
