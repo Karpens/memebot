@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:38:16Z",
+ "updated": "2026-12-04T09:38:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1426,
+  "flagged": 1427,
   "checked": 1,
   "filtered": 0,
-  "lines": 2468,
+  "lines": 2469,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "Blindbench",
-   "why": "snipe",
-   "t": "2026-12-04T09:30:59Z"
-  },
   {
    "coin": "ASIATOUR",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "fomo",
    "why": "snipe",
    "t": "2026-12-04T09:36:44Z"
+  },
+  {
+   "coin": "KEYINU",
+   "why": "snipe",
+   "t": "2026-12-04T09:38:42Z"
   }
  ],
  "curve": [
-  [
-   1796341080,
-   48.9
-  ],
   [
    1796341140,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796377050,
    48.9
+  ],
+  [
+   1796377110,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,15 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T08:29:29Z",
-   "time": "09:29:29",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (mayhem mode 5, snipe not bought: only to size 3)",
-   "n": 2269
-  },
   {
    "t": "2026-12-04T08:30:29Z",
    "time": "09:30:29",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 7 rejected (mayhem mode 4, snipe not bought: only to size 3)",
    "n": 2468
+  },
+  {
+   "t": "2026-12-04T09:38:42Z",
+   "time": "10:38:42",
+   "agent": "SCANNER",
+   "coin": "KEYINU",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+   "n": 2469
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1421 (227 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1421 (227 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 232,
-    "last_event_age_s": 0.4,
+    "events": 234,
+    "last_event_age_s": 1.7,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2825,
-    "last_event_age_s": 1.5,
+    "events": 2867,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 164,
-    "last_event_age_s": 91.9,
+    "events": 165,
+    "last_event_age_s": 5.3,
     "errors": 8,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4600,23 +4600,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3240,
+   "sent": 3274,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3243,
+   "sent": 3277,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$RECESSION",
+   "name": "Recession",
+   "mint": "3Uqgtpfd3pAxhbtFYvkAbZ3YFrkxqPXzuy5cyAk3pump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "KEYINU",
+   "name": "Keyboard Inu",
+   "mint": "DGCnnfTu332nJKW6xHNnVV5bL1AVaAwFSQAD9RGtpump",
+   "age_s": 5,
+   "sol_in": 0.3,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 1.9,
+   "mcap_sol": 33.1,
+   "dev_pct": 7.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/barnsrebirth0/status/2128786042434068931",
+   "tg": false,
+   "web": "https://x.com/barnsrebirth0/status/2128786042434068931",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ASSCOIN",
    "name": "Asscoin",
    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-   "age_s": 0,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,7 +4670,7 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "eFLTj5y6vDZ2K2S17TkhURQBP2jyzC4gDjfNZ2Ppump",
-   "age_s": 41,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4688,7 @@
    "symbol": "$RECESSION",
    "name": "Recession",
    "mint": "2krbRmKuvh8pNySRodZc91mthLvizaAasDu5Mg7Xpump",
-   "age_s": 71,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4706,7 @@
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "D3Ltcq2CJp8YwBnMxFTWJTwYRWqYDXz4QMHAvnEpump",
-   "age_s": 91,
+   "age_s": 123,
    "sol_in": 2.29,
    "buys": 4,
    "sells": 2,
@@ -4688,12 +4724,12 @@
    "symbol": "4PUMP",
    "name": "4pump",
    "mint": "8vGu2W4oKL3aWTmgEfjg8cdSW2hg4BiNhwfXimp9pump",
-   "age_s": 101,
-   "sol_in": 11.92,
-   "buys": 40,
-   "sells": 39,
-   "rise_pct": 60.3,
-   "mcap_sol": 100.0,
+   "age_s": 133,
+   "sol_in": 13.62,
+   "buys": 55,
+   "sells": 51,
+   "rise_pct": 70.0,
+   "mcap_sol": 106.1,
    "dev_pct": 35.5,
    "big_sell": 5.74,
    "x": "https://x.com/4pumpapp/status/2128785455382704352?a=xUAk49HDzYwLscZcI5U&s=20",
@@ -4701,60 +4737,6 @@
    "web": "https://4pump.app/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "OIL",
-   "name": "OILCOIN",
-   "mint": "9KKzt6TYJTAUGJnbbjJYSkuKn85sAWKNhaGyGtRpump",
-   "age_s": 149,
-   "sol_in": -0.07,
-   "buys": 3,
-   "sells": 4,
-   "rise_pct": -0.5,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.3,
-   "big_sell": 0.07,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CRAZY CAT",
-   "name": "CRAZY CAT COIN",
-   "mint": "AnzdTLduBRXWbtA3WXubug3NkiZJ6WvxrpdKwwoipump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SCRVAN",
-   "name": "Screaming Vandal",
-   "mint": "4jjbF77ZgFtAPuj89MFgc1ENc3W6D6QxQ9gJ4APcpump",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
