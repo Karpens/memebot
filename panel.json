@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:07:43Z",
+ "updated": "2026-12-04T08:08:15Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1295,
+  "flagged": 1296,
   "checked": 1,
   "filtered": 0,
-  "lines": 2217,
+  "lines": 2218,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "QPad",
-   "why": "snipe",
-   "t": "2026-12-04T08:01:00Z"
-  },
   {
    "coin": "MSGWED",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "IRONMANA",
    "why": "snipe",
    "t": "2026-12-04T08:06:48Z"
+  },
+  {
+   "coin": "GOALIEA",
+   "why": "snipe",
+   "t": "2026-12-04T08:07:46Z"
   }
  ],
  "curve": [
@@ -2264,6 +2264,10 @@
   [
    1796371620,
    48.9
+  ],
+  [
+   1796371680,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2320,15 +2324,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T07:12:14Z",
-   "time": "08:12:14",
-   "agent": "SCANNER",
-   "coin": "EI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1264 odd readings from 200 coins tonight",
-   "n": 2018
-  },
   {
    "t": "2026-12-04T07:12:48Z",
    "time": "08:12:48",
@@ -4119,6 +4114,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 11 rejected (serial launcher 6, snipe not bought: only to size 3, odd curve reading: virtual SOL i 1)",
    "n": 2217
+  },
+  {
+   "t": "2026-12-04T08:07:46Z",
+   "time": "09:07:46",
+   "agent": "SCANNER",
+   "coin": "GOALIEA",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.4 SOL in · +3% since the create · mcap 31 SOL",
+   "n": 2218
   }
  ],
  "nights": [
@@ -4303,7 +4307,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1346 (217 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1346 (217 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4311,25 +4315,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2091,
-    "last_event_age_s": 48.3,
+    "events": 2092,
+    "last_event_age_s": 30.4,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27911,
-    "last_event_age_s": 10.6,
+    "events": 27923,
+    "last_event_age_s": 11.6,
     "errors": 1,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1179,
-    "last_event_age_s": 48.1,
-    "errors": 56,
+    "connected": false,
+    "events": 1180,
+    "last_event_age_s": 26.1,
+    "errors": 57,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -4343,7 +4347,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 9,
+  "followed": 10,
   "odd_readings": 1346,
   "odd_coins": 217
  },
@@ -4392,23 +4396,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19204,
+   "sent": 19238,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19204,
+   "sent": 19238,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GOALIEA",
+   "name": "Goalie Goal",
+   "mint": "FfW2chtdcWnpBLteyUreibkmSmXbGvRtwVswzM8gpump",
+   "age_s": 30,
+   "sol_in": 0.53,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 3.5,
+   "mcap_sol": 30.8,
+   "dev_pct": 3.3,
+   "big_sell": 0.17,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SI",
    "name": "Schrödinger's Inu",
    "mint": "4EPSPW7mZbhCJDwNPVni7yf63nHQY7Mvh8dB7XcSpump",
-   "age_s": 48,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4426,7 +4448,7 @@
    "symbol": "SI",
    "name": "Schrödinger's Inu",
    "mint": "5vsezMEU3AFYi33eGVES9hPuCTHcUjrCwkV2rjhjpump",
-   "age_s": 55,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4444,7 +4466,7 @@
    "symbol": "IRONMANA",
    "name": "Iron Man Camara",
    "mint": "J5wpR1Gp6yC3BD2LF4MXomWWmBn1dB8dWotA3Am6pump",
-   "age_s": 56,
+   "age_s": 88,
    "sol_in": 2.13,
    "buys": 3,
    "sells": 0,
@@ -4462,7 +4484,7 @@
    "symbol": "HEDGE",
    "name": "Hedgecoin",
    "mint": "W4jxQjvWrJghjfn2zbrT4NFdDzdLyTR8sWnU1jdyd1E",
-   "age_s": 111,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4480,7 +4502,7 @@
    "symbol": "MCGA",
    "name": "Make Crypto Great Again",
    "mint": "44E72T3YFAghCUwqDgb2YQjSkDEPHoMZXDZPvjbWpump",
-   "age_s": 118,
+   "age_s": 150,
    "sol_in": -0.3,
    "buys": 0,
    "sells": 1,
@@ -4498,7 +4520,7 @@
    "symbol": "GIFTMAS",
    "name": "Giftmas",
    "mint": "G7PXw29cXbFyZnLPY7GbC8yF2s7kK3AGEFxmThN8ByAG",
-   "age_s": 122,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4516,12 +4538,12 @@
    "symbol": "P256",
    "name": "p256",
    "mint": "CWSyDh2XNGgLjpsgHgvfCCf1yFcYSkg1AjFMQMFMP256",
-   "age_s": 123,
-   "sol_in": 0.83,
+   "age_s": 155,
+   "sol_in": 0.49,
    "buys": 5,
-   "sells": 7,
-   "rise_pct": 5.4,
-   "mcap_sol": 31.4,
+   "sells": 8,
+   "rise_pct": 3.2,
+   "mcap_sol": 30.8,
    "dev_pct": 3.4,
    "big_sell": 1.96,
    "x": "https://x.com/thep256",
@@ -4534,7 +4556,7 @@
    "symbol": "HEDGE",
    "name": "Hedgecoin",
    "mint": "4SfwTLDXcJr1Jc9qhdttZtgq7cB61WWSfAETms7Dpump",
-   "age_s": 129,
+   "age_s": 161,
    "sol_in": -2.96,
    "buys": 3,
    "sells": 16,
@@ -4552,7 +4574,7 @@
    "symbol": "BI",
    "name": "Bored Inu",
    "mint": "9d4c4buMeNxusgCLsuU2ZB5bNH86WPN6sqxhCLAspump",
-   "age_s": 132,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4570,7 +4592,7 @@
    "symbol": "Clitcoin",
    "name": "clitcoin",
    "mint": "HoXys4Xu4M13XaXzN1iEivkdgv6hkH4EMNHB1jGSPYVN",
-   "age_s": 133,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
