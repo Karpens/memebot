@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:05:02Z",
+ "updated": "2026-12-04T04:05:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 806,
+  "flagged": 807,
   "checked": 1,
   "filtered": 0,
-  "lines": 1350,
+  "lines": 1351,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "GCAP",
-   "why": "snipe",
-   "t": "2026-12-04T03:59:47Z"
-  },
   {
    "coin": "PYGMYE",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "QSHREW",
    "why": "snipe",
    "t": "2026-12-04T04:03:12Z"
+  },
+  {
+   "coin": "VAEL",
+   "why": "snipe",
+   "t": "2026-12-04T04:05:09Z"
   }
  ],
  "curve": [
@@ -1352,15 +1352,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T03:10:24Z",
-   "time": "04:10:24",
-   "agent": "SCANNER",
-   "coin": "Chapter2",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 1.0 SOL in · +7% since the create · mcap 31 SOL",
-   "n": 1151
-  },
   {
    "t": "2026-12-04T03:10:26Z",
    "time": "04:10:26",
@@ -3151,6 +3142,15 @@
    "action": "scan",
    "text": "new pairs · 10.0 a minute · 0 watched · 39 rejected (serial launcher 26, mayhem mode 7, snipe not bought: only to size 5)",
    "n": 1350
+  },
+  {
+   "t": "2026-12-04T04:05:09Z",
+   "time": "05:05:09",
+   "agent": "SCANNER",
+   "coin": "VAEL",
+   "action": "flag",
+   "text": "snipe · first reading 1.2 s after the create · 19.4 SOL in · +165% since the create · mcap 79 SOL",
+   "n": 1351
   }
  ],
  "nights": [
@@ -3335,7 +3335,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 59 watched · ws off · odd curve readings 800 (138 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 56 watched · ws off · odd curve readings 800 (138 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3343,24 +3343,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 448,
-    "last_event_age_s": 18.8,
+    "events": 451,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4265,
-    "last_event_age_s": 0.3,
+    "events": 4350,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 322,
-    "last_event_age_s": 18.8,
+    "events": 324,
+    "last_event_age_s": 27.5,
     "errors": 4,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3373,9 +3373,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 9.8,
+  "creates_per_min": 9.2,
   "watching": 0,
-  "followed": 31,
+  "followed": 28,
   "odd_readings": 800,
   "odd_coins": 138
  },
@@ -3424,23 +3424,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3709,
+   "sent": 3745,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3709,
+   "sent": 3745,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "VAEL",
+   "name": "Vael",
+   "mint": "Fa9ASfq1oTMkC9yVwXjFbHPCcdnkFZHy9aZ9DE1qpump",
+   "age_s": 27,
+   "sol_in": 32.45,
+   "buys": 11,
+   "sells": 13,
+   "rise_pct": 320.5,
+   "mcap_sol": 124.6,
+   "dev_pct": 3.1,
+   "big_sell": 8.54,
+   "x": "https://x.com/vaellabs",
+   "tg": false,
+   "web": "https://vaellabs.io",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Forge",
+   "name": "Forge",
+   "mint": "E79mt5HEKdfgdKsGqjRE738YagN2gdWHMuHShbyrWBUt",
+   "age_s": 29,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/harkl_/status/2128701339807211796",
+   "tg": false,
+   "web": "https://github.com/solana-foundation/solana-com/pull/2548",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "Fzwr21HqYCjr3U8L8udt8arwRs6rzqZKZPhhpusA4z4F",
-   "age_s": 18,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3458,7 +3494,7 @@
    "symbol": "SHADE",
    "name": "Toaster Shades",
    "mint": "HCafdQ9ig5Xnw4duBeCeDv3CWwiWZx2JRTVTkbGE6zaa",
-   "age_s": 20,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3476,7 +3512,7 @@
    "symbol": "Forge",
    "name": "Forge",
    "mint": "8hAffw3xBtG7S6VwAXPDqNQqHCic2aEp3d1kGjxH3fUH",
-   "age_s": 21,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3494,7 +3530,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "ApNYXEX6qjMHAxA99cWfXw4pBwQUtSLiSFbw4xpUzF2o",
-   "age_s": 22,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3512,7 +3548,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "Ami6bEGWgf8Qc87dthFLKhS1VjrkfQf8McEFX5VFKjNH",
-   "age_s": 27,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3530,7 +3566,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "5gMfbcZhqVNgjLZmA8KfdcSDphK3J4hJNZhFqzncuumg",
-   "age_s": 30,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3548,7 +3584,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "9nusUohquX3kLFatoHr8WLPU1s4U8ZS5BvWsdg4KTvdk",
-   "age_s": 35,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3566,7 +3602,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "Bc9pZvwwX8WgBS7bpVX6hfRLzkuyQpLBdBENKuMZ8MqB",
-   "age_s": 39,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3584,7 +3620,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "8xQy8htJdiytwBNvUgyZKebCngvZhgkzf4qBJyjFGMap",
-   "age_s": 43,
+   "age_s": 77,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3602,7 +3638,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "G4KsCunVSPhjicnUhem5APJdgh7qdpiqbD1GQMeouegF",
-   "age_s": 47,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3620,7 +3656,7 @@
    "symbol": "$notwin",
    "name": "notwin",
    "mint": "7nSDBmQGLq1dMTxCQ7zXzyhX45BoV33C4SihMT6Upump",
-   "age_s": 51,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3638,7 +3674,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "5zaXNgwBhACs5hvvU52rq6GFPURrXqx1c46M3dxQoDer",
-   "age_s": 51,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3656,7 +3692,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "58ocMYMe6KxjHodnTGqMiV2ktBb1Xy6iKXRbFnkxxC5u",
-   "age_s": 56,
+   "age_s": 90,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -3674,7 +3710,7 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "Am6cKHo4qhjqnkX34MpB9ytQJch1WZHnWio5dktpump",
-   "age_s": 61,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3692,7 +3728,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "GBEKyLsBT5GchAakFBDPoxBWoijTasnD4CkPDn7rvftF",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3710,7 +3746,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "HR2cmoiyneVt7xwnb4xHgT17NWpc1yi1KeshhADgwrL",
-   "age_s": 99,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3728,7 +3764,7 @@
    "symbol": "yo",
    "name": "SHOULD BE 500k RN??!",
    "mint": "2crWrY8hpmuNp1MtAcTWQ1f6PB4vWVWWpCMmn3YENcfj",
-   "age_s": 103,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3746,7 +3782,7 @@
    "symbol": "?",
    "name": "",
    "mint": "32utM8kQd52hTwW1kg1Jo7mWeE8xp7jqGxrW92RCpump",
-   "age_s": 107,
+   "age_s": 141,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3759,42 +3795,6 @@
    "web": false,
    "status": "rejected: no symbol or name",
    "why": "no symbol or name"
-  },
-  {
-   "symbol": "yo",
-   "name": "SHOULD BE 500k RN??!",
-   "mint": "EMTub6J6ku9tmcrrEg146KcZZLaxdTyqGednwXxKGhmG",
-   "age_s": 107,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/0xadot/status/2128700602851151990?a=5ngRNMXiXkhrMmdgpNU&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 129 more coins in 60 min",
-   "why": "serial launcher: 129 more coins in 60 min"
-  },
-  {
-   "symbol": "QSHREW",
-   "name": "Sphincs Shrew",
-   "mint": "6iXXXRnCJGqSxxyQNRahubyGfCiqsNpPCjJckmQEmPCA",
-   "age_s": 109,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.66,
-   "x": false,
-   "tg": false,
-   "web": "https://pqc.market/coin/q/6iXXXRnCJGqSxxyQNRahubyGfCiqsNpPCjJckmQEmPCA",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
