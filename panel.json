@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T07:06:17Z",
+ "updated": "2026-12-04T07:06:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1166,
+  "flagged": 1167,
   "checked": 1,
   "filtered": 0,
-  "lines": 1994,
+  "lines": 1996,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "4",
-   "why": "snipe",
-   "t": "2026-12-04T07:00:48Z"
-  },
   {
    "coin": "SILENCE",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "ES2",
    "why": "snipe",
    "t": "2026-12-04T07:05:29Z"
+  },
+  {
+   "coin": "BURRO",
+   "why": "snipe",
+   "t": "2026-12-04T07:06:47Z"
   }
  ],
  "curve": [
@@ -2077,24 +2077,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T06:02:43Z",
-   "time": "07:02:43",
-   "agent": "SCANNER",
-   "coin": "COIN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.212e+05 is not 30 + real SOL 0 (off +2.211e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1220 odd readings from 195 coins tonight",
-   "n": 1795
-  },
-  {
-   "t": "2026-12-04T06:02:45Z",
-   "time": "07:02:45",
-   "agent": "SCANNER",
-   "coin": "GLACIERB",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 1796
-  },
-  {
    "t": "2026-12-04T06:02:45Z",
    "time": "07:02:45",
    "agent": "SIZER",
@@ -3875,6 +3857,24 @@
    "action": "scan",
    "text": "new pairs · 5.4 a minute · 0 watched · 17 rejected (mayhem mode 12, snipe not bought: only to size 5)",
    "n": 1994
+  },
+  {
+   "t": "2026-12-04T07:06:45Z",
+   "time": "08:06:45",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.2 a minute · 0 watched · 7 rejected (snipe not bought: only to size 4, mayhem mode 3)",
+   "n": 1995
+  },
+  {
+   "t": "2026-12-04T07:06:47Z",
+   "time": "08:06:47",
+   "agent": "SCANNER",
+   "coin": "BURRO",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1996
   }
  ],
  "nights": [
@@ -4067,24 +4067,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1811,
-    "last_event_age_s": 20.8,
+    "events": 1813,
+    "last_event_age_s": 5.0,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22936,
-    "last_event_age_s": 20.1,
+    "events": 22942,
+    "last_event_age_s": 0.1,
     "errors": 1,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 988,
-    "last_event_age_s": 48.1,
+    "events": 989,
+    "last_event_age_s": 3.6,
     "errors": 32,
     "last_error": "files.catbox.moe: not JSON"
    }
@@ -4097,7 +4097,7 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 5.2,
+  "creates_per_min": 5.4,
   "watching": 0,
   "followed": 5,
   "odd_readings": 1263,
@@ -4148,23 +4148,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15281,
+   "sent": 15317,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15281,
+   "sent": 15317,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BURRO",
+   "name": "Burrito Hoof",
+   "mint": "9ehhBpyU4Yf444y3KmvLkuayZriDKqPscr5Dsf9DMdwS",
+   "age_s": 5,
+   "sol_in": 0.01,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "JESUS",
+   "name": "So Did Jesus",
+   "mint": "4GYvEAgFxjgbryYWs6wXvTRPzJSjTNZNAghnEvY6pump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "WOULDN'T",
    "name": "Wouldn't",
    "mint": "4dTmV6ouDopfJrpSGsJUpGL57GXtFBj7ByFeHbkVpump",
-   "age_s": 20,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4182,7 +4218,7 @@
    "symbol": "ES2",
    "name": "Everyone Session 2",
    "mint": "8d9JPkUjgWLUNs7NnjTFErmEEZur7AcYErytQ8Ydpump",
-   "age_s": 48,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4200,7 +4236,7 @@
    "symbol": "K679",
    "name": "K679 note",
    "mint": "E8bLv4MQ8P9kudJAG1aKoLLHwfB9VeNioGULwRL2gweo",
-   "age_s": 59,
+   "age_s": 93,
    "sol_in": 0.07,
    "buys": 1,
    "sells": 0,
@@ -4218,7 +4254,7 @@
    "symbol": "ZLNC",
    "name": "ZILENCE",
    "mint": "oaWJWb5jTpL9pvxucSoEUmcp5fZ1JzMp5BYEm4Qpump",
-   "age_s": 87,
+   "age_s": 121,
    "sol_in": 1.86,
    "buys": 2,
    "sells": 4,
@@ -4236,7 +4272,7 @@
    "symbol": "RAIL",
    "name": "Claimrail",
    "mint": "C9HYnxtVo4a8udNJ59ZFwU3wHvKCD5GSczL7SQospump",
-   "age_s": 104,
+   "age_s": 138,
    "sol_in": -0.1,
    "buys": 2,
    "sells": 1,
@@ -4254,7 +4290,7 @@
    "symbol": "JESUS",
    "name": "So Did Jesus",
    "mint": "8GHnXgXNLGdm7jhpb6Vvjwb18SgMgtyaJai6pn7vpump",
-   "age_s": 127,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4267,24 +4303,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "ZECPAD",
-   "name": "ZECPAD",
-   "mint": "6ytsWaH1CEGod7fAd6HBtPq1ZzZ3aYGH6sMX4AVrpump",
-   "age_s": 177,
-   "sol_in": 3.13,
-   "buys": 14,
-   "sells": 19,
-   "rise_pct": 21.2,
-   "mcap_sol": 36.2,
-   "dev_pct": 3.4,
-   "big_sell": 37.59,
-   "x": "https://x.com/nostalgicgareth/status/2128746714605539397?a=qPYLkeBUFGvxiE6_Ak4&s=46",
-   "tg": false,
-   "web": "https://zecpad.wtf",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
