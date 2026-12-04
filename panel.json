@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T01:33:49Z",
+ "updated": "2026-12-04T01:34:22Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 521,
+  "flagged": 523,
   "checked": 1,
   "filtered": 0,
-  "lines": 808,
+  "lines": 810,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -35,11 +35,6 @@
    "coin": "PIGEON",
    "why": "snipe",
    "t": "2026-12-04T01:28:16Z"
-  },
-  {
-   "coin": "L&C",
-   "why": "snipe",
-   "t": "2026-12-04T01:30:35Z"
   },
   {
    "coin": "OPCAT",
@@ -70,6 +65,11 @@
    "coin": "ANSEM",
    "why": "snipe",
    "t": "2026-12-04T01:32:53Z"
+  },
+  {
+   "coin": "L&C",
+   "why": "snipe",
+   "t": "2026-12-04T01:34:00Z"
   }
  ],
  "curve": [
@@ -688,6 +688,10 @@
   [
    1796347980,
    48.9
+  ],
+  [
+   1796348040,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -744,24 +748,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T00:58:56Z",
-   "time": "01:58:56",
-   "agent": "SCANNER",
-   "coin": "BOT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 488 odd readings from 65 coins tonight",
-   "n": 609
-  },
-  {
-   "t": "2026-12-04T00:59:14Z",
-   "time": "01:59:14",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.0 a minute · 0 watched · 25 rejected (serial launcher 11, snipe not bought: only to size 7, mayhem mode 5)",
-   "n": 610
-  },
   {
    "t": "2026-12-04T00:59:43Z",
    "time": "01:59:43",
@@ -2543,6 +2529,24 @@
    "action": "scan",
    "text": "new pairs · 4.6 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, no bonding curve key 2, serial launcher 1)",
    "n": 808
+  },
+  {
+   "t": "2026-12-04T01:33:59Z",
+   "time": "02:33:59",
+   "agent": "SCANNER",
+   "coin": "L&C",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 809
+  },
+  {
+   "t": "2026-12-04T01:34:00Z",
+   "time": "02:34:00",
+   "agent": "SCANNER",
+   "coin": "L&C",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 810
   }
  ],
  "nights": [
@@ -2732,7 +2736,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 66 watched · ws off · odd curve readings 535 (79 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 67 watched · ws off · odd curve readings 535 (79 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2740,15 +2744,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2730,
-    "last_event_age_s": 19.3,
+    "events": 2732,
+    "last_event_age_s": 22.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 36611,
+    "events": 36640,
     "last_event_age_s": 0.7,
     "errors": 180,
     "last_error": "8pPs5M7L: not a curve account (0 bytes)"
@@ -2756,8 +2760,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1408,
-    "last_event_age_s": 32.7,
+    "events": 1410,
+    "last_event_age_s": 22.6,
     "errors": 151,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2770,9 +2774,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 4.4,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 535,
   "odd_coins": 79
  },
@@ -2821,23 +2825,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15786,
+   "sent": 15821,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15786,
+   "sent": 15821,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "L&C",
+   "name": "CONFIRMED L&C",
+   "mint": "7cUh18dqynupzpuVALNebVUx1xts5U5yZFY8ump8pump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.01,
+   "x": "https://x.com/notch/status/945441038168190977",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "L&C",
+   "name": "CONFIRMED L&C",
+   "mint": "71dWQdqekwc9MNAg75SE1JCgoAbo7eZvZnCXpegPpump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/notch/status/945441038168190977",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "BUST",
    "name": "Bust",
    "mint": "6bhWsXW5K1abHqoTLt7kvHrBKfPe8Y6jLjhRNeyiNJYT",
-   "age_s": 19,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2855,7 +2895,7 @@
    "symbol": "BABA",
    "name": "Aliyaba",
    "mint": "3JYRH7nJG8s8aVG7rhkrzQL6nTfNBTE1NEAVtD1gwcGi",
-   "age_s": 32,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2873,7 +2913,7 @@
    "symbol": "ANSEM",
    "name": "Ansem",
    "mint": "5yvFWF8kr3U96h8eJjRUdzWWnuw2WVwY7db6kCbLpump",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": -3.85,
    "buys": 1,
    "sells": 2,
@@ -2891,12 +2931,12 @@
    "symbol": "QCraft",
    "name": "Quantum Craft",
    "mint": "JAw3qk8zipbLm3P7zPdJcUQERSRU3WPxwvpU4vYJpump",
-   "age_s": 80,
-   "sol_in": 20.27,
-   "buys": 37,
-   "sells": 23,
-   "rise_pct": 173.6,
-   "mcap_sol": 81.6,
+   "age_s": 113,
+   "sol_in": 24.18,
+   "buys": 42,
+   "sells": 35,
+   "rise_pct": 216.9,
+   "mcap_sol": 94.5,
    "dev_pct": 3.4,
    "big_sell": 2.53,
    "x": "https://x.com/QCraftX/status/2128663648251904108?a=H690sIt8GOrI48xH7E8&s=20",
@@ -2909,7 +2949,7 @@
    "symbol": "SHER",
    "name": "Sedge Heron",
    "mint": "BKwsyykTRmWRdKKHb7BDRRouJVmcbC6MLPDHsE3TwYBV",
-   "age_s": 92,
+   "age_s": 125,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 0,
@@ -2927,7 +2967,7 @@
    "symbol": "BABAboo",
    "name": "Aliyababababooey",
    "mint": "Bz8JqK8idErTaxv7P9utNcGkLP71o2hrT2GrmjRZpump",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2945,7 +2985,7 @@
    "symbol": "hohohao",
    "name": "ho ho hao cat",
    "mint": "2zeHEx5poqciDCtpYtgXCk65w4ud3G9y9hD6Ftz5pump",
-   "age_s": 125,
+   "age_s": 158,
    "sol_in": 0.02,
    "buys": 6,
    "sells": 2,
@@ -2963,7 +3003,7 @@
    "symbol": "QC",
    "name": "Quantum Cryptography",
    "mint": "QKJYPuH1WtLZjy11LCkkSB8ikzfXT8LTsCJhgHicCsG",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2976,24 +3016,6 @@
    "web": false,
    "status": "rejected: no bonding curve key",
    "why": "no bonding curve key"
-  },
-  {
-   "symbol": "JORDSHEEP",
-   "name": "Jordglob Sheep",
-   "mint": "iRQ2mbf5i2TRhCoP9nZrVtPGL6DBRHNFCuoF6dQpump",
-   "age_s": 175,
-   "sol_in": -0.99,
-   "buys": 9,
-   "sells": 6,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 9.39,
-   "x": "https://x.com/ramentrade/status/2128663181828714621",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
