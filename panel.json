@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T05:43:24Z",
+ "updated": "2026-12-04T05:43:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1015,
+  "flagged": 1016,
   "checked": 1,
   "filtered": 0,
-  "lines": 1717,
+  "lines": 1718,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "NAIWA",
-   "why": "snipe",
-   "t": "2026-12-04T05:34:46Z"
-  },
   {
    "coin": "QSPLIT",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "QPP",
    "why": "snipe",
    "t": "2026-12-04T05:42:50Z"
+  },
+  {
+   "coin": "WILDS",
+   "why": "snipe",
+   "t": "2026-12-04T05:43:50Z"
   }
  ],
  "curve": [
@@ -1744,15 +1744,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T04:54:28Z",
-   "time": "05:54:28",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.0 a minute · 0 watched · 17 rejected (serial launcher 11, snipe not bought: only to size 4, no bonding curve key 1)",
-   "n": 1518
-  },
   {
    "t": "2026-12-04T04:54:48Z",
    "time": "05:54:48",
@@ -3543,6 +3534,15 @@
    "action": "scan",
    "text": "new pairs · 1.6 a minute · 0 watched · 7 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 1)",
    "n": 1717
+  },
+  {
+   "t": "2026-12-04T05:43:50Z",
+   "time": "06:43:50",
+   "agent": "SCANNER",
+   "coin": "WILDS",
+   "action": "flag",
+   "text": "snipe · first reading 1.4 s after the create · 8.2 SOL in · +40% since the create · mcap 87 SOL",
+   "n": 1718
   }
  ],
  "nights": [
@@ -3727,7 +3727,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 893 (175 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 893 (175 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3735,15 +3735,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1441,
-    "last_event_age_s": 3.0,
+    "events": 1443,
+    "last_event_age_s": 5.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15680,
+    "events": 15708,
     "last_event_age_s": 0.8,
     "errors": 1,
     "last_error": "timeout after 5 s"
@@ -3751,8 +3751,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 733,
-    "last_event_age_s": 2.8,
+    "events": 734,
+    "last_event_age_s": 4.8,
     "errors": 22,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3765,9 +3765,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 1.6,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 893,
   "odd_coins": 175
  },
@@ -3816,25 +3816,61 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9988,
+   "sent": 10019,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9988,
+   "sent": 10019,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WILDS",
+   "name": "Wildlands",
+   "mint": "AuiZC9SES6ZnC5WFoCf2fLT1hjLGW8V8UDUpbksipump",
+   "age_s": 5,
+   "sol_in": 15.13,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 78.9,
+   "mcap_sol": 111.6,
+   "dev_pct": 35.5,
+   "big_sell": 0.98,
+   "x": "https://x.com/wildlandsapp/status/2128726796757774690",
+   "tg": false,
+   "web": "https://playwildlands.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "HVu6s9YcF2ia2eHG4tBJ1SP8dpQ8SziJgPoyPTD8na2J",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "JORDGLOB",
    "name": "JordGlob",
    "mint": "5TVhceB5FBoUS3ELbG9ucw73bnVptYdkMJX7zDWXmQmi",
-   "age_s": 3,
-   "sol_in": -6.21,
-   "buys": 1,
+   "age_s": 32,
+   "sol_in": -6.2,
+   "buys": 2,
    "sells": 1,
    "rise_pct": -30.8,
    "mcap_sol": 29.3,
@@ -3850,14 +3886,14 @@
    "symbol": "QPP",
    "name": "Quantum Proof Pad",
    "mint": "AfUd6dabtQ5pNhNJmvZ1VnsfcNRVzvg8zCizpkjspump",
-   "age_s": 35,
-   "sol_in": 11.81,
-   "buys": 16,
-   "sells": 10,
-   "rise_pct": 90.7,
-   "mcap_sol": 56.9,
+   "age_s": 64,
+   "sol_in": 6.85,
+   "buys": 27,
+   "sells": 20,
+   "rise_pct": 49.1,
+   "mcap_sol": 44.5,
    "dev_pct": 3.4,
-   "big_sell": 3.0,
+   "big_sell": 4.46,
    "x": "https://x.com/QPPdotbond/status/2128726675839988072?a=Q_aMHEc0twqCUezoOuY&s=20",
    "tg": false,
    "web": "http://quantumproofpad.bond/",
@@ -3868,7 +3904,7 @@
    "symbol": "LOUCODOMAY",
    "name": "C",
    "mint": "H3KQS7ZvCREe3P48Sv6e53SUTbBZRCHfBF2y6qqPpump",
-   "age_s": 44,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3886,7 +3922,7 @@
    "symbol": "JQUAQHO",
    "name": "Jade Quasar QHO",
    "mint": "aP43bZk2qD52NLeYsjY2tePHzTWWAkQJaEwHrvu43ZM",
-   "age_s": 47,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3904,11 +3940,11 @@
    "symbol": "NPP",
    "name": "North Pole Pump",
    "mint": "GMq4MWM4FCy6KTLkzw6LNUsazZxN5zVy7We5ZkK6pump",
-   "age_s": 84,
-   "sol_in": 0.01,
+   "age_s": 113,
+   "sol_in": 0.0,
    "buys": 3,
-   "sells": 2,
-   "rise_pct": 0.1,
+   "sells": 3,
+   "rise_pct": 0.0,
    "mcap_sol": 29.1,
    "dev_pct": 2.1,
    "big_sell": 0.01,
@@ -3922,7 +3958,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "7MRJ2tg32XPkGaku4FkddGPsEXcqQfxiXL2PbEtxpump",
-   "age_s": 118,
+   "age_s": 147,
    "sol_in": 0.24,
    "buys": 6,
    "sells": 6,
@@ -3940,7 +3976,7 @@
    "symbol": "TULY",
    "name": "TULY",
    "mint": "4kqMy36sZKPKZgm9GxTEepsNZsPgb3gEDcvhd65Bnzij",
-   "age_s": 126,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
