@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:50:26Z",
+ "updated": "2026-12-04T08:50:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1328,
   "checked": 1,
   "filtered": 0,
-  "lines": 2305,
+  "lines": 2306,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -2432,6 +2432,10 @@
   [
    1796374170,
    48.9
+  ],
+  [
+   1796374230,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2488,15 +2492,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T07:34:48Z",
-   "time": "08:34:48",
-   "agent": "SCANNER",
-   "coin": "BUJU",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.425 is not 30 + real SOL 0.1331 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1317 odd readings from 207 coins tonight",
-   "n": 2106
-  },
   {
    "t": "2026-12-04T07:34:49Z",
    "time": "08:34:49",
@@ -4287,6 +4282,15 @@
    "action": "scan",
    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (snipe not bought: only to size 1)",
    "n": 2305
+  },
+  {
+   "t": "2026-12-04T08:50:43Z",
+   "time": "09:50:43",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.4 a minute · 0 watched · 1 rejected (mayhem mode 1)",
+   "n": 2306
   }
  ],
  "nights": [
@@ -4471,7 +4475,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 2 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4479,8 +4483,8 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 3,
-    "last_event_age_s": 40.3,
+    "events": 4,
+    "last_event_age_s": 0.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
@@ -4488,17 +4492,17 @@
     "name": "curve-poll",
     "connected": true,
     "events": 34,
-    "last_event_age_s": 53.9,
+    "last_event_age_s": 81.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1,
-    "last_event_age_s": 163.0,
-    "errors": 0,
-    "last_error": null
+    "connected": false,
+    "events": 2,
+    "last_event_age_s": 0.1,
+    "errors": 1,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4509,8 +4513,8 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 0.4,
-  "watching": 0,
+  "creates_per_min": 0.6,
+  "watching": 1,
   "followed": 1,
   "odd_readings": 1409,
   "odd_coins": 220
@@ -4560,23 +4564,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 185,
+   "sent": 215,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 188,
+   "sent": 218,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CHOCOLATE",
+   "name": "巧克力",
+   "mint": "CadGHpKWXJJgV8tZY185f1VisLtnixrWnBQ2BkY7z9NE",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 33.8,
+   "dev_pct": 9.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
    "symbol": "AUDACTY$$",
    "name": "Auda CITY",
    "mint": "AtqBCJSszsHGQFeEM3XoWJXvmgWJySBbHydqQ9vcpump",
-   "age_s": 40,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4589,24 +4611,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Nabi",
-   "name": "The mooner",
-   "mint": "C2rLtUhz2jJ94GZF9wZRcVUB1YqWNpGaW13j4SPupump",
-   "age_s": 163,
-   "sol_in": -1.44,
-   "buys": 14,
-   "sells": 20,
-   "rise_pct": -8.5,
-   "mcap_sol": 30.9,
-   "dev_pct": 9.6,
-   "big_sell": 3.11,
-   "x": "https://x.com/xWugi_wara/status/2128773145058255189",
-   "tg": false,
-   "web": "https://www.instagram.com/reel/DgfVngABq00/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
