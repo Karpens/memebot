@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:38:20Z",
+ "updated": "2026-12-04T15:38:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1635,
+  "flagged": 1636,
   "checked": 1,
   "filtered": 0,
-  "lines": 2889,
+  "lines": 2890,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "Confluence",
-   "why": "snipe",
-   "t": "2026-12-04T15:35:04Z"
-  },
   {
    "coin": "Inumas",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "BULLPOST",
    "why": "snipe",
    "t": "2026-12-04T15:36:53Z"
+  },
+  {
+   "coin": "Ethapax",
+   "why": "snipe",
+   "t": "2026-12-04T15:38:52Z"
   }
  ],
  "curve": [
@@ -2529,15 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T11:00:09Z",
-   "time": "12:00:09",
-   "agent": "SCANNER",
-   "coin": "TAX",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2690
-  },
-  {
    "t": "2026-12-04T11:00:29Z",
    "time": "12:00:29",
    "agent": "SCANNER",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 19 rejected (serial launcher 12, snipe not bought: only to size 6, mayhem mode 1)",
    "n": 2889
+  },
+  {
+   "t": "2026-12-04T15:38:52Z",
+   "time": "16:38:52",
+   "agent": "SCANNER",
+   "coin": "Ethapax",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 2890
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1661 (268 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 1661 (268 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 50,
-    "last_event_age_s": 6.3,
+    "events": 52,
+    "last_event_age_s": 2.3,
     "errors": 59,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 728,
-    "last_event_age_s": 1.1,
+    "events": 754,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 44,
-    "last_event_age_s": 64.8,
+    "events": 46,
+    "last_event_age_s": 2.2,
     "errors": 1,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4551,7 +4551,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 6.2,
   "watching": 0,
-  "followed": 17,
+  "followed": 16,
   "odd_readings": 1661,
   "odd_coins": 268
  },
@@ -4600,23 +4600,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4486,
+   "sent": 4522,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4486,
+   "sent": 4522,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Ethapax",
+   "name": "Ethapax",
+   "mint": "AX6ySK377faV17gF6iaPbEuAYTqhgNXRGX1h2Ujzpump",
+   "age_s": 2,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 29.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/Ethapax",
+   "tg": false,
+   "web": "https://ethapax.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "FUTURIST",
+   "name": "Futurist",
+   "mint": "4egzMryq63SZ4Ry8Exvo4tUR8tDo6noTTxJKwYHQKDXx",
+   "age_s": 31,
+   "sol_in": 0.89,
+   "buys": 6,
+   "sells": 8,
+   "rise_pct": 5.0,
+   "mcap_sol": 42.1,
+   "dev_pct": 17.7,
+   "big_sell": 2.86,
+   "x": "https://twitter.com/Narra_Creator/status/2128876526271619200",
+   "tg": false,
+   "web": "https://www.euronews.com/video/2026/12/04/us-humanoid-robot-dances-and-takes-selfies-with-new-yorkers",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "ZLONK",
    "name": "President Zorblonk",
    "mint": "25JecHteAQvpunMJAPdgXRRkEoKDLtRcVJwBytPHpump",
-   "age_s": 6,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,7 +4670,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "EkRHiDcCiVJNevqZQypC7Hq5RxgRsT9mZjYJLgVoF5rR",
-   "age_s": 64,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4688,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "yFqYjRckVFoCGbBcxXRbzANCdRLZxnyHJhAjM5jhJpm",
-   "age_s": 70,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4706,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "HDbpRDTSHfvX7UvREnRfDsyptCJqrLp2DLivdLDX2y5C",
-   "age_s": 76,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "3TumEzXgBS2Jv8iHe7MwttPwrSuW9a8TBir1FwBGSUxb",
-   "age_s": 82,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4742,7 @@
    "symbol": "bobby",
    "name": "bobby",
    "mint": "3d36fidDZ49vX9mK2uKur9EdyC8hyGJQyCukm8v4bUgA",
-   "age_s": 86,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4760,7 @@
    "symbol": "BULLPOST",
    "name": "BULLPOST",
    "mint": "CWjbBoftdoqZCRARM2aZgqhAt19rSbQ3PDZVEtjEpump",
-   "age_s": 87,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4778,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "3bv8kuyLQSW82uim6UdZMNkWrRSaUWkdmAdMKhxZDT1Q",
-   "age_s": 89,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4760,7 +4796,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "BWWvq5a8RHbqTT1pXSP7tPutHxh6dCfqdCoghFQzrf7C",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4778,7 +4814,7 @@
    "symbol": "PUMPJAK",
    "name": "pumpjak",
    "mint": "9wH2PftSMbEbgTRM5CvPtXNRYBm5WoBJZpVG3e9PHRfR",
-   "age_s": 100,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4796,7 +4832,7 @@
    "symbol": "NICHUD",
    "name": "Ni Hao Chud PFP",
    "mint": "9ZqqUod3kbLM846yeCCcZrjbMPdciSPxgLRigTJ6mAbh",
-   "age_s": 101,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4814,7 +4850,7 @@
    "symbol": "runner",
    "name": "runner on pump",
    "mint": "4MgVQSmdM95f1v7psEcE9pvzgChKvPifiN3iYXejpump",
-   "age_s": 104,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4832,7 +4868,7 @@
    "symbol": "Gemini",
    "name": "Google | Official Team",
    "mint": "JDg5SB5BMGCSkA2SsdcE8eqm2abMn3kwQkunGTfpump",
-   "age_s": 133,
+   "age_s": 167,
    "sol_in": 0.21,
    "buys": 6,
    "sells": 4,
@@ -4850,7 +4886,7 @@
    "symbol": "HEAROOR",
    "name": "The Hearoor",
    "mint": "BNoufjK4dggGM1byA54oxJ9uQW4KBqudPJLLKRaeQVMo",
-   "age_s": 138,
+   "age_s": 172,
    "sol_in": -5.94,
    "buys": 1,
    "sells": 5,
@@ -4868,7 +4904,7 @@
    "symbol": "Gemini",
    "name": "Google | Official Team",
    "mint": "CN67MM2sQYVZBqCPiQkVgZ9u9vo8VArm38dHU2xpump",
-   "age_s": 139,
+   "age_s": 173,
    "sol_in": 0.21,
    "buys": 6,
    "sells": 2,
@@ -4886,7 +4922,7 @@
    "symbol": "HEARING",
    "name": "HEARING THINGS",
    "mint": "5kadSi2ehaHdU8jdUH1RptDjhLPKKmYtxVDKoW5fcHgy",
-   "age_s": 141,
+   "age_s": 175,
    "sol_in": -4.94,
    "buys": 1,
    "sells": 2,
@@ -4899,60 +4935,6 @@
    "web": "https://x.com/therealchaseeb/status/2128875962989416923",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Gemini",
-   "name": "Google | Official Team",
-   "mint": "S3PH8aprea8kgMht1GJC23DqTp8jbhKXFQCwgBQpump",
-   "age_s": 146,
-   "sol_in": 0.22,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": 1.5,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.21,
-   "x": "https://x.com/GeminiApp",
-   "tg": false,
-   "web": "https://gemini.google.com/app",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Gemini",
-   "name": "Google | Official Team",
-   "mint": "AXYa52rg7LP8RTdV8QyUUfbi421Qr45hygjL7oKpump",
-   "age_s": 152,
-   "sol_in": 0.2,
-   "buys": 7,
-   "sells": 4,
-   "rise_pct": 1.3,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.0,
-   "big_sell": 2.2,
-   "x": "https://x.com/GeminiApp",
-   "tg": false,
-   "web": "https://gemini.google.com/app",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Gemini",
-   "name": "Google | Official Team",
-   "mint": "vTvYwbH2UbCA5obapSTikMJe5V7PFPs4oanAU2jpump",
-   "age_s": 170,
-   "sol_in": 0.22,
-   "buys": 6,
-   "sells": 5,
-   "rise_pct": 1.4,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.2,
-   "x": "https://x.com/GeminiApp",
-   "tg": false,
-   "web": "https://gemini.google.com/app",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
