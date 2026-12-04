@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:27:31Z",
+ "updated": "2026-12-04T06:28:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,26 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1097,
+  "flagged": 1099,
   "checked": 1,
   "filtered": 0,
-  "lines": 1874,
+  "lines": 1876,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "CROWN",
-   "why": "snipe",
-   "t": "2026-12-04T06:24:01Z"
-  },
-  {
-   "coin": "notch",
-   "why": "snipe",
-   "t": "2026-12-04T06:24:28Z"
-  },
   {
    "coin": "CHASHUFORK",
    "why": "snipe",
@@ -70,6 +60,16 @@
    "coin": "WIF",
    "why": "snipe",
    "t": "2026-12-04T06:27:28Z"
+  },
+  {
+   "coin": "APE",
+   "why": "snipe",
+   "t": "2026-12-04T06:27:49Z"
+  },
+  {
+   "coin": "ape",
+   "why": "snipe",
+   "t": "2026-12-04T06:28:02Z"
   }
  ],
  "curve": [
@@ -1864,6 +1864,10 @@
   [
    1796365620,
    48.9
+  ],
+  [
+   1796365680,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1920,24 +1924,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T05:29:21Z",
-   "time": "06:29:21",
-   "agent": "SCANNER",
-   "coin": "SATOSHI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 891 odd readings from 173 coins tonight",
-   "n": 1675
-  },
-  {
-   "t": "2026-12-04T05:29:47Z",
-   "time": "06:29:47",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 8 rejected (serial launcher 3, snipe not bought: only to size 3, mayhem mode 2)",
-   "n": 1676
-  },
   {
    "t": "2026-12-04T05:29:58Z",
    "time": "06:29:58",
@@ -3719,6 +3705,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 3.1 SOL in · +18% since the create · mcap 46 SOL",
    "n": 1874
+  },
+  {
+   "t": "2026-12-04T06:27:49Z",
+   "time": "07:27:49",
+   "agent": "SCANNER",
+   "coin": "APE",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1875
+  },
+  {
+   "t": "2026-12-04T06:28:02Z",
+   "time": "07:28:02",
+   "agent": "SCANNER",
+   "coin": "ape",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 9.7 SOL in · +72% since the create · mcap 52 SOL",
+   "n": 1876
   }
  ],
  "nights": [
@@ -3903,7 +3907,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1260 (196 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1260 (196 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3911,15 +3915,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1659,
-    "last_event_age_s": 4.2,
+    "events": 1661,
+    "last_event_age_s": 2.8,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20720,
+    "events": 20766,
     "last_event_age_s": 0.4,
     "errors": 1,
     "last_error": "timeout after 5 s"
@@ -3927,8 +3931,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 893,
-    "last_event_age_s": 3.9,
+    "events": 895,
+    "last_event_age_s": 2.6,
     "errors": 29,
     "last_error": "freeshell.de: OSError: [Errno 101] Network is unreachable"
    }
@@ -3941,9 +3945,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 2.6,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 8,
   "odd_readings": 1260,
   "odd_coins": 196
  },
@@ -3992,28 +3996,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12805,
+   "sent": 12840,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12805,
+   "sent": 12840,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ape",
+   "name": "one ape to change your life",
+   "mint": "HT8ebbPPttGuwsb6zzczUFA3QSMDbfARdJiA5Zc9pump",
+   "age_s": 2,
+   "sol_in": 8.89,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 65.2,
+   "mcap_sol": 49.8,
+   "dev_pct": 4.0,
+   "big_sell": 0.96,
+   "x": "https://x.com/TrenchDame/status/2128737987710328962?a=qxXkbBs9fTPNMFy7NEM&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "APE",
+   "name": "APE",
+   "mint": "EZQg1UrLyYB6sZ9L5zRYSk1a8kCECWYMjcYv7jbFyU7t",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/TrenchDame/status/2128737987710328962",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "WIF",
    "name": "Wallahi Im Finished",
    "mint": "FEg1pUxjo6Z6y4awnu76oDCyf55v2kyqG3gg4u7Ypump",
-   "age_s": 4,
-   "sol_in": -0.22,
+   "age_s": 37,
+   "sol_in": -4.45,
    "buys": 1,
-   "sells": 3,
-   "rise_pct": -1.3,
-   "mcap_sol": 38.5,
+   "sells": 9,
+   "rise_pct": -23.5,
+   "mcap_sol": 29.8,
    "dev_pct": 16.5,
    "big_sell": 1.8,
    "x": "https://x.com/DarwinXbt/status/2128737900166521090",
@@ -4026,7 +4066,7 @@
    "symbol": "$Gigolo",
    "name": "Gigolo",
    "mint": "4RkpW3ehFcTBKAxbLQM694dFjPRngSv3VQU1s7W2pump",
-   "age_s": 62,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4044,12 +4084,12 @@
    "symbol": "YOTSUBA",
    "name": "よつば",
    "mint": "HMUnXuzVepqfkN95nnsgbsVNQ6a51z66KQoWhW4Qpump",
-   "age_s": 83,
-   "sol_in": 0.17,
+   "age_s": 116,
+   "sol_in": -1.0,
    "buys": 10,
-   "sells": 21,
-   "rise_pct": 1.1,
-   "mcap_sol": 34.1,
+   "sells": 24,
+   "rise_pct": -6.0,
+   "mcap_sol": 31.7,
    "dev_pct": 9.6,
    "big_sell": 5.37,
    "x": "https://x.com/AxTrades32/status/2128737550890156412?a=uF5V4HPFxSTU2MCBzVA&s=20",
@@ -4062,12 +4102,12 @@
    "symbol": "HATE",
    "name": "I Hate Memecoins",
    "mint": "57SgH6YVMDX3irhDwyuRDFEtJwkxShk8mFJzH8yMpump",
-   "age_s": 93,
-   "sol_in": 6.17,
+   "age_s": 126,
+   "sol_in": 5.46,
    "buys": 42,
-   "sells": 49,
-   "rise_pct": 43.8,
-   "mcap_sol": 42.9,
+   "sells": 61,
+   "rise_pct": 38.3,
+   "mcap_sol": 41.3,
    "dev_pct": 3.4,
    "big_sell": 44.03,
    "x": "https://x.com/solana2xdev/status/2128737319255773617?a=-p53E0yxKZVRBHtmoM4&s=20",
@@ -4080,11 +4120,11 @@
    "symbol": "SI",
    "name": "Shalom Inu",
    "mint": "2u6dpL5iwHuYmDof2GUewiS5eacGSVdA4EKnnJHYpump",
-   "age_s": 112,
-   "sol_in": 0.22,
+   "age_s": 145,
+   "sol_in": 0.19,
    "buys": 31,
-   "sells": 53,
-   "rise_pct": 1.4,
+   "sells": 54,
+   "rise_pct": 1.2,
    "mcap_sol": 30.2,
    "dev_pct": 3.4,
    "big_sell": 7.36,
@@ -4098,7 +4138,7 @@
    "symbol": "DuhDude",
    "name": "DuhDude",
    "mint": "CcX7Wcam7RhF5Faxkp4SvEMYwm7S1tSVBKXcsUidpump",
-   "age_s": 127,
+   "age_s": 160,
    "sol_in": -0.02,
    "buys": 3,
    "sells": 3,
@@ -4116,7 +4156,7 @@
    "symbol": "CHASHUFORK",
    "name": "Chashu Fork",
    "mint": "EzCf3VvoLhr2Bj66dkFva5W4RMdeHUM1pdAjP5BHG76G",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
