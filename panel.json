@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:11:31Z",
+ "updated": "2026-12-04T16:12:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1731,
+  "flagged": 1732,
   "checked": 1,
   "filtered": 0,
-  "lines": 3045,
+  "lines": 3046,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -62,14 +62,14 @@
    "t": "2026-12-04T16:11:11Z"
   },
   {
-   "coin": "Open AI",
-   "why": "snipe",
-   "t": "2026-12-04T16:11:16Z"
-  },
-  {
    "coin": "CBOT",
    "why": "snipe",
    "t": "2026-12-04T16:11:17Z"
+  },
+  {
+   "coin": "Open AI",
+   "why": "snipe",
+   "t": "2026-12-04T16:11:48Z"
   }
  ],
  "curve": [
@@ -2529,15 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T15:31:07Z",
-   "time": "16:31:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest DOGEMAS: no curve reading yet",
-   "n": 2846
-  },
-  {
    "t": "2026-12-04T15:31:08Z",
    "time": "16:31:08",
    "agent": "LEARNER",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, no symbol or name 2, serial launcher 1)",
    "n": 3045
+  },
+  {
+   "t": "2026-12-04T16:11:48Z",
+   "time": "17:11:48",
+   "agent": "SCANNER",
+   "coin": "Open AI",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 2.3 SOL in · +16% since the create · mcap 32 SOL",
+   "n": 3046
   }
  ],
  "nights": [
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 231,
-    "last_event_age_s": 11.3,
+    "events": 233,
+    "last_event_age_s": 16.7,
     "errors": 59,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5304,
-    "last_event_age_s": 6.3,
+    "events": 5327,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 177,
-    "last_event_age_s": 14.6,
+    "events": 178,
+    "last_event_age_s": 16.6,
     "errors": 14,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4549,7 +4549,7 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.6,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1734,
@@ -4600,23 +4600,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6605,
+   "sent": 6640,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6605,
+   "sent": 6640,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Open AI",
+   "name": "OpenAI | Official Team",
+   "mint": "q8oh6Vbw27cLQnVZjHvuq5X3yz7sYjhaK7ansm4pump",
+   "age_s": 16,
+   "sol_in": 0.27,
+   "buys": 7,
+   "sells": 2,
+   "rise_pct": 1.8,
+   "mcap_sol": 28.5,
+   "dev_pct": 0.0,
+   "big_sell": 2.29,
+   "x": "https://x.com/openai",
+   "tg": false,
+   "web": "https://www.instagram.com/openai",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DOOYET",
+   "name": "Doomed Yeti",
+   "mint": "BfpmbimEGoayH7bB6KtzWVJJ73ADhEiQD2JXxTfepump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "3ovWTNY6TcZDLZbdEkFHUi3oThH2TxgABRzbVLrdpump",
-   "age_s": 11,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,7 +4670,7 @@
    "symbol": "CBOT",
    "name": "Compliance Bot",
    "mint": "D5RgasX2tS1PV9rWyan71pKFpWHDEjYqHerHhDsbdnAi",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.05,
    "buys": 2,
    "sells": 0,
@@ -4652,12 +4688,12 @@
    "symbol": "Open AI",
    "name": "OpenAI | Official Team",
    "mint": "PYd2PNmyL57wVWixKziV53bEZKPMeg6nsgds6Vkpump",
-   "age_s": 15,
-   "sol_in": 1.18,
-   "buys": 4,
-   "sells": 3,
-   "rise_pct": 8.0,
-   "mcap_sol": 30.2,
+   "age_s": 48,
+   "sol_in": 1.32,
+   "buys": 6,
+   "sells": 4,
+   "rise_pct": 9.0,
+   "mcap_sol": 30.5,
    "dev_pct": 0.0,
    "big_sell": 2.46,
    "x": "https://x.com/openai",
@@ -4670,7 +4706,7 @@
    "symbol": "21M",
    "name": "21M",
    "mint": "DyiNCuvzP6jTTF81BeUXdo4imb2c6CURTqsM8R7MtT5i",
-   "age_s": 21,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "?",
    "name": "",
    "mint": "EfBmC5WXiNGW14tJRLLe1XX3A3PciWMKN2Xq92yUsowm",
-   "age_s": 43,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4742,7 @@
    "symbol": "LUSIA",
    "name": "LUCIA Vice City",
    "mint": "Gjkw4AW1uDicT9EVZDYi5W2Kno6naCzm1tVAiAdLEray",
-   "age_s": 43,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4760,7 @@
    "symbol": "CCP",
    "name": "Chinese Controlled Pussy",
    "mint": "Eggpt6hn3WRrzNbeatK6GKXpS8bortEZd3qCMGny3FQb",
-   "age_s": 56,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,14 +4778,14 @@
    "symbol": "Damien",
    "name": "Damien",
    "mint": "Gg5sJUU96tZWZ2GxqTKVRatBhGScJm6L5A26GWDMpump",
-   "age_s": 69,
-   "sol_in": 2.48,
+   "age_s": 102,
+   "sol_in": -0.18,
    "buys": 6,
-   "sells": 10,
-   "rise_pct": 16.6,
-   "mcap_sol": 34.8,
+   "sells": 13,
+   "rise_pct": -1.2,
+   "mcap_sol": 29.5,
    "dev_pct": 3.4,
-   "big_sell": 0.97,
+   "big_sell": 2.59,
    "x": "https://x.com/Damien_PF/status/2128884533554782649",
    "tg": false,
    "web": "https://www.instagram.com/3ddamien.off/",
@@ -4760,7 +4796,7 @@
    "symbol": "SNOOZE",
    "name": "Snooze Sloth",
    "mint": "idSYtSiExdJYySXpM9ahXSAYfsfoNzqEwXSKcDgpump",
-   "age_s": 80,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4778,7 +4814,7 @@
    "symbol": "Orca",
    "name": "Orca",
    "mint": "J7HJTZJqTvE5QMgMFqWt8Uvdm5imjbn6PZwgaY2bpump",
-   "age_s": 146,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4791,24 +4827,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "QITROLL",
-   "name": "QiTroll",
-   "mint": "3GUbou3A1xrfgd5wFGn49en25S2VyGHZ1kxaXeBEpump",
-   "age_s": 147,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 62.1,
-   "dev_pct": 35.3,
-   "big_sell": 0.1,
-   "x": "https://x.com/QiTrollsol",
-   "tg": false,
-   "web": "https://qitroll.pro",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
