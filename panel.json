@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:48:56Z",
+ "updated": "2026-12-04T18:49:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,26 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 2281,
+  "flagged": 2283,
   "checked": 1,
   "filtered": 0,
-  "lines": 3906,
+  "lines": 3908,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "SOGE",
-   "why": "snipe",
-   "t": "2026-12-04T18:47:34Z"
-  },
-  {
-   "coin": "TikTok US",
-   "why": "snipe",
-   "t": "2026-12-04T18:47:34Z"
-  },
   {
    "coin": "CI",
    "why": "snipe",
@@ -70,13 +60,19 @@
    "coin": "NBE",
    "why": "snipe",
    "t": "2026-12-04T18:48:53Z"
+  },
+  {
+   "coin": "CENT",
+   "why": "snipe",
+   "t": "2026-12-04T18:49:02Z"
+  },
+  {
+   "coin": "CROAKED",
+   "why": "snipe",
+   "t": "2026-12-04T18:49:19Z"
   }
  ],
  "curve": [
-  [
-   1796374110,
-   48.9
-  ],
   [
    1796374170,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796410085,
    48.9
+  ],
+  [
+   1796410145,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,24 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T18:20:06Z",
-   "time": "19:20:06",
-   "agent": "SCANNER",
-   "coin": "Chatul",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2246 odd readings from 380 coins tonight",
-   "n": 3707
-  },
-  {
-   "t": "2026-12-04T18:20:06Z",
-   "time": "19:20:06",
-   "agent": "SCANNER",
-   "coin": "Bitcorn",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3708
-  },
   {
    "t": "2026-12-04T18:20:35Z",
    "time": "19:20:35",
@@ -4327,6 +4309,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 3906
+  },
+  {
+   "t": "2026-12-04T18:49:02Z",
+   "time": "19:49:02",
+   "agent": "SCANNER",
+   "coin": "CENT",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.1 SOL in · +1% since the create · mcap 32 SOL",
+   "n": 3907
+  },
+  {
+   "t": "2026-12-04T18:49:19Z",
+   "time": "19:49:19",
+   "agent": "SCANNER",
+   "coin": "CROAKED",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+   "n": 3908
   }
  ],
  "nights": [
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1911,
-    "last_event_age_s": 4.1,
+    "events": 1915,
+    "last_event_age_s": 6.3,
     "errors": 64,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24643,
+    "events": 24700,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1026,
-    "last_event_age_s": 3.5,
+    "events": 1028,
+    "last_event_age_s": 6.2,
     "errors": 67,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4549,7 +4549,7 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 13.6,
+  "creates_per_min": 14.2,
   "watching": 0,
   "followed": 40,
   "odd_readings": 2270,
@@ -4600,30 +4600,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16656,
+   "sent": 16686,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16656,
+   "sent": 16686,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CROAKED",
+   "name": "Croaked",
+   "mint": "JB53x9q5U7GBRVtYhdUEtaxjC6wdLWdXQ2miMSBEpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 32.3,
+   "dev_pct": 7.4,
+   "big_sell": 0.02,
+   "x": "https://x.com/Complex/status/2128924340830064968",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Jenson 6",
+   "name": "Jenson 6",
+   "mint": "6xu8QdF3wdZHmLSraHfdFdmkx26dYLGyLTizYmK5pump",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CENT",
+   "name": "Cent Currency",
+   "mint": "8ooz72MczZTHas7aGcNn2AVrFnESHgFvtL1LWxQipump",
+   "age_s": 22,
+   "sol_in": -1.78,
+   "buys": 2,
+   "sells": 4,
+   "rise_pct": -10.9,
+   "mcap_sol": 28.0,
+   "dev_pct": 6.0,
+   "big_sell": 1.62,
+   "x": "https://x.com/centsola",
+   "tg": false,
+   "web": "https://centcurrencyonsol.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "NBE",
    "name": "NVIDIABUBBLE2",
    "mint": "GTJZpf38pvhuGBEPSjruA1fAicnoLojgV3bE3qJApump",
-   "age_s": 4,
-   "sol_in": 0.03,
+   "age_s": 32,
+   "sol_in": -0.15,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.2,
-   "mcap_sol": 28.3,
+   "sells": 2,
+   "rise_pct": -1.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.5,
-   "big_sell": 0.0,
+   "big_sell": 0.15,
    "x": false,
    "tg": false,
    "web": false,
@@ -4634,14 +4688,14 @@
    "symbol": "BTC",
    "name": "Back To Cents",
    "mint": "9CaQ7VUowhR7hzuMCqY1PcoyVYsFbwBjxFHWNpyCpump",
-   "age_s": 11,
-   "sol_in": 22.54,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": 200.5,
-   "mcap_sol": 88.2,
+   "age_s": 39,
+   "sol_in": 38.06,
+   "buys": 31,
+   "sells": 7,
+   "rise_pct": 401.1,
+   "mcap_sol": 147.0,
    "dev_pct": 2.5,
-   "big_sell": 0.14,
+   "big_sell": 1.25,
    "x": "https://x.com/@wallstreetbets/status/2128924247875789276",
    "tg": false,
    "web": false,
@@ -4652,7 +4706,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "5Am2TtjvdbuF9P9o8VKfj7vfWg716ip6j3aDiTtwQ1hz",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4724,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "CEZce9MDnYGEjPdeuBgoh86tnimP9pjx8MLkAakE6Mod",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4742,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "5pPsaSEHH4pxttMno78sEYSZwbnkjdaFfAMYJuCANLvB",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4760,7 @@
    "symbol": "HANUCUPSEY",
    "name": "Hanucupsey",
    "mint": "DhAhaZRhyrdDiuj5aZos8oU3UAL81MkYcNqWn7ekpump",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.02,
    "buys": 3,
    "sells": 2,
@@ -4724,7 +4778,7 @@
    "symbol": "Jenson 6",
    "name": "Jenson 6",
    "mint": "BBwKqeA6dMHyHFmZaNsyuGYf9JvwviZTQF19xYXYpump",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4796,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "5kUunXnrdmLK1McqAHRQkQzdSy8GqMXYwzu8MvXe9dUb",
-   "age_s": 59,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4760,7 +4814,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "6vLqc8yjaGTbbLQt3HqzbQqVm1sS7k62sHCfJAsknf3y",
-   "age_s": 59,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4778,7 +4832,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "4bTFhmqBG8aV1t4X8V9f6wX7YMu1HV36riVhjy4jQCCc",
-   "age_s": 59,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4796,7 +4850,7 @@
    "symbol": "Skylrk",
    "name": "Skylrk",
    "mint": "5f3mWK5XE9HtGz17LRuTG7fmvAho7R6szaqJvAcypump",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": -1.0,
    "buys": 0,
    "sells": 1,
@@ -4814,12 +4868,12 @@
    "symbol": "CI",
    "name": "CYBERINU",
    "mint": "CShibxWbgkxxBT6fBwRWRkVGPoP91u36rW1zSVBupump",
-   "age_s": 70,
-   "sol_in": -0.54,
-   "buys": 24,
+   "age_s": 98,
+   "sol_in": -0.49,
+   "buys": 25,
    "sells": 14,
-   "rise_pct": -3.5,
-   "mcap_sol": 28.1,
+   "rise_pct": -3.2,
+   "mcap_sol": 28.2,
    "dev_pct": 2.2,
    "big_sell": 31.76,
    "x": "https://x.com/CNBC/status/2128923338311438535",
@@ -4832,7 +4886,7 @@
    "symbol": "McDoge",
    "name": "McDoge",
    "mint": "AxEyvXMVHijPinRGZb8pBn2xeCHno7UjGYb1YiFiqXbD",
-   "age_s": 72,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4850,7 +4904,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "jnSN7nCfNjroefZfaUgtvDncPBwzSb9g7nttX7Aqvot",
-   "age_s": 76,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4868,7 +4922,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "5bz9dFswy7QTtVNNrauUu3kVfn58NSp3uTLiYRBLFNRJ",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4886,7 +4940,7 @@
    "symbol": "jewdog",
    "name": "BEST HANUKKAH RUNNER OG LORE",
    "mint": "6oVPjnfDEk3b21x8gqMTzzVA76rXGDgcade55L1iBiBW",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4904,7 +4958,7 @@
    "symbol": "STC",
    "name": "Shitcoin",
    "mint": "N2Kysm7jBzfcVVYJqP7E2GFZQXsHYzXueXisFbLmtTc",
-   "age_s": 78,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4917,60 +4971,6 @@
    "web": false,
    "status": "rejected: serial launcher: 57 more coins in 60 min",
    "why": "serial launcher: 57 more coins in 60 min"
-  },
-  {
-   "symbol": "TikTok US",
-   "name": "TikTok | Official Team",
-   "mint": "XfPiFKQNUaWeu55hvTFUgChbf9ifmw7Y5wNXQUapump",
-   "age_s": 82,
-   "sol_in": 0.25,
-   "buys": 7,
-   "sells": 4,
-   "rise_pct": 1.7,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.31,
-   "x": "https://x.com/tiktok_us",
-   "tg": false,
-   "web": "https://www.instagram.com/tiktok/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CI",
-   "name": "CYBERINU",
-   "mint": "5613ubrNsEG4oPTLAp1n8DVyXZTiKW4Tt8sjYfxnpump",
-   "age_s": 89,
-   "sol_in": -0.12,
-   "buys": 7,
-   "sells": 7,
-   "rise_pct": -0.8,
-   "mcap_sol": 28.9,
-   "dev_pct": 2.1,
-   "big_sell": 23.58,
-   "x": "https://x.com/CNBC/status/2128923338311438535",
-   "tg": false,
-   "web": "https://www.youtube.com/watch?v=4J3K3xb0-Ms",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "jewdog",
-   "name": "BEST HANUKKAH RUNNER OG LORE",
-   "mint": "4oe87c3z5kTeizor5s9PDS8MMDzH5f44kMdFi1ZiofvF",
-   "age_s": 92,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/jewdog_PF",
-   "tg": "https://t.me/MassLauncherbot",
-   "web": "https://archive.4plebs.org/s4s/search/image/yAJiKDJ3Jkdp5JwNXQVamA/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
