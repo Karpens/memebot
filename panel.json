@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:08:53Z",
+ "updated": "2026-12-04T16:09:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1725,
+  "flagged": 1726,
   "checked": 1,
   "filtered": 0,
-  "lines": 3034,
+  "lines": 3037,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "FI",
-   "why": "snipe",
-   "t": "2026-12-04T16:05:16Z"
-  },
   {
    "coin": "Gemini",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "Open AI",
    "why": "snipe",
    "t": "2026-12-04T16:08:05Z"
+  },
+  {
+   "coin": "QITROLL",
+   "why": "snipe",
+   "t": "2026-12-04T16:09:04Z"
   }
  ],
  "curve": [
-  [
-   1796364480,
-   48.9
-  ],
   [
    1796364540,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796400485,
    48.9
+  ],
+  [
+   1796400545,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,33 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T11:46:05Z",
-   "time": "12:46:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "pumpportal down for 60 s (InvalidStatus: server rejected WebSocket connection: HTTP 502) · no new pairs until it is back; the exits go on",
-   "n": 2835
-  },
-  {
-   "t": "2026-12-04T11:46:26Z",
-   "time": "12:46:26",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 22 rejected (mayhem mode 16, snipe not bought: only to size 3, serial launcher 3)",
-   "n": 2836
-  },
-  {
-   "t": "2026-12-04T11:47:26Z",
-   "time": "12:47:26",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.4 a minute · 0 watched · 2 rejected (serial launcher 2)",
-   "n": 2837
-  },
   {
    "t": "2026-12-04T12:00:00Z",
    "time": "13:00:00",
@@ -4327,6 +4300,33 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 14 rejected (snipe not bought: only to size 9, serial launcher 2, odd curve reading: virtual SOL i 1)",
    "n": 3034
+  },
+  {
+   "t": "2026-12-04T16:09:04Z",
+   "time": "17:09:04",
+   "agent": "SCANNER",
+   "coin": "QITROLL",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.1 SOL in · +0% since the create · mcap 62 SOL",
+   "n": 3035
+  },
+  {
+   "t": "2026-12-04T16:09:04Z",
+   "time": "17:09:04",
+   "agent": "SIZER",
+   "coin": "QITROLL",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 3036
+  },
+  {
+   "t": "2026-12-04T16:09:26Z",
+   "time": "17:09:26",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 2, odd curve reading: virtual SOL i 1)",
+   "n": 3037
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 52 watched · ws off · odd curve readings 1733 (286 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 51 watched · ws off · odd curve readings 1733 (286 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 217,
-    "last_event_age_s": 34.1,
+    "events": 220,
+    "last_event_age_s": 21.8,
     "errors": 59,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5182,
+    "events": 5228,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 170,
-    "last_event_age_s": 29.9,
+    "connected": true,
+    "events": 171,
+    "last_event_age_s": 22.7,
     "errors": 13,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4551,7 +4551,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 11,
+  "followed": 8,
   "odd_readings": 1733,
   "odd_coins": 286
  },
@@ -4600,23 +4600,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6437,
+   "sent": 6472,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6437,
+   "sent": 6472,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Orca",
+   "name": "Orca",
+   "mint": "J7HJTZJqTvE5QMgMFqWt8Uvdm5imjbn6PZwgaY2bpump",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QITROLL",
+   "name": "QiTroll",
+   "mint": "3GUbou3A1xrfgd5wFGn49en25S2VyGHZ1kxaXeBEpump",
+   "age_s": 22,
+   "sol_in": 0.1,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.4,
+   "mcap_sol": 62.4,
+   "dev_pct": 35.3,
+   "big_sell": 0.0,
+   "x": "https://x.com/QiTrollsol",
+   "tg": false,
+   "web": "https://qitroll.pro",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "wif",
    "name": "dogewifhat",
    "mint": "7SfSDLWTcQCp3QfFLu9Syvd3dtjMKngfJ7fwD9pnL5aM",
-   "age_s": 34,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,12 +4670,12 @@
    "symbol": "Open AI",
    "name": "OpenAI | Official Team",
    "mint": "ZtFRvVatoTeqEQJMu75RjGbM7tHskNTRenY56EApump",
-   "age_s": 48,
-   "sol_in": 2.64,
-   "buys": 9,
+   "age_s": 81,
+   "sol_in": 2.69,
+   "buys": 10,
    "sells": 1,
-   "rise_pct": 18.4,
-   "mcap_sol": 33.1,
+   "rise_pct": 18.7,
+   "mcap_sol": 33.2,
    "dev_pct": 0.0,
    "big_sell": 0.03,
    "x": "https://x.com/openai",
@@ -4652,7 +4688,7 @@
    "symbol": "fear",
    "name": "fearcoin",
    "mint": "382cNffWK9yCGoDv2qwmxZM3eTyerkYjrd61ib48pump",
-   "age_s": 50,
+   "age_s": 83,
    "sol_in": -0.02,
    "buys": 2,
    "sells": 4,
@@ -4670,7 +4706,7 @@
    "symbol": "BISO",
    "name": "Bisonsaurus",
    "mint": "HsS3mSSAH7eJ6TEn53ExG71jd5JaomA3TAGCTEyDEKNk",
-   "age_s": 72,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "Open AI",
    "name": "OpenAI | Official Team",
    "mint": "ataHvmKXXRE39nSEsNHcPZmCf6k3oT4xgUPtMBJpump",
-   "age_s": 103,
+   "age_s": 136,
    "sol_in": 0.25,
    "buys": 4,
    "sells": 2,
@@ -4706,7 +4742,7 @@
    "symbol": "Open AI",
    "name": "OpenAI | Official Team",
    "mint": "ASeZbiTvgr86fo73t6sJ286GHFyHXui7Rv5AMMApump",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.22,
    "buys": 5,
    "sells": 2,
@@ -4724,7 +4760,7 @@
    "symbol": "SheepDog",
    "name": "SheepDog",
    "mint": "41NUC4UgnscCZ9x8QYBeSvv8kzTwHVYE1qHk7RbudXUA",
-   "age_s": 137,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4778,7 @@
    "symbol": "SheepDog",
    "name": "SheepDog",
    "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-   "age_s": 139,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4755,96 +4791,6 @@
    "web": false,
    "status": "rejected: odd curve reading: virtual SOL 1523 is not 30 + real SOL 273.5 (off +1220 SOL)",
    "why": "odd curve reading: virtual SOL 1523 is not 30 + real SOL 273.5 (off +1220 SOL)"
-  },
-  {
-   "symbol": "CreateSol",
-   "name": "CREATESOL",
-   "mint": "EBF2BTn3HiKv5Uc2GVDCCR3F7a9EaKPjQQqUnuM2pump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Open AI",
-   "name": "OpenAI | Official Team",
-   "mint": "SLkz4ws7RC1DYRuqQWzn3cg3zB5e8mtR6PYpJ69pump",
-   "age_s": 158,
-   "sol_in": 0.24,
-   "buys": 6,
-   "sells": 2,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.3,
-   "x": "https://x.com/openai",
-   "tg": false,
-   "web": "https://www.instagram.com/openai",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "$CASTLE",
-   "name": "$CASTLE",
-   "mint": "7Kz7TJvKbBHDb3SkY712vKyMSCCGnnYVHiCL8zxspump",
-   "age_s": 166,
-   "sol_in": -0.1,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": -0.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.45,
-   "x": "https://x.com/pubity/status/2128882839038890164",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "QUACK",
-   "name": "Quack Arcade",
-   "mint": "DDDeW99UptruqMYTX6vX7kD85PezEqvePyf8WBwpump",
-   "age_s": 174,
-   "sol_in": -1.47,
-   "buys": 8,
-   "sells": 12,
-   "rise_pct": -9.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 5.0,
-   "big_sell": 1.64,
-   "x": "https://x.com/QuackArcade",
-   "tg": "https://t.me/quackarcade",
-   "web": "https://quackarcade.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PEPEK",
-   "name": "Pepekkah",
-   "mint": "HEyh2UoyQjb5tee8ZKidHHsR7xoF6xhUiWfUZ3cdpump",
-   "age_s": 177,
-   "sol_in": 0.01,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 33.8,
-   "dev_pct": 9.6,
-   "big_sell": 0.0,
-   "x": "https://x.com/telepuzikmeme/status/2128883437608046799",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
