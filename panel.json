@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:28:22Z",
+ "updated": "2026-12-04T17:28:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1985,
+  "flagged": 1986,
   "checked": 1,
   "filtered": 0,
-  "lines": 3431,
+  "lines": 3432,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "FF",
-   "why": "snipe",
-   "t": "2026-12-04T17:25:34Z"
-  },
   {
    "coin": "Falcon",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "BRAWL",
    "why": "snipe",
    "t": "2026-12-04T17:28:07Z"
+  },
+  {
+   "coin": "fomo",
+   "why": "snipe",
+   "t": "2026-12-04T17:28:48Z"
   }
  ],
  "curve": [
@@ -2529,15 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T16:52:26Z",
-   "time": "17:52:26",
-   "agent": "SCANNER",
-   "coin": "OLJOGI",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3232
-  },
-  {
    "t": "2026-12-04T16:52:47Z",
    "time": "17:52:47",
    "agent": "SCANNER",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 6.4 a minute · 0 watched · 14 rejected (snipe not bought: only to size 8, no bonding curve key 3, mayhem mode 2)",
    "n": 3431
+  },
+  {
+   "t": "2026-12-04T17:28:48Z",
+   "time": "18:28:48",
+   "agent": "SCANNER",
+   "coin": "fomo",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 1.5 SOL in · +10% since the create · mcap 31 SOL",
+   "n": 3432
   }
  ],
  "nights": [
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1209,
-    "last_event_age_s": 15.8,
+    "events": 1212,
+    "last_event_age_s": 5.2,
     "errors": 62,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15869,
-    "last_event_age_s": 1.0,
+    "events": 15904,
+    "last_event_age_s": 0.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 588,
-    "last_event_age_s": 11.9,
+    "events": 589,
+    "last_event_age_s": 9.1,
     "errors": 34,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4549,9 +4549,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 9,
+  "followed": 7,
   "odd_readings": 2028,
   "odd_coins": 320
  },
@@ -4600,30 +4600,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11512,
+   "sent": 11549,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11512,
+   "sent": 11549,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "7g4Dugnz6Bye14d2AQiSAdp5kcW9FtHxen8QFMuPpump",
+   "age_s": 9,
+   "sol_in": 2.38,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": 16.5,
+   "mcap_sol": 32.6,
+   "dev_pct": 0.0,
+   "big_sell": 0.01,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "pk",
+   "name": "peak",
+   "mint": "5iUoyaMKf74RhGNmtCoxpJcVNw9q8r1khh5DJZ45pump",
+   "age_s": 32,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "BRAWL",
    "name": "Brawl",
    "mint": "F4SFT6CeQBmPNXCrXApaaG5k19kfKaaLYSscaC35igpD",
-   "age_s": 15,
-   "sol_in": 7.58,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 56.3,
-   "mcap_sol": 44.5,
+   "age_s": 50,
+   "sol_in": -0.11,
+   "buys": 7,
+   "sells": 7,
+   "rise_pct": -0.7,
+   "mcap_sol": 28.3,
    "dev_pct": 1.0,
-   "big_sell": 0.67,
+   "big_sell": 7.61,
    "x": "https://x.com/BrawlDuel",
    "tg": false,
    "web": "https://brawlduel.xyz",
@@ -4634,7 +4670,7 @@
    "symbol": "Chrome Cat",
    "name": "chrome",
    "mint": "DhRw8v5pSMkQMTS2kSPSqcZyAS4BtvC3VYbpQCKGFZL5",
-   "age_s": 17,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4688,7 @@
    "symbol": "CONFINE",
    "name": "Confine",
    "mint": "F3JA2HUYZyz4mMkoWEWC3HYwCLhaa17W5efLmnDBY3LJ",
-   "age_s": 37,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4706,7 @@
    "symbol": "CRACK",
    "name": "Crack This Wallet",
    "mint": "9QiUyXiEE99PkvbAUp7P7iEAn4euA7a2zZ2rfqnBpump",
-   "age_s": 43,
+   "age_s": 78,
    "sol_in": 1.8,
    "buys": 2,
    "sells": 2,
@@ -4688,7 +4724,7 @@
    "symbol": "PVP",
    "name": "PVP",
    "mint": "FhKztSGmj42GytBbQJrBZ12VxHBJLFQa3zhdK4eau5Za",
-   "age_s": 49,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4742,7 @@
    "symbol": "baba",
    "name": "babypump",
    "mint": "CtXEso3wCjQS89cLiNpaUTXpk8DGBCNxMMqvyUHypump",
-   "age_s": 54,
+   "age_s": 89,
    "sol_in": -0.01,
    "buys": 1,
    "sells": 1,
@@ -4724,7 +4760,7 @@
    "symbol": "HOLTILXMAS",
    "name": "HOLDTILLXMAS",
    "mint": "2LRV2rHvC2zKjrkQjahJ2nXpnHc3rvwsSeeBrPBfpump",
-   "age_s": 62,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4778,7 @@
    "symbol": "$RUNNER",
    "name": "RUNNER",
    "mint": "6zwciTJmEx1Q7xquBtCDJg4UbAYeN1UHgfKcdiyqpump",
-   "age_s": 110,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4760,7 +4796,7 @@
    "symbol": "PVE",
    "name": "PVE",
    "mint": "Evw9nj8GDqtzuEMuZrLvHL2LVwbnqkuFmfyBZfKrJhL2",
-   "age_s": 120,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4778,7 +4814,7 @@
    "symbol": "GOONET",
    "name": "GOONET",
    "mint": "DY4bWwBzuWGF47NLS14H8bPAftJSo13VQ5FmeMhUpump",
-   "age_s": 128,
+   "age_s": 163,
    "sol_in": 2.68,
    "buys": 2,
    "sells": 1,
@@ -4796,7 +4832,7 @@
    "symbol": "$RUNNER",
    "name": "RUNNER",
    "mint": "G7sGDcKRazqfNKPC7fqEPHPhvF4LaEAwodc9ohsCpump",
-   "age_s": 133,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4809,60 +4845,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "NAMA",
-   "name": "Namacash",
-   "mint": "6rabFYbi3Dy5GDpqanunjpUggSWb6jwHySXk2BRMvTDa",
-   "age_s": 147,
-   "sol_in": 0.05,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.7,
-   "big_sell": 0.21,
-   "x": "https://x.com/Namacash",
-   "tg": false,
-   "web": "https://Nama.cash",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Falcon",
-   "name": "Falcon-512",
-   "mint": "DfD5qXR7gUgMmF3QyefbVq87AV37Q8ps47DcAkHbpump",
-   "age_s": 165,
-   "sol_in": -2.83,
-   "buys": 8,
-   "sells": 16,
-   "rise_pct": -15.2,
-   "mcap_sol": 34.0,
-   "dev_pct": 17.7,
-   "big_sell": 4.29,
-   "x": "https://x.com/madioncoins/status/2128902478418862473?a=hHXxFAQqKvm_steXvhg&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FF",
-   "name": "fabien ?",
-   "mint": "EzDYPXmFX8cNL3t8vPaPL2PL8wAaNjTHVbdKY52J6AcK",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
