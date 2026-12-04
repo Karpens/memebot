@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T05:48:08Z",
+ "updated": "2026-12-04T05:48:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1021,
+  "flagged": 1022,
   "checked": 1,
   "filtered": 0,
-  "lines": 1730,
+  "lines": 1731,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "JQUAQHO",
-   "why": "snipe",
-   "t": "2026-12-04T05:42:38Z"
-  },
   {
    "coin": "QPP",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "$ANTAGUY",
    "why": "snipe",
    "t": "2026-12-04T05:46:57Z"
+  },
+  {
+   "coin": "žëč",
+   "why": "snipe",
+   "t": "2026-12-04T05:48:32Z"
   }
  ],
  "curve": [
@@ -1764,15 +1764,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T04:58:55Z",
-   "time": "05:58:55",
-   "agent": "SCANNER",
-   "coin": "QCAT",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 2.0 SOL in · +14% since the create · mcap 32 SOL",
-   "n": 1531
-  },
   {
    "t": "2026-12-04T04:59:08Z",
    "time": "05:59:08",
@@ -3563,6 +3554,15 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 10 rejected (serial launcher 4, snipe not bought: only to size 3, mayhem mode 2)",
    "n": 1730
+  },
+  {
+   "t": "2026-12-04T05:48:32Z",
+   "time": "06:48:32",
+   "agent": "SCANNER",
+   "coin": "žëč",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 77 SOL",
+   "n": 1731
   }
  ],
  "nights": [
@@ -3747,7 +3747,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 894 (176 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 894 (176 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3755,24 +3755,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1458,
-    "last_event_age_s": 36.1,
+    "events": 1461,
+    "last_event_age_s": 9.8,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16124,
-    "last_event_age_s": 0.8,
+    "events": 16134,
+    "last_event_age_s": 4.8,
     "errors": 1,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 743,
-    "last_event_age_s": 35.8,
+    "events": 744,
+    "last_event_age_s": 9.5,
     "errors": 23,
     "last_error": "pf.jake-98f.workers.dev: HTTP 404"
    }
@@ -3787,7 +3787,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 7,
+  "followed": 5,
   "odd_readings": 894,
   "odd_coins": 176
  },
@@ -3836,23 +3836,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10290,
+   "sent": 10324,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10290,
+   "sent": 10324,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "žëč",
+   "name": "Zçásh",
+   "mint": "4wcVAYVBZocBUNxmJ55zdS6L6FoH9GRzbi1hdW8fpump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 76.9,
+   "dev_pct": 42.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "$CAT",
+   "name": "CATECOIN",
+   "mint": "5sSokXpWLJGPze46LNqHGxkt2S85S8pdsreTJohYpump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "CMC",
    "name": "centralized marketing coin",
    "mint": "Gtv4ad47LGrURyCsagrpvy6HEawGpzDuYAqmZmGSvXxo",
-   "age_s": 36,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3870,7 +3906,7 @@
    "symbol": "CMC",
    "name": "centralized marketing coins",
    "mint": "9x2n4XSP8xBcsP2zB81PgeeXq3ajoKqippGKRz8pvQFe",
-   "age_s": 43,
+   "age_s": 75,
    "sol_in": -9.65,
    "buys": 1,
    "sells": 4,
@@ -3888,7 +3924,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "5adHskee8VD4Wqgz323QASxRFsACLNpMhayiiCyjpump",
-   "age_s": 47,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3906,7 +3942,7 @@
    "symbol": "$ANTAGUY",
    "name": "$ANTAGUY",
    "mint": "B3Czw1x67hDUPXNNZFhTrhNrTYTJe2fVGT3MYShDpump",
-   "age_s": 72,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -3924,7 +3960,7 @@
    "symbol": "thank you",
    "name": "thank you mayhem",
    "mint": "57nxwUoRySf7Mx2wuRybdDo5qRtDqs7xcrCPPf9kpump",
-   "age_s": 78,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3942,7 +3978,7 @@
    "symbol": "NITROUS",
    "name": "NITROUS",
    "mint": "6xxLUj3M9jw5iWtLkKtCATXfV2U6h1uM2rN9878spump",
-   "age_s": 141,
+   "age_s": 173,
    "sol_in": -0.03,
    "buys": 1,
    "sells": 2,
@@ -3955,78 +3991,6 @@
    "web": "https://open.spotify.com/playlist/7GdFzNqgXgD9YfE8c1waUJ?si=0bZSACk-TNOeb3vAY9odhg",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "dgdjrsghZxQMJgkN96MdTMTGkRL6hwoVJcvKSw3eE5F",
-   "age_s": 170,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "JORDGLOB",
-   "name": "Jordglob",
-   "mint": "5tZaBqCquTF6y5SqCcfUgt1u6eubbLJhvEQHTNiLpJvV",
-   "age_s": 172,
-   "sol_in": -5.37,
-   "buys": 2,
-   "sells": 7,
-   "rise_pct": -27.0,
-   "mcap_sol": 30.9,
-   "dev_pct": 20.1,
-   "big_sell": 8.65,
-   "x": "https://x.com/83fs732ts8236/status/2128727310337495232",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "Pundpad",
-   "name": "Pundpad",
-   "mint": "61vcnxs6essjiyYDnPXyXM1kswQX1HYM7r9wjZmrpump",
-   "age_s": 175,
-   "sol_in": -0.81,
-   "buys": 10,
-   "sells": 8,
-   "rise_pct": -5.2,
-   "mcap_sol": 28.3,
-   "dev_pct": 3.4,
-   "big_sell": 2.29,
-   "x": "https://x.com/pundpad",
-   "tg": false,
-   "web": "https://pundpad.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "LIKE",
-   "name": "like",
-   "mint": "Eq1nfCWXJuwMopEArXBEpaTUEv48fNts4MfBpR7MGExe",
-   "age_s": 179,
-   "sol_in": -6.21,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -30.8,
-   "mcap_sol": 29.3,
-   "dev_pct": 20.1,
-   "big_sell": 6.85,
-   "x": "https://x.com/notch/status/2128727232935858316",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
