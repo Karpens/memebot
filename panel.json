@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:32:07Z",
+ "updated": "2026-12-04T15:32:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1612,
+  "flagged": 1615,
   "checked": 1,
   "filtered": 0,
-  "lines": 2855,
+  "lines": 2858,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -57,11 +57,6 @@
    "t": "2026-12-04T11:44:19Z"
   },
   {
-   "coin": "Gemini",
-   "why": "snipe",
-   "t": "2026-12-04T15:31:42Z"
-  },
-  {
    "coin": "Jjaemu",
    "why": "snipe",
    "t": "2026-12-04T15:31:48Z"
@@ -69,7 +64,12 @@
   {
    "coin": "DOGEMAS",
    "why": "snipe",
-   "t": "2026-12-04T15:32:02Z"
+   "t": "2026-12-04T15:32:18Z"
+  },
+  {
+   "coin": "Gemini",
+   "why": "snipe",
+   "t": "2026-12-04T15:32:37Z"
   }
  ],
  "curve": [
@@ -2529,33 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T10:48:31Z",
-   "time": "11:48:31",
-   "agent": "SIZER",
-   "coin": "AC",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2656
-  },
-  {
-   "t": "2026-12-04T10:48:52Z",
-   "time": "11:48:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.8 a minute · 0 watched · 2 rejected (odd curve reading: virtual SOL i 1, snipe not bought: only to size 1)",
-   "n": 2657
-  },
-  {
-   "t": "2026-12-04T10:49:52Z",
-   "time": "11:49:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.4 a minute · 0 watched · 1 rejected (snipe not bought: only to size 1)",
-   "n": 2658
-  },
-  {
    "t": "2026-12-04T10:50:00Z",
    "time": "11:50:00",
    "agent": "SCANNER",
@@ -4327,6 +4300,33 @@
    "action": "scan",
    "text": "new pairs · 1.4 a minute · 0 watched · 7 rejected (snipe not bought: only to size 6, mayhem mode 1)",
    "n": 2855
+  },
+  {
+   "t": "2026-12-04T15:32:18Z",
+   "time": "16:32:18",
+   "agent": "SCANNER",
+   "coin": "DOGEMAS",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 19.6 SOL in · +145% since the create · mcap 91 SOL",
+   "n": 2856
+  },
+  {
+   "t": "2026-12-04T15:32:30Z",
+   "time": "16:32:30",
+   "agent": "SCANNER",
+   "coin": "Gemini",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 2.2 SOL in · +15% since the create · mcap 32 SOL",
+   "n": 2857
+  },
+  {
+   "t": "2026-12-04T15:32:37Z",
+   "time": "16:32:37",
+   "agent": "SCANNER",
+   "coin": "Gemini",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 2.2 SOL in · +15% since the create · mcap 32 SOL",
+   "n": 2858
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 6 watched · ws off · odd curve readings 1657 (264 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 10 watched · ws off · odd curve readings 1657 (264 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 7,
-    "last_event_age_s": 6.6,
+    "events": 11,
+    "last_event_age_s": 1.3,
     "errors": 59,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 60,
+    "events": 96,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 6,
-    "last_event_age_s": 6.4,
+    "events": 10,
+    "last_event_age_s": 1.3,
     "errors": 0,
     "last_error": null
    }
@@ -4549,9 +4549,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 1.4,
+  "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 10,
   "odd_readings": 1657,
   "odd_coins": 264
  },
@@ -4600,30 +4600,102 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4089,
+   "sent": 4121,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4089,
+   "sent": 4121,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Gemini",
+   "name": "Google | Official Team",
+   "mint": "JyaYJNURPBe4uFpgwrYBa9VsG2hWH66kTVfdTcapump",
+   "age_s": 1,
+   "sol_in": 2.2,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 15.2,
+   "mcap_sol": 32.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/GeminiApp",
+   "tg": false,
+   "web": "https://gemini.google.com/app",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Gemini",
+   "name": "Google | Official Team",
+   "mint": "14UEmXNYbG7dDBDhwV71KFvr4FaMgVY4okrzfAVWpump",
+   "age_s": 8,
+   "sol_in": 2.4,
+   "buys": 4,
+   "sells": 0,
+   "rise_pct": 16.7,
+   "mcap_sol": 32.6,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/GeminiApp",
+   "tg": false,
+   "web": "https://gemini.google.com/app",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Gemini",
+   "name": "Google | Official Team",
+   "mint": "jiW154wKWpQautCihdvmq3nBXbkcGh4fWNwd94Rpump",
+   "age_s": 15,
+   "sol_in": 2.43,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 16.9,
+   "mcap_sol": 32.7,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/GeminiApp",
+   "tg": false,
+   "web": "https://gemini.google.com/app",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "DOGEMAS",
+   "name": "dogemas",
+   "mint": "6EfZf9PWigKBi2kyzoCXRipvUsV53FxnYiboCQ9Gpump",
+   "age_s": 19,
+   "sol_in": -4.25,
+   "buys": 11,
+   "sells": 5,
+   "rise_pct": -23.1,
+   "mcap_sol": 28.5,
+   "dev_pct": 14.1,
+   "big_sell": 35.99,
+   "x": "https://x.com/ownthedoge",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DOGEMAS",
    "name": "dogemas",
    "mint": "Hn8nMzWGp5oqSvjUT2KqpjHynk8dmLnFPDrHpehjpump",
-   "age_s": 6,
-   "sol_in": 17.81,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 132.6,
-   "mcap_sol": 83.1,
+   "age_s": 36,
+   "sol_in": -3.92,
+   "buys": 6,
+   "sells": 6,
+   "rise_pct": -21.8,
+   "mcap_sol": 28.0,
    "dev_pct": 12.4,
-   "big_sell": 2.4,
+   "big_sell": 22.98,
    "x": "https://x.com/ownthedoge",
    "tg": false,
    "web": false,
@@ -4634,12 +4706,12 @@
    "symbol": "Jjaemu",
    "name": "Jjaemu Motors",
    "mint": "YTAEPhjFF7zAj9Zk2KhV937sVA5HkCvxpZjDwjUpump",
-   "age_s": 19,
-   "sol_in": -1.54,
+   "age_s": 49,
+   "sol_in": -1.81,
    "buys": 2,
-   "sells": 7,
-   "rise_pct": -8.6,
-   "mcap_sol": 34.6,
+   "sells": 8,
+   "rise_pct": -10.1,
+   "mcap_sol": 34.1,
    "dev_pct": 15.2,
    "big_sell": 2.04,
    "x": "https://x.com/CoachPatNFT/status/2128874919987470626",
@@ -4652,7 +4724,7 @@
    "symbol": "Gemini",
    "name": "Google | Official Team",
    "mint": "Wtrh4mju1WmGmtUpPqFeNb2goVK16mEf4TrBAgmpump",
-   "age_s": 25,
+   "age_s": 55,
    "sol_in": 0.23,
    "buys": 6,
    "sells": 3,
@@ -4670,7 +4742,7 @@
    "symbol": "Gemini",
    "name": "Google | Official Team",
    "mint": "nAVKfXmuVhE7yGPohUbtie7XDucsHvXqKop7acCpump",
-   "age_s": 26,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,10 +4760,10 @@
    "symbol": "DOGEMAS",
    "name": "dogemas",
    "mint": "Fp6HV5g9EDt3VumE7ecErhMpcoVZBRPhvt3zYgTypump",
-   "age_s": 31,
+   "age_s": 61,
    "sol_in": -3.6,
-   "buys": 5,
-   "sells": 8,
+   "buys": 6,
+   "sells": 9,
    "rise_pct": -20.3,
    "mcap_sol": 28.0,
    "dev_pct": 11.5,
@@ -4706,7 +4778,7 @@
    "symbol": "Gemini",
    "name": "Google | Official Team",
    "mint": "NYYpwQ5UXtU1J68NChq3jcrnVBdnuoq8QSSfoyppump",
-   "age_s": 51,
+   "age_s": 81,
    "sol_in": 0.22,
    "buys": 5,
    "sells": 3,
@@ -4724,7 +4796,7 @@
    "symbol": "DOGEMAS",
    "name": "dogemas",
    "mint": "8eYuggarrhcVnkRHdLspEw9ch5CVMWbfv3epj4TCpump",
-   "age_s": 60,
+   "age_s": 90,
    "sol_in": -4.2,
    "buys": 6,
    "sells": 10,
