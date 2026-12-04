@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:56:32Z",
+ "updated": "2026-12-04T10:57:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1530,
   "checked": 1,
   "filtered": 0,
-  "lines": 2679,
+  "lines": 2681,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -2529,24 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T09:41:47Z",
-   "time": "10:41:47",
-   "agent": "SIZER",
-   "coin": "QMC",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2480
-  },
-  {
-   "t": "2026-12-04T09:41:49Z",
-   "time": "10:41:49",
-   "agent": "SCANNER",
-   "coin": "PQC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 39.76 is not 30 + real SOL 0 (off +9.757 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1422 odd readings from 228 coins tonight",
-   "n": 2481
-  },
-  {
    "t": "2026-12-04T09:41:54Z",
    "time": "10:41:54",
    "agent": "SCANNER",
@@ -4327,6 +4309,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2679
+  },
+  {
+   "t": "2026-12-04T10:56:56Z",
+   "time": "11:56:56",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 4 rejected (serial launcher 2, snipe not bought: only to size 1, mayhem mode 1)",
+   "n": 2680
+  },
+  {
+   "t": "2026-12-04T10:56:56Z",
+   "time": "11:56:56",
+   "agent": "SCANNER",
+   "coin": "WALL",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1518 odd readings from 244 coins tonight",
+   "n": 2681
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 1517 (243 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1518 (244 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,26 +4519,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 522,
-    "last_event_age_s": 13.5,
+    "events": 524,
+    "last_event_age_s": 10.6,
     "errors": 6,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7089,
-    "last_event_age_s": 0.0,
+    "events": 7126,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 342,
-    "last_event_age_s": 13.3,
-    "errors": 31,
-    "last_error": "turbo-gateway.com: too slow (over 2 s)"
+    "connected": false,
+    "events": 344,
+    "last_event_age_s": 6.3,
+    "errors": 32,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4549,11 +4549,11 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 2.8,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 1,
-  "odd_readings": 1517,
-  "odd_coins": 243
+  "followed": 3,
+  "odd_readings": 1518,
+  "odd_coins": 244
  },
  "learner": {
   "samples": 182,
@@ -4600,28 +4600,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8238,
+   "sent": 8274,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8241,
+   "sent": 8277,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WALL",
+   "name": "Kiss The Wall",
+   "mint": "61DqrdKxU4ukRLzRMNKTryJEG2CVuRx4gSSP6giDskgU",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 12 more coins in 60 min",
+   "why": "serial launcher: 12 more coins in 60 min"
+  },
+  {
+   "symbol": "$SLOP",
+   "name": "Slop coin",
+   "mint": "FZ6h1bkGdGxSmPefW5xgJNebhcfJroRW9Tu4oKvppump",
+   "age_s": 31,
+   "sol_in": 0.49,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 3.1,
+   "mcap_sol": 32.5,
+   "dev_pct": 6.3,
+   "big_sell": 0.0,
+   "x": "https://x.com/faadu88/status/2128803104154087569?a=iUcOokHKEUwvWp4tBVs&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "GooGooGaga",
    "name": "Goo Goo Gaga",
    "mint": "Db74Q3YymiuT9mLp3U3aYACjuiaNDwkvb52oikGApump",
-   "age_s": 13,
-   "sol_in": 6.53,
-   "buys": 6,
-   "sells": 2,
-   "rise_pct": 48.2,
-   "mcap_sol": 41.4,
+   "age_s": 47,
+   "sol_in": 8.42,
+   "buys": 9,
+   "sells": 7,
+   "rise_pct": 64.0,
+   "mcap_sol": 45.8,
    "dev_pct": 0.0,
    "big_sell": 2.75,
    "x": "https://x.com/AP_Degen2/status/2128805434031006120",
@@ -4634,31 +4670,13 @@
    "symbol": "GS",
    "name": "Gold and Silver",
    "mint": "42db3wDeW4Dqr57fK8s6AUSj2rdJzgTz3MCPE5sHpump",
-   "age_s": 117,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 29.3,
    "dev_pct": 2.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "mmrich",
-   "name": "makemerich",
-   "mint": "HVWz3F4UmXEeLnQATYi6NwuT8t5eRe3Zt4KSVZaHpump",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
