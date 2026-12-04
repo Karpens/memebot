@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:24:20Z",
+ "updated": "2026-12-04T06:24:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1090,
+  "flagged": 1091,
   "checked": 1,
   "filtered": 0,
-  "lines": 1863,
+  "lines": 1864,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "STATOM",
-   "why": "snipe",
-   "t": "2026-12-04T06:17:57Z"
-  },
   {
    "coin": "FINALB",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "CROWN",
    "why": "snipe",
    "t": "2026-12-04T06:24:01Z"
+  },
+  {
+   "coin": "notch",
+   "why": "snipe",
+   "t": "2026-12-04T06:24:28Z"
   }
  ],
  "curve": [
@@ -1909,15 +1909,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T05:25:45Z",
-   "time": "06:25:45",
-   "agent": "SCANNER",
-   "coin": "shalom",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 4.2 SOL in · +25% since the create · mcap 48 SOL",
-   "n": 1664
-  },
-  {
    "t": "2026-12-04T05:26:07Z",
    "time": "06:26:07",
    "agent": "SCANNER",
@@ -3707,6 +3698,15 @@
    "action": "scan",
    "text": "new pairs · 3.4 a minute · 0 watched · 12 rejected (serial launcher 5, snipe not bought: only to size 5, mayhem mode 2)",
    "n": 1863
+  },
+  {
+   "t": "2026-12-04T06:24:28Z",
+   "time": "07:24:28",
+   "agent": "SCANNER",
+   "coin": "notch",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1864
   }
  ],
  "nights": [
@@ -3891,7 +3891,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1260 (196 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 1260 (196 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3899,24 +3899,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1650,
-    "last_event_age_s": 20.3,
+    "events": 1651,
+    "last_event_age_s": 27.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20418,
-    "last_event_age_s": 9.5,
+    "events": 20433,
+    "last_event_age_s": 7.5,
     "errors": 1,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 886,
-    "last_event_age_s": 18.0,
+    "connected": true,
+    "events": 887,
+    "last_event_age_s": 27.4,
     "errors": 29,
     "last_error": "freeshell.de: OSError: [Errno 101] Network is unreachable"
    }
@@ -3929,9 +3929,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 10,
+  "followed": 9,
   "odd_readings": 1260,
   "odd_coins": 196
  },
@@ -3980,23 +3980,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12602,
+   "sent": 12639,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12602,
+   "sent": 12639,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "notch",
+   "name": "Mickey Notch",
+   "mint": "HXvbbGaYyeqcbYiNUDwZJZampycuzREB5b5rTce6pump",
+   "age_s": 27,
+   "sol_in": -0.08,
+   "buys": 1,
+   "sells": 5,
+   "rise_pct": -0.5,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.4,
+   "big_sell": 0.79,
+   "x": "https://x.com/TrenchSage/status/2128737136174047743",
+   "tg": false,
+   "web": "https://usepaid.app/token/HXvbbGaYyeqcbYiNUDwZJZampycuzREB5b5rTce6pump",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CROWN",
    "name": "CROWN",
    "mint": "DbKRRzPyw95e3knFHGg9cKWQEexRJoNfXarW43SPNruR",
-   "age_s": 20,
+   "age_s": 55,
    "sol_in": 0.04,
    "buys": 1,
    "sells": 0,
@@ -4014,7 +4032,7 @@
    "symbol": "PQC",
    "name": "QuantumCoin",
    "mint": "6b5r6ETQtVX3UaV4bv9TM6wJoeBw8Vt7m3FEVKDPTJ7e",
-   "age_s": 46,
+   "age_s": 81,
    "sol_in": 0.04,
    "buys": 1,
    "sells": 0,
@@ -4032,7 +4050,7 @@
    "symbol": "JEN",
    "name": "JEN",
    "mint": "44DYG7TqtqUy98NTH56xMu2VLzrSAz1Jx1ZPQ1MKpump",
-   "age_s": 49,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4050,7 +4068,7 @@
    "symbol": "JEW",
    "name": "0 HANNUKAH JEW RUNNERS???",
    "mint": "2fa2scnEf5wK513mwhLcXqZQ1VXgy5Tvu4LxY2qYpump",
-   "age_s": 54,
+   "age_s": 89,
    "sol_in": -0.01,
    "buys": 0,
    "sells": 1,
@@ -4068,7 +4086,7 @@
    "symbol": "JESUS",
    "name": "So Did Jesus",
    "mint": "3ajT1d4XFCA6mL7qUYW4innxGTBfbQawBLoud4MLmXLq",
-   "age_s": 64,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4086,7 +4104,7 @@
    "symbol": "SPLIT",
    "name": "BagSplit",
    "mint": "BfMMFb2zyqwmRbWDoCyCJuDAUVBjb6zd9KEsbpQupump",
-   "age_s": 132,
+   "age_s": 167,
    "sol_in": -0.27,
    "buys": 10,
    "sells": 15,
@@ -4104,7 +4122,7 @@
    "symbol": "KVOLT",
    "name": "Korea Volt",
    "mint": "C4SFUogqgbNB7rJiaFQaaSp8n1cMzDQfDnJDSTeYpump",
-   "age_s": 136,
+   "age_s": 171,
    "sol_in": 0.04,
    "buys": 2,
    "sells": 1,
@@ -4122,7 +4140,7 @@
    "symbol": "$FROG",
    "name": "FROG",
    "mint": "GrHoLHwtB9SL6WGn2zSLe32aC4bpgNqCXrwk85iBpump",
-   "age_s": 138,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4140,12 +4158,12 @@
    "symbol": "AppleOrange67",
    "name": "AppleOrange67",
    "mint": "byjQXnLtmKu5g49ptntVoiwkJKZVQ3uQUSYE6eh23nx",
-   "age_s": 139,
-   "sol_in": -3.45,
+   "age_s": 174,
+   "sol_in": -3.92,
    "buys": 20,
-   "sells": 36,
-   "rise_pct": -17.8,
-   "mcap_sol": 34.8,
+   "sells": 37,
+   "rise_pct": -20.1,
+   "mcap_sol": 33.8,
    "dev_pct": 20.1,
    "big_sell": 6.44,
    "x": "https://x.com/notch/status/2128736482613448963",
@@ -4158,7 +4176,7 @@
    "symbol": "Rockstar",
    "name": "Rockstar Games",
    "mint": "DvqacbxTUbn9WnFbST1WV3k7aWhwap4iDsnSSrNRpump",
-   "age_s": 142,
+   "age_s": 177,
    "sol_in": 0.2,
    "buys": 3,
    "sells": 3,
@@ -4171,42 +4189,6 @@
    "web": "https://www.rockstargames.com/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "JEW",
-   "name": "0 HANNUKAH JEW RUNNERS???",
-   "mint": "EwEPK4rqYLwCZm85mTkae65c9ivbEGnL5NKmQp9dpump",
-   "age_s": 150,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/Chilldev69/status/2128723139622240561?a=Nn9kJ9AQaBO6JzWpJOY&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "APPLES",
-   "name": "apples oranges",
-   "mint": "GgMYSqf3wX25MyeBkVirY1SYDim7FmjgZtxzuYKgFk5N",
-   "age_s": 156,
-   "sol_in": -8.74,
-   "buys": 1,
-   "sells": 5,
-   "rise_pct": -39.9,
-   "mcap_sol": 28.2,
-   "dev_pct": 24.5,
-   "big_sell": 8.34,
-   "x": "https://x.com/notch/status/2128736482613448963",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
   }
  ],
  "strategies": [
