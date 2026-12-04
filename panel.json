@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:33:22Z",
+ "updated": "2026-12-04T10:33:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1501,
+  "flagged": 1502,
   "checked": 1,
   "filtered": 0,
-  "lines": 2616,
+  "lines": 2619,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "PLOG",
-   "why": "snipe",
-   "t": "2026-12-04T10:24:40Z"
-  },
   {
    "coin": "QSTOAT",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "XX",
    "why": "snipe",
    "t": "2026-12-04T10:30:23Z"
+  },
+  {
+   "coin": "GENNY READ",
+   "why": "snipe",
+   "t": "2026-12-04T10:33:50Z"
   }
  ],
  "curve": [
-  [
-   1796344380,
-   48.9
-  ],
   [
    1796344440,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796380350,
    48.9
+  ],
+  [
+   1796380410,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,33 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T09:18:59Z",
-   "time": "10:18:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 15 rejected (snipe not bought: only to size 7, serial launcher 5, mayhem mode 3)",
-   "n": 2417
-  },
-  {
-   "t": "2026-12-04T09:19:54Z",
-   "time": "10:19:54",
-   "agent": "SCANNER",
-   "coin": "$QUP",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.4 SOL in · +2% since the create · mcap 29 SOL",
-   "n": 2418
-  },
-  {
-   "t": "2026-12-04T09:19:58Z",
-   "time": "10:19:58",
-   "agent": "SCANNER",
-   "coin": "fomo",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 2.2 SOL in · +15% since the create · mcap 32 SOL",
-   "n": 2419
-  },
   {
    "t": "2026-12-04T09:19:59Z",
    "time": "10:19:59",
@@ -4327,6 +4300,33 @@
    "action": "scan",
    "text": "new pairs · 2.0 a minute · 0 watched · 6 rejected (serial launcher 3, snipe not bought: only to size 2, mayhem mode 1)",
    "n": 2616
+  },
+  {
+   "t": "2026-12-04T10:33:43Z",
+   "time": "11:33:43",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.0 a minute · 0 watched · 1 rejected (serial launcher 1)",
+   "n": 2617
+  },
+  {
+   "t": "2026-12-04T10:33:50Z",
+   "time": "11:33:50",
+   "agent": "SCANNER",
+   "coin": "GENNY READ",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2618
+  },
+  {
+   "t": "2026-12-04T10:33:50Z",
+   "time": "11:33:50",
+   "agent": "SIZER",
+   "coin": "GENNY READ",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2619
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1438 (236 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1438 (236 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 456,
-    "last_event_age_s": 145.7,
+    "events": 458,
+    "last_event_age_s": 3.7,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6405,
+    "events": 6419,
     "last_event_age_s": 1.4,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 300,
-    "last_event_age_s": 145.6,
+    "events": 301,
+    "last_event_age_s": 3.1,
     "errors": 24,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4551,7 +4551,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 3,
+  "followed": 2,
   "odd_readings": 1438,
   "odd_coins": 236
  },
@@ -4600,23 +4600,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6758,
+   "sent": 6792,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6761,
+   "sent": 6795,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GENNY READ",
+   "name": "QUANTEM AGENT DEV CLAIMED",
+   "mint": "27k3biyqkLPx76Au9z87HRVaZqg67mDxtjkW8YP3pump",
+   "age_s": 3,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.9,
+   "big_sell": 0.0,
+   "x": "https://x.com/devvy0x/status/2128799597522825397",
+   "tg": false,
+   "web": "https://x.com/devvy0x/status/2128799597522825397",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Blindbench",
    "name": "ONBOARDED, THIS IS HUGE",
    "mint": "2d3oXJxW2DfVFTfpJNp3Ac84bgj1356WxDehSNAspump",
-   "age_s": 145,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4629,42 +4647,6 @@
    "web": false,
    "status": "rejected: serial launcher: 37 more coins in 60 min",
    "why": "serial launcher: 37 more coins in 60 min"
-  },
-  {
-   "symbol": "GIGALON",
-   "name": "gigalon",
-   "mint": "AJVJUSwzLgHDNnT9y7BLGaYVSAtETcfeKGRcDtUTckYq",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "XX",
-   "name": "xx",
-   "mint": "HNCrku2aGQCsa91kBpaayjz1YdBDXWQRmQditUfJpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/jamswazy/status/2128799063432691981",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
