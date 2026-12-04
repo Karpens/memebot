@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T15:53:41Z",
+ "updated": "2026-12-04T15:54:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1674,
+  "flagged": 1675,
   "checked": 1,
   "filtered": 0,
-  "lines": 2958,
+  "lines": 2959,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "WNU",
-   "why": "snipe",
-   "t": "2026-12-04T15:50:00Z"
-  },
   {
    "coin": "Keyshift",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "FUCKED",
    "why": "snipe",
    "t": "2026-12-04T15:52:58Z"
+  },
+  {
+   "coin": "QCAT",
+   "why": "snipe",
+   "t": "2026-12-04T15:53:47Z"
   }
  ],
  "curve": [
-  [
-   1796363580,
-   48.9
-  ],
   [
    1796363640,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796399585,
    48.9
+  ],
+  [
+   1796399645,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,15 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T11:25:16Z",
-   "time": "12:25:16",
-   "agent": "SCANNER",
-   "coin": "MUSK",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.1 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2759
-  },
   {
    "t": "2026-12-04T11:25:16Z",
    "time": "12:25:16",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, serial launcher 4, no symbol or name 1)",
    "n": 2958
+  },
+  {
+   "t": "2026-12-04T15:53:47Z",
+   "time": "16:53:47",
+   "agent": "SCANNER",
+   "coin": "QCAT",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 13.4 SOL in · +97% since the create · mcap 68 SOL",
+   "n": 2959
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1701 (280 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 1701 (280 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 133,
-    "last_event_age_s": 36.7,
+    "events": 134,
+    "last_event_age_s": 23.5,
     "errors": 59,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2792,
+    "events": 2858,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 107,
-    "last_event_age_s": 32.5,
+    "connected": true,
+    "events": 108,
+    "last_event_age_s": 22.9,
     "errors": 8,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4549,7 +4549,7 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.6,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1701,
@@ -4600,23 +4600,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5466,
+   "sent": 5497,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5466,
+   "sent": 5497,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QCAT",
+   "name": "Schrödinger's Cat",
+   "mint": "4npFZVodV2h6b77286SPJ5M9d6d2eAayWoq7GViWkV4H",
+   "age_s": 23,
+   "sol_in": 13.47,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 97.3,
+   "mcap_sol": 67.9,
+   "dev_pct": 10.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger%27s_cat",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "COOKED",
    "name": "COOKED",
    "mint": "6B1fEVgTVxHCCErrxqBNEBM5tCX8j7f2NUrSREzoSfQV",
-   "age_s": 36,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,12 +4652,12 @@
    "symbol": "FUCKED",
    "name": "I'm Fucked",
    "mint": "EzdE4URRLrjuvJCa2ex8VrtdYAJuhjwUY3yWDZo7pump",
-   "age_s": 43,
-   "sol_in": 31.44,
-   "buys": 10,
-   "sells": 16,
-   "rise_pct": 261.7,
-   "mcap_sol": 136.6,
+   "age_s": 72,
+   "sol_in": 61.64,
+   "buys": 20,
+   "sells": 28,
+   "rise_pct": 666.1,
+   "mcap_sol": 289.3,
    "dev_pct": 15.0,
    "big_sell": 6.2,
    "x": "https://x.com/MorningBrew/status/2128880182421590101",
@@ -4652,7 +4670,7 @@
    "symbol": "FUCKED",
    "name": "I'm Fucked",
    "mint": "5RNYtSHthjyipVXzvTvd4Q5WGWCXYESEWx6upDvZoveR",
-   "age_s": 45,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4688,7 @@
    "symbol": "FUCKED",
    "name": "I'm Fucked",
    "mint": "519Mhid3Gc2Lih9ZjgRgt7GcvVFoYv4MZVXysWJEM3on",
-   "age_s": 52,
+   "age_s": 81,
    "sol_in": -5.94,
    "buys": 1,
    "sells": 2,
@@ -4688,12 +4706,12 @@
    "symbol": "VERD",
    "name": "Verdict Perps",
    "mint": "BgNdSA7ZcCqqy1NPFzv3J6ReKWcfECnZAkiVt44fpump",
-   "age_s": 104,
-   "sol_in": 25.52,
+   "age_s": 133,
+   "sol_in": 24.0,
    "buys": 17,
-   "sells": 26,
-   "rise_pct": 236.9,
-   "mcap_sol": 97.7,
+   "sells": 30,
+   "rise_pct": 218.9,
+   "mcap_sol": 92.5,
    "dev_pct": 1.9,
    "big_sell": 2.4,
    "x": "https://x.com/VerdictPerps",
@@ -4706,7 +4724,7 @@
    "symbol": "QSTOAT",
    "name": "Lattice Stoat",
    "mint": "9oCnXEuCXvdNSwAXSJfsajybWz833B5uKFP1UQXW1rkV",
-   "age_s": 114,
+   "age_s": 143,
    "sol_in": -2.93,
    "buys": 1,
    "sells": 3,
@@ -4724,7 +4742,7 @@
    "symbol": "?",
    "name": "",
    "mint": "4byghW3ygEwwbpiidQEzh2Qa1c29hssU6cVhyhSYVBcc",
-   "age_s": 126,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4737,24 +4755,6 @@
    "web": false,
    "status": "rejected: no symbol or name",
    "why": "no symbol or name"
-  },
-  {
-   "symbol": "SANTAHAT",
-   "name": "Santa Hat Cult",
-   "mint": "H1bdNqsxnMZR2CZmkdkbpPzJuYSwXzDmeyH5ov8ujnJG",
-   "age_s": 168,
-   "sol_in": -2.5,
-   "buys": 16,
-   "sells": 21,
-   "rise_pct": -14.6,
-   "mcap_sol": 28.8,
-   "dev_pct": 9.6,
-   "big_sell": 3.98,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
