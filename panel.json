@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:44:55Z",
+ "updated": "2026-12-04T08:45:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1327,
   "checked": 1,
   "filtered": 0,
-  "lines": 2294,
+  "lines": 2295,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -2412,6 +2412,10 @@
   [
    1796373840,
    48.9
+  ],
+  [
+   1796373900,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2468,15 +2472,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T07:31:49Z",
-   "time": "08:31:49",
-   "agent": "SCANNER",
-   "coin": "SWW",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 5.7 SOL in · +40% since the create · mcap 42 SOL",
-   "n": 2095
-  },
   {
    "t": "2026-12-04T07:31:58Z",
    "time": "08:31:58",
@@ -4267,6 +4262,15 @@
    "action": "scan",
    "text": "new pairs · 2.2 a minute · 0 watched · 6 rejected (mayhem mode 4, snipe not bought: only to size 1, serial launcher 1)",
    "n": 2294
+  },
+  {
+   "t": "2026-12-04T08:45:15Z",
+   "time": "09:45:15",
+   "agent": "RISK",
+   "coin": "ROT",
+   "action": "skip",
+   "text": "no entry: last 5 min of this job: no new entries (the next job takes over)",
+   "n": 2295
   }
  ],
  "nights": [
@@ -4451,7 +4455,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 10 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 11 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4459,24 +4463,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2251,
-    "last_event_age_s": 85.9,
-    "errors": 4,
+    "events": 2253,
+    "last_event_age_s": 10.1,
+    "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29945,
-    "last_event_age_s": 6.3,
+    "events": 29964,
+    "last_event_age_s": 0.3,
     "errors": 1,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1231,
-    "last_event_age_s": 179.3,
+    "events": 1233,
+    "last_event_age_s": 9.3,
     "errors": 60,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4491,7 +4495,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 1,
+  "followed": 2,
   "odd_readings": 1409,
   "odd_coins": 220
  },
@@ -4540,23 +4544,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21580,
+   "sent": 21615,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21580,
+   "sent": 21615,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QTC",
+   "name": "Quantumcoin",
+   "mint": "DYeDkQA2TdXvsBqM9RXLWj6MQzCnm1WfdtNYgZDrpump",
+   "age_s": 10,
+   "sol_in": 9.15,
+   "buys": 3,
+   "sells": 5,
+   "rise_pct": 63.2,
+   "mcap_sol": 55.1,
+   "dev_pct": 9.6,
+   "big_sell": 1.8,
+   "x": "https://x.com/ZzzzzSol/status/2128772623718826079",
+   "tg": false,
+   "web": "https://github.com/quantumcoin/quantumcoin",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "ROT",
+   "name": "Brainrot",
+   "mint": "28TfU8BSYzzaTgzNrbSdBYTq37Eyx4nuZZHQc9HZJ5nY",
+   "age_s": 14,
+   "sol_in": 1.13,
+   "buys": 2,
+   "sells": 6,
+   "rise_pct": 7.6,
+   "mcap_sol": 30.7,
+   "dev_pct": 1.0,
+   "big_sell": 3.01,
+   "x": "https://x.com/BrainrotPadXYZ",
+   "tg": false,
+   "web": "https://brainrotpad.xyz",
+   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
+   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
+  },
+  {
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "Gdq8bNeRd9hi5FBeCtW6PQ2bLhFWvuRoXPT9u2aqpump",
-   "age_s": 105,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4569,60 +4609,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "BTC",
-   "name": "Big Tits Coin",
-   "mint": "7b9SDtk6sGiyHaG1zbuVMXjdw4Cx3Zbw6pNmo6q9pump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Meme coin",
-   "name": "Meme coin",
-   "mint": "2gufb63uefPwa5w38A556WPBUYQobx4PuYJvdSHU7xSP",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SUZY",
-   "name": "Moo Chachu",
-   "mint": "AstMJnQhNq4YfYrBVvpFvyGU7EXYUtoEFfhUasAapump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/BaggyWorks/status/2128741048604402021?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
   }
  ],
  "strategies": [
