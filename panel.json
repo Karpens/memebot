@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:16:08Z",
+ "updated": "2026-12-04T09:16:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1394,
+  "flagged": 1395,
   "checked": 1,
   "filtered": 0,
-  "lines": 2407,
+  "lines": 2408,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "fomo",
-   "why": "snipe",
-   "t": "2026-12-04T09:12:14Z"
-  },
   {
    "coin": "PUMPDECK",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "GRANNY",
    "why": "snipe",
    "t": "2026-12-04T09:15:31Z"
+  },
+  {
+   "coin": "fomo",
+   "why": "snipe",
+   "t": "2026-12-04T09:16:18Z"
   }
  ],
  "curve": [
-  [
-   1796339760,
-   48.9
-  ],
   [
    1796339820,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796375730,
    48.9
+  ],
+  [
+   1796375790,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,15 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T08:04:34Z",
-   "time": "09:04:34",
-   "agent": "SCANNER",
-   "coin": "LNCH",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 6.5 SOL in · +44% since the create · mcap 47 SOL",
-   "n": 2208
-  },
   {
    "t": "2026-12-04T08:05:15Z",
    "time": "09:05:15",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, mayhem mode 2, no symbol or name 1)",
    "n": 2407
+  },
+  {
+   "t": "2026-12-04T09:16:18Z",
+   "time": "10:16:18",
+   "agent": "SCANNER",
+   "coin": "fomo",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 2.2 SOL in · +15% since the create · mcap 32 SOL",
+   "n": 2408
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1417 (224 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 45 watched · ws off · odd curve readings 1417 (224 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 148,
-    "last_event_age_s": 2.2,
+    "events": 149,
+    "last_event_age_s": 24.0,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1382,
+    "events": 1420,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 118,
-    "last_event_age_s": 2.2,
+    "events": 119,
+    "last_event_age_s": 24.0,
     "errors": 5,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4549,9 +4549,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 1417,
   "odd_coins": 224
  },
@@ -4600,30 +4600,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1826,
+   "sent": 1863,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1829,
+   "sent": 1866,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fomo",
+   "name": "FomoFamily | Offical Team",
+   "mint": "1gpjLFTGDqcnfMcoiCcPRWmVySZ2i7jvpoJHxibpump",
+   "age_s": 24,
+   "sol_in": 0.13,
+   "buys": 4,
+   "sells": 2,
+   "rise_pct": 0.9,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.0,
+   "big_sell": 2.19,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "9xQcQmdSQxkFBarbYEQLeBgBr2nDWxBeKFUHP8ynpump",
-   "age_s": 2,
-   "sol_in": 3.09,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 21.7,
-   "mcap_sol": 34.0,
+   "age_s": 36,
+   "sol_in": 0.18,
+   "buys": 7,
+   "sells": 3,
+   "rise_pct": 1.2,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 1.99,
    "x": "https://x.com/bot",
    "tg": false,
    "web": "https://x.ai/bot",
@@ -4634,7 +4652,7 @@
    "symbol": "GRANNY",
    "name": "Grandma Joins the Chat",
    "mint": "7HDfNJ9Nz2mu4SdCK7Ym7AEHMWb7dk23FX7g3msWhVWE",
-   "age_s": 37,
+   "age_s": 71,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,14 +4670,14 @@
    "symbol": "Mopcat",
    "name": "Mopping Cat",
    "mint": "EDX3Dig5WaSrFE9Thk2BiUhHVe4t21Ujz7gy3kRTpump",
-   "age_s": 48,
-   "sol_in": 11.65,
-   "buys": 23,
-   "sells": 15,
-   "rise_pct": 81.1,
-   "mcap_sol": 63.9,
+   "age_s": 82,
+   "sol_in": 10.46,
+   "buys": 36,
+   "sells": 23,
+   "rise_pct": 71.7,
+   "mcap_sol": 60.6,
    "dev_pct": 11.8,
-   "big_sell": 2.58,
+   "big_sell": 3.33,
    "x": "https://x.com/barnsrebirth0/status/2128779929676325376?a=or1jufDQNkNg4waOPaE&s=20",
    "tg": false,
    "web": "https://www.tiktok.com/effect/AR-Cat-Mopping-4793274873",
@@ -4670,11 +4688,11 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "8MJnc45sXSYSwKMVwF7Ar9bDdMEUfd4SBoM3nan2pump",
-   "age_s": 61,
-   "sol_in": 0.17,
-   "buys": 4,
+   "age_s": 95,
+   "sol_in": 0.19,
+   "buys": 5,
    "sells": 4,
-   "rise_pct": 1.1,
+   "rise_pct": 1.3,
    "mcap_sol": 28.3,
    "dev_pct": 0.0,
    "big_sell": 1.05,
@@ -4688,7 +4706,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
-   "age_s": 92,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4724,7 @@
    "symbol": "NEXA$$",
    "name": "NEXA COIN",
    "mint": "2GfuRc895sBCdRGXYmK4WA86rpPccznmkGXtZErEpump",
-   "age_s": 97,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4742,7 @@
    "symbol": "DICE",
    "name": "ROLL THE DICE",
    "mint": "E8RGUVuahiZGXNw4vnkRXhED976jh9kYpgJDLfBRZJEP",
-   "age_s": 136,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4737,42 +4755,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "LATESTA",
-   "name": "Latest First Snow",
-   "mint": "B8Sd8hVkZRTdvLBPtsv3W35choZDU1P39tARMh1spump",
-   "age_s": 167,
-   "sol_in": 0.18,
-   "buys": 2,
-   "sells": 8,
-   "rise_pct": 1.1,
-   "mcap_sol": 30.2,
-   "dev_pct": 3.4,
-   "big_sell": 0.5,
-   "x": false,
-   "tg": false,
-   "web": "https://www.foxweather.com/weather-news/winter-here-snow-prone-cities-waiting-first-flakes?mint=",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Grok Bot",
-   "name": "Grok Bot",
-   "mint": "2p79ym3eB7aLMeCgfQ8LbW2vuLq8waewtpZA4VG5pump",
-   "age_s": 172,
-   "sol_in": 0.21,
-   "buys": 3,
-   "sells": 5,
-   "rise_pct": 1.4,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 1.0,
-   "x": "https://x.com/bot",
-   "tg": false,
-   "web": "https://x.ai/bot",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
