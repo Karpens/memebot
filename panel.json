@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:03:11Z",
+ "updated": "2026-12-04T17:03:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1879,
+  "flagged": 1880,
   "checked": 1,
   "filtered": 0,
-  "lines": 3286,
+  "lines": 3287,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "Corona",
-   "why": "snipe",
-   "t": "2026-12-04T17:00:20Z"
-  },
   {
    "coin": "Revive",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "Peanut",
    "why": "snipe",
    "t": "2026-12-04T17:01:56Z"
+  },
+  {
+   "coin": "Jesus",
+   "why": "snipe",
+   "t": "2026-12-04T17:03:37Z"
   }
  ],
  "curve": [
@@ -2529,15 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T16:21:08Z",
-   "time": "17:21:08",
-   "agent": "SCANNER",
-   "coin": "10/14",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.7606 is not 30 + real SOL 0 (off -29.24 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1737 odd readings from 290 coins tonight",
-   "n": 3087
-  },
-  {
    "t": "2026-12-04T16:21:32Z",
    "time": "17:21:32",
    "agent": "SCANNER",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 5.8 a minute · 0 watched · 19 rejected (snipe not bought: only to size 11, serial launcher 8)",
    "n": 3286
+  },
+  {
+   "t": "2026-12-04T17:03:37Z",
+   "time": "18:03:37",
+   "agent": "SCANNER",
+   "coin": "Jesus",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 7.1 SOL in · +22% since the create · mcap 173 SOL",
+   "n": 3287
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 53 watched · ws off · odd curve readings 2018 (313 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 2018 (313 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 711,
-    "last_event_age_s": 76.4,
-    "errors": 61,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "events": 712,
+    "last_event_age_s": 7.3,
+    "errors": 62,
+    "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12205,
+    "events": 12267,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 435,
-    "last_event_age_s": 76.2,
+    "events": 436,
+    "last_event_age_s": 7.2,
     "errors": 30,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4549,9 +4549,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.4,
   "watching": 0,
-  "followed": 18,
+  "followed": 14,
   "odd_readings": 2018,
   "odd_coins": 313
  },
@@ -4600,23 +4600,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9904,
+   "sent": 9938,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9904,
+   "sent": 9938,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "mint": "DuXwTYEX2hdZB9EhVUBbFiRXZ2hJM1X3njHBUcorpump",
+   "age_s": 7,
+   "sol_in": 0.22,
+   "buys": 2,
+   "sells": 4,
+   "rise_pct": 0.6,
+   "mcap_sol": 142.6,
+   "dev_pct": 59.6,
+   "big_sell": 2.9,
+   "x": "https://x.com/ofyechain/status/2128897916387664347",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Peanut",
    "name": "Peanut",
    "mint": "BdwxxU8beUWVp47oA3Lui6nbMzayDkCwDyJ3GCWhpump",
-   "age_s": 76,
+   "age_s": 108,
    "sol_in": -3.66,
    "buys": 7,
    "sells": 19,
@@ -4634,7 +4652,7 @@
    "symbol": "FIONA",
    "name": "Team Fiona Forever",
    "mint": "8d9NtGLvTUHEVsSF5sV11jS1kvatPXVQHjfrYtsXpump",
-   "age_s": 88,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4652,7 +4670,7 @@
    "symbol": "qrooms",
    "name": "READ HELLO",
    "mint": "H2tzyHT7GEyh8FqAhyY7PZAyJJCAQEKwYxQcgbc5pump",
-   "age_s": 105,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,12 +4688,12 @@
    "symbol": "DAMIEN",
    "name": "The Story of Damien",
    "mint": "9G2LXedMidvwLmtnZpTx6hBATwTTBeMWFR91R9FBpump",
-   "age_s": 106,
-   "sol_in": 12.48,
-   "buys": 10,
+   "age_s": 138,
+   "sol_in": 13.32,
+   "buys": 12,
    "sells": 4,
-   "rise_pct": 90.7,
-   "mcap_sol": 63.6,
+   "rise_pct": 97.8,
+   "mcap_sol": 66.0,
    "dev_pct": 9.1,
    "big_sell": 0.91,
    "x": "https://x.com/3dDamienoff",
@@ -4688,7 +4706,7 @@
    "symbol": "qrooms",
    "name": "READ HELLO",
    "mint": "6EZyzT2k3XttMCyppKjokoMX5EHCz7ySDY62EZUqpump",
-   "age_s": 108,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4724,7 @@
    "symbol": "qrooms",
    "name": "qrooms",
    "mint": "xTy7uEaNNvKPy7Rf1n44m7cNKayzQzEzW4ehqw2pump",
-   "age_s": 119,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4742,7 @@
    "symbol": "qrooms",
    "name": "qrooms",
    "mint": "HJNf5fRSwKZRQrwtZtYhUSa7SmLn1wQVsdH2pr3Qpump",
-   "age_s": 121,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4760,7 @@
    "symbol": "qrooms",
    "name": "qrooms",
    "mint": "FKVEjWTcYPoKfvU1RPHZ1QMbiq3YcVTgeVU9op9zpump",
-   "age_s": 124,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4760,7 +4778,7 @@
    "symbol": "Dauren",
    "name": "The FireWalker",
    "mint": "59L7G4bfgrUeQjA6zTjygM6aTGW1GTD3ZB25RQPkpump",
-   "age_s": 131,
+   "age_s": 163,
    "sol_in": 0.76,
    "buys": 1,
    "sells": 0,
@@ -4778,7 +4796,7 @@
    "symbol": "DIT",
    "name": "inuwheel",
    "mint": "HY6m3EeJARXdV3wkGH7XGpP42gZWDR1gky8MzJsxpump",
-   "age_s": 132,
+   "age_s": 164,
    "sol_in": -0.83,
    "buys": 3,
    "sells": 7,
@@ -4796,7 +4814,7 @@
    "symbol": "Dauren",
    "name": "The FireWalker",
    "mint": "ECiZNcTHQuheAjMS1ADdAgncB7AmdGHoXH5LRDFFpump",
-   "age_s": 137,
+   "age_s": 169,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -4814,7 +4832,7 @@
    "symbol": "Revive",
    "name": "Revive",
    "mint": "Ebd2bAkz66DtmUZaas69nZuSnb3G83dSeHFBg8MZpump",
-   "age_s": 138,
+   "age_s": 170,
    "sol_in": -0.05,
    "buys": 1,
    "sells": 2,
@@ -4832,7 +4850,7 @@
    "symbol": "Dauren",
    "name": "Dauren",
    "mint": "C3EzhGoBCVYbtoRDsGGUDkvG5ZDz51UfyQ9whdG9pump",
-   "age_s": 146,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4845,96 +4863,6 @@
    "web": "https://www.reddit.com/r/Damnthatsinteresting/comments/1ycmj1n/meet_firefighter_dauren_tungatov_who_suffered_a/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PQC",
-   "name": "Post Quantum Charizard",
-   "mint": "6zbnUay3cFLQAXn7qVQeowwGTBe7TkwWUQhfSAk3Zakc",
-   "age_s": 151,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 18 more coins in 60 min",
-   "why": "serial launcher: 18 more coins in 60 min"
-  },
-  {
-   "symbol": "Dauren",
-   "name": "check reddit",
-   "mint": "DDTFGQ9e3ZNGRw7TPWqCaWevrUUCgGxP3Ls8ZcAGpump",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://www.reddit.com/r/Damnthatsinteresting/comments/1ycmj1n/meet_firefighter_dauren_tungatov_who_suffered_a/",
-   "tg": false,
-   "web": "https://www.reddit.com/r/Damnthatsinteresting/comments/1ycmj1n/meet_firefighter_dauren_tungatov_who_suffered_a/",
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
-  },
-  {
-   "symbol": "DAMIEN",
-   "name": "3DDamien",
-   "mint": "CYLoXAE6zYV9hREmqHeZAvRJJ9u918WhSRYCRE9Bpump",
-   "age_s": 170,
-   "sol_in": -4.89,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": -26.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 15.2,
-   "big_sell": 6.17,
-   "x": false,
-   "tg": false,
-   "web": "https://coin.3ddamien.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Corona",
-   "name": "Corona",
-   "mint": "AqU28ZVxhpvWgA7oogK2yJM7mjEpNCLGF61LXMWfpump",
-   "age_s": 172,
-   "sol_in": -1.98,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -12.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.6,
-   "big_sell": 1.98,
-   "x": "https://x.com/coronarings",
-   "tg": false,
-   "web": "https://coronasol.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Dauren",
-   "name": "check reddit",
-   "mint": "6PywD2CxCzwC9bhhr3LFmzHyi5ngHtKdB8cXqTqwpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://www.reddit.com/r/Damnthatsinteresting/comments/1ycmj1n/meet_firefighter_dauren_tungatov_who_suffered_a/",
-   "tg": false,
-   "web": "https://www.reddit.com/r/Damnthatsinteresting/comments/1ycmj1n/meet_firefighter_dauren_tungatov_who_suffered_a/",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
   }
  ],
  "strategies": [
