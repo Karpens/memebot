@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:42:26Z",
+ "updated": "2026-12-04T09:42:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1435,
+  "flagged": 1436,
   "checked": 1,
   "filtered": 0,
-  "lines": 2483,
+  "lines": 2484,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "4PUMP",
-   "why": "snipe",
-   "t": "2026-12-04T09:36:34Z"
-  },
   {
    "coin": "KEYINU",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "CAT?",
    "why": "snipe",
    "t": "2026-12-04T09:41:54Z"
+  },
+  {
+   "coin": "PerpsCard",
+   "why": "snipe",
+   "t": "2026-12-04T09:42:42Z"
   }
  ],
  "curve": [
-  [
-   1796341320,
-   48.9
-  ],
   [
    1796341380,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796377290,
    48.9
+  ],
+  [
+   1796377350,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,15 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T08:39:29Z",
-   "time": "09:39:29",
-   "agent": "SCANNER",
-   "coin": "PVP",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 2.9 SOL in · +20% since the create · mcap 34 SOL",
-   "n": 2284
-  },
   {
    "t": "2026-12-04T08:39:34Z",
    "time": "09:39:34",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 15 rejected (snipe not bought: only to size 8, serial launcher 5, mayhem mode 2)",
    "n": 2483
+  },
+  {
+   "t": "2026-12-04T09:42:42Z",
+   "time": "10:42:42",
+   "agent": "SCANNER",
+   "coin": "PerpsCard",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 15.6 SOL in · +130% since the create · mcap 65 SOL",
+   "n": 2484
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1422 (228 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1422 (228 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 250,
-    "last_event_age_s": 31.6,
+    "events": 252,
+    "last_event_age_s": 15.7,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3332,
+    "events": 3393,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 178,
-    "last_event_age_s": 31.6,
+    "events": 179,
+    "last_event_age_s": 17.1,
     "errors": 9,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4549,9 +4549,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 13,
+  "followed": 12,
   "odd_readings": 1422,
   "odd_coins": 228
  },
@@ -4600,23 +4600,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3506,
+   "sent": 3541,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3509,
+   "sent": 3544,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$RECESSION",
+   "name": "Recession",
+   "mint": "3qePCCcpvG8wYR1R35UfPj8x2N1hUq4Abp5NECoLpump",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "PerpsCard",
+   "name": "PerpsCard",
+   "mint": "8PjmXn5dVhTMczc7YWicWd6ZBsQHbrzdRtsLL5VUpump",
+   "age_s": 17,
+   "sol_in": 21.01,
+   "buys": 10,
+   "sells": 5,
+   "rise_pct": 186.9,
+   "mcap_sol": 81.7,
+   "dev_pct": 1.0,
+   "big_sell": 1.05,
+   "x": "https://x.com/PerpsCards",
+   "tg": false,
+   "web": "https://www.perpscard.bond/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CAT?",
    "name": "Question Mark Cat",
    "mint": "Bze7CxNM14xs8qJuiXAcDHjjUhhiekCBsQ6ihYVCpump",
-   "age_s": 31,
+   "age_s": 64,
    "sol_in": -1.04,
    "buys": 2,
    "sells": 8,
@@ -4634,7 +4670,7 @@
    "symbol": "PQC",
    "name": "Post-Quantum Cat",
    "mint": "BhWTV8z2UnTQ16Cc5y2PeL63BhoTXEv5kb7XZb3DjFd4",
-   "age_s": 36,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,14 +4688,14 @@
    "symbol": "QMC",
    "name": "Question Mark Cat",
    "mint": "AMxpVK5PvtNe9f3GoBgVLL9BFJoFLTE5q9ySf1jMpump",
-   "age_s": 39,
-   "sol_in": 0.01,
+   "age_s": 72,
+   "sol_in": -1.81,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 32.5,
+   "sells": 1,
+   "rise_pct": -10.9,
+   "mcap_sol": 28.9,
    "dev_pct": 7.7,
-   "big_sell": 0.0,
+   "big_sell": 1.82,
    "x": "https://x.com/Jay_S0L/status/2128786811191255385",
    "tg": false,
    "web": "https://www.instagram.com/p/DgbC31PHW86/",
@@ -4670,7 +4706,7 @@
    "symbol": "Blindbench",
    "name": "ONBOARDED, THIS IS HUGE",
    "mint": "G8kg1125BWC82N1Pz5o5kuSdi51tTA46Zay8CWRnpump",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "PINKSLIP",
    "name": "Layoff Reindeer",
    "mint": "74kcunx5gRnV9kVgnAteiqV3BPRc3G2CDseAdWrYx3YD",
-   "age_s": 63,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4742,7 @@
    "symbol": "$RECESSION",
    "name": "Recession",
    "mint": "A4N7Mi36Y5TGqAo94UB5JQwkieueGTcRP95Atn4Apump",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,14 +4760,14 @@
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "PhhLjsNfNC21UxkCCyUyuHivq2Kw91XukJcyk2Fpump",
-   "age_s": 77,
-   "sol_in": 2.26,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 15.6,
-   "mcap_sol": 32.3,
+   "age_s": 110,
+   "sol_in": 73.26,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": 1084.8,
+   "mcap_sol": 331.3,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.2,
    "x": "https://x.com/fomo",
    "tg": false,
    "web": "https://fomo.family/",
@@ -4742,7 +4778,7 @@
    "symbol": "Blindbench",
    "name": "ONBOARDED, THIS IS HUGE",
    "mint": "HNR5CX2FnuJp7odojj1uyndMxzzzUHaXm6L1wjo6pump",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4760,12 +4796,12 @@
    "symbol": "Red",
    "name": "Code Red",
    "mint": "96aqVCz2e8kKhhQWhkKL7g9TywtRqKx85aWMkHcipump",
-   "age_s": 85,
-   "sol_in": -2.24,
+   "age_s": 118,
+   "sol_in": -2.28,
    "buys": 18,
-   "sells": 19,
-   "rise_pct": -13.1,
-   "mcap_sol": 29.3,
+   "sells": 20,
+   "rise_pct": -13.4,
+   "mcap_sol": 29.2,
    "dev_pct": 9.6,
    "big_sell": 4.8,
    "x": "https://x.com/ZzzzzSol/status/2128786440486109397",
@@ -4778,7 +4814,7 @@
    "symbol": "Blindbench",
    "name": "ONBOARDED, THIS IS HUGE",
    "mint": "4qjSkMJzPt5FkTTVgNQqYE56GtqxMud1k52H6p4Wpump",
-   "age_s": 103,
+   "age_s": 136,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -4796,7 +4832,7 @@
    "symbol": "Blindbench",
    "name": "ONBOARDED, THIS IS HUGE",
    "mint": "39rWxPYDB56RtWwB52y3Vncghcg69ncVUMiUZNhZpump",
-   "age_s": 119,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4814,73 +4850,19 @@
    "symbol": "RI",
    "name": "Red Inu",
    "mint": "AwxRQkXJRLWS4qXQtvTEHCfF6SqjfPTgeetoni1tpump",
-   "age_s": 133,
-   "sol_in": 9.76,
-   "buys": 37,
-   "sells": 38,
-   "rise_pct": 68.0,
-   "mcap_sol": 56.7,
+   "age_s": 166,
+   "sol_in": -1.8,
+   "buys": 40,
+   "sells": 48,
+   "rise_pct": -10.6,
+   "mcap_sol": 30.2,
    "dev_pct": 9.6,
-   "big_sell": 1.61,
+   "big_sell": 5.51,
    "x": "https://x.com/ZzzzzSol/status/2128786440486109397",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "LATTICE",
-   "name": "The Lattice PQS Protocol",
-   "mint": "tSkMdb7uj91EoRBAt9gnpDki4ymzQoS4FJn1usEpump",
-   "age_s": 153,
-   "sol_in": 8.62,
-   "buys": 20,
-   "sells": 14,
-   "rise_pct": 63.1,
-   "mcap_sol": 49.0,
-   "dev_pct": 3.8,
-   "big_sell": 1.19,
-   "x": "https://x.com/TheLatticePQS",
-   "tg": false,
-   "web": "https://latticepqs.xyz",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "KEYINU",
-   "name": "Keyboard Inu",
-   "mint": "FdaeqE2EGjFqbTAoR7tP1ssde4fD4HatzhDbUhubpump",
-   "age_s": 165,
-   "sol_in": 9.6,
-   "buys": 29,
-   "sells": 44,
-   "rise_pct": 66.5,
-   "mcap_sol": 56.6,
-   "dev_pct": 10.0,
-   "big_sell": 5.82,
-   "x": "https://x.com/barnsrebirth0/status/2128786042434068931?a=B69xK4fP3kBH3srSrRo&s=20",
-   "tg": false,
-   "web": "https://x.com/nexta_tv/status/2128708374795620703?a=9btG__wjIY25YVcAaRI&s=20",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "⬆️",
-   "name": "up",
-   "mint": "8ujAzttHqVh5owiRjMbrhYjDsD4KMWjiYBab9SMu4jzV",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
