@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T02:06:05Z",
+ "updated": "2026-12-04T02:06:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 587,
   "checked": 1,
   "filtered": 0,
-  "lines": 924,
+  "lines": 925,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -876,15 +876,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T01:19:54Z",
-   "time": "02:19:54",
-   "agent": "SCANNER",
-   "coin": "MopCat",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 725
-  },
   {
    "t": "2026-12-04T01:19:54Z",
    "time": "02:19:54",
@@ -2675,6 +2666,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 54 SOL",
    "n": 924
+  },
+  {
+   "t": "2026-12-04T02:06:08Z",
+   "time": "03:06:08",
+   "agent": "SCANNER",
+   "coin": "ALIVE",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 604 odd readings from 85 coins tonight",
+   "n": 925
   }
  ],
  "nights": [
@@ -2864,7 +2864,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 603 (84 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 604 (85 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2872,26 +2872,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2906,
-    "last_event_age_s": 1.8,
+    "events": 2907,
+    "last_event_age_s": 30.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 40819,
+    "events": 40863,
     "last_event_age_s": 0.5,
     "errors": 180,
     "last_error": "8pPs5M7L: not a curve account (0 bytes)"
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1514,
-    "last_event_age_s": 1.7,
-    "errors": 156,
-    "last_error": "quart.live: timeout after 2 s"
+    "connected": false,
+    "events": 1515,
+    "last_event_age_s": 26.0,
+    "errors": 157,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -2902,11 +2902,11 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 6,
-  "odd_readings": 603,
-  "odd_coins": 84
+  "odd_readings": 604,
+  "odd_coins": 85
  },
  "learner": {
   "samples": 182,
@@ -2953,30 +2953,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17847,
+   "sent": 17881,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17847,
+   "sent": 17881,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ALIVE",
+   "name": "Satoshi is ALIVE",
+   "mint": "73Tn15k7g2XqHfth1pDvwiAYxKbjGYKmkzhQCdE1ZedH",
+   "age_s": 30,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 14 more coins in 60 min",
+   "why": "serial launcher: 14 more coins in 60 min"
+  },
+  {
    "symbol": "GLASS",
    "name": "Glass",
    "mint": "HCFUGfzpSJkAFw5i8i4AkSkYcWT7Jw4Umbg6eptgpump",
-   "age_s": 1,
-   "sol_in": 6.13,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 31.6,
-   "mcap_sol": 70.9,
+   "age_s": 33,
+   "sol_in": -11.09,
+   "buys": 8,
+   "sells": 16,
+   "rise_pct": -46.2,
+   "mcap_sol": 29.0,
    "dev_pct": 30.0,
-   "big_sell": 0.0,
+   "big_sell": 14.13,
    "x": "https://x.com/LaunchOnGlass",
    "tg": false,
    "web": "https://launchonglass.com/",
@@ -2987,7 +3005,7 @@
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "4pmn2ZpLPDi2hBwuYBbaC6Exc1CZuJ4bFwPpwaE5pump",
-   "age_s": 4,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3005,12 +3023,12 @@
    "symbol": "KIRK",
    "name": "Mulana Kirk",
    "mint": "4wqshME42hcMEFFtF9E97LS17rMRhSj8dLqgNk7X5yiS",
-   "age_s": 17,
-   "sol_in": 3.07,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 21.5,
-   "mcap_sol": 34.0,
+   "age_s": 49,
+   "sol_in": 5.96,
+   "buys": 11,
+   "sells": 2,
+   "rise_pct": 43.7,
+   "mcap_sol": 40.2,
    "dev_pct": 0.0,
    "big_sell": 0.36,
    "x": false,
@@ -3023,7 +3041,7 @@
    "symbol": "grandpa",
    "name": "80ongrandpafullboxdead",
    "mint": "96kv7esAhoEDWfCDBnsR8FmjT5XQxt2wbdBk4rmNpump",
-   "age_s": 39,
+   "age_s": 71,
    "sol_in": -0.01,
    "buys": 1,
    "sells": 2,
@@ -3041,7 +3059,7 @@
    "symbol": "DRAKE",
    "name": "Drake Fortnite Concert",
    "mint": "7hACFLa72uq4dVpJa9aKPa7CxdHaB2SLqgHG3KhqcD59",
-   "age_s": 82,
+   "age_s": 114,
    "sol_in": 0.56,
    "buys": 1,
    "sells": 0,
@@ -3059,7 +3077,7 @@
    "symbol": "SH4VWTYMAS",
    "name": "SH4VWTYMAS",
    "mint": "5BaTmjiu6Vz7XZxSbcmdVV4dKAut5tbxdYaPgeWjpump",
-   "age_s": 116,
+   "age_s": 148,
    "sol_in": -0.01,
    "buys": 18,
    "sells": 22,
@@ -3068,42 +3086,6 @@
    "dev_pct": 3.4,
    "big_sell": 8.11,
    "x": "https://x.com/uncquant/status/2128671644617248804",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FDA",
-   "name": "FUCKDARIOAMODEI",
-   "mint": "5vroJbuqQT8SdnUJBRhGJTaKnQ1Uw8csd98q133spump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "fomoji",
-   "name": "Fomoji",
-   "mint": "EmjZzjGH1fTwbHSDnG5sW12rTwYA5n1Sy3VNTZkzpump",
-   "age_s": 171,
-   "sol_in": 0.05,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.7,
-   "big_sell": 0.2,
-   "x": false,
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
