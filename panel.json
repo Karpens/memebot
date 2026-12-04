@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:50:54Z",
+ "updated": "2026-12-04T08:51:27Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,26 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1328,
+  "flagged": 1330,
   "checked": 1,
   "filtered": 0,
-  "lines": 2306,
+  "lines": 2308,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "RECESSION",
-   "why": "snipe",
-   "t": "2026-12-04T08:39:17Z"
-  },
-  {
-   "coin": "FLYARW",
-   "why": "snipe",
-   "t": "2026-12-04T08:39:18Z"
-  },
   {
    "coin": "PVP",
    "why": "snipe",
@@ -70,6 +60,16 @@
    "coin": "Nabi",
    "why": "snipe",
    "t": "2026-12-04T08:47:43Z"
+  },
+  {
+   "coin": "CHOCOLATE",
+   "why": "snipe",
+   "t": "2026-12-04T08:50:54Z"
+  },
+  {
+   "coin": "SpaceX",
+   "why": "snipe",
+   "t": "2026-12-04T08:51:22Z"
   }
  ],
  "curve": [
@@ -2493,24 +2493,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T07:34:49Z",
-   "time": "08:34:49",
-   "agent": "SCANNER",
-   "coin": "WOULDN'T",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.195 is not 30 + real SOL 0 (off -27.8 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1319 odd readings from 208 coins tonight",
-   "n": 2107
-  },
-  {
-   "t": "2026-12-04T07:35:00Z",
-   "time": "08:35:00",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 13 rejected (serial launcher 5, snipe not bought: only to size 4, mayhem mode 3)",
-   "n": 2108
-  },
-  {
    "t": "2026-12-04T07:35:22Z",
    "time": "08:35:22",
    "agent": "SCANNER",
@@ -4291,6 +4273,24 @@
    "action": "scan",
    "text": "new pairs · 0.4 a minute · 0 watched · 1 rejected (mayhem mode 1)",
    "n": 2306
+  },
+  {
+   "t": "2026-12-04T08:50:54Z",
+   "time": "09:50:54",
+   "agent": "SCANNER",
+   "coin": "CHOCOLATE",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 7.0 SOL in · +47% since the create · mcap 50 SOL",
+   "n": 2307
+  },
+  {
+   "t": "2026-12-04T08:51:22Z",
+   "time": "09:51:22",
+   "agent": "SCANNER",
+   "coin": "SpaceX",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 4.9 SOL in · +35% since the create · mcap 38 SOL",
+   "n": 2308
   }
  ],
  "nights": [
@@ -4475,7 +4475,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 2 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 3 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4483,24 +4483,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 4,
-    "last_event_age_s": 0.4,
+    "events": 5,
+    "last_event_age_s": 5.5,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 34,
-    "last_event_age_s": 81.9,
+    "events": 59,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 2,
-    "last_event_age_s": 0.1,
+    "connected": true,
+    "events": 3,
+    "last_event_age_s": 5.5,
     "errors": 1,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4513,9 +4513,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 0.6,
-  "watching": 1,
-  "followed": 1,
+  "creates_per_min": 0.8,
+  "watching": 0,
+  "followed": 2,
   "odd_readings": 1409,
   "odd_coins": 220
  },
@@ -4564,41 +4564,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 215,
+   "sent": 250,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 218,
+   "sent": 253,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SpaceX",
+   "name": "SpaceX",
+   "mint": "AFfhXjfcC2BTEu5P7pVsZY2JJamA2uzcL5FNBCGHpump",
+   "age_s": 5,
+   "sol_in": 5.1,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 36.9,
+   "mcap_sol": 38.3,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/SpaceX",
+   "tg": false,
+   "web": "https://x.com/SpaceX",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CHOCOLATE",
    "name": "巧克力",
    "mint": "CadGHpKWXJJgV8tZY185f1VisLtnixrWnBQ2BkY7z9NE",
-   "age_s": 0,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 33.8,
+   "age_s": 33,
+   "sol_in": -0.41,
+   "buys": 6,
+   "sells": 14,
+   "rise_pct": -2.5,
+   "mcap_sol": 32.9,
    "dev_pct": 9.6,
-   "big_sell": 0.0,
+   "big_sell": 2.48,
    "x": false,
    "tg": false,
    "web": false,
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   },
   {
    "symbol": "AUDACTY$$",
    "name": "Auda CITY",
    "mint": "AtqBCJSszsHGQFeEM3XoWJXvmgWJySBbHydqQ9vcpump",
-   "age_s": 68,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
