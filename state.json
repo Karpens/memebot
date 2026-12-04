@@ -177,60 +177,6 @@
   "started": "2026-12-03T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-04T05:35:12Z",
-    "time": "06:35:12",
-    "agent": "SCANNER",
-    "coin": "0x10⁰",
-    "action": "flag",
-    "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-    "n": 1698
-   },
-   {
-    "t": "2026-12-04T05:35:51Z",
-    "time": "06:35:51",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, mayhem mode 2)",
-    "n": 1699
-   },
-   {
-    "t": "2026-12-04T05:35:53Z",
-    "time": "06:35:53",
-    "agent": "SCANNER",
-    "coin": "SHEKEL",
-    "action": "flag",
-    "text": "snipe · first reading 0.7 s after the create · 6.4 SOL in · +43% since the create · mcap 48 SOL",
-    "n": 1700
-   },
-   {
-    "t": "2026-12-04T05:35:53Z",
-    "time": "06:35:53",
-    "agent": "SIZER",
-    "coin": "SHEKEL",
-    "action": "skip",
-    "text": "only $4.89 left to size",
-    "n": 1701
-   },
-   {
-    "t": "2026-12-04T05:36:24Z",
-    "time": "06:36:24",
-    "agent": "SCANNER",
-    "coin": "QSEND",
-    "action": "flag",
-    "text": "snipe · first reading 0.8 s after the create · 17.9 SOL in · +143% since the create · mcap 77 SOL",
-    "n": 1702
-   },
-   {
-    "t": "2026-12-04T05:36:51Z",
-    "time": "06:36:51",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 3.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, mayhem mode 3)",
-    "n": 1703
-   },
-   {
     "t": "2026-12-04T05:37:40Z",
     "time": "06:37:40",
     "agent": "SCANNER",
@@ -5575,6 +5521,60 @@
     "action": "scan",
     "text": "new pairs · 1.8 a minute · 0 watched · 3 rejected (snipe not bought: last min of th 2, serial launcher 1)",
     "n": 2297
+   },
+   {
+    "t": "2026-12-04T08:47:30Z",
+    "time": "09:47:30",
+    "agent": "LOGGER",
+    "coin": null,
+    "action": "tape",
+    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+    "n": 2298
+   },
+   {
+    "t": "2026-12-04T08:47:31Z",
+    "time": "09:47:31",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "feed",
+    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+    "n": 2299
+   },
+   {
+    "t": "2026-12-04T08:47:43Z",
+    "time": "09:47:43",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "scan",
+    "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest Nabi: no curve reading yet",
+    "n": 2300
+   },
+   {
+    "t": "2026-12-04T08:47:43Z",
+    "time": "09:47:43",
+    "agent": "LEARNER",
+    "coin": null,
+    "action": "snipe",
+    "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+    "n": 2301
+   },
+   {
+    "t": "2026-12-04T08:47:43Z",
+    "time": "09:47:43",
+    "agent": "SCANNER",
+    "coin": "Nabi",
+    "action": "flag",
+    "text": "snipe · first reading 0.2 s after the create · 3.5 SOL in · +23% since the create · mcap 41 SOL",
+    "n": 2302
+   },
+   {
+    "t": "2026-12-04T08:47:43Z",
+    "time": "09:47:43",
+    "agent": "SIZER",
+    "coin": "Nabi",
+    "action": "skip",
+    "text": "only $4.89 left to size",
+    "n": 2303
    }
   ],
   "trades": [
@@ -5640,16 +5640,11 @@
   "streak": 1,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 1327,
+  "flagged": 1328,
   "checked": 1,
   "filtered": 0,
-  "lines": 2297,
+  "lines": 2303,
   "flags": [
-   {
-    "coin": "PoWHCoin",
-    "why": "snipe",
-    "t": "2026-12-04T08:33:56Z"
-   },
    {
     "coin": "RECESSION",
     "why": "snipe",
@@ -5684,6 +5679,11 @@
     "coin": "STACKR",
     "why": "snipe",
     "t": "2026-12-04T08:41:49Z"
+   },
+   {
+    "coin": "Nabi",
+    "why": "snipe",
+    "t": "2026-12-04T08:47:43Z"
    }
   ],
   "curve": [
@@ -8034,13 +8034,17 @@
    [
     1796373960,
     48.9
+   ],
+   [
+    1796374050,
+    48.9
    ]
   ],
   "last_rug": {
    "coin": "SI",
    "pass": true
   },
-  "np_said": 1796373998.957193,
+  "np_said": 1796374063.384034,
   "np_speed": {
    "first_in": [
     91
@@ -8284,7 +8288,7 @@
   },
   "sizer_said": {
    "why": "cash",
-   "at": 1796373557.590925
+   "at": 1796374063.482772
   },
   "shadow": {
    "n": 6,

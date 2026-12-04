@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:46:58Z",
+ "updated": "2026-12-04T08:47:46Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1327,
+  "flagged": 1328,
   "checked": 1,
   "filtered": 0,
-  "lines": 2297,
+  "lines": 2303,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "PoWHCoin",
-   "why": "snipe",
-   "t": "2026-12-04T08:33:56Z"
-  },
   {
    "coin": "RECESSION",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "STACKR",
    "why": "snipe",
    "t": "2026-12-04T08:41:49Z"
+  },
+  {
+   "coin": "Nabi",
+   "why": "snipe",
+   "t": "2026-12-04T08:47:43Z"
   }
  ],
  "curve": [
@@ -2420,6 +2420,10 @@
   [
    1796373960,
    48.9
+  ],
+  [
+   1796374050,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2476,60 +2480,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T07:32:35Z",
-   "time": "08:32:35",
-   "agent": "SCANNER",
-   "coin": "q-paid",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 4.7 SOL in · +32% since the create · mcap 39 SOL",
-   "n": 2098
-  },
-  {
-   "t": "2026-12-04T07:32:35Z",
-   "time": "08:32:35",
-   "agent": "SIZER",
-   "coin": "q-paid",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2099
-  },
-  {
-   "t": "2026-12-04T07:32:42Z",
-   "time": "08:32:42",
-   "agent": "SCANNER",
-   "coin": "69420",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1316 odd readings from 206 coins tonight",
-   "n": 2100
-  },
-  {
-   "t": "2026-12-04T07:32:58Z",
-   "time": "08:32:58",
-   "agent": "SCANNER",
-   "coin": "aa",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2101
-  },
-  {
-   "t": "2026-12-04T07:32:59Z",
-   "time": "08:32:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 13 rejected (snipe not bought: only to size 5, serial launcher 4, mayhem mode 4)",
-   "n": 2102
-  },
-  {
-   "t": "2026-12-04T07:33:06Z",
-   "time": "08:33:06",
-   "agent": "SCANNER",
-   "coin": "ZZGQX",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2103
-  },
   {
    "t": "2026-12-04T07:33:59Z",
    "time": "08:33:59",
@@ -4275,6 +4225,60 @@
    "action": "scan",
    "text": "new pairs · 1.8 a minute · 0 watched · 3 rejected (snipe not bought: last min of th 2, serial launcher 1)",
    "n": 2297
+  },
+  {
+   "t": "2026-12-04T08:47:30Z",
+   "time": "09:47:30",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 2298
+  },
+  {
+   "t": "2026-12-04T08:47:31Z",
+   "time": "09:47:31",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 2299
+  },
+  {
+   "t": "2026-12-04T08:47:43Z",
+   "time": "09:47:43",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest Nabi: no curve reading yet",
+   "n": 2300
+  },
+  {
+   "t": "2026-12-04T08:47:43Z",
+   "time": "09:47:43",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 2301
+  },
+  {
+   "t": "2026-12-04T08:47:43Z",
+   "time": "09:47:43",
+   "agent": "SCANNER",
+   "coin": "Nabi",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 3.5 SOL in · +23% since the create · mcap 41 SOL",
+   "n": 2302
+  },
+  {
+   "t": "2026-12-04T08:47:43Z",
+   "time": "09:47:43",
+   "agent": "SIZER",
+   "coin": "Nabi",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2303
   }
  ],
  "nights": [
@@ -4459,34 +4463,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 14 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 2257,
-    "last_event_age_s": 7.5,
-    "errors": 5,
-    "last_error": "silent for 90 s · reconnecting"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 3.1,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 30047,
-    "last_event_age_s": 1.9,
-    "errors": 1,
-    "last_error": "timeout after 5 s"
+    "connected": true,
+    "events": 3,
+    "last_event_age_s": 0.9,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1236,
-    "last_event_age_s": 7.3,
-    "errors": 60,
-    "last_error": "ipfs.io: HTTP 403"
+    "events": 1,
+    "last_event_age_s": 3.0,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4497,9 +4501,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 1.8,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 5,
+  "followed": 1,
   "odd_readings": 1409,
   "odd_coins": 220
  },
@@ -4548,125 +4552,35 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21710,
+   "sent": 15,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21710,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "HAMMER",
-   "name": "Hammerhead Bat",
-   "mint": "BwodNRWEqgsjTqskCmpG3LB5kq8aYDSRqUU3BZbMpump",
-   "age_s": 7,
-   "sol_in": 0.02,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": "https://x.com/Rainmaker1973/status/2128772546027778275",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "Meme coin",
-   "name": "Meme coin",
-   "mint": "5xdW7U6ecFW56tVM1EfVjnuzZSNTaZtmgX2Uqyonv4QA",
-   "age_s": 8,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "NICK",
-   "name": "Nick Nechanicky",
-   "mint": "DEiLKWEEr41mQLYgJxpaoao6jHZESun9H72wf1M1pump",
-   "age_s": 9,
-   "sol_in": 7.78,
+   "symbol": "Nabi",
+   "name": "The mooner",
+   "mint": "C2rLtUhz2jJ94GZF9wZRcVUB1YqWNpGaW13j4SPupump",
+   "age_s": 3,
+   "sol_in": 10.8,
    "buys": 3,
-   "sells": 2,
-   "rise_pct": 58.1,
-   "mcap_sol": 44.8,
-   "dev_pct": 0.7,
-   "big_sell": 1.26,
-   "x": "https://x.com/nechanickyn",
-   "tg": false,
-   "web": "https://nicknechanicky.com/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "BTC",
-   "name": "BTC",
-   "mint": "AcrGJMUDn1i99mxjH19EGqrJgo1ZhGqDetZ1yemPpump",
-   "age_s": 49,
-   "sol_in": -0.25,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": -1.6,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.9,
-   "big_sell": 0.34,
-   "x": "https://x.com/btcdownfun",
-   "tg": false,
-   "web": "https://wbtcfun.fun",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "QTC",
-   "name": "Quantumcoin",
-   "mint": "DYeDkQA2TdXvsBqM9RXLWj6MQzCnm1WfdtNYgZDrpump",
-   "age_s": 99,
-   "sol_in": 14.59,
-   "buys": 29,
-   "sells": 32,
-   "rise_pct": 108.1,
-   "mcap_sol": 70.2,
+   "sells": 0,
+   "rise_pct": 76.3,
+   "mcap_sol": 59.5,
    "dev_pct": 9.6,
-   "big_sell": 1.8,
-   "x": "https://x.com/ZzzzzSol/status/2128772623718826079",
+   "big_sell": 0.0,
+   "x": "https://x.com/xWugi_wara/status/2128773145058255189",
    "tg": false,
-   "web": "https://github.com/quantumcoin/quantumcoin",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "ROT",
-   "name": "Brainrot",
-   "mint": "28TfU8BSYzzaTgzNrbSdBYTq37Eyx4nuZZHQc9HZJ5nY",
-   "age_s": 103,
-   "sol_in": -0.26,
-   "buys": 3,
-   "sells": 10,
-   "rise_pct": -1.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.0,
-   "big_sell": 3.01,
-   "x": "https://x.com/BrainrotPadXYZ",
-   "tg": false,
-   "web": "https://brainrotpad.xyz",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
+   "web": "https://www.instagram.com/reel/DgfVngABq00/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
