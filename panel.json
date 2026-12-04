@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T02:08:11Z",
+ "updated": "2026-12-04T02:08:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 589,
+  "flagged": 590,
   "checked": 1,
   "filtered": 0,
-  "lines": 929,
+  "lines": 930,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "fomoji",
-   "why": "snipe",
-   "t": "2026-12-04T02:03:13Z"
-  },
   {
    "coin": "SH4VWTYMAS",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "DGN",
    "why": "snipe",
    "t": "2026-12-04T02:07:32Z"
+  },
+  {
+   "coin": "THOR",
+   "why": "snipe",
+   "t": "2026-12-04T02:08:38Z"
   }
  ],
  "curve": [
@@ -884,15 +884,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T01:20:05Z",
-   "time": "02:20:05",
-   "agent": "SCANNER",
-   "coin": "MopCat",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 730
-  },
   {
    "t": "2026-12-04T01:20:05Z",
    "time": "02:20:05",
@@ -2683,6 +2674,15 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, serial launcher 1, mayhem mode 1)",
    "n": 929
+  },
+  {
+   "t": "2026-12-04T02:08:38Z",
+   "time": "03:08:38",
+   "agent": "SCANNER",
+   "coin": "THOR",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 930
   }
  ],
  "nights": [
@@ -2872,7 +2872,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 604 (85 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 604 (85 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2880,15 +2880,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2909,
-    "last_event_age_s": 40.6,
+    "events": 2910,
+    "last_event_age_s": 6.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 40959,
+    "events": 40992,
     "last_event_age_s": 0.5,
     "errors": 180,
     "last_error": "8pPs5M7L: not a curve account (0 bytes)"
@@ -2896,8 +2896,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1517,
-    "last_event_age_s": 40.5,
+    "events": 1518,
+    "last_event_age_s": 5.9,
     "errors": 157,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2910,7 +2910,7 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.0,
   "watching": 0,
   "followed": 6,
   "odd_readings": 604,
@@ -2961,28 +2961,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17981,
+   "sent": 18015,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17981,
+   "sent": 18015,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "THOR",
+   "name": "Thor The Last Avenger",
+   "mint": "GisGiCojYDcwpNiNkmV9uipkbVnDnM9La7vbwovSpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DGN",
    "name": "Dogcoin",
    "mint": "CmPX34cE4EAGfCg4qhQqmuuF5pfM8MyJH3zeSE3upump",
-   "age_s": 40,
-   "sol_in": -2.66,
-   "buys": 0,
-   "sells": 2,
-   "rise_pct": -14.6,
-   "mcap_sol": 32.4,
+   "age_s": 72,
+   "sol_in": -4.91,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": -26.1,
+   "mcap_sol": 28.0,
    "dev_pct": 15.2,
    "big_sell": 2.66,
    "x": "https://x.com/?lang=en",
@@ -2995,12 +3013,12 @@
    "symbol": "Moron",
    "name": "Moron Coin",
    "mint": "6fixQEeE31UUEpQ9n2FLJ16sW2tyYE15R6oZpbX8pump",
-   "age_s": 54,
-   "sol_in": 5.79,
-   "buys": 25,
-   "sells": 21,
-   "rise_pct": 35.9,
-   "mcap_sol": 51.5,
+   "age_s": 86,
+   "sol_in": 6.81,
+   "buys": 34,
+   "sells": 28,
+   "rise_pct": 42.8,
+   "mcap_sol": 54.2,
    "dev_pct": 15.2,
    "big_sell": 3.49,
    "x": "https://x.com/CoachPatNFT/status/2128672458697764948",
@@ -3013,7 +3031,7 @@
    "symbol": "ALIVE",
    "name": "Satoshi is ALIVE",
    "mint": "73Tn15k7g2XqHfth1pDvwiAYxKbjGYKmkzhQCdE1ZedH",
-   "age_s": 124,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3031,12 +3049,12 @@
    "symbol": "GLASS",
    "name": "Glass",
    "mint": "HCFUGfzpSJkAFw5i8i4AkSkYcWT7Jw4Umbg6eptgpump",
-   "age_s": 127,
-   "sol_in": -11.4,
+   "age_s": 159,
+   "sol_in": -11.64,
    "buys": 8,
-   "sells": 18,
-   "rise_pct": -47.3,
-   "mcap_sol": 28.4,
+   "sells": 19,
+   "rise_pct": -48.1,
+   "mcap_sol": 28.0,
    "dev_pct": 30.0,
    "big_sell": 14.13,
    "x": "https://x.com/LaunchOnGlass",
@@ -3049,7 +3067,7 @@
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "4pmn2ZpLPDi2hBwuYBbaC6Exc1CZuJ4bFwPpwaE5pump",
-   "age_s": 130,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3067,35 +3085,17 @@
    "symbol": "KIRK",
    "name": "Mulana Kirk",
    "mint": "4wqshME42hcMEFFtF9E97LS17rMRhSj8dLqgNk7X5yiS",
-   "age_s": 143,
-   "sol_in": 11.39,
-   "buys": 22,
-   "sells": 4,
-   "rise_pct": 90.4,
-   "mcap_sol": 53.2,
+   "age_s": 175,
+   "sol_in": 10.7,
+   "buys": 24,
+   "sells": 5,
+   "rise_pct": 84.0,
+   "mcap_sol": 51.5,
    "dev_pct": 0.0,
    "big_sell": 1.91,
    "x": false,
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "grandpa",
-   "name": "80ongrandpafullboxdead",
-   "mint": "96kv7esAhoEDWfCDBnsR8FmjT5XQxt2wbdBk4rmNpump",
-   "age_s": 165,
-   "sol_in": -0.01,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": "https://www.youtube.com/watch?v=o-CRlTN55K4",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
