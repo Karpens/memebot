@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:20:22Z",
+ "updated": "2026-12-04T09:20:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1403,
+  "flagged": 1404,
   "checked": 1,
   "filtered": 0,
-  "lines": 2420,
+  "lines": 2422,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "Grok Bot",
-   "why": "snipe",
-   "t": "2026-12-04T09:15:06Z"
-  },
   {
    "coin": "Mopcat",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "fomo",
    "why": "snipe",
    "t": "2026-12-04T09:19:58Z"
+  },
+  {
+   "coin": "Banker",
+   "why": "snipe",
+   "t": "2026-12-04T09:20:47Z"
   }
  ],
  "curve": [
-  [
-   1796340000,
-   48.9
-  ],
   [
    1796340060,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796375970,
    48.9
+  ],
+  [
+   1796376030,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,24 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T08:08:47Z",
-   "time": "09:08:47",
-   "agent": "SCANNER",
-   "coin": "BTC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 5.144e+04 is not 30 + real SOL 0 (off +5.141e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1347 odd readings from 218 coins tonight",
-   "n": 2221
-  },
-  {
-   "t": "2026-12-04T08:09:18Z",
-   "time": "09:09:18",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.2 a minute · 0 watched · 8 rejected (serial launcher 5, snipe not bought: only to size 3)",
-   "n": 2222
-  },
   {
    "t": "2026-12-04T08:10:18Z",
    "time": "09:10:18",
@@ -4327,6 +4309,24 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 22 rejected (mayhem mode 11, snipe not bought: only to size 6, serial launcher 5)",
    "n": 2420
+  },
+  {
+   "t": "2026-12-04T09:20:47Z",
+   "time": "10:20:47",
+   "agent": "SCANNER",
+   "coin": "Banker",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.3 SOL in · +1% since the create · mcap 69 SOL",
+   "n": 2421
+  },
+  {
+   "t": "2026-12-04T09:20:47Z",
+   "time": "10:20:47",
+   "agent": "SIZER",
+   "coin": "Banker",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2422
   }
  ],
  "nights": [
@@ -4519,24 +4519,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 176,
-    "last_event_age_s": 23.8,
+    "events": 177,
+    "last_event_age_s": 3.0,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1669,
-    "last_event_age_s": 2.6,
+    "events": 1686,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 132,
-    "last_event_age_s": 23.7,
+    "events": 133,
+    "last_event_age_s": 2.9,
     "errors": 5,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4600,23 +4600,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2097,
+   "sent": 2126,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2100,
+   "sent": 2129,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Banker",
+   "name": "Banker",
+   "mint": "AEUgcr4ch3RWP46sC7Hiy7khUejsjzqXSW42fc2Cpump",
+   "age_s": 3,
+   "sol_in": 0.41,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 1.8,
+   "mcap_sol": 69.2,
+   "dev_pct": 38.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/Bankersolanadev",
+   "tg": false,
+   "web": "https://bankersol.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "a2hV8jdydw1K3NbM4BHzLaKupt8tVh4aLHBH3G2pump",
-   "age_s": 23,
+   "age_s": 51,
    "sol_in": 0.13,
    "buys": 4,
    "sells": 2,
@@ -4634,14 +4652,14 @@
    "symbol": "$QUP",
    "name": "QUANTUM UP",
    "mint": "FVxN2AcDuisQFD2dm2oi2ZJxBJkHk3ZUPvV9XC6opump",
-   "age_s": 28,
-   "sol_in": 0.5,
+   "age_s": 56,
+   "sol_in": 0.39,
    "buys": 5,
-   "sells": 0,
-   "rise_pct": 3.3,
-   "mcap_sol": 29.0,
+   "sells": 1,
+   "rise_pct": 2.6,
+   "mcap_sol": 28.8,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.1,
    "x": false,
    "tg": false,
    "web": false,
@@ -4652,7 +4670,7 @@
    "symbol": "kfc",
    "name": "kfc",
    "mint": "7rdd3avr3cBYt7qojZAEZzr7qWQPX9CkgLETk9rSpump",
-   "age_s": 35,
+   "age_s": 63,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4688,7 @@
    "symbol": "BECNY",
    "name": "Bacon Egg & Cheese NYC",
    "mint": "FfEjm176S8NfkJWjgTfSBbhLVdcLCmsjVVfkKTh5pump",
-   "age_s": 36,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4706,7 @@
    "symbol": "OOPS",
    "name": "Accidental Millionaires",
    "mint": "4QRhWMMMj7mZpHWc2oZeHi1jQibRetsZffWr76d7pump",
-   "age_s": 36,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4724,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "BxvwpUajt9g7eVZJ9twsgfgu6LsxugfQzoi7pFZGpump",
-   "age_s": 37,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4742,7 @@
    "symbol": "Rich",
    "name": "DOV",
    "mint": "GebiSQ67xQZJ5Z7wTFy6KpGTiQJFHdofpYUhFcfmpump",
-   "age_s": 37,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4760,7 @@
    "symbol": "1TRUMP",
    "name": "One Dollar Trump",
    "mint": "5HHSrQSm7ZVkt9xyZdoCcJ3n1aHhEmiPwCsdzPCTpump",
-   "age_s": 38,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4760,7 +4778,7 @@
    "symbol": "yo",
    "name": "CRAZY VIRAL CAT",
    "mint": "4SdrKDqEN76iG4VDdkdC1XrBmY2QX7pKpHTHqXfBpump",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4778,7 +4796,7 @@
    "symbol": "SNIBBU",
    "name": "Snibbu The Crab",
    "mint": "FjwqqoBbTfy1khExU6pRT17FsKpZBj1ze1wFJtvApump",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4796,7 +4814,7 @@
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "3RdKwLiS4D8UpLRaMfPJb2UU2cNWpny9UaXeJHGBpump",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4814,12 +4832,12 @@
    "symbol": "gta6 $$$",
    "name": "gta 6",
    "mint": "Nw4vDoM8Xy7pFD99UzVScjNackmG94EF4yAcDQepump",
-   "age_s": 78,
-   "sol_in": 0.07,
-   "buys": 5,
-   "sells": 3,
-   "rise_pct": 0.5,
-   "mcap_sol": 28.2,
+   "age_s": 106,
+   "sol_in": 0.34,
+   "buys": 8,
+   "sells": 5,
+   "rise_pct": 2.3,
+   "mcap_sol": 28.7,
    "dev_pct": 0.2,
    "big_sell": 0.4,
    "x": false,
@@ -4832,7 +4850,7 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "58L4x5KCYTeoKSaws2JNsqHWzsTB1q2qBVhXgf68pump",
-   "age_s": 85,
+   "age_s": 113,
    "sol_in": 2.19,
    "buys": 7,
    "sells": 3,
@@ -4850,7 +4868,7 @@
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "FoV7pRmADyaehuZEYWBZE91XRCuK1x3BxDV3cwGpump",
-   "age_s": 97,
+   "age_s": 125,
    "sol_in": 0.13,
    "buys": 4,
    "sells": 2,
@@ -4868,14 +4886,14 @@
    "symbol": "12",
    "name": "12 DESCIPLES",
    "mint": "2fyDA59qbApQpJkzdZDsuyYtihpZSCYkXXKSV44Gpump",
-   "age_s": 113,
-   "sol_in": 0.49,
+   "age_s": 141,
+   "sol_in": 0.1,
    "buys": 4,
-   "sells": 2,
-   "rise_pct": 3.3,
-   "mcap_sol": 29.4,
+   "sells": 3,
+   "rise_pct": 0.6,
+   "mcap_sol": 28.7,
    "dev_pct": 1.0,
-   "big_sell": 0.1,
+   "big_sell": 0.39,
    "x": "https://x.com/jesse_0466/status/2128648723119099935?a=6HQoiW0AyjjRz9yPSJI&s=20",
    "tg": false,
    "web": false,
@@ -4886,7 +4904,7 @@
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "aHkQMRSdx76juSrVaH9VZo1H4nj7GML355tpbz9pump",
-   "age_s": 122,
+   "age_s": 150,
    "sol_in": 0.13,
    "buys": 4,
    "sells": 2,
@@ -4904,7 +4922,7 @@
    "symbol": "DICE",
    "name": "ROLL THE DICE",
    "mint": "4DQv4LTTXSnLrP6SFyV35nU8qfRZXYszYw4CFdx1Z94C",
-   "age_s": 125,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4922,7 +4940,7 @@
    "symbol": "X",
    "name": "X corporate",
    "mint": "339BgcwU8pypcCTFoZnUZxNE1XgaTMQLXbzYmTCVpump",
-   "age_s": 137,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4940,7 +4958,7 @@
    "symbol": "fomo",
    "name": "FomoFamily | Offical Team",
    "mint": "sDvptHj7pr638q6xesGEP6EZD2JUC5XywWFhZ2fpump",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": 0.13,
    "buys": 5,
    "sells": 3,
@@ -4948,24 +4966,6 @@
    "mcap_sol": 28.2,
    "dev_pct": 0.0,
    "big_sell": 2.2,
-   "x": "https://x.com/fomo",
-   "tg": false,
-   "web": "https://fomo.family/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "fomo",
-   "name": "FomoFamily | Offical Team",
-   "mint": "eMWzse4CKnkNYawBCoMuDEjMSFksPswKbZbGAM4pump",
-   "age_s": 168,
-   "sol_in": 0.13,
-   "buys": 5,
-   "sells": 2,
-   "rise_pct": 0.9,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 2.19,
    "x": "https://x.com/fomo",
    "tg": false,
    "web": "https://fomo.family/",
