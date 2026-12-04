@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:22:17Z",
+ "updated": "2026-12-04T11:22:49Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1567,
+  "flagged": 1568,
   "checked": 1,
   "filtered": 0,
-  "lines": 2751,
+  "lines": 2753,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "KICKS",
-   "why": "snipe",
-   "t": "2026-12-04T11:15:30Z"
-  },
   {
    "coin": "Barron",
    "why": "snipe",
@@ -70,13 +65,14 @@
    "coin": "FIREWOOD",
    "why": "snipe",
    "t": "2026-12-04T11:20:14Z"
+  },
+  {
+   "coin": "FIGHT",
+   "why": "snipe",
+   "t": "2026-12-04T11:22:27Z"
   }
  ],
  "curve": [
-  [
-   1796347320,
-   48.9
-  ],
   [
    1796347380,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796383290,
    48.9
+  ],
+  [
+   1796383350,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,24 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T10:10:24Z",
-   "time": "11:10:24",
-   "agent": "SCANNER",
-   "coin": "UP",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 17.3 SOL in · +147% since the create · mcap 70 SOL",
-   "n": 2552
-  },
-  {
-   "t": "2026-12-04T10:10:30Z",
-   "time": "11:10:30",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, serial launcher 2, no bonding curve key 1)",
-   "n": 2553
-  },
   {
    "t": "2026-12-04T10:11:30Z",
    "time": "11:11:30",
@@ -4327,6 +4309,24 @@
    "action": "scan",
    "text": "new pairs · 1.8 a minute · 0 watched · 5 rejected (serial launcher 4, snipe not bought: only to size 1)",
    "n": 2751
+  },
+  {
+   "t": "2026-12-04T11:22:27Z",
+   "time": "12:22:27",
+   "agent": "SCANNER",
+   "coin": "FIGHT",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2752
+  },
+  {
+   "t": "2026-12-04T11:22:45Z",
+   "time": "12:22:45",
+   "agent": "SCANNER",
+   "coin": "BOBBY",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1595 odd readings from 248 coins tonight",
+   "n": 2753
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1594 (247 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1595 (248 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,26 +4519,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 624,
-    "last_event_age_s": 37.2,
+    "events": 626,
+    "last_event_age_s": 4.6,
     "errors": 6,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8094,
-    "last_event_age_s": 0.7,
+    "events": 8109,
+    "last_event_age_s": 2.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 399,
-    "last_event_age_s": 36.6,
-    "errors": 35,
-    "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "connected": false,
+    "events": 401,
+    "last_event_age_s": 0.4,
+    "errors": 37,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4549,11 +4549,11 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 1.8,
+  "creates_per_min": 2.0,
   "watching": 0,
   "followed": 5,
-  "odd_readings": 1594,
-  "odd_coins": 247
+  "odd_readings": 1595,
+  "odd_coins": 248
  },
  "learner": {
   "samples": 182,
@@ -4600,23 +4600,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9882,
+   "sent": 9916,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9885,
+   "sent": 9919,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BOBBY",
+   "name": "Bobby",
+   "mint": "Dd9xSTYmNaMFbwbFwWARj2nXMJjSPKPjGAWXX91Z9LP2",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 9 more coins in 60 min",
+   "why": "serial launcher: 9 more coins in 60 min"
+  },
+  {
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "mint": "GSNmjmQCEETdzJk8kjbVKUTPXvLkoNNbrhWYrGjPYXk2",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QOL",
    "name": "Quantana",
    "mint": "5PWT38ir6garvZPFvHqFy4fPPLa1WidXPVTdhNfppump",
-   "age_s": 37,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,11 +4670,11 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "Hnks4wdn7iZrLXuhoD8dc7cYtpecJzAKeYF9BQ83pump",
-   "age_s": 64,
-   "sol_in": 0.28,
-   "buys": 9,
+   "age_s": 96,
+   "sol_in": 0.31,
+   "buys": 10,
    "sells": 4,
-   "rise_pct": 1.9,
+   "rise_pct": 2.1,
    "mcap_sol": 28.5,
    "dev_pct": 0.0,
    "big_sell": 5.04,
@@ -4652,7 +4688,7 @@
    "symbol": "FIREWOOD",
    "name": "firewood",
    "mint": "5c4kcbJqz7RSfjbVTzN8grJyddKy4GBd9pM3cwAdpump",
-   "age_s": 123,
+   "age_s": 155,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4665,42 +4701,6 @@
    "web": "https://screen.toys/firewood/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SpaceX",
-   "name": "SpaceX",
-   "mint": "E3Y4XYsF3RAuPfApLS7kUgSEgr5GWotZdLMsh4MVpump",
-   "age_s": 169,
-   "sol_in": 0.29,
-   "buys": 9,
-   "sells": 4,
-   "rise_pct": 1.9,
-   "mcap_sol": 28.5,
-   "dev_pct": 0.0,
-   "big_sell": 2.24,
-   "x": "https://x.com/SpaceX",
-   "tg": false,
-   "web": "https://www.spacex.com/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "연필",
-   "name": "The Anti-AI Pеncil",
-   "mint": "851FMT3TBUn67BknyJ8b36FmTQqpJ9iucGrvKGmEwi8X",
-   "age_s": 172,
-   "sol_in": 8.74,
-   "buys": 54,
-   "sells": 33,
-   "rise_pct": 60.0,
-   "mcap_sol": 54.0,
-   "dev_pct": 9.6,
-   "big_sell": 2.75,
-   "x": "https://x.com/deving4R/status/2128811370908995935?a=rOBgp1NoxbqC8O-QQSA&s=20",
-   "tg": false,
-   "web": "https://kdaybreak.com/news/20261203-2pwbsa",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
