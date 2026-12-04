@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T00:31:26Z",
+ "updated": "2026-12-04T00:31:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,26 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 299,
+  "flagged": 301,
   "checked": 1,
   "filtered": 0,
-  "lines": 471,
+  "lines": 473,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "XD",
-   "why": "snipe",
-   "t": "2026-12-04T00:27:44Z"
-  },
-  {
-   "coin": "hopium",
-   "why": "snipe",
-   "t": "2026-12-04T00:28:05Z"
-  },
   {
    "coin": "GHOST",
    "why": "snipe",
@@ -70,6 +60,16 @@
    "coin": "Slopcoin",
    "why": "snipe",
    "t": "2026-12-04T00:31:22Z"
+  },
+  {
+   "coin": "zplan",
+   "why": "snipe",
+   "t": "2026-12-04T00:31:36Z"
+  },
+  {
+   "coin": "BTCEXIT",
+   "why": "snipe",
+   "t": "2026-12-04T00:31:42Z"
   }
  ],
  "curve": [
@@ -496,24 +496,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-03T23:47:40Z",
-   "time": "00:47:40",
-   "agent": "SIZER",
-   "coin": "not hard",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 272
-  },
-  {
-   "t": "2026-12-03T23:47:42Z",
-   "time": "00:47:42",
-   "agent": "SCANNER",
-   "coin": "HILLHOUSE",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
-   "n": 273
-  },
   {
    "t": "2026-12-03T23:48:11Z",
    "time": "00:48:11",
@@ -2295,6 +2277,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
    "n": 471
+  },
+  {
+   "t": "2026-12-04T00:31:36Z",
+   "time": "01:31:36",
+   "agent": "SCANNER",
+   "coin": "zplan",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 8.0 SOL in · +51% since the create · mcap 57 SOL",
+   "n": 472
+  },
+  {
+   "t": "2026-12-04T00:31:42Z",
+   "time": "01:31:42",
+   "agent": "SCANNER",
+   "coin": "BTCEXIT",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.4 SOL in · +2% since the create · mcap 29 SOL",
+   "n": 473
   }
  ],
  "nights": [
@@ -2483,7 +2483,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 207 (43 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 208 (43 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2491,15 +2491,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2216,
-    "last_event_age_s": 1.4,
+    "events": 2219,
+    "last_event_age_s": 12.2,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 30531,
+    "events": 30565,
     "last_event_age_s": 0.7,
     "errors": 180,
     "last_error": "8pPs5M7L: not a curve account (0 bytes)"
@@ -2507,8 +2507,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1072,
-    "last_event_age_s": 4.1,
+    "events": 1074,
+    "last_event_age_s": 12.0,
     "errors": 137,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2523,8 +2523,8 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 5.6,
   "watching": 0,
-  "followed": 9,
-  "odd_readings": 207,
+  "followed": 10,
+  "odd_readings": 208,
   "odd_coins": 43
  },
  "learner": {
@@ -2572,23 +2572,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11802,
+   "sent": 11832,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11802,
+   "sent": 11832,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BTCEXIT",
+   "name": "Bitcoin Exit",
+   "mint": "78gJffs9nVYEvuwBw4sEtJdgy3KuX3pCcumyaCn2pump",
+   "age_s": 12,
+   "sol_in": 0.37,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 2.5,
+   "mcap_sol": 29.3,
+   "dev_pct": 1.2,
+   "big_sell": 0.05,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "zplan",
+   "name": "zplan",
+   "mint": "C1LKyknwEHbtpPcec1PzhyNxtjdbwSsCS4Z3Hsu72PPP",
+   "age_s": 17,
+   "sol_in": -4.69,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -25.0,
+   "mcap_sol": 28.4,
+   "dev_pct": 15.2,
+   "big_sell": 12.39,
+   "x": "https://x.com/z_planar",
+   "tg": false,
+   "web": "https://zplan.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "COALMAS",
+   "name": "Coalmas",
+   "mint": "Ad8ZoyVWbnZKGkePPggagJVwGETxj82pV8QSugXUW7kv",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 39.1,
+   "dev_pct": 16.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "i5HC3T42aZ9kj9W37NQD8xzTHJfYtpSKDqHhX35pump",
-   "age_s": 1,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2606,7 +2660,7 @@
    "symbol": "Slopcoin",
    "name": "AgentBubbleAIQuantMemeStartup",
    "mint": "411RW21zPQ4b74yusr3QtkToupkwLr2HgAaPVUtnbWiD",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.14,
    "buys": 1,
    "sells": 0,
@@ -2624,7 +2678,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "HF7X2LbDFqhLUa3upA6d7TakUHfdsn6QAkwpwsiqpump",
-   "age_s": 51,
+   "age_s": 79,
    "sol_in": 1.41,
    "buys": 5,
    "sells": 2,
@@ -2642,7 +2696,7 @@
    "symbol": "PILLY",
    "name": "Pilly",
    "mint": "GQFktai1paSchag9pvwWe6fEehzavP2PW8724FSTVTY1",
-   "age_s": 74,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2660,7 +2714,7 @@
    "symbol": "Own",
    "name": "Own",
    "mint": "HARqpR86bQvubrKNcJtHkeRXCAk5x4HA27De9MH7pump",
-   "age_s": 74,
+   "age_s": 102,
    "sol_in": -0.18,
    "buys": 3,
    "sells": 8,
@@ -2678,7 +2732,7 @@
    "symbol": "VARG",
    "name": "Elon Varga",
    "mint": "728KXJTcJdwR7PdgeXPy11J8HMXgJqVLz877EmmoujyM",
-   "age_s": 76,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2696,7 +2750,7 @@
    "symbol": "SAVECYBER",
    "name": "Save the Cybertruck",
    "mint": "6KdGBUBBobDewStCnvYza5ZR1ntapUytSHVf87dsx85s",
-   "age_s": 95,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2714,7 +2768,7 @@
    "symbol": "IT",
    "name": "Inu Trenching",
    "mint": "9wq5Poxnga9YLQuwV8za2VLJvSXFZmZawYkAQ6mopump",
-   "age_s": 113,
+   "age_s": 141,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2732,7 +2786,7 @@
    "symbol": "TERRAHORSE",
    "name": "TERRABOT",
    "mint": "2VkXatq9bvjis1QFWm2qEJRwuWzcjjxCH2VCv7w3pump",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2750,7 +2804,7 @@
    "symbol": "OPCAT",
    "name": "OP_Cat",
    "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2768,7 +2822,7 @@
    "symbol": "MOPCAT",
    "name": "Mopping Cat",
    "mint": "HMsMQfaYKgqapzdyqmgnqvRzAHeEABewwDJdg1mDpump",
-   "age_s": 133,
+   "age_s": 161,
    "sol_in": 2.96,
    "buys": 24,
    "sells": 32,
@@ -2781,60 +2835,6 @@
    "web": "https://www.tiktok.com/effect/AR-Cat-Mopping-4793274873",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "GROKTIMUS",
-   "name": "Groktimus",
-   "mint": "HK8NuKAG8zGyKKtJsr3QXezkCNcNJb5AD3uegBRipump",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "NIGGER",
-   "name": "TJR IS A NIGGER",
-   "mint": "6VHxZyzuPgZihDb4GGxGCX6iXJ1mnvpS3mCAfrhVwAcR",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 40.4,
-   "dev_pct": 18.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "dad",
-   "name": "dance",
-   "mint": "8G1MrwgYRzATem4SZBH6aJfHyaxXtBEfD9BzQ9k6pump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": "https://www.tiktok.com/@johnnyblay/video/7709742844637990158?is_from_webapp=1&sender_device=pc",
-   "status": "rejected: odd curve reading: virtual SOL 4.307 is not 30 + real SOL 0.01481 (off -25.71 SOL)",
-   "why": "odd curve reading: virtual SOL 4.307 is not 30 + real SOL 0.01481 (off -25.71 SOL)"
   }
  ],
  "strategies": [
