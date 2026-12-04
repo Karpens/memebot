@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T02:37:47Z",
+ "updated": "2026-12-04T02:38:20Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 649,
+  "flagged": 650,
   "checked": 1,
   "filtered": 0,
-  "lines": 1036,
+  "lines": 1039,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "LAC",
-   "why": "snipe",
-   "t": "2026-12-04T02:32:22Z"
-  },
   {
    "coin": "KHN",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "PINK",
    "why": "snipe",
    "t": "2026-12-04T02:36:19Z"
+  },
+  {
+   "coin": "SHARKI",
+   "why": "snipe",
+   "t": "2026-12-04T02:37:56Z"
   }
  ],
  "curve": [
@@ -944,6 +944,10 @@
   [
    1796351820,
    48.9
+  ],
+  [
+   1796351880,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1000,33 +1004,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T01:42:16Z",
-   "time": "02:42:16",
-   "agent": "SCANNER",
-   "coin": "Nomoji",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 19.3 SOL in · +166% since the create · mcap 77 SOL",
-   "n": 837
-  },
-  {
-   "t": "2026-12-04T01:42:17Z",
-   "time": "02:42:17",
-   "agent": "SCANNER",
-   "coin": "$JORDSHEEP",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 838
-  },
-  {
-   "t": "2026-12-04T01:42:40Z",
-   "time": "02:42:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 14 rejected (snipe not bought: only to size 6, mayhem mode 4, serial launcher 2)",
-   "n": 839
-  },
   {
    "t": "2026-12-04T01:42:44Z",
    "time": "02:42:44",
@@ -2799,6 +2776,33 @@
    "action": "scan",
    "text": "new pairs · 5.8 a minute · 0 watched · 20 rejected (serial launcher 15, snipe not bought: only to size 3, no symbol or name 1)",
    "n": 1036
+  },
+  {
+   "t": "2026-12-04T02:37:56Z",
+   "time": "03:37:56",
+   "agent": "SCANNER",
+   "coin": "SHARKI",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.2 SOL in · +1% since the create · mcap 32 SOL",
+   "n": 1037
+  },
+  {
+   "t": "2026-12-04T02:37:56Z",
+   "time": "03:37:56",
+   "agent": "SIZER",
+   "coin": "SHARKI",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1038
+  },
+  {
+   "t": "2026-12-04T02:38:10Z",
+   "time": "03:38:10",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.2 a minute · 0 watched · 13 rejected (serial launcher 8, snipe not bought: only to size 3, mayhem mode 2)",
+   "n": 1039
   }
  ],
  "nights": [
@@ -2988,7 +2992,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 645 (96 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 645 (96 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2996,15 +3000,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 3124,
-    "last_event_age_s": 17.5,
+    "events": 3126,
+    "last_event_age_s": 8.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 43861,
+    "events": 43878,
     "last_event_age_s": 0.2,
     "errors": 180,
     "last_error": "8pPs5M7L: not a curve account (0 bytes)"
@@ -3012,8 +3016,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1693,
-    "last_event_age_s": 89.1,
+    "events": 1694,
+    "last_event_age_s": 25.1,
     "errors": 164,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3028,7 +3032,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 5.2,
   "watching": 0,
-  "followed": 15,
+  "followed": 10,
   "odd_readings": 645,
   "odd_coins": 96
  },
@@ -3077,23 +3081,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19870,
+   "sent": 19905,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19870,
+   "sent": 19905,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SHARKI",
+   "name": "Sharki",
+   "mint": "7pTXKt43E52Xv9iDQvaFSvG2ANT3LCr9KJz1FHgmpump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.4,
+   "dev_pct": 6.0,
+   "big_sell": 0.17,
+   "x": "https://x.com/SharkiOnSol",
+   "tg": false,
+   "web": "https://sharkionsol.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "1hinsakw",
    "name": "46878369heious",
    "mint": "9gAAV7mcV7SVy2FoFLfyktSbj2L7yyZps1KvEe9Spump",
-   "age_s": 17,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3111,12 +3133,12 @@
    "symbol": "PINK",
    "name": "Pink Diamond",
    "mint": "7VUT9bFkGTerShyCkTUev6rLWpYs9DaDYyvJcAyj7g5R",
-   "age_s": 89,
-   "sol_in": 1.85,
-   "buys": 17,
-   "sells": 7,
-   "rise_pct": 8.8,
-   "mcap_sol": 62.5,
+   "age_s": 122,
+   "sol_in": 3.34,
+   "buys": 18,
+   "sells": 10,
+   "rise_pct": 16.2,
+   "mcap_sol": 66.7,
    "dev_pct": 32.4,
    "big_sell": 0.63,
    "x": "https://x.com/anlmesko/status/2128678725659353298",
@@ -3129,7 +3151,7 @@
    "symbol": "yo",
    "name": "108 mill views?!?!",
    "mint": "7bp43MQ7C3wNDxwcYcp4HukMtoWw7oh2EYEN6AzWndhb",
-   "age_s": 100,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3147,7 +3169,7 @@
    "symbol": "BILLI",
    "name": "BILLIon",
    "mint": "Gg3WqDJ26uQCJqXTY1QSD5GcLDj7R5LDwQ5az5Lupump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3165,7 +3187,7 @@
    "symbol": "yo",
    "name": "108 mill views?!?!",
    "mint": "Dc4gz6L1eFLmGn98TtbP1LzdYpNPKkdk5QQPfh4pwYyv",
-   "age_s": 103,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3183,7 +3205,7 @@
    "symbol": "R3K",
    "name": "R3k",
    "mint": "9MEhwBsJ1V5FtfCCJTQhLS51x4GSMiX8F3kKMFpyo96u",
-   "age_s": 106,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3201,7 +3223,7 @@
    "symbol": "yo",
    "name": "108 mill views?!?!",
    "mint": "6oniDmJ7hRxY7ghVv4dtYmV2zhK7yei8URgLrrfKGj5S",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3219,7 +3241,7 @@
    "symbol": "yo",
    "name": "108 mill views?!?!",
    "mint": "CDehweBhtJCSBLxuJzvym3cxvKXbKXNrHnoE25QT1ojp",
-   "age_s": 110,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3237,7 +3259,7 @@
    "symbol": "yo",
    "name": "108 mill views?!?!",
    "mint": "B3Rjx7zB5fyaV9fjzHdm8fV6zpcCizArrQKeSUP7twzR",
-   "age_s": 114,
+   "age_s": 147,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3255,7 +3277,7 @@
    "symbol": "I.N.G.N.I.",
    "name": "I.N.G.N.I.",
    "mint": "55iyYLy3cXWnJFjsrFCYQ88sYWtFa2NpXBMYAdg3mV35",
-   "age_s": 139,
+   "age_s": 172,
    "sol_in": -0.49,
    "buys": 0,
    "sells": 1,
@@ -3273,7 +3295,7 @@
    "symbol": "I.N.G.N.I.",
    "name": "I.N.G.N.I.",
    "mint": "C8bk47vnGt7sCtU7sKyQm3CDPnWu3xB7Lsav2Q5kAeKT",
-   "age_s": 142,
+   "age_s": 175,
    "sol_in": -0.49,
    "buys": 0,
    "sells": 1,
@@ -3286,132 +3308,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "yo",
-   "name": "108 mill views?!?!",
-   "mint": "x5TPPkSSz4Mr2oSHfXLTofcLL8C67vyizqk6kjaQ2CW",
-   "age_s": 155,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Strawberriiisa/status/2128672681742491735?a=n2MNuMW-p1rwWIumpWk&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 69 more coins in 60 min",
-   "why": "serial launcher: 69 more coins in 60 min"
-  },
-  {
-   "symbol": "yo",
-   "name": "108 mill views?!?!",
-   "mint": "9mDHkRfG7RisJ15XDvLaKFJhKsk8gnGRJu3gDL11fDrX",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Strawberriiisa/status/2128672681742491735?a=n2MNuMW-p1rwWIumpWk&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 68 more coins in 60 min",
-   "why": "serial launcher: 68 more coins in 60 min"
-  },
-  {
-   "symbol": "yo",
-   "name": "108 mill views?!?!",
-   "mint": "BKCFDhezJ6YDcWUUVgHR1fiTtci9AxeHAMfMvHUEaVg",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Strawberriiisa/status/2128672681742491735?a=n2MNuMW-p1rwWIumpWk&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 67 more coins in 60 min",
-   "why": "serial launcher: 67 more coins in 60 min"
-  },
-  {
-   "symbol": "yo",
-   "name": "108 mill views?!?!",
-   "mint": "7Fu4kWAmFe2HdLGi1eCG45jJ3sWwnRm8tctm9Qz6YfZR",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Strawberriiisa/status/2128672681742491735?a=n2MNuMW-p1rwWIumpWk&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 66 more coins in 60 min",
-   "why": "serial launcher: 66 more coins in 60 min"
-  },
-  {
-   "symbol": "yo",
-   "name": "108 mill views?!?!",
-   "mint": "EgsVh3147ifmmpJ9PesKnXPrLPb2jLeq4qZLWTL2eLaf",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Strawberriiisa/status/2128672681742491735?a=n2MNuMW-p1rwWIumpWk&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 65 more coins in 60 min",
-   "why": "serial launcher: 65 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "HSxctnC7EnQHPw9SZrhm7Svdk4xqiNxgE2Zkd1tkpN3n",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "Anthropic",
-   "name": "Anthropic | Official Team",
-   "mint": "17toNsYiWdfbbkMD1cMZ4DSKHnpJoeAvtttbQcNpump",
-   "age_s": 173,
-   "sol_in": 0.16,
-   "buys": 7,
-   "sells": 4,
-   "rise_pct": 1.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.0,
-   "big_sell": 17.55,
-   "x": "https://x.com/AnthropicAI",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
