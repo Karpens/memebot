@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:47:13Z",
+ "updated": "2026-12-04T09:47:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,26 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1443,
+  "flagged": 1445,
   "checked": 1,
   "filtered": 0,
-  "lines": 2496,
+  "lines": 2499,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "PerpsCard",
-   "why": "snipe",
-   "t": "2026-12-04T09:42:42Z"
-  },
-  {
-   "coin": "Debo",
-   "why": "snipe",
-   "t": "2026-12-04T09:43:01Z"
-  },
   {
    "coin": "QE",
    "why": "snipe",
@@ -70,13 +60,19 @@
    "coin": "CHER",
    "why": "snipe",
    "t": "2026-12-04T09:46:03Z"
+  },
+  {
+   "coin": "Pois",
+   "why": "snipe",
+   "t": "2026-12-04T09:47:18Z"
+  },
+  {
+   "coin": "SHIBAM",
+   "why": "snipe",
+   "t": "2026-12-04T09:47:21Z"
   }
  ],
  "curve": [
-  [
-   1796341620,
-   48.9
-  ],
   [
    1796341680,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796377590,
    48.9
+  ],
+  [
+   1796377650,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,33 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T08:46:38Z",
-   "time": "09:46:38",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.8 a minute · 0 watched · 3 rejected (snipe not bought: last min of th 2, serial launcher 1)",
-   "n": 2297
-  },
-  {
-   "t": "2026-12-04T08:47:30Z",
-   "time": "09:47:30",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 2298
-  },
-  {
-   "t": "2026-12-04T08:47:31Z",
-   "time": "09:47:31",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 2299
-  },
   {
    "t": "2026-12-04T08:47:43Z",
    "time": "09:47:43",
@@ -4327,6 +4300,33 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, mayhem mode 5, serial launcher 1)",
    "n": 2496
+  },
+  {
+   "t": "2026-12-04T09:47:18Z",
+   "time": "10:47:18",
+   "agent": "SCANNER",
+   "coin": "Pois",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2497
+  },
+  {
+   "t": "2026-12-04T09:47:18Z",
+   "time": "10:47:18",
+   "agent": "SIZER",
+   "coin": "Pois",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2498
+  },
+  {
+   "t": "2026-12-04T09:47:21Z",
+   "time": "10:47:21",
+   "agent": "SCANNER",
+   "coin": "SHIBAM",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · -0.2 SOL in · -1% since the create · mcap 29 SOL",
+   "n": 2499
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1422 (228 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1422 (228 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,25 +4519,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 269,
-    "last_event_age_s": 31.1,
+    "events": 272,
+    "last_event_age_s": 11.9,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3792,
-    "last_event_age_s": 0.4,
+    "events": 3814,
+    "last_event_age_s": 2.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 187,
-    "last_event_age_s": 71.0,
-    "errors": 9,
+    "connected": false,
+    "events": 189,
+    "last_event_age_s": 15.2,
+    "errors": 10,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -4549,9 +4549,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 1422,
   "odd_coins": 228
  },
@@ -4600,23 +4600,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3811,
+   "sent": 3840,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3814,
+   "sent": 3843,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$RECESSION",
+   "name": "Recession",
+   "mint": "6t6ePJviQ7fSsGtNazZL6PEnXeMMCWFqnxtsfCYipump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SHIBAM",
+   "name": "Mega Shiba",
+   "mint": "Dj1oq8RZMYtCZGq3u14rRhAERKJ9R6uzKDYFYwuqpump",
+   "age_s": 20,
+   "sol_in": -0.69,
+   "buys": 0,
+   "sells": 2,
+   "rise_pct": -4.4,
+   "mcap_sol": 28.5,
+   "dev_pct": 3.4,
+   "big_sell": 0.46,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Pois",
+   "name": "Pois",
+   "mint": "5wRANWjmrpuHmGH6wemHNiC6T3nkNesA4F9okSRJpump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/CainFinance",
+   "tg": false,
+   "web": "https://x.com/CainFinance",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "8MqtV8Bag2myLZZzBxq1i484EkU8VseKTtDQJhn8pump",
-   "age_s": 31,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,7 +4688,7 @@
    "symbol": "RICK COIN",
    "name": "RICK ROLL COIN",
    "mint": "6CMAt1BnwCGxTn7ExF2EfXVqB8GuweygApnrsd6Ypump",
-   "age_s": 56,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4706,7 @@
    "symbol": "CHER",
    "name": "NEW CHERNOBYL",
    "mint": "3XKeZvZBR51XQtERwn22LgUXJCAutW8CiWo3gv4Fpump",
-   "age_s": 71,
+   "age_s": 98,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4670,7 +4724,7 @@
    "symbol": "TRAVSON",
    "name": "TRAVSON",
    "mint": "9C6iKUcZVS9sBJmZitR5fYWj1SY1g7w3YUhbs1pepump",
-   "age_s": 80,
+   "age_s": 107,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4688,7 +4742,7 @@
    "symbol": "QS",
    "name": "QuantSuits",
    "mint": "z14qJjwGJz624sZgd7GTatWeEdBJUdsX7Dv3TtRpump",
-   "age_s": 90,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4760,7 @@
    "symbol": "QS",
    "name": "QuantSuits",
    "mint": "9PSqgFpcrzyeDETuGEeFQMFp8bXtCzatPndffReMpump",
-   "age_s": 108,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4778,7 @@
    "symbol": "$RECESSION",
    "name": "Recession",
    "mint": "6V2hXZmxuNi7n9ZSpT59ujnmdbBvYu25kCxeirzspump",
-   "age_s": 124,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4796,7 @@
    "symbol": "ZERO",
    "name": "0",
    "mint": "Q78zcMMt6sdigGa6egWzHkYpjmc3BypmBEbHLPrpump",
-   "age_s": 133,
+   "age_s": 160,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 3,
@@ -4760,7 +4814,7 @@
    "symbol": "soalna",
    "name": "SOL",
    "mint": "AEXMkKLeqXzYpYEAmABGURAyHfqbfyRgHrCKq8aApump",
-   "age_s": 139,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4773,60 +4827,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "KEYINU",
-   "name": "Keyboard Inu",
-   "mint": "CDpzdJZbousUNDQGcz1G1s6asAkbi25CzQJWAMR7pump",
-   "age_s": 154,
-   "sol_in": 16.46,
-   "buys": 50,
-   "sells": 46,
-   "rise_pct": 124.3,
-   "mcap_sol": 76.3,
-   "dev_pct": 10.0,
-   "big_sell": 3.3,
-   "x": "https://x.com/barnsrebirth0/status/2128786042434068931?a=B69xK4fP3kBH3srSrRo&s=20",
-   "tg": false,
-   "web": "https://x.com/nexta_tv/status/2128708374795620703?a=9btG__wjIY25YVcAaRI&s=20",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Snigga",
-   "name": "Snigga",
-   "mint": "GGbQMzRirf5ww382FJpCDoYyFTW4vrdTy3kYdyG2pump",
-   "age_s": 165,
-   "sol_in": 1.05,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 7.0,
-   "mcap_sol": 31.3,
-   "dev_pct": 2.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": "https://www.youtube.com/watch?v=l4te_cUJJY0",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "$RECESSION",
-   "name": "Recession",
-   "mint": "8Mv9or6Bo7R1XMweByH6Dubm737JmGMdPXDCS6vNpump",
-   "age_s": 175,
-   "sol_in": -0.06,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": -0.4,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.2,
-   "big_sell": 0.06,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
