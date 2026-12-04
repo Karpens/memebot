@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T02:27:56Z",
+ "updated": "2026-12-04T02:28:29Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 627,
+  "flagged": 628,
   "checked": 1,
   "filtered": 0,
-  "lines": 1000,
+  "lines": 1002,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "ROBLOX2",
-   "why": "snipe",
-   "t": "2026-12-04T02:24:43Z"
-  },
   {
    "coin": "geoff",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "memestock",
    "why": "snipe",
    "t": "2026-12-04T02:27:38Z"
+  },
+  {
+   "coin": "PARCEL",
+   "why": "snipe",
+   "t": "2026-12-04T02:28:21Z"
   }
  ],
  "curve": [
@@ -904,6 +904,10 @@
   [
    1796351220,
    48.9
+  ],
+  [
+   1796351280,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -960,24 +964,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T01:32:17Z",
-   "time": "02:32:17",
-   "agent": "SCANNER",
-   "coin": "SHER",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 801
-  },
-  {
-   "t": "2026-12-04T01:32:26Z",
-   "time": "02:32:26",
-   "agent": "SCANNER",
-   "coin": "L&C",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 802
-  },
   {
    "t": "2026-12-04T01:32:29Z",
    "time": "02:32:29",
@@ -2759,6 +2745,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 1000
+  },
+  {
+   "t": "2026-12-04T02:28:05Z",
+   "time": "03:28:05",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, serial launcher 2)",
+   "n": 1001
+  },
+  {
+   "t": "2026-12-04T02:28:21Z",
+   "time": "03:28:21",
+   "agent": "SCANNER",
+   "coin": "PARCEL",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 25.5 SOL in · +233% since the create · mcap 99 SOL",
+   "n": 1002
   }
  ],
  "nights": [
@@ -2948,7 +2952,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 641 (94 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 641 (94 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2956,15 +2960,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 3061,
-    "last_event_age_s": 17.4,
+    "events": 3063,
+    "last_event_age_s": 4.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 43153,
+    "events": 43184,
     "last_event_age_s": 0.3,
     "errors": 180,
     "last_error": "8pPs5M7L: not a curve account (0 bytes)"
@@ -2972,8 +2976,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1647,
-    "last_event_age_s": 19.2,
+    "events": 1648,
+    "last_event_age_s": 8.8,
     "errors": 160,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -2986,9 +2990,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 7,
   "odd_readings": 641,
   "odd_coins": 94
  },
@@ -3037,28 +3041,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19241,
+   "sent": 19276,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19241,
+   "sent": 19276,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PARCEL",
+   "name": "Parcel",
+   "mint": "7LKHnW1kNTbrFxRh1tyxWUgnTPrj9pr1qRo1JBqTpump",
+   "age_s": 8,
+   "sol_in": 22.66,
+   "buys": 3,
+   "sells": 5,
+   "rise_pct": 200.7,
+   "mcap_sol": 89.0,
+   "dev_pct": 3.0,
+   "big_sell": 2.77,
+   "x": "https://x.com/ParceldotTrade",
+   "tg": false,
+   "web": "https://www.parcel.trade/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "memestock",
    "name": "memestock",
    "mint": "6WTGHhH3rH5bNRKgX1PnWf8zkcDp7eJmLY4nWRzUpump",
-   "age_s": 19,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 52,
+   "sol_in": 0.06,
+   "buys": 2,
    "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "rise_pct": 0.4,
+   "mcap_sol": 28.2,
    "dev_pct": 0.2,
    "big_sell": 0.0,
    "x": false,
@@ -3071,14 +3093,14 @@
    "symbol": "CRAFT",
    "name": "Comet Craft",
    "mint": "2JzuJSc1KdoryGfeVqLKCrfdte2kFuuY3VQWmXrLcnMn",
-   "age_s": 51,
-   "sol_in": 0.46,
+   "age_s": 84,
+   "sol_in": 0.16,
    "buys": 3,
-   "sells": 0,
-   "rise_pct": 3.1,
-   "mcap_sol": 28.8,
+   "sells": 1,
+   "rise_pct": 1.1,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.3,
    "x": false,
    "tg": false,
    "web": "https://oasis-plant-rgs8o.ship.place/",
@@ -3089,7 +3111,7 @@
    "symbol": "HPM",
    "name": "High Power Microwave",
    "mint": "FZ3JR4omWxmeXW4HNwCJAXWshyBWMwAbKaAGYq5Upump",
-   "age_s": 57,
+   "age_s": 90,
    "sol_in": 2.18,
    "buys": 4,
    "sells": 8,
@@ -3107,7 +3129,7 @@
    "symbol": "JONES",
    "name": "The Jones Benchmark",
    "mint": "7uAEEFiED9E5BtYVsLfqbuVvpxFuBBxV969vnod9STj3",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3125,7 +3147,7 @@
    "symbol": "CRAB",
    "name": "Sideways Crab",
    "mint": "EN8ngboFLwYjFFZQhvP87GBjVKngkv66St8hoa2Ppump",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3143,7 +3165,7 @@
    "symbol": "Milkers",
    "name": "Memescope Cleanse",
    "mint": "EMNQdQDZAyKjyFCaMDyScLGh96ay7o1XZQZqpt2Qpump",
-   "age_s": 138,
+   "age_s": 171,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3152,60 +3174,6 @@
    "dev_pct": 3.4,
    "big_sell": 0.0,
    "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "HPM",
-   "name": "High Power Microwave",
-   "mint": "A1wkmMQeneCUbrDYMUZ2b8GcNZC5TnHQMunxHbMi65yP",
-   "age_s": 152,
-   "sol_in": -3.04,
-   "buys": 11,
-   "sells": 12,
-   "rise_pct": -16.2,
-   "mcap_sol": 33.6,
-   "dev_pct": 17.7,
-   "big_sell": 7.34,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "MICROWAVE",
-   "name": "The Microwave",
-   "mint": "5xKc3f6g2QTCCATFHriGAB3sWbMeWT7wPqK6Rptcpump",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 3,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.32,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "geoff",
-   "name": "geoff",
-   "mint": "DnzhuVXM3smkXtEuNr2mcpa2C5okvRQchRa2wDkopump",
-   "age_s": 174,
-   "sol_in": -0.99,
-   "buys": 1,
-   "sells": 9,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 2.49,
-   "x": "https://x.com/GeoffreyHuntley",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
