@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T14:27:30Z",
+ "updated": "2026-12-04T14:28:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1606,
   "checked": 1,
   "filtered": 0,
-  "lines": 2840,
+  "lines": 2841,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -73,10 +73,6 @@
   }
  ],
  "curve": [
-  [
-   1796358420,
-   48.9
-  ],
   [
    1796358480,
    48.9
@@ -2472,6 +2468,10 @@
   [
    1796394390,
    48.9
+  ],
+  [
+   1796394485,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2528,15 +2528,6 @@
   }
  ],
  "log": [
-  {
-   "t": "2026-12-04T10:42:48Z",
-   "time": "11:42:48",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.4 a minute · 0 watched · 7 rejected (serial launcher 4, snipe not bought: only to size 3)",
-   "n": 2641
-  },
   {
    "t": "2026-12-04T10:43:06Z",
    "time": "11:43:06",
@@ -4327,6 +4318,15 @@
    "action": "tape",
    "text": "tape 2026-12-04T13 · 471 lines (0 curve readings) · 0.1 MB · 0 coins",
    "n": 2840
+  },
+  {
+   "t": "2026-12-04T14:28:05Z",
+   "time": "15:28:05",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 2841
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 0 watched · ws off · odd curve readings 1657 (264 coins, never a price) · live 1s",
+  "feed": "pumpportal down · curve poll 1 s · 0 watched · ws off · odd curve readings 1657 (264 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,26 +4519,26 @@
    {
     "name": "pumpportal",
     "connected": false,
-    "events": 768,
-    "last_event_age_s": 9761.4,
-    "errors": 151,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": false,
-    "events": 9721,
-    "last_event_age_s": 9068.4,
+    "events": 0,
+    "last_event_age_s": null,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 471,
-    "last_event_age_s": 9757.5,
-    "errors": 43,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4600,13 +4600,13 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21708,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21711,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   }
