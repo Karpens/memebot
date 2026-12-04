@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:23:27Z",
+ "updated": "2026-12-04T08:23:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1311,
+  "flagged": 1312,
   "checked": 1,
   "filtered": 0,
-  "lines": 2255,
+  "lines": 2256,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "SUZY",
-   "why": "snipe",
-   "t": "2026-12-04T08:16:20Z"
-  },
   {
    "coin": "GOYDL",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "FERRET",
    "why": "snipe",
    "t": "2026-12-04T08:23:21Z"
+  },
+  {
+   "coin": "BTC",
+   "why": "snipe",
+   "t": "2026-12-04T08:23:55Z"
   }
  ],
  "curve": [
@@ -2385,15 +2385,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T07:21:52Z",
-   "time": "08:21:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 21 rejected (snipe not bought: only to size 11, serial launcher 7, mayhem mode 3)",
-   "n": 2056
-  },
-  {
    "t": "2026-12-04T07:22:00Z",
    "time": "08:22:00",
    "agent": "SCANNER",
@@ -4183,6 +4174,15 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 7 rejected (mayhem mode 4, snipe not bought: only to size 2, serial launcher 1)",
    "n": 2255
+  },
+  {
+   "t": "2026-12-04T08:23:55Z",
+   "time": "09:23:55",
+   "agent": "SCANNER",
+   "coin": "BTC",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.5 SOL in · +3% since the create · mcap 37 SOL",
+   "n": 2256
   }
  ],
  "nights": [
@@ -4367,7 +4367,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4375,24 +4375,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2195,
-    "last_event_age_s": 1.0,
+    "events": 2200,
+    "last_event_age_s": 0.7,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 28943,
-    "last_event_age_s": 3.3,
+    "events": 28969,
+    "last_event_age_s": 0.4,
     "errors": 1,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1204,
-    "last_event_age_s": 5.6,
+    "events": 1208,
+    "last_event_age_s": 1.4,
     "errors": 59,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4405,9 +4405,9 @@
   "exit_ms": 210,
   "exit_last_ms": 210,
   "launch_to_entry_s": 1,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 3,
+  "followed": 7,
   "odd_readings": 1409,
   "odd_coins": 220
  },
@@ -4456,23 +4456,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20209,
+   "sent": 20238,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20209,
+   "sent": 20238,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BTC",
+   "name": "Bye To Crypto",
+   "mint": "G12pjTPGaMZwLh9AbjMQKnD3YeHb8W3WXLKqsRopump",
+   "age_s": 1,
+   "sol_in": 0.48,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 2.9,
+   "mcap_sol": 36.8,
+   "dev_pct": 12.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/herrdevs/status/2128767206687412409?a=szFQ-86hhQRjWJIJgrA&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SUZY",
+   "name": "Moo Chachu",
+   "mint": "YEvKYZK6PKXzGR6ZpMVvdfMopyChwEAcJDobd1Lpump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/BaggyWorks/status/2128741048604402021?s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "TOAST",
+   "name": "Toast Lounger",
+   "mint": "68pqrzBwhF2U4atJogmcCq2nQRGTVn2pP3kxmT4en54Z",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "FEAR",
+   "name": "Fearcoin",
+   "mint": "C3vj5vtDEZCE7fhq4ut1d9Jb1JzbAyRRweQzNpNMpump",
+   "age_s": 22,
+   "sol_in": 12.48,
+   "buys": 10,
+   "sells": 9,
+   "rise_pct": 90.1,
+   "mcap_sol": 64.2,
+   "dev_pct": 9.6,
+   "big_sell": 1.71,
+   "x": "https://x.com/ZzzzzSol/status/2128767147790700727",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "SEX",
    "name": "Satoshi Elon X",
    "mint": "A644nMaXRCFNkbDUgPZTJQN2AMwrQ7r9Hgjph7dpump",
-   "age_s": 1,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4490,12 +4562,12 @@
    "symbol": "FERRET",
    "name": "Chonky Ferret",
    "mint": "3MdFqXqpmWVevgGk1i15WN4869xV9ENeokDrvbnfpump",
-   "age_s": 6,
-   "sol_in": -1.28,
+   "age_s": 34,
+   "sol_in": -1.78,
    "buys": 0,
-   "sells": 1,
-   "rise_pct": -7.9,
-   "mcap_sol": 28.9,
+   "sells": 2,
+   "rise_pct": -10.9,
+   "mcap_sol": 28.0,
    "dev_pct": 6.0,
    "big_sell": 1.28,
    "x": false,
@@ -4508,7 +4580,7 @@
    "symbol": "TUNG",
    "name": "Tung Tung Tung Sahur",
    "mint": "6zpXRgmbwW3jCju59K9X5ZoAVSTGd8HT3Eb725X4pump",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 1,
@@ -4526,7 +4598,7 @@
    "symbol": "NEXA$$",
    "name": "NEXA COIN",
    "mint": "FBoPkLTQ738aoFZmc98zZJkh2VA3acmvziJbBLy3pump",
-   "age_s": 46,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4544,7 +4616,7 @@
    "symbol": "SUZY",
    "name": "Moo Chachu",
    "mint": "AK4XfgCc6Fq4dPsfBnUBah5rP5D4sTTiSZjP7zmCpump",
-   "age_s": 110,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4562,7 +4634,7 @@
    "symbol": "SEX",
    "name": "Satoshi Elon X",
    "mint": "7jWgYWpyV3yeCh7PcuF7RnFmA7vGaj9KJbRkoVuwpump",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4580,7 +4652,7 @@
    "symbol": "NORTHKOREA",
    "name": "BINANCE HACK",
    "mint": "5L9WTRKKj6xuqidmoj3G7L85MC94ge2stgkzmTPipump",
-   "age_s": 129,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4598,7 +4670,7 @@
    "symbol": "NORTHKOREA",
    "name": "BINANCE HACK",
    "mint": "J6rrp1yBurA7xWzQ9tfVnembNBKts9wMnBnGLQwQpump",
-   "age_s": 151,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
