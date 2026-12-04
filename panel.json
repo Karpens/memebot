@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T08:29:14Z",
+ "updated": "2026-12-04T08:29:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,21 +21,16 @@
   "start_equity": 50.22,
   "started": "2026-12-03T23:00:00Z",
   "scans": 0,
-  "flagged": 1317,
+  "flagged": 1318,
   "checked": 1,
   "filtered": 0,
-  "lines": 2266,
+  "lines": 2269,
   "last_rug": {
    "coin": "SI",
    "pass": true
   }
  },
  "flags": [
-  {
-   "coin": "TUNG",
-   "why": "snipe",
-   "t": "2026-12-04T08:23:07Z"
-  },
   {
    "coin": "FERRET",
    "why": "snipe",
@@ -70,6 +65,11 @@
    "coin": "VAMPOOR",
    "why": "snipe",
    "t": "2026-12-04T08:27:37Z"
+  },
+  {
+   "coin": "AQLTEST",
+   "why": "snipe",
+   "t": "2026-12-04T08:29:22Z"
   }
  ],
  "curve": [
@@ -2409,33 +2409,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T07:24:15Z",
-   "time": "08:24:15",
-   "agent": "SCANNER",
-   "coin": "QE",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 1.5 SOL in · +10% since the create · mcap 33 SOL",
-   "n": 2067
-  },
-  {
-   "t": "2026-12-04T07:24:21Z",
-   "time": "08:24:21",
-   "agent": "SCANNER",
-   "coin": "TSC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.7737 is not 30 + real SOL 0 (off -29.23 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1269 odd readings from 203 coins tonight",
-   "n": 2068
-  },
-  {
-   "t": "2026-12-04T07:24:27Z",
-   "time": "08:24:27",
-   "agent": "SCANNER",
-   "coin": "Banger",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.03816 is not 30 + real SOL 0.01457 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1270 odd readings from 204 coins tonight",
-   "n": 2069
-  },
-  {
    "t": "2026-12-04T07:24:28Z",
    "time": "08:24:28",
    "agent": "SCANNER",
@@ -4207,6 +4180,33 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (mayhem mode 4, snipe not bought: only to size 3, no bonding curve key 1)",
    "n": 2266
+  },
+  {
+   "t": "2026-12-04T08:29:22Z",
+   "time": "09:29:22",
+   "agent": "SCANNER",
+   "coin": "AQLTEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2267
+  },
+  {
+   "t": "2026-12-04T08:29:22Z",
+   "time": "09:29:22",
+   "agent": "SIZER",
+   "coin": "AQLTEST",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2268
+  },
+  {
+   "t": "2026-12-04T08:29:29Z",
+   "time": "09:29:29",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (mayhem mode 5, snipe not bought: only to size 3)",
+   "n": 2269
   }
  ],
  "nights": [
@@ -4391,7 +4391,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1409 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4399,15 +4399,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2215,
-    "last_event_age_s": 9.0,
+    "events": 2217,
+    "last_event_age_s": 9.4,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29381,
+    "events": 29402,
     "last_event_age_s": 0.4,
     "errors": 1,
     "last_error": "timeout after 5 s"
@@ -4415,8 +4415,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1213,
-    "last_event_age_s": 97.4,
+    "events": 1214,
+    "last_event_age_s": 21.6,
     "errors": 59,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4431,7 +4431,7 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 2,
+  "followed": 3,
   "odd_readings": 1409,
   "odd_coins": 220
  },
@@ -4480,23 +4480,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20578,
+   "sent": 20609,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20578,
+   "sent": 20609,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "AQLTEST",
+   "name": "AQL Test",
+   "mint": "Bfhiei5iHrorKL11gfiGR9awiPKtXMeQNPdDiq3hq1yW",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://web-production-93938df9.up.railway.app/c/BhuxsW",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "404EXE",
    "name": "404EXENOTFOUND",
    "mint": "4eXis3FCyYnKX4dpW1m1BRoX7dFRueK6KSh4K8eYpump",
-   "age_s": 9,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4514,7 +4532,7 @@
    "symbol": "NORTHKOREA",
    "name": "BINANCE HACK",
    "mint": "78j7ZrpBvxZP1CRHHpBoDE4DxcUhmeo9wcRufZJepump",
-   "age_s": 31,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4532,7 +4550,7 @@
    "symbol": "NEXA$$",
    "name": "NEXA COIN",
    "mint": "8tMqDHHiqV71PEQK52uDTcneG7MJTkFNyGj947yXpump",
-   "age_s": 50,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4550,7 +4568,7 @@
    "symbol": "HOPIUM",
    "name": "HOPIUM",
    "mint": "J5ZSvWTvcV7WeHdB9sibyVKwZBJrhbKAtAXqR73qpump",
-   "age_s": 56,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4568,12 +4586,12 @@
    "symbol": "VAMPOOR",
    "name": "Vampoor",
    "mint": "4LtvtRg892qx3eFswSKS6uugiUYVohqGHZrVcLF8pump",
-   "age_s": 97,
-   "sol_in": -4.27,
-   "buys": 35,
-   "sells": 44,
-   "rise_pct": -18.1,
-   "mcap_sol": 51.1,
+   "age_s": 126,
+   "sol_in": -3.78,
+   "buys": 45,
+   "sells": 52,
+   "rise_pct": -16.2,
+   "mcap_sol": 52.3,
    "dev_pct": 35.5,
    "big_sell": 2.22,
    "x": "https://x.com/Vampoorfun/status/2128768107909103801?a=dFKMuPSFl2kLTYfv5zQ&s=20",
@@ -4586,7 +4604,7 @@
    "symbol": "WALRUS",
    "name": "Fuzzy Walrus",
    "mint": "AJSDffGHQutMCA7ZA8PtjbwWGTNdJgaiXGbm4PyApump",
-   "age_s": 125,
+   "age_s": 154,
    "sol_in": -1.47,
    "buys": 0,
    "sells": 2,
@@ -4599,24 +4617,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SolAURA",
-   "name": "SolAURA",
-   "mint": "3pbmpiWCAWpfunCdKeaKPbkCfs51euhBJDZ4cKah8aJ3",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
