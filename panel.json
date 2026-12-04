@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:10:32Z",
+ "updated": "2026-12-04T16:11:01Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1728,
   "checked": 1,
   "filtered": 0,
-  "lines": 3040,
+  "lines": 3041,
   "last_rug": {
    "coin": "SI",
    "pass": true
@@ -2529,15 +2529,6 @@
  ],
  "log": [
   {
-   "t": "2026-12-04T14:28:05Z",
-   "time": "15:28:05",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 2841
-  },
-  {
    "t": "2026-12-04T14:29:05Z",
    "time": "15:29:05",
    "agent": "SCANNER",
@@ -4327,6 +4318,15 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, serial launcher 1, no bonding curve key 1)",
    "n": 3040
+  },
+  {
+   "t": "2026-12-04T16:10:36Z",
+   "time": "17:10:36",
+   "agent": "SCANNER",
+   "coin": "CCP",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 2.195 is not 30 + real SOL 0 (off -27.8 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1734 odd readings from 287 coins tonight",
+   "n": 3041
   }
  ],
  "nights": [
@@ -4511,7 +4511,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 1733 (286 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 1734 (287 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4519,15 +4519,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 223,
-    "last_event_age_s": 10.9,
+    "events": 226,
+    "last_event_age_s": 13.2,
     "errors": 59,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5273,
+    "events": 5292,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4535,8 +4535,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 173,
-    "last_event_age_s": 10.3,
+    "events": 174,
+    "last_event_age_s": 26.3,
     "errors": 13,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4551,9 +4551,9 @@
   "launch_to_entry_s": 1,
   "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 1733,
-  "odd_coins": 286
+  "followed": 7,
+  "odd_readings": 1734,
+  "odd_coins": 287
  },
  "learner": {
   "samples": 182,
@@ -4600,30 +4600,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6543,
+   "sent": 6573,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6543,
+   "sent": 6573,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "?",
+   "name": "",
+   "mint": "EfBmC5WXiNGW14tJRLLe1XX3A3PciWMKN2Xq92yUsowm",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "LUSIA",
+   "name": "LUCIA Vice City",
+   "mint": "Gjkw4AW1uDicT9EVZDYi5W2Kno6naCzm1tVAiAdLEray",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "CCP",
+   "name": "Chinese Controlled Pussy",
+   "mint": "Eggpt6hn3WRrzNbeatK6GKXpS8bortEZd3qCMGny3FQb",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/intelligentdog9/status/2128884650466578742",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 17 more coins in 60 min",
+   "why": "serial launcher: 17 more coins in 60 min"
+  },
+  {
    "symbol": "Damien",
    "name": "Damien",
    "mint": "Gg5sJUU96tZWZ2GxqTKVRatBhGScJm6L5A26GWDMpump",
-   "age_s": 10,
-   "sol_in": 5.47,
-   "buys": 4,
-   "sells": 3,
-   "rise_pct": 38.4,
-   "mcap_sol": 41.3,
+   "age_s": 39,
+   "sol_in": 2.49,
+   "buys": 6,
+   "sells": 9,
+   "rise_pct": 16.7,
+   "mcap_sol": 34.8,
    "dev_pct": 3.4,
-   "big_sell": 0.52,
+   "big_sell": 0.97,
    "x": "https://x.com/Damien_PF/status/2128884533554782649",
    "tg": false,
    "web": "https://www.instagram.com/3ddamien.off/",
@@ -4634,7 +4688,7 @@
    "symbol": "SNOOZE",
    "name": "Snooze Sloth",
    "mint": "idSYtSiExdJYySXpM9ahXSAYfsfoNzqEwXSKcDgpump",
-   "age_s": 21,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4706,7 @@
    "symbol": "Orca",
    "name": "Orca",
    "mint": "J7HJTZJqTvE5QMgMFqWt8Uvdm5imjbn6PZwgaY2bpump",
-   "age_s": 87,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4724,7 @@
    "symbol": "QITROLL",
    "name": "QiTroll",
    "mint": "3GUbou3A1xrfgd5wFGn49en25S2VyGHZ1kxaXeBEpump",
-   "age_s": 88,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4688,7 +4742,7 @@
    "symbol": "wif",
    "name": "dogewifhat",
    "mint": "7SfSDLWTcQCp3QfFLu9Syvd3dtjMKngfJ7fwD9pnL5aM",
-   "age_s": 133,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,14 +4760,14 @@
    "symbol": "Open AI",
    "name": "OpenAI | Official Team",
    "mint": "ZtFRvVatoTeqEQJMu75RjGbM7tHskNTRenY56EApump",
-   "age_s": 147,
-   "sol_in": 2.66,
-   "buys": 10,
-   "sells": 2,
-   "rise_pct": 18.5,
-   "mcap_sol": 33.1,
+   "age_s": 176,
+   "sol_in": 0.32,
+   "buys": 12,
+   "sells": 4,
+   "rise_pct": 2.2,
+   "mcap_sol": 28.6,
    "dev_pct": 0.0,
-   "big_sell": 0.03,
+   "big_sell": 2.35,
    "x": "https://x.com/openai",
    "tg": false,
    "web": "https://www.instagram.com/openai",
@@ -4724,7 +4778,7 @@
    "symbol": "fear",
    "name": "fearcoin",
    "mint": "382cNffWK9yCGoDv2qwmxZM3eTyerkYjrd61ib48pump",
-   "age_s": 149,
+   "age_s": 178,
    "sol_in": -0.02,
    "buys": 2,
    "sells": 4,
@@ -4737,24 +4791,6 @@
    "web": "https://x.com/i/trending/2128809631657164847?s=20",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BISO",
-   "name": "Bisonsaurus",
-   "mint": "HsS3mSSAH7eJ6TEn53ExG71jd5JaomA3TAGCTEyDEKNk",
-   "age_s": 171,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.1,
-   "dev_pct": 2.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
