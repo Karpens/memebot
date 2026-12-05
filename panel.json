@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:18:10Z",
+ "updated": "2026-12-05T12:18:38Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1382,
+  "flagged": 1384,
   "checked": 0,
   "filtered": 0,
-  "lines": 2600,
+  "lines": 2602,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "REKO",
-   "why": "snipe",
-   "t": "2026-12-05T12:11:22Z"
-  },
-  {
-   "coin": "Ant",
-   "why": "snipe",
-   "t": "2026-12-05T12:12:27Z"
-  },
   {
    "coin": "HOLD",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "WINKEA",
    "why": "snipe",
    "t": "2026-12-05T12:17:09Z"
+  },
+  {
+   "coin": "Solquant",
+   "why": "snipe",
+   "t": "2026-12-05T12:18:26Z"
+  },
+  {
+   "coin": "HODL",
+   "why": "snipe",
+   "t": "2026-12-05T12:18:31Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T11:05:14Z",
-   "time": "12:05:14",
-   "agent": "SCANNER",
-   "coin": "PQC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1830 odd readings from 220 coins tonight",
-   "n": 2401
-  },
-  {
-   "t": "2026-12-05T11:06:12Z",
-   "time": "12:06:12",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 14.0 a minute · 0 watched · 43 rejected (serial launcher 37, snipe not bought: only to size 3, mayhem mode 3)",
-   "n": 2402
-  },
-  {
    "t": "2026-12-05T11:07:08Z",
    "time": "12:07:08",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 6, mayhem mode 2, odd curve reading: virtual SOL i 1)",
    "n": 2600
+  },
+  {
+   "t": "2026-12-05T12:18:26Z",
+   "time": "13:18:26",
+   "agent": "SCANNER",
+   "coin": "Solquant",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.2 SOL in · +1% since the create · mcap 30 SOL",
+   "n": 2601
+  },
+  {
+   "t": "2026-12-05T12:18:31Z",
+   "time": "13:18:31",
+   "agent": "SCANNER",
+   "coin": "HODL",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 1.6 SOL in · +10% since the create · mcap 35 SOL",
+   "n": 2602
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1986 (234 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1987 (234 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1472,
-    "last_event_age_s": 61.8,
+    "events": 1475,
+    "last_event_age_s": 4.4,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23355,
+    "events": 23389,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 881,
-    "last_event_age_s": 61.2,
+    "events": 883,
+    "last_event_age_s": 7.2,
     "errors": 92,
     "last_error": "qscribe.fun: timeout after 2 s"
    }
@@ -4510,10 +4510,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 3.0,
   "watching": 0,
   "followed": 6,
-  "odd_readings": 1986,
+  "odd_readings": 1987,
   "odd_coins": 234
  },
  "learner": {
@@ -4561,23 +4561,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18453,
+   "sent": 18483,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18457,
+   "sent": 18487,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "D1LDO",
+   "name": "D1LDO",
+   "mint": "AvsphYNfZ5nDeZkByPxAhzGv5pSxLJbXKen5i13hpump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "HODL",
+   "name": "Diamond Hands",
+   "mint": "H6oDesrinUGwC8vReok3Q3Fr5sBrsn5SJqFjN8YcwELU",
+   "age_s": 7,
+   "sol_in": 2.07,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 13.3,
+   "mcap_sol": 36.0,
+   "dev_pct": 6.6,
+   "big_sell": 0.18,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Solquant",
+   "name": "Quantum Safe Solana Fork",
+   "mint": "BSwyAF5eoogBGQcXNBdUkHBYN5xGZQSDrxQ7f6Sapump",
+   "age_s": 12,
+   "sol_in": -0.69,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": -4.5,
+   "mcap_sol": 28.0,
+   "dev_pct": 2.4,
+   "big_sell": 0.7,
+   "x": "https://x.com/scrapemaster0x/status/2129188112613937230",
+   "tg": false,
+   "web": "https://github.com/weretuna/QuantumSolanaFork",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "WINKEA",
    "name": "Winkel Warning",
    "mint": "EAoAy89pqvA2nHbwbFjBRzLsfGWUaL9bH7SgvteApump",
-   "age_s": 61,
+   "age_s": 89,
    "sol_in": 0.26,
    "buys": 2,
    "sells": 1,
@@ -4595,7 +4649,7 @@
    "symbol": "Screaming",
    "name": "Bear Market Screaming Therapy",
    "mint": "H1PYYgbLvsRtSRtFkbCi4G7ENoeQs8opBbRncYo7pump",
-   "age_s": 82,
+   "age_s": 110,
    "sol_in": 1.8,
    "buys": 3,
    "sells": 3,
@@ -4613,7 +4667,7 @@
    "symbol": "JOE",
    "name": "Joe",
    "mint": "6H3Knfvn5HY9h3s7bYddmVUedNKtFfgh7BaDS3RVxYEi",
-   "age_s": 110,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4685,7 @@
    "symbol": "BJR",
    "name": "BOJLER",
    "mint": "BD5tDvkKp5dajKwrRZid3WPX8cZ6vjVgSFMsGpVipump",
-   "age_s": 111,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4703,7 @@
    "symbol": "BONG",
    "name": "bingbong",
    "mint": "JA1KZHwGu2mmmmPndEE41PqYq7AksFga2MBrQUYLpump",
-   "age_s": 112,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4721,7 @@
    "symbol": "Qrog",
    "name": "The Quant",
    "mint": "EUWVhTbQ3Wk3QxpCRX5L4Wn1TVNUanbLmamTBBnnpump",
-   "age_s": 145,
+   "age_s": 173,
    "sol_in": -0.67,
    "buys": 3,
    "sells": 5,
@@ -4678,42 +4732,6 @@
    "x": "https://x.com/slytherinft/status/2129187446302609511",
    "tg": false,
    "web": "https://github.com/ole-lehmann/qrog",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "HODLON",
-   "name": "HODL ON",
-   "mint": "H89MuuY8nJK4936vz5qhALV334dkU48hqoQMQsndpump",
-   "age_s": 158,
-   "sol_in": 1.83,
-   "buys": 12,
-   "sells": 7,
-   "rise_pct": 12.6,
-   "mcap_sol": 31.5,
-   "dev_pct": 0.0,
-   "big_sell": 1.3,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Walk",
-   "name": "Reverse Lambo",
-   "mint": "CGDxCNVtYDPEgbR8iBpU8dFHLpao6K1kGyTZiFVqpump",
-   "age_s": 158,
-   "sol_in": 5.87,
-   "buys": 22,
-   "sells": 37,
-   "rise_pct": 42.5,
-   "mcap_sol": 40.6,
-   "dev_pct": 1.0,
-   "big_sell": 3.4,
-   "x": false,
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
