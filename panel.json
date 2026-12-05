@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:07:56Z",
+ "updated": "2026-12-05T09:08:29Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1090,
+  "flagged": 1091,
   "checked": 0,
   "filtered": 0,
-  "lines": 2018,
+  "lines": 2021,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TEST",
-   "why": "snipe",
-   "t": "2026-12-05T09:01:35Z"
-  },
   {
    "coin": "XMASINU",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "DV",
    "why": "snipe",
    "t": "2026-12-05T09:06:19Z"
+  },
+  {
+   "coin": "LIFE",
+   "why": "snipe",
+   "t": "2026-12-05T09:08:23Z"
   }
  ],
  "curve": [
-  [
-   1796425680,
-   48.9
-  ],
   [
    1796425740,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796461627,
    48.9
+  ],
+  [
+   1796461687,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T08:00:00Z",
-   "time": "09:00:00",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape 2026-12-05T07 · 3168 lines (1924 curve readings) · 0.6 MB · 277 coins",
-   "n": 1819
-  },
-  {
-   "t": "2026-12-05T08:00:16Z",
-   "time": "09:00:16",
-   "agent": "SCANNER",
-   "coin": "JOB",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
-   "n": 1820
-  },
-  {
-   "t": "2026-12-05T08:00:24Z",
-   "time": "09:00:24",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 14.8 a minute · 0 watched · 13 rejected (mayhem mode 9, snipe not bought: only to size 3, no bonding curve key 1)",
-   "n": 1821
-  },
   {
    "t": "2026-12-05T08:00:42Z",
    "time": "09:00:42",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, serial launcher 1, mayhem mode 1)",
    "n": 2018
+  },
+  {
+   "t": "2026-12-05T09:08:02Z",
+   "time": "10:08:02",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.0 a minute · 0 watched · 3 rejected (serial launcher 1, snipe not bought: only to size 1, mayhem mode 1)",
+   "n": 2019
+  },
+  {
+   "t": "2026-12-05T09:08:23Z",
+   "time": "10:08:23",
+   "agent": "SCANNER",
+   "coin": "LIFE",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.2 SOL in · +1% since the create · mcap 39 SOL",
+   "n": 2020
+  },
+  {
+   "t": "2026-12-05T09:08:23Z",
+   "time": "10:08:23",
+   "agent": "SIZER",
+   "coin": "LIFE",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2021
   }
  ],
  "nights": [
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 547,
-    "last_event_age_s": 27.1,
+    "events": 549,
+    "last_event_age_s": 2.2,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6487,
+    "events": 6497,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 240,
-    "last_event_age_s": 96.7,
+    "events": 241,
+    "last_event_age_s": 6.9,
     "errors": 26,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4512,7 +4512,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 2,
+  "followed": 3,
   "odd_readings": 1199,
   "odd_coins": 181
  },
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6307,
+   "sent": 6342,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6311,
+   "sent": 6346,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "LIFE",
+   "name": "Life Before AI",
+   "mint": "X5Kj8NYcQtR8PiaKYZ1EqhsNoaECkxvJwZ5BJeHpump",
+   "age_s": 7,
+   "sol_in": 2.47,
+   "buys": 4,
+   "sells": 2,
+   "rise_pct": 14.5,
+   "mcap_sol": 44.5,
+   "dev_pct": 16.3,
+   "big_sell": 0.38,
+   "x": "https://x.com/gigadiggadev/status/2129140794984706436",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "FocDcq7WsDGDLYUDsfPCVQi3YC1WaXBtBEvJrEVrqd5i",
-   "age_s": 27,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4613,7 @@
    "symbol": "DV",
    "name": "DEV LOUNGE",
    "mint": "31TTD2HSkGCK3foF4xwTNDM8Vz9JPtubFUNiKX8Lpump",
-   "age_s": 96,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4631,7 @@
    "symbol": "GTA",
    "name": "GTA",
    "mint": "HGWetaapHP8Ru9mi12iCuzRCo6CP6bPiWguVSTvvpump",
-   "age_s": 112,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
