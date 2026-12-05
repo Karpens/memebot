@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:31:12Z",
+ "updated": "2026-12-05T12:31:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1395,
+  "flagged": 1396,
   "checked": 0,
   "filtered": 0,
-  "lines": 2629,
+  "lines": 2631,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SCAT",
-   "why": "snipe",
-   "t": "2026-12-05T12:21:58Z"
-  },
   {
    "coin": "$SOGGY",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "OSPREY",
    "why": "snipe",
    "t": "2026-12-05T12:30:52Z"
+  },
+  {
+   "coin": "BOBO",
+   "why": "snipe",
+   "t": "2026-12-05T12:31:25Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T11:17:35Z",
-   "time": "12:17:35",
-   "agent": "SCANNER",
-   "coin": "Bill",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.684 is not 30 + real SOL 0.3918 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1891 odd readings from 225 coins tonight",
-   "n": 2430
-  },
-  {
-   "t": "2026-12-05T11:18:19Z",
-   "time": "12:18:19",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (serial launcher 7, snipe not bought: only to size 1, mayhem mode 1)",
-   "n": 2431
-  },
-  {
    "t": "2026-12-05T11:18:20Z",
    "time": "12:18:20",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 1)",
    "n": 2629
+  },
+  {
+   "t": "2026-12-05T12:31:23Z",
+   "time": "13:31:23",
+   "agent": "SCANNER",
+   "coin": "Muskrats",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 5741 is not 30 + real SOL 0 (off +5711 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1988 odd readings from 235 coins tonight",
+   "n": 2630
+  },
+  {
+   "t": "2026-12-05T12:31:25Z",
+   "time": "13:31:25",
+   "agent": "SCANNER",
+   "coin": "BOBO",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 2.7 SOL in · +16% since the create · mcap 44 SOL",
+   "n": 2631
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1987 (234 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1988 (235 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1511,
-    "last_event_age_s": 16.3,
+    "events": 1514,
+    "last_event_age_s": 15.4,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24053,
-    "last_event_age_s": 1.0,
+    "events": 24108,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 904,
-    "last_event_age_s": 16.2,
+    "events": 906,
+    "last_event_age_s": 15.3,
     "errors": 93,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4510,11 +4510,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 5,
-  "odd_readings": 1987,
-  "odd_coins": 234
+  "followed": 7,
+  "odd_readings": 1988,
+  "odd_coins": 235
  },
  "learner": {
   "samples": 182,
@@ -4561,23 +4561,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19286,
+   "sent": 19315,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19290,
+   "sent": 19319,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BOBO",
+   "name": "Bobo the Bear",
+   "mint": "7pYXZoSNhNauk7dj3xfeimnkf7bponBh9eB3NNupump",
+   "age_s": 15,
+   "sol_in": 7.88,
+   "buys": 4,
+   "sells": 3,
+   "rise_pct": 50.3,
+   "mcap_sol": 56.7,
+   "dev_pct": 15.0,
+   "big_sell": 1.07,
+   "x": "https://x.com/bobo_bear_sol",
+   "tg": "https://t.me/bobo_the_bear_sol",
+   "web": "https://knowyourmeme.com/memes/bobo-the-bear",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Muskrats",
+   "name": "The Muskrats",
+   "mint": "EJV8j8VikGwZQbgmvuyvmPnrZHN9zrqkdSLM8UjQFoaD",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://twitter.com/EricLDaugh/status/2129191817002275241",
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 5741 is not 30 + real SOL 0 (off +5711 SOL)",
+   "why": "odd curve reading: virtual SOL 5741 is not 30 + real SOL 0 (off +5711 SOL)"
+  },
+  {
+   "symbol": "DJT",
+   "name": "Donald Jeet Trump",
+   "mint": "8ubRiv8PRiPaBLtwXmEPCKsHZdUoQopRCPPohCPw4kDt",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Barron",
    "name": "Barron Trump",
    "mint": "94X8NLtTMHyh8woAMTAVKLhsws1ijeR7tu7U3pQHpump",
-   "age_s": 16,
+   "age_s": 44,
    "sol_in": -0.06,
    "buys": 1,
    "sells": 1,
@@ -4595,12 +4649,12 @@
    "symbol": "OSPREY",
    "name": "Lazy Osprey",
    "mint": "AHWWiw4jbtDa9a7wyMrgTDc7GXDkKmxxuGMUxaYLpump",
-   "age_s": 21,
-   "sol_in": -0.67,
+   "age_s": 49,
+   "sol_in": -0.86,
    "buys": 1,
-   "sells": 3,
-   "rise_pct": -4.3,
-   "mcap_sol": 28.3,
+   "sells": 4,
+   "rise_pct": -5.5,
+   "mcap_sol": 28.0,
    "dev_pct": 3.0,
    "big_sell": 1.42,
    "x": false,
@@ -4613,12 +4667,12 @@
    "symbol": "PQC",
    "name": "PQC Kit",
    "mint": "4P1gGbULPxS95CBRdyj9VJmhfUny8A5KD827xJbDTxYT",
-   "age_s": 23,
-   "sol_in": 2.65,
-   "buys": 8,
-   "sells": 11,
-   "rise_pct": 16.7,
-   "mcap_sol": 39.6,
+   "age_s": 51,
+   "sol_in": 11.78,
+   "buys": 23,
+   "sells": 17,
+   "rise_pct": 84.0,
+   "mcap_sol": 62.5,
    "dev_pct": 9.9,
    "big_sell": 1.99,
    "x": "https://x.com/StepCoinsol8/status/2129191734710337845",
@@ -4631,7 +4685,7 @@
    "symbol": "SIRIUS",
    "name": "The Bitcoin Cat",
    "mint": "HfiwfjECDLZh5Mwj2XGFoU5PhByVCpNUQHxWftfxz2UB",
-   "age_s": 32,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4703,7 @@
    "symbol": "FLAVA",
    "name": "Floor Is Lava",
    "mint": "9DdxxDTzJQYL7JHBRkYdw7wrRCyGe4NBY8Znm4QtaXpP",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4667,7 +4721,7 @@
    "symbol": "Qsatoshi",
    "name": "Quantum Satoshi",
    "mint": "AZzPsPuETytXS8b1ysKZh6iQUjk9Z4fX4doWKFsgpump",
-   "age_s": 51,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4685,7 +4739,7 @@
    "symbol": "GrumpBit",
    "name": "GrumpBit",
    "mint": "D59PJS22Q9A78XBJHXnvbTfSQsExJKgnHWZkjaZgpump",
-   "age_s": 84,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4757,7 @@
    "symbol": "IFC",
    "name": "INFINITE FORTNITE CAT",
    "mint": "4Tpcuz3KCMm6a5HB9cXZ8aRgejDcx6zepqdmDsS8vZEa",
-   "age_s": 107,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
