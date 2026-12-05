@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T11:24:30Z",
+ "updated": "2026-12-05T11:24:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1305,
+  "flagged": 1306,
   "checked": 0,
   "filtered": 0,
-  "lines": 2449,
+  "lines": 2450,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Satoshi",
-   "why": "snipe",
-   "t": "2026-12-05T11:18:57Z"
-  },
   {
    "coin": "win",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "PQF",
    "why": "snipe",
    "t": "2026-12-05T11:24:01Z"
+  },
+  {
+   "coin": "JS",
+   "why": "snipe",
+   "t": "2026-12-05T11:24:44Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T10:19:22Z",
-   "time": "11:19:22",
-   "agent": "SCANNER",
-   "coin": "Barron",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.4 SOL in · +2% since the create · mcap 50 SOL",
-   "n": 2250
-  },
-  {
    "t": "2026-12-05T10:19:43Z",
    "time": "11:19:43",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 9 rejected (serial launcher 4, snipe not bought: only to size 3, mayhem mode 2)",
    "n": 2449
+  },
+  {
+   "t": "2026-12-05T11:24:44Z",
+   "time": "12:24:44",
+   "agent": "SCANNER",
+   "coin": "JS",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.1 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 2450
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1915 (226 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 1915 (226 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1281,
-    "last_event_age_s": 7.0,
+    "events": 1283,
+    "last_event_age_s": 3.2,
     "errors": 7,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19000,
+    "events": 19064,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 743,
-    "last_event_age_s": 6.4,
+    "events": 745,
+    "last_event_age_s": 3.0,
     "errors": 71,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4561,30 +4561,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15027,
+   "sent": 15056,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15031,
+   "sent": 15060,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ALT",
+   "name": "Altcoin",
+   "mint": "BAVNDg95QK2MnFCNkiMNWz3YhB6QK7AxK5GdoFq4pump",
+   "age_s": 3,
+   "sol_in": 0.4,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 2.5,
+   "mcap_sol": 32.1,
+   "dev_pct": 5.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/munnyonly/status/2129175135525667001",
+   "tg": false,
+   "web": "https://coinmarketcap.com/charts/altcoin-season-index/",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "JS",
+   "name": "Jensen Stark",
+   "mint": "4WVYKWbsc6f5fePXXGrBTkJXiUD1jeUjp52gK2tLpump",
+   "age_s": 13,
+   "sol_in": 0.05,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 0.4,
+   "mcap_sol": 29.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.22,
+   "x": "https://x.com/MelvinInvests/status/2128632928569827838?a=I59ht-wfgS8DObqTNoc&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CS",
    "name": "ChinaSteroid",
    "mint": "2tnUwWRK7wHEARzAhQ3pcAFtNM1fh12zq2GX8WnNpump",
-   "age_s": 7,
-   "sol_in": 0.22,
+   "age_s": 34,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 1.5,
-   "mcap_sol": 28.6,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
    "dev_pct": 0.5,
-   "big_sell": 0.0,
+   "big_sell": 0.22,
    "x": false,
    "tg": false,
    "web": "https://www.globaltimes.cn/page/202612/1375665.shtml",
@@ -4595,7 +4631,7 @@
    "symbol": "KRAMPUS",
    "name": "krampus coin",
    "mint": "4FENU2dWaeTeSzfujt5ZxGYPZwwyaRbDm5Kpqhbspump",
-   "age_s": 20,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,12 +4649,12 @@
    "symbol": "PQF",
    "name": "Post Quantum Fortnite 2",
    "mint": "Br9vuFXFQdFZFfMqLZNLSYZzBTRqytvpDYKUJGkzpump",
-   "age_s": 28,
-   "sol_in": 0.0,
-   "buys": 1,
+   "age_s": 55,
+   "sol_in": 0.09,
+   "buys": 2,
    "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 32.4,
+   "rise_pct": 0.6,
+   "mcap_sol": 32.5,
    "dev_pct": 7.6,
    "big_sell": 0.22,
    "x": "https://x.com/Matteo22576378/status/2129174715763716170?a=xcV-SAsRUFah_sow63s&s=20",
@@ -4631,12 +4667,12 @@
    "symbol": "JEROME",
    "name": "Not Jerome Powell",
    "mint": "8gJgNBCrqKkDQ4RbFsB4yXxkXJwtLeT1eVBFZiyMpump",
-   "age_s": 35,
-   "sol_in": 2.53,
-   "buys": 1,
+   "age_s": 62,
+   "sol_in": 3.06,
+   "buys": 3,
    "sells": 2,
-   "rise_pct": 17.1,
-   "mcap_sol": 34.5,
+   "rise_pct": 20.9,
+   "mcap_sol": 35.6,
    "dev_pct": 2.8,
    "big_sell": 0.98,
    "x": "https://x.com/alifarhat79/status/2129174452369838579",
@@ -4649,7 +4685,7 @@
    "symbol": "TENWIN",
    "name": "Tenth Win Target",
    "mint": "HZZnsbkc4DUWCf73ksHfoBSnVCyd9b7jbdnbSqLYpump",
-   "age_s": 59,
+   "age_s": 86,
    "sol_in": 1.64,
    "buys": 3,
    "sells": 2,
@@ -4667,7 +4703,7 @@
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "H2JHk8UrkUYVAFBTJ69pCk7unhN8JoBPP3gRf1hqpump",
-   "age_s": 125,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "zxc",
    "name": "zxcoin",
    "mint": "DTjouVjYWt8eiyVkxLKZDM5x8oeN7aRgN9t5oF1Xpump",
-   "age_s": 133,
+   "age_s": 160,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 1,
@@ -4698,42 +4734,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BARRIAL",
-   "name": "FENOMENO BARRIAL",
-   "mint": "ERvGb4z8aF7VU11aoQnKzAKxgUve6MgUkK3ppXHsMZxB",
-   "age_s": 166,
-   "sol_in": -0.1,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "PEARL",
-   "name": "Pearl Harbor",
-   "mint": "CJZJ6iDg99Ed2ZRh9Ks16aSTYFSViQMw8MfSGFF61gcR",
-   "age_s": 173,
-   "sol_in": -0.1,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
