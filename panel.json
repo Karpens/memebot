@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:26:40Z",
+ "updated": "2026-12-05T09:27:13Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1122,
+  "flagged": 1123,
   "checked": 0,
   "filtered": 0,
-  "lines": 2082,
+  "lines": 2083,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QFE",
-   "why": "snipe",
-   "t": "2026-12-05T09:22:21Z"
-  },
   {
    "coin": "Yes Freeze",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "QCoin",
    "why": "snipe",
    "t": "2026-12-05T09:25:58Z"
+  },
+  {
+   "coin": "DF",
+   "why": "snipe",
+   "t": "2026-12-05T09:26:50Z"
   }
  ],
  "curve": [
-  [
-   1796426820,
-   48.9
-  ],
   [
    1796426880,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796462767,
    48.9
+  ],
+  [
+   1796462827,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T08:21:37Z",
-   "time": "09:21:37",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, mayhem mode 4, no symbol or name 1)",
-   "n": 1883
-  },
   {
    "t": "2026-12-05T08:21:47Z",
    "time": "09:21:47",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 14 rejected (snipe not bought: only to size 8, serial launcher 3, mayhem mode 2)",
    "n": 2082
+  },
+  {
+   "t": "2026-12-05T09:26:50Z",
+   "time": "10:26:50",
+   "agent": "SCANNER",
+   "coin": "DF",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 2083
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1307 (190 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1307 (190 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 618,
-    "last_event_age_s": 42.9,
+    "events": 619,
+    "last_event_age_s": 23.6,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7652,
-    "last_event_age_s": 0.9,
+    "events": 7693,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 290,
-    "last_event_age_s": 42.3,
+    "events": 291,
+    "last_event_age_s": 22.9,
     "errors": 30,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 6,
   "odd_readings": 1307,
   "odd_coins": 190
  },
@@ -4561,30 +4561,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7503,
+   "sent": 7538,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7507,
+   "sent": 7542,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DF",
+   "name": "DOUBLE FREEZE",
+   "mint": "BsSE8XBBHndGsG6hpWaViswyWdxevhysx25vWSa6pump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.7,
+   "dev_pct": 1.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QCoin",
    "name": "Quantum Coin",
    "mint": "2SEwSH973UwXEdFTxpDeBA65BBTP2JuRAEzSkHCnpump",
-   "age_s": 42,
-   "sol_in": 0.38,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 2.5,
-   "mcap_sol": 30.6,
+   "age_s": 75,
+   "sol_in": -0.92,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": -5.9,
+   "mcap_sol": 28.1,
    "dev_pct": 3.4,
-   "big_sell": 0.0,
+   "big_sell": 1.35,
    "x": "https://x.com/hardeggsol/status/2129145188316749867?a=Ezb7isTkqBfDy1Tjhuo&s=20",
    "tg": false,
    "web": "https://worldquantumday.org",
@@ -4595,7 +4613,7 @@
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "J3Q9FnYYw6fXBJAfcdgcmLVQdQ8PgUzQwhYXB2Mupump",
-   "age_s": 43,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4631,7 @@
    "symbol": "QSHIELD",
    "name": "QShield",
    "mint": "CNVtmSjETkjeEp4eZd61UM2ERBFAqiqaB9mYfmk5pump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 0,
@@ -4631,7 +4649,7 @@
    "symbol": "Satoshi",
    "name": "Satoshi Coin",
    "mint": "4Td31F6SVJGQWUHkiQS9qJs5ThLWwtxqZvtWM4aPtPCh",
-   "age_s": 82,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4667,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "H3hoA9F5VF5J3fJdS6BPV23V95HW2RpZFXyBFLRrpump",
-   "age_s": 100,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "4FNS9HrMtTGx2KMbqw2P5wY3vCqKiXa4hbjkau13MC7v",
-   "age_s": 110,
+   "age_s": 143,
    "sol_in": 0.13,
    "buys": 4,
    "sells": 2,
@@ -4685,7 +4703,7 @@
    "symbol": "ALT",
    "name": "Altcoin",
    "mint": "HRYqZQswrrjpmXRqPM83KYPm9LhFjXimoSY52Np5pump",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 4,
@@ -4698,78 +4716,6 @@
    "web": "https://coinmarketcap.com/charts/altcoin-season-index/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "QRL",
-   "name": "Quantum Resistant Ledger",
-   "mint": "BVGEKxbmRCVZauStRRH3i9bKsgqBWipMvLgCVeUAxFgB",
-   "age_s": 154,
-   "sol_in": 0.16,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 1.1,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.0,
-   "big_sell": 2.69,
-   "x": "https://twitter.com/QRLedger",
-   "tg": false,
-   "web": "https://theqrl.org/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CASH",
-   "name": "Cash Is King",
-   "mint": "3144X1w8hQtah7uLMgBPUD6QrNd31XLESmUiszb3Tkrt",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/KingVampCT/status/2129144521430872403",
-   "tg": false,
-   "web": "https://x.com/toly/status/2057231680927338555",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "DENIED",
-   "name": "Denied",
-   "mint": "47W43JCKRNPfQXFrVT16efDHMa434uLBnbhC6C79pump",
-   "age_s": 170,
-   "sol_in": 0.47,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 3.2,
-   "mcap_sol": 28.8,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/WasntMexdn5",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CASH",
-   "name": "Cash Is King",
-   "mint": "HY2tVx6hZh3hZDxrsoS7CJ67an6XqRkdyDUjyaZipump",
-   "age_s": 171,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.4,
-   "dev_pct": 2.7,
-   "big_sell": 0.0,
-   "x": "https://x.com/KingVampCT/status/2129144521430872403",
-   "tg": false,
-   "web": "https://x.com/toly/status/2057231680927338555",
-   "status": "rejected: odd curve reading: virtual SOL 4.558 is not 30 + real SOL 0.2663 (off -25.71 SOL)",
-   "why": "odd curve reading: virtual SOL 4.558 is not 30 + real SOL 0.2663 (off -25.71 SOL)"
   }
  ],
  "strategies": [
