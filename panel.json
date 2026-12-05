@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:16:33Z",
+ "updated": "2026-12-05T05:17:08Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 746,
+  "flagged": 747,
   "checked": 0,
   "filtered": 0,
-  "lines": 1356,
+  "lines": 1358,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "VRZA",
-   "why": "snipe",
-   "t": "2026-12-05T05:07:58Z"
-  },
   {
    "coin": "NVIDIA AI",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SON",
    "why": "snipe",
    "t": "2026-12-05T05:16:11Z"
+  },
+  {
+   "coin": "Cuts",
+   "why": "snipe",
+   "t": "2026-12-05T05:16:48Z"
   }
  ],
  "curve": [
@@ -1577,6 +1577,10 @@
   [
    1796447760,
    48.9
+  ],
+  [
+   1796447820,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1585,24 +1589,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T04:04:35Z",
-   "time": "05:04:35",
-   "agent": "SCANNER",
-   "coin": "QCOIN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.01344 is not 30 + real SOL 0.001443 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 963 odd readings from 126 coins tonight",
-   "n": 1157
-  },
-  {
-   "t": "2026-12-05T04:05:05Z",
-   "time": "05:05:05",
-   "agent": "SCANNER",
-   "coin": "BTC2",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 977 odd readings from 127 coins tonight",
-   "n": 1158
-  },
   {
    "t": "2026-12-05T04:05:16Z",
    "time": "05:05:16",
@@ -3384,6 +3370,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 1356
+  },
+  {
+   "t": "2026-12-05T05:16:48Z",
+   "time": "06:16:48",
+   "agent": "SCANNER",
+   "coin": "Cuts",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 1.2 SOL in · +8% since the create · mcap 33 SOL",
+   "n": 1357
+  },
+  {
+   "t": "2026-12-05T05:16:58Z",
+   "time": "06:16:58",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 11 rejected (mayhem mode 8, snipe not bought: only to size 3)",
+   "n": 1358
   }
  ],
  "nights": [
@@ -3580,7 +3584,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1039 (143 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1039 (143 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3588,15 +3592,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1047,
-    "last_event_age_s": 3.7,
+    "events": 1051,
+    "last_event_age_s": 2.1,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15264,
+    "events": 15328,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -3604,8 +3608,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 581,
-    "last_event_age_s": 21.3,
+    "events": 583,
+    "last_event_age_s": 1.9,
     "errors": 43,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -3618,9 +3622,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 1039,
   "odd_coins": 143
  },
@@ -3669,23 +3673,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13267,
+   "sent": 13304,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13267,
+   "sent": 13304,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QDAY",
+   "name": "Q-Day",
+   "mint": "ZsDiJcM5nHeqqVGCQnyCtgw3C6ixKhNNAmjQpxFHiht",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/elonmusk/status/2128358091607642482",
+   "tg": false,
+   "web": "https://polymarketbro.com/coin-lab/q-day/",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "light",
+   "name": "dailightz",
+   "mint": "ADnFtxreVufQFA863VLt12fM5Lrn42P9Uia66hhRpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SCRVAN",
+   "name": "Screaming Vandal",
+   "mint": "CVxDWptvVUsikBLgcMtXErZ8iRPP2LSBbjzySA8Xpump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Cuts",
+   "name": "10000 Cuts",
+   "mint": "2Zdoa4Bn2MaZG2D7Wh3od5rV7pyw8CSchXJ2Ji2Mpump",
+   "age_s": 19,
+   "sol_in": 1.13,
+   "buys": 4,
+   "sells": 4,
+   "rise_pct": 7.3,
+   "mcap_sol": 33.0,
+   "dev_pct": 5.0,
+   "big_sell": 0.69,
+   "x": "https://x.com/Minkopnl/status/2129082437636382974",
+   "tg": false,
+   "web": "https://www.tiktok.com/search?q=10000%20cuts&t=1796447126297",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "frosty",
    "name": "frostyslefttesti",
    "mint": "HHgMjq6az6NVxfFxvH19pgLLveT9ngf24bwiu3Appump",
-   "age_s": 3,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3703,7 +3779,7 @@
    "symbol": "SCRVAN",
    "name": "Screaming Vandal",
    "mint": "74mbQXcPaLLwXRWb9e3XxrKRRA7oEcKHinZiRdgNpump",
-   "age_s": 17,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3721,14 +3797,14 @@
    "symbol": "SON",
    "name": "SON",
    "mint": "5RH5FTh5EfnvVWwBCX3EwiHVa8LLCLi6cTP18Nczpump",
-   "age_s": 22,
-   "sol_in": 0.68,
+   "age_s": 57,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 4.6,
-   "mcap_sol": 29.3,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.68,
    "x": "https://x.com/ripedevonchain/status/2127467787363000421?a=rjXBFr0slOMJ3iZkl6o&s=20",
    "tg": false,
    "web": false,
@@ -3739,7 +3815,7 @@
    "symbol": "light",
    "name": "dailightz",
    "mint": "D8CXJ8b5k97bw7CXsaYURiWzx5qNwu4eqvfnv1CUpump",
-   "age_s": 34,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3757,7 +3833,7 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "76cmfSi6Cmp7ugyrNbzw4vWjyaMQPrN71uVAkqHLpump",
-   "age_s": 51,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3775,7 +3851,7 @@
    "symbol": "SCRVAN",
    "name": "Screaming Vandal",
    "mint": "DAWEX57GU6XHPUtQK2xyEqv9N1M6BeqeoUWCv7gRpump",
-   "age_s": 60,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3793,7 +3869,7 @@
    "symbol": "light",
    "name": "dailightz",
    "mint": "DdT7aRvYs3izzkR5xxfSBKt65jd76tqXF61uWQStpump",
-   "age_s": 93,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3811,7 +3887,7 @@
    "symbol": "light",
    "name": "dailightz",
    "mint": "6vaasHtjEkr9zGKDdZJ1eUynHLiKdPBaRaxqTwPmpump",
-   "age_s": 121,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3829,7 +3905,7 @@
    "symbol": "Shikun",
    "name": "Shikun",
    "mint": "2sQvE3QtWwAtifSa7Meo5ysXiUn2M2wRzx4Z7dGupump",
-   "age_s": 129,
+   "age_s": 164,
    "sol_in": -0.28,
    "buys": 2,
    "sells": 12,
@@ -3842,42 +3918,6 @@
    "web": "https://shikun.site/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SCRVAN",
-   "name": "Screaming Vandal",
-   "mint": "G7A1tycNAA2UhGDWpD4hYLNEzWaFNsLi4D68JUPtpump",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "AEC",
-   "name": "Anonymous Electronic Cash",
-   "mint": "25xczHpYtJTqsqwjSWrQNVHLw9xK8ZHHzyZ3At4gpump",
-   "age_s": 174,
-   "sol_in": 27.25,
-   "buys": 75,
-   "sells": 66,
-   "rise_pct": 238.3,
-   "mcap_sol": 110.8,
-   "dev_pct": 8.2,
-   "big_sell": 2.64,
-   "x": "https://x.com/AxTrades32/status/2129081706162315492?a=TpOg8W-AKmYnUnpuGDo&s=20",
-   "tg": false,
-   "web": "https://aulawreview.org/wp-content/uploads/2025/03/Volume-46.4_Law.pdf",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
