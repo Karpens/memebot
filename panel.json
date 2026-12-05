@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:29:55Z",
+ "updated": "2026-12-05T16:30:23Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1829,
+  "flagged": 1830,
   "checked": 0,
   "filtered": 0,
-  "lines": 3451,
+  "lines": 3452,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QEEP",
-   "why": "snipe",
-   "t": "2026-12-05T16:24:45Z"
-  },
   {
    "coin": "Dauren",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "T37",
    "why": "snipe",
    "t": "2026-12-05T16:29:01Z"
+  },
+  {
+   "coin": "CB",
+   "why": "snipe",
+   "t": "2026-12-05T16:30:07Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T15:36:50Z",
-   "time": "16:36:50",
-   "agent": "SCANNER",
-   "coin": "LSCG",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3252
-  },
-  {
    "t": "2026-12-05T15:37:05Z",
    "time": "16:37:05",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 17 rejected (mayhem mode 6, serial launcher 5, snipe not bought: only to size 5)",
    "n": 3451
+  },
+  {
+   "t": "2026-12-05T16:30:07Z",
+   "time": "17:30:07",
+   "agent": "SCANNER",
+   "coin": "CB",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3452
   }
  ],
  "nights": [
@@ -4475,7 +4475,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 2608 (333 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 2608 (333 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4483,15 +4483,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1213,
-    "last_event_age_s": 3.5,
+    "events": 1215,
+    "last_event_age_s": 3.0,
     "errors": 1,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16088,
+    "events": 16123,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4499,8 +4499,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 698,
-    "last_event_age_s": 21.1,
+    "events": 699,
+    "last_event_age_s": 16.1,
     "errors": 72,
     "last_error": "no uri"
    }
@@ -4513,7 +4513,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 5.0,
   "watching": 0,
   "followed": 7,
   "odd_readings": 2608,
@@ -4564,23 +4564,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12804,
+   "sent": 12834,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12803,
+   "sent": 12833,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "INFC",
+   "name": "Ifinite Coin",
+   "mint": "9j8gmJB5CtAsRnX1vRtSFj512YhH1aLfRxL2bEyLpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CB",
+   "name": "Coefficient Bio",
+   "mint": "4M9xGZWqa5phnRSMNNsPZtcpjjFiwiYUqK96agkfWtZv",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://twitter.com/theinformation/status/2129251963506233482",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "D5utFncjfBUX6x3mw6fC3sA2TFssRsUnbSrU9kRUpump",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4598,7 +4634,7 @@
    "symbol": "Der",
    "name": "Der",
    "mint": "5Hnt8BuC5v4cbdmjdfTmC1FN56Pjkaq1Jh4GphSLpump",
-   "age_s": 21,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4616,7 +4652,7 @@
    "symbol": "Anthropic",
    "name": "Anthropic official",
    "mint": "9xDVh14iQTBDu9JeAiNFZoaoP5uNaos6c8mHQWHFpump",
-   "age_s": 22,
+   "age_s": 50,
    "sol_in": 0.21,
    "buys": 5,
    "sells": 1,
@@ -4634,7 +4670,7 @@
    "symbol": "BTC",
    "name": "Bro They Cooked",
    "mint": "2LjRpiRSN9tBSzBKgaVVyynUZF55DUUbENfdN7dRD4nB",
-   "age_s": 24,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4688,7 @@
    "symbol": "T37",
    "name": "T37 The Tiger",
    "mint": "766pA9NZvYHgQRiq2woC8tv5ymcpivLmqEHeokNJpump",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4706,7 @@
    "symbol": "PACE27",
    "name": "Pace Run 27",
    "mint": "3hJ7hHroWQrneLmYBCFXJdxR8bCzAAChPD4tfMLAkPPc",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "DiXojfKwsXf3mtC1U6c7murKszFQaHoNnqKwdEmApump",
-   "age_s": 61,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4742,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "ATvBcHTwV4ThJLVqo7CrcGpJj1z2RiqY7ieZZ9KHpump",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4760,7 @@
    "symbol": "HOPE",
    "name": "Hope Coin",
    "mint": "FuFUzQcXhg2ytViWc7N9VrpUm8G79yNigfJSfozJpump",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": -2.45,
    "buys": 0,
    "sells": 1,
@@ -4742,7 +4778,7 @@
    "symbol": "BOBO",
    "name": "BOBO",
    "mint": "FJ3udzjgBLSLLb2qsGVkHb1hcoDyDdLKfThXLpcUpump",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": -0.9,
    "buys": 5,
    "sells": 1,
@@ -4760,7 +4796,7 @@
    "symbol": "SEAL",
    "name": "Tamper Seal",
    "mint": "AhV2SuHDGKw1qqdKSSKMSu2yFb2U5RtpQ7xWBAPopump",
-   "age_s": 141,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4778,7 +4814,7 @@
    "symbol": "Ratinpay",
    "name": "Ratinpain",
    "mint": "2FnUJXQGLqMhKKTk6BWk3o3PpmB2Y6Fp2GyLhJjepump",
-   "age_s": 150,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4796,7 +4832,7 @@
    "symbol": "uolǝ",
    "name": "reverse elon",
    "mint": "3kGLPXMnJvMggxJoo4pr8VwoGETF2vV6KSiJLpL24ckT",
-   "age_s": 151,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4809,24 +4845,6 @@
    "web": "https://gizmodo.com/elon-musk-says-bitcoin-is-safe-as-he-pursues-his-reverse-cramer-arc-2000849231",
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Lockedin",
-   "name": "L̶i̶n̶k̶e̶d̶ Lockedin",
-   "mint": "8D6inmxCBmoXqK1HADJiw7y9iK34zoQqtjNYxd9Bpump",
-   "age_s": 157,
-   "sol_in": 0.13,
-   "buys": 30,
-   "sells": 0,
-   "rise_pct": 0.8,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
