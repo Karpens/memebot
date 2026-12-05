@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:23:19Z",
+ "updated": "2026-12-05T06:23:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 825,
+  "flagged": 826,
   "checked": 0,
   "filtered": 0,
-  "lines": 1524,
+  "lines": 1527,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "qGlow",
-   "why": "snipe",
-   "t": "2026-12-05T06:15:03Z"
-  },
   {
    "coin": "Ax",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "YOLO",
    "why": "snipe",
    "t": "2026-12-05T06:18:19Z"
+  },
+  {
+   "coin": "Sqlana",
+   "why": "snipe",
+   "t": "2026-12-05T06:23:46Z"
   }
  ],
  "curve": [
@@ -1854,33 +1854,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T05:04:09Z",
-   "time": "06:04:09",
-   "agent": "SCANNER",
-   "coin": "SAROVA",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.3 SOL in · +2% since the create · mcap 30 SOL",
-   "n": 1325
-  },
-  {
-   "t": "2026-12-05T05:04:23Z",
-   "time": "06:04:23",
-   "agent": "SCANNER",
-   "coin": "slop",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 21.3 SOL in · +188% since the create · mcap 84 SOL",
-   "n": 1326
-  },
-  {
-   "t": "2026-12-05T05:04:52Z",
-   "time": "06:04:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 16 rejected (snipe not bought: only to size 8, mayhem mode 7, serial launcher 1)",
-   "n": 1327
-  },
-  {
    "t": "2026-12-05T05:04:57Z",
    "time": "06:04:57",
    "agent": "SCANNER",
@@ -3652,6 +3625,33 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 5 rejected (serial launcher 2, mayhem mode 2, odd curve reading: virtual SOL i 1)",
    "n": 1524
+  },
+  {
+   "t": "2026-12-05T06:23:33Z",
+   "time": "07:23:33",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.0 a minute · 0 watched · 3 rejected (mayhem mode 2, odd curve reading: virtual SOL i 1)",
+   "n": 1525
+  },
+  {
+   "t": "2026-12-05T06:23:46Z",
+   "time": "07:23:46",
+   "agent": "SCANNER",
+   "coin": "Sqlana",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 7.0 SOL in · +47% since the create · mcap 50 SOL",
+   "n": 1526
+  },
+  {
+   "t": "2026-12-05T06:23:46Z",
+   "time": "07:23:46",
+   "agent": "SIZER",
+   "coin": "Sqlana",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1527
   }
  ],
  "nights": [
@@ -3848,7 +3848,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1088 (154 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1089 (154 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3856,24 +3856,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1296,
-    "last_event_age_s": 6.8,
+    "events": 1298,
+    "last_event_age_s": 1.2,
     "errors": 7,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19900,
+    "events": 19937,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 716,
-    "last_event_age_s": 98.4,
+    "connected": true,
+    "events": 717,
+    "last_event_age_s": 1.0,
     "errors": 60,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3886,10 +3886,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 1,
-  "odd_readings": 1088,
+  "followed": 2,
+  "odd_readings": 1089,
   "odd_coins": 154
  },
  "learner": {
@@ -3937,23 +3937,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17530,
+   "sent": 17560,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17530,
+   "sent": 17560,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Sqlana",
+   "name": "Sqlana",
+   "mint": "9a9g5cZTBdpB7rN5Hu3DmWXfxPYYnjZg9SHP7htApump",
+   "age_s": 1,
+   "sol_in": 7.02,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 47.1,
+   "mcap_sol": 49.7,
+   "dev_pct": 9.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/Nostalgicgareth/status/2129099277074927827?a=YtFc0qlLRN9PD6Oppcc&s=20",
+   "tg": false,
+   "web": "https://www.sqlana.space/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "CRpb7UytP4AHEUmdG97C7UCWcp7WMYemU5FKDq5LLGyL",
-   "age_s": 64,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3971,7 +3989,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "7hJJJEqGonhX82R1o9TcmQnJJkcbdfTT2nLZqpzZgTT6",
-   "age_s": 103,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3989,7 +4007,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "7cm9DSTMpohVGC5VcGc5nDSUuoGZqsmVxMxkJwaspump",
-   "age_s": 103,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
