@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:21:10Z",
+ "updated": "2026-12-05T13:21:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1452,
+  "flagged": 1453,
   "checked": 0,
   "filtered": 0,
-  "lines": 2757,
+  "lines": 2758,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FORK",
-   "why": "snipe",
-   "t": "2026-12-05T13:15:50Z"
-  },
   {
    "coin": "OVERRIDE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "FKIN",
    "why": "snipe",
    "t": "2026-12-05T13:20:39Z"
+  },
+  {
+   "coin": "RIPCRYPTO",
+   "why": "snipe",
+   "t": "2026-12-05T13:21:22Z"
   }
  ],
  "curve": [
-  [
-   1796440860,
-   48.9
-  ],
   [
    1796440920,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796476826,
    48.9
+  ],
+  [
+   1796476886,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T12:03:45Z",
-   "time": "13:03:45",
-   "agent": "SCANNER",
-   "coin": "COFFEEBENCH",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.496 is not 30 + real SOL 0.004183 (off -27.51 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1977 odd readings from 233 coins tonight",
-   "n": 2558
-  },
   {
    "t": "2026-12-05T12:03:46Z",
    "time": "13:03:46",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 2.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, mayhem mode 2)",
    "n": 2757
+  },
+  {
+   "t": "2026-12-05T13:21:22Z",
+   "time": "14:21:22",
+   "agent": "SCANNER",
+   "coin": "RIPCRYPTO",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 30.6 SOL in · +304% since the create · mcap 115 SOL",
+   "n": 2758
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 2093 (243 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 2093 (243 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 34,
-    "last_event_age_s": 0.9,
+    "events": 37,
+    "last_event_age_s": 21.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 353,
-    "last_event_age_s": 3.8,
+    "events": 375,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 21,
-    "last_event_age_s": 30.9,
+    "events": 22,
+    "last_event_age_s": 20.9,
     "errors": 1,
     "last_error": "arweave.net: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 2093,
   "odd_coins": 243
  },
@@ -4561,23 +4561,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 750,
+   "sent": 785,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 749,
+   "sent": 784,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RIPCRYPTO",
+   "name": "RIP CRYPTO",
+   "mint": "G7BmVYn6cYsjrbcL6JLP7cbmPGHgbJyTLCcUzeVMpump",
+   "age_s": 21,
+   "sol_in": 36.34,
+   "buys": 10,
+   "sells": 9,
+   "rise_pct": 383.7,
+   "mcap_sol": 137.9,
+   "dev_pct": 1.0,
+   "big_sell": 1.23,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PANIC",
+   "name": "Proof of Panic",
+   "mint": "Hptu1V7fNCxjFoPF8EAhuGAQ18tAdf5W3256JnRTpump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.3,
+   "dev_pct": 2.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Qdex",
+   "name": "Qdex",
+   "mint": "pVDPsy8fCGgMz4W58XUgAtYnPp8v4BdP6SXYxSEpump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "NOBEAR",
    "name": "yudo said no bear market in 2026",
    "mint": "5CuCWg9vGcb4qGU5RLZoAmRg28kqmb8DNbjb27UZpump",
-   "age_s": 0,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,12 +4649,12 @@
    "symbol": "FKIN",
    "name": "Fkin Wild",
    "mint": "FBwuaBvEMBTRQDqKFoBrocTqMdNPWZ8o32eoQvJxViJp",
-   "age_s": 31,
-   "sol_in": 2.85,
+   "age_s": 64,
+   "sol_in": 2.4,
    "buys": 3,
-   "sells": 7,
-   "rise_pct": 19.9,
-   "mcap_sol": 33.5,
+   "sells": 9,
+   "rise_pct": 16.7,
+   "mcap_sol": 32.6,
    "dev_pct": 0.0,
    "big_sell": 2.66,
    "x": "https://x.com/MarioNawfal/status/2129204139725042124",
@@ -4613,7 +4667,7 @@
    "symbol": "COMO",
    "name": "COMODO",
    "mint": "5EaDE81nsUThoSuVr6NCVx2UroPBDKRJiLT7xfgFpump",
-   "age_s": 63,
+   "age_s": 96,
    "sol_in": 0.29,
    "buys": 2,
    "sells": 3,
@@ -4631,7 +4685,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "4ALEjo8gdhLzV1oAptmFGz5NYEyNDxXNjzx3ESx8pump",
-   "age_s": 69,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4703,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "DaTFFvaNjwbzeGrKahB6eHNkGxcCsPFN5ypgQWqjpump",
-   "age_s": 118,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4721,7 @@
    "symbol": "DEAD",
    "name": "Deadcoin",
    "mint": "43HKaFUaJaVFxd9yS8GBBLucU8HbgM6GFR2tbTngpump",
-   "age_s": 125,
+   "age_s": 158,
    "sol_in": 0.23,
    "buys": 2,
    "sells": 10,
@@ -4685,11 +4739,11 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "EjRSPaaokKbsE8iXRoKVThuxapyrMwkExGoYiN4Npump",
-   "age_s": 130,
-   "sol_in": -0.59,
+   "age_s": 163,
+   "sol_in": -0.6,
    "buys": 7,
-   "sells": 3,
-   "rise_pct": -3.8,
+   "sells": 4,
+   "rise_pct": -3.9,
    "mcap_sol": 28.7,
    "dev_pct": 3.4,
    "big_sell": 1.13,
