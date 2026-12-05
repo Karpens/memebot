@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:24:32Z",
+ "updated": "2026-12-05T22:25:05Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2662,
+  "flagged": 2663,
   "checked": 0,
   "filtered": 0,
-  "lines": 4841,
+  "lines": 4843,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GHOST",
-   "why": "snipe",
-   "t": "2026-12-05T22:20:17Z"
-  },
   {
    "coin": "PSYOP",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "WARTIME",
    "why": "snipe",
    "t": "2026-12-05T22:24:22Z"
+  },
+  {
+   "coin": "inu",
+   "why": "snipe",
+   "t": "2026-12-05T22:24:49Z"
   }
  ],
  "curve": [
-  [
-   1796473447,
-   48.9
-  ],
   [
    1796473507,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796509425,
    48.9
+  ],
+  [
+   1796509485,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T21:40:32Z",
-   "time": "22:40:32",
-   "agent": "SCANNER",
-   "coin": "DOOMER",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.9 SOL in · +6% since the create · mcap 32 SOL",
-   "n": 4642
-  },
-  {
-   "t": "2026-12-05T21:40:59Z",
-   "time": "22:40:59",
-   "agent": "SCANNER",
-   "coin": "PMC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3420 odd readings from 447 coins tonight",
-   "n": 4643
-  },
   {
    "t": "2026-12-05T21:41:19Z",
    "time": "22:41:19",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 4841
+  },
+  {
+   "t": "2026-12-05T22:24:43Z",
+   "time": "23:24:43",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.8 a minute · 0 watched · 14 rejected (snipe not bought: only to size 7, serial launcher 5, no symbol or name 1)",
+   "n": 4842
+  },
+  {
+   "t": "2026-12-05T22:24:49Z",
+   "time": "23:24:49",
+   "agent": "SCANNER",
+   "coin": "inu",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 23.3 SOL in · +207% since the create · mcap 92 SOL",
+   "n": 4843
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 50 watched · ws off · odd curve readings 3576 (460 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 3576 (460 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1546,
-    "last_event_age_s": 5.9,
+    "events": 1548,
+    "last_event_age_s": 4.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23478,
-    "last_event_age_s": 2.1,
+    "events": 23539,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 968,
-    "last_event_age_s": 10.7,
+    "events": 969,
+    "last_event_age_s": 16.7,
     "errors": 97,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4512,7 +4512,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 6.0,
   "watching": 0,
-  "followed": 12,
+  "followed": 9,
   "odd_readings": 3576,
   "odd_coins": 460
  },
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13715,
+   "sent": 13750,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13716,
+   "sent": 13751,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "inu",
+   "name": "inuwifhat",
+   "mint": "FjG3v36fmBPxDTD2UtZEC31FodPQcDsh6V3ti4dCpump",
+   "age_s": 16,
+   "sol_in": 33.3,
+   "buys": 12,
+   "sells": 5,
+   "rise_pct": 330.4,
+   "mcap_sol": 128.4,
+   "dev_pct": 3.4,
+   "big_sell": 2.47,
+   "x": "https://x.com/gigadev123/status/2129340779529445756",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "WARTIME",
    "name": "Wartime pfp",
    "mint": "BKGxZ3SK4v58EvcVmGBNZZYG2sk4vfmcKd36HzLEpump",
-   "age_s": 10,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4595,7 +4613,7 @@
    "symbol": "CHAPTER",
    "name": "Chapter",
    "mint": "DUp7xDvxFgdixKXFDuh4Aymajz41kNgmSy6rDwHGofkb",
-   "age_s": 15,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4631,7 @@
    "symbol": "HFY",
    "name": "HelpFundYou",
    "mint": "4vkvPk6WtJQM8Lpnzm5KNqvzT5W6bsW22tdevBYmpump",
-   "age_s": 19,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,12 +4649,12 @@
    "symbol": "CIF",
    "name": "catwifhat",
    "mint": "7u9iddmcqaHMMus5g2ZwtGKKM1X1wuaRcHyncyUDpump",
-   "age_s": 28,
-   "sol_in": -4.47,
+   "age_s": 61,
+   "sol_in": -4.94,
    "buys": 3,
-   "sells": 6,
-   "rise_pct": -23.9,
-   "mcap_sol": 28.8,
+   "sells": 7,
+   "rise_pct": -26.3,
+   "mcap_sol": 28.0,
    "dev_pct": 15.2,
    "big_sell": 1.81,
    "x": false,
@@ -4649,12 +4667,12 @@
    "symbol": "DOGCAT",
    "name": "dogcat",
    "mint": "5EFCJj6KJspx4jchyRd9mHN4KBBbyA5THfvMgXvXpump",
-   "age_s": 38,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 71,
+   "sol_in": 0.06,
+   "buys": 2,
    "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
+   "rise_pct": 0.4,
+   "mcap_sol": 28.4,
    "dev_pct": 0.7,
    "big_sell": 0.0,
    "x": false,
@@ -4667,7 +4685,7 @@
    "symbol": "WARTIME",
    "name": "Wartime PFP",
    "mint": "44ep1xVR87FfmK5FQz4WCXKepoPCuSJLQ9z99oz77DHU",
-   "age_s": 71,
+   "age_s": 104,
    "sol_in": -3.96,
    "buys": 5,
    "sells": 8,
@@ -4685,7 +4703,7 @@
    "symbol": "pUP",
    "name": "pUP",
    "mint": "AN5N5D3ND5hasmsyKMFpSBELJBmHirXFDPzhKnUCvL6P",
-   "age_s": 99,
+   "age_s": 132,
    "sol_in": -2.96,
    "buys": 2,
    "sells": 5,
@@ -4703,7 +4721,7 @@
    "symbol": "WARTIME",
    "name": "Wartime Pfp",
    "mint": "wnXkHh8dRXGHkdaXyt3QPWfLHLJG9ButXKPiZjDBrQv",
-   "age_s": 121,
+   "age_s": 154,
    "sol_in": -9.62,
    "buys": 2,
    "sells": 9,
@@ -4721,12 +4739,12 @@
    "symbol": "SI",
    "name": "Scared Inu",
    "mint": "5XKGqHxNMzr7Tv2J7Dy4pSXVT61Bvj7SMvgxVPsGy4vh",
-   "age_s": 127,
-   "sol_in": 0.18,
+   "age_s": 160,
+   "sol_in": 0.12,
    "buys": 5,
-   "sells": 6,
-   "rise_pct": 1.2,
-   "mcap_sol": 28.3,
+   "sells": 10,
+   "rise_pct": 0.8,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
    "big_sell": 0.1,
    "x": false,
@@ -4734,114 +4752,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "LIFE",
-   "name": "Life Before Quantum",
-   "mint": "9G2i31P95byr9xaTLGkh63a74joVcvXH7SKu5ka5pump",
-   "age_s": 147,
-   "sol_in": -1.7,
-   "buys": 7,
-   "sells": 12,
-   "rise_pct": -9.7,
-   "mcap_sol": 32.3,
-   "dev_pct": 12.5,
-   "big_sell": 3.19,
-   "x": "https://x.com/KankiAlpha/status/2129340524192846129",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "6ZipmvMQSmWEc1YpiUSzPRkYnUTFfsEh5iZ37fSfPUo6",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.1,
-   "dev_pct": 5.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "CHRONOSCOI",
-   "name": "Chronos Coin",
-   "mint": "BSnpFzwHWkq6GZXvegVUHAD8ag2Rm9CcXjUkjXnZUWAi",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/DrPlaceboSOL",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "BUTTHOLE",
-   "name": "BUTTHOLE",
-   "mint": "FgLS6uzZBdGGjqfxhGRB4i5626LMyB28v5PsjCHdtoBc",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.33,
-   "x": "https://x.com/seanonolennon/status/2124667316105568756?a=Qe6pYs1wCa5fovYSiGE&s=20",
-   "tg": false,
-   "web": "https://www.butthole.money/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "WARTIME",
-   "name": "Wartime pfp",
-   "mint": "3GerMrbFbjvQ9VZKSD4QqxyA3g7zNxhMEQToaty2pump",
-   "age_s": 168,
-   "sol_in": 5.06,
-   "buys": 66,
-   "sells": 84,
-   "rise_pct": 35.3,
-   "mcap_sol": 40.4,
-   "dev_pct": 3.4,
-   "big_sell": 52.96,
-   "x": "https://x.com/Ihold7/status/2129340300829339821",
-   "tg": false,
-   "web": "https://x.com/search?q=Wartime%20pfp&src=typed_query&f=live",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "grams",
-   "name": "weed",
-   "mint": "2iEsEJPdxGXmpKRGb4csfwcBz6eHiNMaepnQLfg6pump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.7,
-   "dev_pct": 1.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
