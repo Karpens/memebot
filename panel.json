@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:43:07Z",
+ "updated": "2026-12-05T06:43:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 849,
+  "flagged": 850,
   "checked": 0,
   "filtered": 0,
-  "lines": 1575,
+  "lines": 1576,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DAVE",
-   "why": "snipe",
-   "t": "2026-12-05T06:38:38Z"
-  },
   {
    "coin": "SSTEST3",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "PQC",
    "why": "snipe",
    "t": "2026-12-05T06:42:19Z"
+  },
+  {
+   "coin": "QTC",
+   "why": "snipe",
+   "t": "2026-12-05T06:43:14Z"
   }
  ],
  "curve": [
@@ -1934,15 +1934,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T05:22:02Z",
-   "time": "06:22:02",
-   "agent": "SCANNER",
-   "coin": "FEAR",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 12.9 SOL in · +103% since the create · mcap 58 SOL",
-   "n": 1376
-  },
-  {
    "t": "2026-12-05T05:22:53Z",
    "time": "06:22:53",
    "agent": "SCANNER",
@@ -3732,6 +3723,15 @@
    "action": "scan",
    "text": "new pairs · 2.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, mayhem mode 2, serial launcher 1)",
    "n": 1575
+  },
+  {
+   "t": "2026-12-05T06:43:14Z",
+   "time": "07:43:14",
+   "agent": "SCANNER",
+   "coin": "QTC",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.1 SOL in · +1% since the create · mcap 45 SOL",
+   "n": 1576
   }
  ],
  "nights": [
@@ -3928,7 +3928,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1092 (157 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 1092 (157 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3936,24 +3936,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1355,
-    "last_event_age_s": 9.2,
+    "events": 1358,
+    "last_event_age_s": 8.6,
     "errors": 9,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21354,
-    "last_event_age_s": 0.8,
+    "events": 21386,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 751,
-    "last_event_age_s": 48.4,
+    "events": 752,
+    "last_event_age_s": 20.2,
     "errors": 61,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3966,7 +3966,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 3.0,
   "watching": 0,
   "followed": 6,
   "odd_readings": 1092,
@@ -4017,23 +4017,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18795,
+   "sent": 18825,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18795,
+   "sent": 18825,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MOGLON",
+   "name": "MOGLON",
+   "mint": "HFHRFKgZjebpHq5VQ7Liw4nQBpGmv4Zj2kJ84SiXpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QTC",
+   "name": "Quantumcoin",
+   "mint": "3kbfNCB1stPwrG1aUvnUPzVQD5yuEzdF5keTcYcepump",
+   "age_s": 21,
+   "sol_in": 8.0,
+   "buys": 11,
+   "sells": 8,
+   "rise_pct": 46.6,
+   "mcap_sol": 65.4,
+   "dev_pct": 22.4,
+   "big_sell": 1.37,
+   "x": "https://x.com/ZzzzzSol/status/2129104290685833232",
+   "tg": false,
+   "web": "https://github.com/quantumcoin/quantumcoin",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "GREEN",
    "name": "GREEN COIN",
    "mint": "3Rx8FAfJB92q981K5uxaQZxGrcnc8Xr6NPYJ2Gbmpump",
-   "age_s": 9,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4051,7 +4087,7 @@
    "symbol": "PQC",
    "name": "Post Quantum Chicken",
    "mint": "Cnq7QNEzHGsyccjYXJBHhbF6bzCsPX8X91L2YU64pump",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 3.38,
    "buys": 4,
    "sells": 10,
@@ -4069,7 +4105,7 @@
    "symbol": "Saltspoon",
    "name": "Saltspoon",
    "mint": "6Fr332drmHWJMDqNneM8gtpqVHwi9u5gw9yyDWtYpump",
-   "age_s": 64,
+   "age_s": 92,
    "sol_in": -0.49,
    "buys": 2,
    "sells": 2,
@@ -4087,12 +4123,12 @@
    "symbol": "QFART",
    "name": "Quantum Fart",
    "mint": "5c9Ew6RXSMKtwPuR1fWbDdgQSe3HLYT87BnaMqympump",
-   "age_s": 79,
-   "sol_in": 20.71,
-   "buys": 29,
-   "sells": 17,
-   "rise_pct": 181.4,
-   "mcap_sol": 81.7,
+   "age_s": 107,
+   "sol_in": 17.93,
+   "buys": 33,
+   "sells": 23,
+   "rise_pct": 151.7,
+   "mcap_sol": 73.1,
    "dev_pct": 2.0,
    "big_sell": 2.21,
    "x": "https://x.com/AshQuant_sol/status/2129096733112013017",
@@ -4105,7 +4141,7 @@
    "symbol": "COOKED2",
    "name": "Cooked",
    "mint": "BMkRMqkLf56aTKuGNhyQkQhryhqgcsDck783qbPpump",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": 0.43,
    "buys": 5,
    "sells": 1,
@@ -4123,7 +4159,7 @@
    "symbol": "PQC",
    "name": "Post Quantum Coochie",
    "mint": "BmjR3R3iHS76gMHUNoj5XeiNAC3rWz46mEEcM6Mpump",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": 1.1,
    "buys": 19,
    "sells": 23,
@@ -4136,42 +4172,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ITSOVER",
-   "name": "Nigga It's Over",
-   "mint": "8pogFivMVsJP9HCPbYNMScivV9sTFRMBcFp8YrLXFSbn",
-   "age_s": 152,
-   "sol_in": 0.01,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.05,
-   "x": "https://x.com/0xGutsTrades/status/2128830993322971553",
-   "tg": false,
-   "web": "https://polymarketbro.com/coin-lab/its-over/",
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "DOOROC",
-   "name": "Doomed Rocket",
-   "mint": "3s2RE6mVAxNWWK7nbs5dfPTbGdRHWxQR1tke9MCapump",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
