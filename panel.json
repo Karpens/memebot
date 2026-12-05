@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:41:06Z",
+ "updated": "2026-12-05T18:41:32Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2136,
+  "flagged": 2137,
   "checked": 0,
   "filtered": 0,
-  "lines": 3968,
+  "lines": 3969,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PQK",
-   "why": "snipe",
-   "t": "2026-12-05T18:36:21Z"
-  },
   {
    "coin": "HiAnime",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "HI",
    "why": "snipe",
    "t": "2026-12-05T18:40:51Z"
+  },
+  {
+   "coin": "BROKE",
+   "why": "snipe",
+   "t": "2026-12-05T18:41:29Z"
   }
  ],
  "curve": [
-  [
-   1796460067,
-   48.9
-  ],
   [
    1796460127,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796496026,
    48.9
+  ],
+  [
+   1796496086,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T17:54:58Z",
-   "time": "18:54:58",
-   "agent": "SCANNER",
-   "coin": "FREEVAMP",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · -0.1 SOL in · -1% since the create · mcap 28 SOL",
-   "n": 3769
-  },
   {
    "t": "2026-12-05T17:54:58Z",
    "time": "18:54:58",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 49 SOL",
    "n": 3968
+  },
+  {
+   "t": "2026-12-05T18:41:29Z",
+   "time": "19:41:29",
+   "agent": "SCANNER",
+   "coin": "BROKE",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3969
   }
  ],
  "nights": [
@@ -4475,7 +4475,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 3054 (385 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 3054 (385 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4483,24 +4483,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2129,
-    "last_event_age_s": 14.6,
+    "events": 2131,
+    "last_event_age_s": 2.6,
     "errors": 2,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27938,
-    "last_event_age_s": 0.1,
+    "events": 27963,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1255,
-    "last_event_age_s": 13.7,
+    "events": 1256,
+    "last_event_age_s": 2.4,
     "errors": 120,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4564,28 +4564,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21181,
+   "sent": 21208,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21180,
+   "sent": 21207,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BROKE",
+   "name": "Broke Frog",
+   "mint": "DiSADjTQaFrv9xuMHHkRMjzSHq2CXdkw5wqbf64ipump",
+   "age_s": 2,
+   "sol_in": 0.26,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 1.7,
+   "mcap_sol": 28.5,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SolAURA",
+   "name": "SolAURA",
+   "mint": "Jf9kpj1DZ5779aXyQG9edneJGYoBKHBAXqyK96nHo1b",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "HI",
    "name": "helium inu",
    "mint": "6Key5YoHCEKxP4KCh5WwqwoyEe6Quz1F1V3mo74MNEWQ",
-   "age_s": 14,
-   "sol_in": -8.18,
+   "age_s": 40,
+   "sol_in": -9.21,
    "buys": 2,
-   "sells": 6,
-   "rise_pct": -36.8,
-   "mcap_sol": 31.2,
+   "sells": 8,
+   "rise_pct": -40.9,
+   "mcap_sol": 29.2,
    "dev_pct": 26.6,
    "big_sell": 3.03,
    "x": "https://x.com/PumpFun711/status/2129284742033908005",
@@ -4598,12 +4634,12 @@
    "symbol": "HUANGJAK",
    "name": "Huangjak",
    "mint": "Bfyt7RUFrf6Sx58CY4xPTY5R3MiEPJfS46CpSu4Zpump",
-   "age_s": 52,
-   "sol_in": 9.78,
-   "buys": 14,
-   "sells": 19,
-   "rise_pct": 70.8,
-   "mcap_sol": 53.9,
+   "age_s": 78,
+   "sol_in": 18.64,
+   "buys": 22,
+   "sells": 25,
+   "rise_pct": 151.2,
+   "mcap_sol": 79.2,
    "dev_pct": 6.3,
    "big_sell": 1.27,
    "x": "https://x.com/heyquantyou/status/2129284271860846893",
@@ -4616,7 +4652,7 @@
    "symbol": "NVIDIA",
    "name": "NVIDIA",
    "mint": "DUh3kUYU67kYZbLt4u4F1pQiovaytaYatge4gfAJpump",
-   "age_s": 71,
+   "age_s": 97,
    "sol_in": 0.18,
    "buys": 9,
    "sells": 3,
@@ -4634,7 +4670,7 @@
    "symbol": "Post quant",
    "name": "Post quantum money",
    "mint": "FGywdoRnRrPsoNLo3zWb6voHUTxrmyB8t1MqCbmLpump",
-   "age_s": 112,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4652,7 +4688,7 @@
    "symbol": "COAN",
    "name": "Coanfi",
    "mint": "9zHPPuBW2jQfMjLuUPHV8oAEZ1sBxpUMxt5PvBapump",
-   "age_s": 118,
+   "age_s": 144,
    "sol_in": -0.98,
    "buys": 1,
    "sells": 1,
@@ -4670,7 +4706,7 @@
    "symbol": "PQXM",
    "name": "Post Quantum X Money",
    "mint": "G44qhBjrpGh4gv8wWQw3ykPJbT7T92xdC4EEogfjiSTz",
-   "age_s": 128,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "NVIDIA",
    "name": "NVIDIA",
    "mint": "EiME3Q5e4Hv4D3dcmdExbYTRScPixj2HjeWbHyXjpump",
-   "age_s": 130,
+   "age_s": 156,
    "sol_in": 0.17,
    "buys": 7,
    "sells": 4,
@@ -4706,7 +4742,7 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "HyZVeFDinhEoa1w9H9vypFJvSPQZzSSoTgdqBpkgpump",
-   "age_s": 147,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4760,7 @@
    "symbol": "HODL",
    "name": "Diamond Hands Gang",
    "mint": "EvAwsBjE7xfUUcG5hw8PZw542QsYBtUaMDPNY2Nfpump",
-   "age_s": 150,
+   "age_s": 176,
    "sol_in": 0.02,
    "buys": 3,
    "sells": 5,
@@ -4742,7 +4778,7 @@
    "symbol": "Post quant",
    "name": "Post quantum money",
    "mint": "3UFeH58Mm4geH5KADMqqhkwfgtKfHH3jNR1QbQtfpump",
-   "age_s": 153,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4755,24 +4791,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "QXM",
-   "name": "Quantum X Money",
-   "mint": "Aoz85C72tz922HfbYS8P9nzrw1N2LiD8CtFwwqACET9M",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/ELONXPLOY/status/2129283891089518813",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/Aoz85C72tz922HfbYS8P9nzrw1N2LiD8CtFwwqACET9M",
-   "status": "rejected: odd curve reading: virtual SOL 0.02462 is not 30 + real SOL 0.001033 (off -29.98 SOL)",
-   "why": "odd curve reading: virtual SOL 0.02462 is not 30 + real SOL 0.001033 (off -29.98 SOL)"
   }
  ],
  "strategies": [
