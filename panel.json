@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:58:58Z",
+ "updated": "2026-12-05T10:59:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1277,
   "checked": 0,
   "filtered": 0,
-  "lines": 2381,
+  "lines": 2382,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796432340,
-   48.9
-  ],
   [
    1796432400,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796468287,
    48.9
+  ],
+  [
+   1796468347,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T09:56:27Z",
-   "time": "10:56:27",
-   "agent": "SCANNER",
-   "coin": "OPTIMUS",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2182
-  },
   {
    "t": "2026-12-05T09:56:31Z",
    "time": "10:56:31",
@@ -4276,6 +4267,15 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2381
+  },
+  {
+   "t": "2026-12-05T10:59:08Z",
+   "time": "11:59:08",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.2 a minute · 0 watched · 10 rejected (snipe not bought: only to size 3, serial launcher 3, mayhem mode 3)",
+   "n": 2382
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1782 (217 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 1782 (217 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1116,
-    "last_event_age_s": 5.4,
+    "events": 1118,
+    "last_event_age_s": 14.4,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16924,
-    "last_event_age_s": 0.7,
+    "events": 16957,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 617,
-    "last_event_age_s": 4.2,
+    "events": 618,
+    "last_event_age_s": 16.5,
     "errors": 64,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
+  "creates_per_min": 5.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1782,
   "odd_coins": 217
  },
@@ -4561,30 +4561,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13396,
+   "sent": 13426,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13400,
+   "sent": 13430,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "wind",
+   "name": "wind",
+   "mint": "kj4kVCeKrAVmvKRrnrfQDd713AkQNfSnSoWpamcpump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "MrBeast",
+   "name": "MrBeast",
+   "mint": "92x3uCdZd4sWYH8h2H8GMzAa3FdWX6jPArzRNfnSpump",
+   "age_s": 16,
+   "sol_in": 0.47,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 3.2,
+   "mcap_sol": 28.8,
+   "dev_pct": 0.0,
+   "big_sell": 1.62,
+   "x": "https://x.com/MrBeast",
+   "tg": false,
+   "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
+   "status": "rejected: serial launcher: 11 more coins in 60 min",
+   "why": "serial launcher: 11 more coins in 60 min"
+  },
+  {
    "symbol": "PELICAN",
    "name": "Wobbly Pelican",
    "mint": "CXZorXvggRSd4QCmKEFVGXuZBYYsCbun5ZDWCLicpump",
-   "age_s": 5,
-   "sol_in": -0.45,
+   "age_s": 33,
+   "sol_in": -0.95,
    "buys": 0,
-   "sells": 1,
-   "rise_pct": -2.9,
-   "mcap_sol": 29.3,
+   "sells": 2,
+   "rise_pct": -6.0,
+   "mcap_sol": 28.4,
    "dev_pct": 4.0,
-   "big_sell": 0.45,
+   "big_sell": 0.5,
    "x": false,
    "tg": false,
    "web": false,
@@ -4595,12 +4631,12 @@
    "symbol": "PQSD",
    "name": "Post Quantum Stress Disorder",
    "mint": "7k5u4ZdMbKeHGxj137ESbPfezkLwYvDfFpWC7o1eQjbp",
-   "age_s": 19,
-   "sol_in": 7.99,
-   "buys": 11,
-   "sells": 6,
-   "rise_pct": 54.2,
-   "mcap_sol": 52.4,
+   "age_s": 47,
+   "sol_in": 5.37,
+   "buys": 23,
+   "sells": 15,
+   "rise_pct": 35.1,
+   "mcap_sol": 45.9,
    "dev_pct": 9.9,
    "big_sell": 4.41,
    "x": "https://x.com/nonanon124/status/2129168542763225261",
@@ -4613,7 +4649,7 @@
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "4r156A8LkJTpQMn7aNqYHBRY89RVrFAnC7ACDPXdpump",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "4hCLtiTTSh9uNAuhqEVFM8QfKf57tp8kUi5QEJoipump",
-   "age_s": 51,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "C8G2HWBu14zyNZ7wkMFazaCGWt5Vj8TwNTULG7Jxpump",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": 0.36,
    "buys": 3,
    "sells": 1,
@@ -4667,7 +4703,7 @@
    "symbol": "PSYOP",
    "name": "Psyop Cat",
    "mint": "DyYmDTphHVwKTk1ao9Bxr7bNABZN7G2aUnFHCaeAoccd",
-   "age_s": 118,
+   "age_s": 146,
    "sol_in": -4.95,
    "buys": 11,
    "sells": 12,
@@ -4685,7 +4721,7 @@
    "symbol": "DIAMOND",
    "name": "Diamond Hands",
    "mint": "7oF1uNP8FPzcpodgREmveQ6M2C2WbgBVAjLJ1yyHU99m",
-   "age_s": 127,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,12 +4739,12 @@
    "symbol": "FRC",
    "name": "Freezecoin",
    "mint": "BWfPSBm1RPRKssMNLGGAm2dwpwHmmUDgUAPgmBzF57Ax",
-   "age_s": 132,
-   "sol_in": 0.53,
+   "age_s": 160,
+   "sol_in": 0.12,
    "buys": 5,
-   "sells": 11,
-   "rise_pct": 3.6,
-   "mcap_sol": 29.0,
+   "sells": 12,
+   "rise_pct": 0.8,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
    "big_sell": 1.19,
    "x": false,
@@ -4721,7 +4757,7 @@
    "symbol": "LMAO",
    "name": "LMAO",
    "mint": "xh4bc9tXUy2ynzHVmzAe4PEJoSfYUu6tY4tQPcGpump",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4734,24 +4770,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "FroiTMwSotvYh6gzuW9PfVLZxxdBaoXh6CSvQmbBpump",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
