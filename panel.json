@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:22:11Z",
+ "updated": "2026-12-05T13:22:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1453,
+  "flagged": 1454,
   "checked": 0,
   "filtered": 0,
-  "lines": 2759,
+  "lines": 2761,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "OVERRIDE",
-   "why": "snipe",
-   "t": "2026-12-05T13:17:27Z"
-  },
   {
    "coin": "NOFEED",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "RIPCRYPTO",
    "why": "snipe",
    "t": "2026-12-05T13:21:22Z"
+  },
+  {
+   "coin": "PAVLOV",
+   "why": "snipe",
+   "t": "2026-12-05T13:22:39Z"
   }
  ],
  "curve": [
-  [
-   1796440920,
-   48.9
-  ],
   [
    1796440980,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796476886,
    48.9
+  ],
+  [
+   1796476946,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T12:04:46Z",
-   "time": "13:04:46",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.8 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, serial launcher 1, mayhem mode 1)",
-   "n": 2560
-  },
-  {
-   "t": "2026-12-05T12:05:46Z",
-   "time": "13:05:46",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.6 a minute · 0 watched · 6 rejected (snipe not bought: only to size 4, serial launcher 1, mayhem mode 1)",
-   "n": 2561
-  },
   {
    "t": "2026-12-05T12:06:04Z",
    "time": "13:06:04",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, mayhem mode 5)",
    "n": 2759
+  },
+  {
+   "t": "2026-12-05T13:22:39Z",
+   "time": "14:22:39",
+   "agent": "SCANNER",
+   "coin": "PAVLOV",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2760
+  },
+  {
+   "t": "2026-12-05T13:22:39Z",
+   "time": "14:22:39",
+   "agent": "SIZER",
+   "coin": "PAVLOV",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2761
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 2093 (243 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 2093 (243 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,26 +4480,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 38,
-    "last_event_age_s": 5.3,
+    "events": 40,
+    "last_event_age_s": 4.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 389,
-    "last_event_age_s": 0.8,
+    "events": 408,
+    "last_event_age_s": 1.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 22,
-    "last_event_age_s": 48.9,
-    "errors": 1,
-    "last_error": "arweave.net: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "connected": false,
+    "events": 23,
+    "last_event_age_s": 4.4,
+    "errors": 2,
+    "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
   ],
   "strategies": [
@@ -4512,7 +4512,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 2093,
   "odd_coins": 243
  },
@@ -4561,28 +4561,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 815,
+   "sent": 849,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 814,
+   "sent": 848,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PAVLOV",
+   "name": "Pavlov",
+   "mint": "Fzuw2RNDpXDaTW6Ud5fNX2C9AfBcXnuWEnZCbb3DYWr8",
+   "age_s": 4,
+   "sol_in": -0.1,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -0.7,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.4,
+   "big_sell": 0.1,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PANIC",
+   "name": "Proof of Panic",
+   "mint": "6TraVbTY2fjBf5UsMLEddGYyPvbfD7P4h6kejCJrpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "RIPCRYPTO",
    "name": "RIP CRYPTO",
    "mint": "G7BmVYn6cYsjrbcL6JLP7cbmPGHgbJyTLCcUzeVMpump",
-   "age_s": 49,
-   "sol_in": 34.6,
-   "buys": 11,
-   "sells": 19,
-   "rise_pct": 358.9,
-   "mcap_sol": 130.8,
+   "age_s": 81,
+   "sol_in": 35.39,
+   "buys": 15,
+   "sells": 30,
+   "rise_pct": 370.1,
+   "mcap_sol": 134.0,
    "dev_pct": 1.0,
    "big_sell": 1.23,
    "x": false,
@@ -4595,7 +4631,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "Hptu1V7fNCxjFoPF8EAhuGAQ18tAdf5W3256JnRTpump",
-   "age_s": 50,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4649,7 @@
    "symbol": "Qdex",
    "name": "Qdex",
    "mint": "pVDPsy8fCGgMz4W58XUgAtYnPp8v4BdP6SXYxSEpump",
-   "age_s": 51,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "NOBEAR",
    "name": "yudo said no bear market in 2026",
    "mint": "5CuCWg9vGcb4qGU5RLZoAmRg28kqmb8DNbjb27UZpump",
-   "age_s": 61,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "FKIN",
    "name": "Fkin Wild",
    "mint": "FBwuaBvEMBTRQDqKFoBrocTqMdNPWZ8o32eoQvJxViJp",
-   "age_s": 92,
+   "age_s": 124,
    "sol_in": 0.15,
    "buys": 3,
    "sells": 11,
@@ -4667,11 +4703,11 @@
    "symbol": "COMO",
    "name": "COMODO",
    "mint": "5EaDE81nsUThoSuVr6NCVx2UroPBDKRJiLT7xfgFpump",
-   "age_s": 124,
-   "sol_in": 0.29,
+   "age_s": 156,
+   "sol_in": 0.27,
    "buys": 2,
-   "sells": 3,
-   "rise_pct": 2.0,
+   "sells": 4,
+   "rise_pct": 1.8,
    "mcap_sol": 28.6,
    "dev_pct": 0.2,
    "big_sell": 0.51,
@@ -4685,31 +4721,13 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "4ALEjo8gdhLzV1oAptmFGz5NYEyNDxXNjzx3ESx8pump",
-   "age_s": 130,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 29.1,
    "dev_pct": 2.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PANIC",
-   "name": "Proof of Panic",
-   "mint": "DaTFFvaNjwbzeGrKahB6eHNkGxcCsPFN5ypgQWqjpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
