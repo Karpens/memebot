@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:32:59Z",
+ "updated": "2026-12-05T08:33:33Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1030,
+  "flagged": 1031,
   "checked": 0,
   "filtered": 0,
-  "lines": 1916,
+  "lines": 1917,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Cash Paws",
-   "why": "snipe",
-   "t": "2026-12-05T08:26:54Z"
-  },
   {
    "coin": "Valkyrie",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DOE",
    "why": "snipe",
    "t": "2026-12-05T08:32:55Z"
+  },
+  {
+   "coin": "GOLDY",
+   "why": "snipe",
+   "t": "2026-12-05T08:33:30Z"
   }
  ],
  "curve": [
@@ -2361,6 +2361,10 @@
   [
    1796459527,
    48.9
+  ],
+  [
+   1796459587,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2369,15 +2373,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T07:29:07Z",
-   "time": "08:29:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 1717
-  },
   {
    "t": "2026-12-05T07:29:07Z",
    "time": "08:29:07",
@@ -4168,6 +4163,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 10.8 SOL in · +82% since the create · mcap 54 SOL",
    "n": 1916
+  },
+  {
+   "t": "2026-12-05T08:33:30Z",
+   "time": "09:33:30",
+   "agent": "SCANNER",
+   "coin": "GOLDY",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.6 SOL in · +4% since the create · mcap 29 SOL",
+   "n": 1917
   }
  ],
  "nights": [
@@ -4364,7 +4368,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1195 (180 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1195 (180 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4372,26 +4376,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 415,
-    "last_event_age_s": 4.0,
+    "events": 418,
+    "last_event_age_s": 3.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4382,
-    "last_event_age_s": 0.4,
+    "events": 4427,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 153,
-    "last_event_age_s": 3.9,
-    "errors": 14,
-    "last_error": "no uri"
+    "connected": false,
+    "events": 156,
+    "last_event_age_s": 1.1,
+    "errors": 15,
+    "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4402,9 +4406,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 7,
+  "followed": 10,
   "odd_readings": 1195,
   "odd_coins": 180
  },
@@ -4453,30 +4457,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4075,
+   "sent": 4111,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4079,
+   "sent": 4115,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GOLDY",
+   "name": "Gold Plated Mogul",
+   "mint": "5zAG6bMKFz1U96SjSveqsia2AtdMbYpSKdGaKe2sFd5o",
+   "age_s": 3,
+   "sol_in": 0.65,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 4.4,
+   "mcap_sol": 29.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "YES",
+   "name": "Yes Freeze - OG 1H OLD",
+   "mint": "74b9fudb2V1S7coRVfP1x25X4NPZePfCCmmimwuqtQtj",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/terrythedevv/status/2129101731216634288",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "YES",
+   "name": "Yes Freeze - OG 1H OLD",
+   "mint": "HjwCoudpFZ6sDKG73puFHcwN1qyyqcFa9oYcC146jaPr",
+   "age_s": 30,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/terrythedevv/status/2129101731216634288",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "DOE",
    "name": "John Doe",
    "mint": "B8orCuywDMsji4Cq6ajZLsn5X4XL8woiPKDYS1wwpump",
-   "age_s": 3,
-   "sol_in": 12.97,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 101.2,
-   "mcap_sol": 60.1,
+   "age_s": 37,
+   "sol_in": 10.31,
+   "buys": 5,
+   "sells": 17,
+   "rise_pct": 77.6,
+   "mcap_sol": 53.0,
    "dev_pct": 3.5,
-   "big_sell": 0.79,
+   "big_sell": 1.92,
    "x": "https://x.com/doewallets/status/2129131791436898512?a=p33IrWQc7ZFXKKnFVk4&s=20",
    "tg": false,
    "web": "https://johndoe.fun/",
@@ -4487,7 +4545,7 @@
    "symbol": "YES",
    "name": "Yes Freeze - OG 1H OLD",
    "mint": "JBTdeY9j33c9EGhNDRXsNgTWaXPVfyHbcpmc5vf1n2Eo",
-   "age_s": 14,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4505,7 +4563,7 @@
    "symbol": "YES",
    "name": "Yes Freeze - OG 1H OLD",
    "mint": "AkN8wWrNChoaJpnLuG1gPQPZY3qLKGCG5nKkgoycWhMK",
-   "age_s": 22,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4523,7 +4581,7 @@
    "symbol": "YES",
    "name": "Yes Freeze - OG 1H OLD",
    "mint": "7PzgMMFKwro3bVK35Hwso7uCAbiaMZnXDDue5A4wRgMU",
-   "age_s": 25,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4541,7 +4599,7 @@
    "symbol": "YES",
    "name": "Yes Freeze - OG 1H OLD",
    "mint": "6gseywiaG7Ekqsh6HJnTTWWmhP1g7zpGfrYe5YGXCLmf",
-   "age_s": 28,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4559,7 +4617,7 @@
    "symbol": "YZI",
    "name": "YZI LABS",
    "mint": "FzXZgnW3CLnyQmiDQLcRQjxPz5yvPA3uFk23nDNNpump",
-   "age_s": 55,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4577,7 +4635,7 @@
    "symbol": "UTAH",
    "name": "Utah Comeback",
    "mint": "25CSsowRdLxRKtPaBDWQV4odJipmgpLo4vyyMcubh8oj",
-   "age_s": 57,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4595,7 +4653,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "3VhX4QEqTt1fdSq7orNUkDW6xuP8mqwT3fTsWKC55s8p",
-   "age_s": 57,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4671,7 @@
    "symbol": "Orqur RUGG",
    "name": "Orqur being ruggpull",
    "mint": "NsAAAg31VQfX51TAwXA7LJAML2RAuewxfb2f1r3pump",
-   "age_s": 59,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4689,7 @@
    "symbol": "DRUP",
    "name": "Drupluckkins",
    "mint": "7rJBfZ4Ur9MQ5ZT4s1LhkGQaNeRq6tMfP3w2ZDewmRdr",
-   "age_s": 93,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4707,7 @@
    "symbol": "GOTHIC",
    "name": "Goth Wanderers Wife",
    "mint": "6QMVAV2YxcteRg3qzU1aN7DTbu8vctauRKTBMMTvpump",
-   "age_s": 105,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,25 +4725,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "CX8WrY8tLUY8E8wHh2P5tsD8bgEhpoFoQhYh1KPmq4iE",
-   "age_s": 138,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SolAURA",
-   "name": "SolAURA",
-   "mint": "EF5W9x8GDRUVzHNLSXhydkFDpdmsBQ77VkmCZoiiBd8u",
-   "age_s": 166,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
