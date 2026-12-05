@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T20:14:23Z",
+ "updated": "2026-12-05T20:14:56Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2313,
+  "flagged": 2314,
   "checked": 0,
   "filtered": 0,
-  "lines": 4297,
+  "lines": 4299,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QDAY",
-   "why": "snipe",
-   "t": "2026-12-05T20:09:52Z"
-  },
   {
    "coin": "QPAD",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "ARK",
    "why": "snipe",
    "t": "2026-12-05T20:13:13Z"
+  },
+  {
+   "coin": "GENNY READ",
+   "why": "snipe",
+   "t": "2026-12-05T20:14:45Z"
   }
  ],
  "curve": [
-  [
-   1796465647,
-   48.9
-  ],
   [
    1796465707,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796501625,
    48.9
+  ],
+  [
+   1796501685,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T19:21:46Z",
-   "time": "20:21:46",
-   "agent": "SCANNER",
-   "coin": "COGNITION",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 1.4 SOL in · +9% since the create · mcap 33 SOL",
-   "n": 4098
-  },
-  {
-   "t": "2026-12-05T19:21:59Z",
-   "time": "20:21:59",
-   "agent": "SCANNER",
-   "coin": "LULUD",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 4099
-  },
   {
    "t": "2026-12-05T19:22:05Z",
    "time": "20:22:05",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 6.2 a minute · 0 watched · 18 rejected (serial launcher 7, mayhem mode 6, snipe not bought: only to size 5)",
    "n": 4297
+  },
+  {
+   "t": "2026-12-05T20:14:33Z",
+   "time": "21:14:33",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.8 a minute · 0 watched · 14 rejected (mayhem mode 7, serial launcher 4, snipe not bought: only to size 3)",
+   "n": 4298
+  },
+  {
+   "t": "2026-12-05T20:14:45Z",
+   "time": "21:14:45",
+   "agent": "SCANNER",
+   "coin": "GENNY READ",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 4299
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 51 watched · ws off · odd curve readings 3226 (422 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 3226 (422 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 568,
-    "last_event_age_s": 16.9,
+    "events": 573,
+    "last_event_age_s": 10.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7170,
-    "last_event_age_s": 0.6,
+    "events": 7240,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 352,
-    "last_event_age_s": 56.6,
+    "events": 354,
+    "last_event_age_s": 10.8,
     "errors": 52,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4512,7 +4512,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 5.8,
   "watching": 0,
-  "followed": 7,
+  "followed": 9,
   "odd_readings": 3226,
   "odd_coins": 422
  },
@@ -4561,23 +4561,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5404,
+   "sent": 5439,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5405,
+   "sent": 5440,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GENNY READ",
+   "name": "Quantum Wallet Guesser",
+   "mint": "4MmqJZWovLHkJRZUSANJKDjJT72UskDZKt5Q2CwNpump",
+   "age_s": 10,
+   "sol_in": 0.15,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 1.0,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.2,
+   "big_sell": 0.07,
+   "x": "https://x.com/scrapemaster0x/status/2129308266148634788",
+   "tg": false,
+   "web": "https://x.com/scrapemaster0x/status/2129308266148634788",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "XDRK",
+   "name": "Captain X Drake",
+   "mint": "5C5pmkfTLz4cBh4zPxP5FYogLMjyvHF8LTCxSwrWpump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SIS",
+   "name": "SIS",
+   "mint": "JA26HwhP8gWT3n1prpCoZb8JucY99JNwbySCqtSkpump",
+   "age_s": 22,
+   "sol_in": 0.43,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 2.9,
+   "mcap_sol": 28.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/sis",
+   "tg": "https://t.me/sis",
+   "web": "https://sis.xyz",
+   "status": "rejected: serial launcher: 13 more coins in 60 min",
+   "why": "serial launcher: 13 more coins in 60 min"
+  },
+  {
    "symbol": "CHAROC",
    "name": "Chaotic Rocket",
    "mint": "2LxrceJgPKJ84sbddsuFDQXsuBvpozjC9BZGzK8Tpump",
-   "age_s": 16,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4649,7 @@
    "symbol": "EX",
    "name": "EX",
    "mint": "DJMjfPBx4yYdbBBCioRDPVCNdZf84vQJTVvJ2tBWpump",
-   "age_s": 56,
+   "age_s": 89,
    "sol_in": -0.0,
    "buys": 4,
    "sells": 2,
@@ -4613,7 +4667,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "5w2PzspkPuwStjZznuER1hgwAZGouJERYRt8meHgpump",
-   "age_s": 60,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,12 +4685,12 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "GCu2Qdyen92ijn1jEDJdVWDoLH1UVfQoH5bEpkwspump",
-   "age_s": 60,
-   "sol_in": 4.9,
+   "age_s": 93,
+   "sol_in": 4.79,
    "buys": 6,
-   "sells": 3,
-   "rise_pct": 35.3,
-   "mcap_sol": 37.8,
+   "sells": 4,
+   "rise_pct": 34.5,
+   "mcap_sol": 37.6,
    "dev_pct": 0.0,
    "big_sell": 0.11,
    "x": "https://x.com/fomo",
@@ -4649,7 +4703,7 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "EBD4PZW7VNPyd7A3odxFRUK2yujnyiarnrjomogypump",
-   "age_s": 63,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,12 +4721,12 @@
    "symbol": "ARK",
    "name": "Ark",
    "mint": "ABTT9R8dWPW9jVU7oNzgUitvnse3j3Ktgs1t7NoMpump",
-   "age_s": 70,
-   "sol_in": 0.22,
+   "age_s": 103,
+   "sol_in": 0.01,
    "buys": 2,
-   "sells": 2,
-   "rise_pct": 1.4,
-   "mcap_sol": 31.8,
+   "sells": 3,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.4,
    "dev_pct": 6.0,
    "big_sell": 0.21,
    "x": "https://x.com/ark_pq",
@@ -4685,7 +4739,7 @@
    "symbol": "Real Coin",
    "name": "Real Coin",
    "mint": "GXniF7PV1zajaUH34w3DMey4bVNQf9U1RW3G88e1pump",
-   "age_s": 87,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4757,7 @@
    "symbol": "Blep",
    "name": "Blep",
    "mint": "4spirJBSfCGF2vn7tAirWEZZ6WUqXGwRh1kgdyjPpump",
-   "age_s": 99,
+   "age_s": 132,
    "sol_in": 0.03,
    "buys": 4,
    "sells": 3,
@@ -4721,7 +4775,7 @@
    "symbol": "AI",
    "name": "Authentic Inu",
    "mint": "GP1ptgUm222rBd2FjZM583KWEodq25wQV275hpkXC9SG",
-   "age_s": 103,
+   "age_s": 136,
    "sol_in": -14.33,
    "buys": 1,
    "sells": 6,
@@ -4739,7 +4793,7 @@
    "symbol": "NICOIN",
    "name": "NIGGERCOIN",
    "mint": "AHgReNCpQKTPKAEnnyPjNFT3VFVAPtn3PjwFqGiPpump",
-   "age_s": 114,
+   "age_s": 147,
    "sol_in": 0.04,
    "buys": 3,
    "sells": 1,
@@ -4757,7 +4811,7 @@
    "symbol": "NAN",
    "name": "NAN",
    "mint": "BrjJxfmcab8arTWkZV1BhbpLwMtX32P1YQAMtEabpump",
-   "age_s": 123,
+   "age_s": 156,
    "sol_in": -0.0,
    "buys": 5,
    "sells": 1,
@@ -4775,7 +4829,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "GpNz8TLrLxsfYXthuDPeuCd9SP7WpsDuafWQdVnGpump",
-   "age_s": 135,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,31 +4847,13 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "9GKZf3ayNs9jBB4TaXCDBUQJRbPVu2PqwUr9MxNApump",
-   "age_s": 137,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Fu",
-   "name": "Fu",
-   "mint": "J6LKt1oaqEHz5C4vfAJXfgyj1fztffiRjfTww3jHpump",
-   "age_s": 167,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.1,
-   "dev_pct": 2.0,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
