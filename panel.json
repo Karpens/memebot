@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:13:51Z",
+ "updated": "2026-12-05T13:14:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1441,
+  "flagged": 1442,
   "checked": 0,
   "filtered": 0,
-  "lines": 2736,
+  "lines": 2737,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "RONIN",
-   "why": "snipe",
-   "t": "2026-12-05T13:11:00Z"
-  },
   {
    "coin": "Red",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "HAC",
    "why": "snipe",
    "t": "2026-12-05T13:13:10Z"
+  },
+  {
+   "coin": "SINU",
+   "why": "snipe",
+   "t": "2026-12-05T13:14:04Z"
   }
  ],
  "curve": [
-  [
-   1796440440,
-   48.9
-  ],
   [
    1796440500,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796476406,
    48.9
+  ],
+  [
+   1796476466,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T11:55:40Z",
-   "time": "12:55:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 9 rejected (snipe not bought: only to size 7, dev bought 1, mayhem mode 1)",
-   "n": 2537
-  },
   {
    "t": "2026-12-05T11:55:52Z",
    "time": "12:55:52",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 11 rejected (snipe not bought: only to size 8, mayhem mode 2, no symbol or name 1)",
    "n": 2736
+  },
+  {
+   "t": "2026-12-05T13:14:04Z",
+   "time": "14:14:04",
+   "agent": "SCANNER",
+   "coin": "SINU",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 2.5 SOL in · +16% since the create · mcap 37 SOL",
+   "n": 2737
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 8 watched · ws off · odd curve readings 2014 (241 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 9 watched · ws off · odd curve readings 2014 (241 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 14,
-    "last_event_age_s": 33.9,
+    "events": 15,
+    "last_event_age_s": 22.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 106,
-    "last_event_age_s": 0.8,
+    "events": 115,
+    "last_event_age_s": 3.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 8,
-    "last_event_age_s": 41.2,
+    "events": 9,
+    "last_event_age_s": 21.6,
     "errors": 1,
     "last_error": "arweave.net: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 8,
+  "followed": 6,
   "odd_readings": 2014,
   "odd_coins": 241
  },
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 282,
+   "sent": 320,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 281,
+   "sent": 319,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SINU",
+   "name": "Satoshi Inu",
+   "mint": "DfCfjKhjpHywLjS153jHvXuZT9VSKyqC3N8vHJMCpump",
+   "age_s": 22,
+   "sol_in": 3.15,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 20.7,
+   "mcap_sol": 38.3,
+   "dev_pct": 6.6,
+   "big_sell": 0.4,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "HAC",
    "name": "HOLD AND CALL",
    "mint": "83PFftnWB4uyguH3PGwGFHd4qFR6uwtzgmtXkgKKpump",
-   "age_s": 41,
+   "age_s": 76,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 1,
@@ -4595,12 +4613,12 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "G5FrA8WXLtxo1CZTzc9rtwY89mZmrk5uS6wnWPRRpump",
-   "age_s": 49,
-   "sol_in": 0.39,
-   "buys": 6,
+   "age_s": 84,
+   "sol_in": 0.49,
+   "buys": 8,
    "sells": 5,
-   "rise_pct": 2.6,
-   "mcap_sol": 28.7,
+   "rise_pct": 3.3,
+   "mcap_sol": 28.9,
    "dev_pct": 0.0,
    "big_sell": 1.03,
    "x": "https://x.com/MrBeast",
@@ -4613,7 +4631,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "5VrZXXiLLL2N91bAuQJNyBnyHHKzvXJP3vqCagkBpump",
-   "age_s": 53,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4649,7 @@
    "symbol": "40KYEARS",
    "name": "40,000 Years",
    "mint": "BVBvzYy6Wigm7NRHLa1geSEiPeKPncfogPixQS2Ypump",
-   "age_s": 67,
+   "age_s": 102,
    "sol_in": 0.34,
    "buys": 4,
    "sells": 2,
@@ -4649,7 +4667,7 @@
    "symbol": "?",
    "name": "",
    "mint": "7hj4zs4Tbp8cwtwDpe9i4kxuXgRPiCWp35en5jQx4QyJ",
-   "age_s": 90,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,10 +4685,10 @@
    "symbol": "RAGE",
    "name": "IM DONE WITH CRYPTO",
    "mint": "94TNhv5pjzvwGNU4arSbGTbTTnNz5A3C2mTRffocpump",
-   "age_s": 97,
-   "sol_in": 0.27,
+   "age_s": 132,
+   "sol_in": 0.26,
    "buys": 4,
-   "sells": 11,
+   "sells": 12,
    "rise_pct": 1.7,
    "mcap_sol": 30.0,
    "dev_pct": 2.8,
@@ -4685,89 +4703,17 @@
    "symbol": "FC",
    "name": "Fuck Crypto",
    "mint": "3KELztDr1uuS5ixkoiD3nxgDvc2LHrZ1CrjdEFEvpump",
-   "age_s": 123,
-   "sol_in": -0.76,
-   "buys": 20,
+   "age_s": 158,
+   "sol_in": -0.58,
+   "buys": 21,
    "sells": 31,
-   "rise_pct": -4.7,
-   "mcap_sol": 31.1,
+   "rise_pct": -3.6,
+   "mcap_sol": 31.4,
    "dev_pct": 7.9,
    "big_sell": 4.5,
    "x": "https://x.com/ramentrade/status/2129202046892994840",
    "tg": false,
    "web": "https://www.youtube.com/watch?v=DDEMr_sIsDg",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PANIC",
-   "name": "Proof of Panic",
-   "mint": "2DfbWF2u1KLo9yHHyZzDRKnug1S3wVrfzCydjvg3pump",
-   "age_s": 149,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "988HODL",
-   "name": "Never Kill Yourself",
-   "mint": "EGdPmK1c8nLP788Nb7NunBiVGFtMRLSDuWZfPKJUjUWs",
-   "age_s": 166,
-   "sol_in": 0.05,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Red",
-   "name": "Redcoin",
-   "mint": "4oHfJhAaroRJsA5gSTDsnzZFeNDihdvGRPkRR6wPpump",
-   "age_s": 168,
-   "sol_in": -1.66,
-   "buys": 3,
-   "sells": 11,
-   "rise_pct": -10.1,
-   "mcap_sol": 28.6,
-   "dev_pct": 6.6,
-   "big_sell": 2.72,
-   "x": "https://x.com/KingVampCT/status/2129201834518810980",
-   "tg": false,
-   "web": "https://x.com/terrythedevv/status/2128548927523963226",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "RONIN",
-   "name": "Ronin",
-   "mint": "CEXBVTe1EjuPspoE7AQWE4kPJABgGKQZLpAHEFvhx5nt",
-   "age_s": 171,
-   "sol_in": 0.03,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 0.2,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
