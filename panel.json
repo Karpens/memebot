@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T14:40:21Z",
+ "updated": "2026-12-05T14:40:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1605,
+  "flagged": 1606,
   "checked": 0,
   "filtered": 0,
-  "lines": 3038,
+  "lines": 3040,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QTC",
-   "why": "snipe",
-   "t": "2026-12-05T14:34:51Z"
-  },
   {
    "coin": "Your-Penis",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SOLBO",
    "why": "snipe",
    "t": "2026-12-05T14:39:50Z"
+  },
+  {
+   "coin": "FEAR",
+   "why": "snipe",
+   "t": "2026-12-05T14:40:53Z"
   }
  ],
  "curve": [
-  [
-   1796445600,
-   48.9
-  ],
   [
    1796445660,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796481566,
    48.9
+  ],
+  [
+   1796481626,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T13:50:04Z",
-   "time": "14:50:04",
-   "agent": "SIZER",
-   "coin": "Quant",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2839
-  },
-  {
-   "t": "2026-12-05T13:50:07Z",
-   "time": "14:50:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 11 rejected (mayhem mode 6, serial launcher 3, snipe not bought: only to size 2)",
-   "n": 2840
-  },
   {
    "t": "2026-12-05T13:50:30Z",
    "time": "14:50:30",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 3.5 SOL in · +25% since the create · mcap 35 SOL",
    "n": 3038
+  },
+  {
+   "t": "2026-12-05T14:40:34Z",
+   "time": "15:40:34",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, serial launcher 1, odd curve reading: virtual SOL i 1)",
+   "n": 3039
+  },
+  {
+   "t": "2026-12-05T14:40:53Z",
+   "time": "15:40:53",
+   "agent": "SCANNER",
+   "coin": "FEAR",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 8.8 SOL in · +58% since the create · mcap 58 SOL",
+   "n": 3040
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 2352 (276 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 2357 (276 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 518,
-    "last_event_age_s": 3.2,
+    "events": 519,
+    "last_event_age_s": 2.8,
     "errors": 1,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6463,
-    "last_event_age_s": 2.8,
+    "events": 6472,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 289,
-    "last_event_age_s": 31.5,
+    "events": 290,
+    "last_event_age_s": 2.5,
     "errors": 21,
     "last_error": "hedgepad.app: timeout after 2 s"
    }
@@ -4510,10 +4510,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 2352,
+  "followed": 3,
+  "odd_readings": 2357,
   "odd_coins": 276
  },
  "learner": {
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5806,
+   "sent": 5843,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5805,
+   "sent": 5842,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FEAR",
+   "name": "Fearcoin",
+   "mint": "CDVkvZLaqTjh78JWBDC8DT1uYdP7zVGFJL5sVJWQpump",
+   "age_s": 2,
+   "sol_in": 8.07,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 52.3,
+   "mcap_sol": 56.1,
+   "dev_pct": 13.8,
+   "big_sell": 0.76,
+   "x": "https://x.com/chrisxsolana/status/2129224465099674060",
+   "tg": false,
+   "web": "https://coinmarketcap.com/charts/fear-and-greed-index/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "USMS",
    "name": "USMS",
    "mint": "8a8RocxGne9G5v2TA9F2DnQLFhnqSyUzmu4Hyycdpump",
-   "age_s": 8,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,14 +4613,14 @@
    "symbol": "SOLBO",
    "name": "Lucky Ridge",
    "mint": "337SvAdLfzAUZmBJ2p5LpJ3ZwD6zJf2vM3PUY12MERh9",
-   "age_s": 31,
-   "sol_in": 3.01,
+   "age_s": 65,
+   "sol_in": 0.08,
    "buys": 4,
-   "sells": 3,
-   "rise_pct": 21.1,
-   "mcap_sol": 33.9,
+   "sells": 4,
+   "rise_pct": 0.5,
+   "mcap_sol": 28.1,
    "dev_pct": 0.0,
-   "big_sell": 0.6,
+   "big_sell": 2.93,
    "x": "https://x.com/whdpqii",
    "tg": "https://t.me/whdpqii",
    "web": "https://whdpqii.pages.dev",
@@ -4613,7 +4631,7 @@
    "symbol": "HCAT",
    "name": "Hedge Cat",
    "mint": "Dr4DLhoRdgsZaJftivyVJx64XvLx8nPtSPtDiSf5WZyk",
-   "age_s": 39,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4626,42 +4644,6 @@
    "web": false,
    "status": "rejected: odd curve reading: virtual SOL 4.739 is not 30 + real SOL 0.4469 (off -25.71 SOL)",
    "why": "odd curve reading: virtual SOL 4.739 is not 30 + real SOL 0.4469 (off -25.71 SOL)"
-  },
-  {
-   "symbol": "DONALD",
-   "name": "Forever Donald Foundation",
-   "mint": "22vXQYfUg1TYS4ZMLGiqvnEubkfR3zxmtkVCuZArYGzy",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/stevewilldoit/status/2129223658644152443",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FRANCE",
-   "name": "France",
-   "mint": "3Jo74Dz7WwCZ6UJ9f31mBZdr51Dn43xcJnuzBiMFqtVs",
-   "age_s": 165,
-   "sol_in": -0.1,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.1,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
