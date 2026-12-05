@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:53:21Z",
+ "updated": "2026-12-05T08:53:49Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1069,
+  "flagged": 1070,
   "checked": 0,
   "filtered": 0,
-  "lines": 1979,
+  "lines": 1981,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GHOSTLHQ",
-   "why": "snipe",
-   "t": "2026-12-05T08:47:06Z"
-  },
   {
    "coin": "msbunzie",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "CASH",
    "why": "snipe",
    "t": "2026-12-05T08:53:05Z"
+  },
+  {
+   "coin": "GHOSTLHQ",
+   "why": "snipe",
+   "t": "2026-12-05T08:53:39Z"
   }
  ],
  "curve": [
@@ -2454,24 +2454,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T07:43:35Z",
-   "time": "08:43:35",
-   "agent": "SCANNER",
-   "coin": "Brassbell",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.3 SOL in · +2% since the create · mcap 30 SOL",
-   "n": 1780
-  },
-  {
-   "t": "2026-12-05T07:43:54Z",
-   "time": "08:43:54",
-   "agent": "SCANNER",
-   "coin": "Satoshi",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 39 SOL",
-   "n": 1781
-  },
-  {
    "t": "2026-12-05T07:44:05Z",
    "time": "08:44:05",
    "agent": "SCANNER",
@@ -4252,6 +4234,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 4.8 SOL in · +33% since the create · mcap 41 SOL",
    "n": 1979
+  },
+  {
+   "t": "2026-12-05T08:53:22Z",
+   "time": "09:53:22",
+   "agent": "SCANNER",
+   "coin": "CASH",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 4.689 is not 30 + real SOL 0.3969 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1196 odd readings from 181 coins tonight",
+   "n": 1980
+  },
+  {
+   "t": "2026-12-05T08:53:39Z",
+   "time": "09:53:39",
+   "agent": "SCANNER",
+   "coin": "GHOSTLHQ",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.9 SOL in · +6% since the create · mcap 30 SOL",
+   "n": 1981
   }
  ],
  "nights": [
@@ -4448,7 +4448,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1195 (180 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1198 (181 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4456,24 +4456,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 497,
-    "last_event_age_s": 15.6,
+    "events": 500,
+    "last_event_age_s": 9.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5340,
-    "last_event_age_s": 1.2,
+    "events": 5389,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 212,
-    "last_event_age_s": 15.3,
+    "events": 214,
+    "last_event_age_s": 9.5,
     "errors": 22,
     "last_error": "no uri"
    }
@@ -4486,11 +4486,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.8,
+  "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 1195,
-  "odd_coins": 180
+  "followed": 7,
+  "odd_readings": 1198,
+  "odd_coins": 181
  },
  "learner": {
   "samples": 182,
@@ -4537,30 +4537,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5375,
+   "sent": 5405,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5379,
+   "sent": 5409,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GHOSTLHQ",
+   "name": "Ghost Labs",
+   "mint": "8sJxoXsEmFhTyEBEcTNfQn2ZqBRKijmfX1LqmEUrpump",
+   "age_s": 9,
+   "sol_in": 0.93,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 6.3,
+   "mcap_sol": 29.7,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/ghostlabshq",
+   "tg": "https://t.me/ghostlabshq_xyz",
+   "web": "https://ghostlabshq.xyz",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DMONU",
+   "name": "DARK MONU",
+   "mint": "4t7ncdwXFK1R9hDJf5nmfKZnZ3nsgoaR3v39ENCtpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CASH",
+   "name": "Cash Is King",
+   "mint": "4LSoX3tFfW7VSKR8fC1mXMVZrLR7HcotP4rJXyHApump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.0,
+   "dev_pct": 5.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/copewifsol/status/2129136892905935154?a=ux6imnwk66USr440M5w&s=20",
+   "tg": false,
+   "web": "https://x.com/search?q=cash%20is%20king&src=typed_query",
+   "status": "rejected: odd curve reading: virtual SOL 4.689 is not 30 + real SOL 0.3969 (off -25.71 SOL)",
+   "why": "odd curve reading: virtual SOL 4.689 is not 30 + real SOL 0.3969 (off -25.71 SOL)"
+  },
+  {
    "symbol": "CASH",
    "name": "Cash Is King",
    "mint": "2AFWdkEuDnDL68Q8rfRfM6n3QaQp1SDE3wXXennFpump",
-   "age_s": 15,
-   "sol_in": 9.94,
-   "buys": 7,
-   "sells": 8,
-   "rise_pct": 73.1,
-   "mcap_sol": 53.3,
+   "age_s": 43,
+   "sol_in": 29.48,
+   "buys": 24,
+   "sells": 16,
+   "rise_pct": 275.0,
+   "mcap_sol": 115.4,
    "dev_pct": 5.0,
-   "big_sell": 2.2,
+   "big_sell": 2.22,
    "x": "https://x.com/copewifsol/status/2129136892905935154?a=ux6imnwk66USr440M5w&s=20",
    "tg": false,
    "web": "https://x.com/search?q=cash%20is%20king&src=typed_query",
@@ -4571,12 +4625,12 @@
    "symbol": "Satoshi",
    "name": "The Frozen Bull",
    "mint": "3hamUuepnnrm9p4hX8FgQw1iNEeAZx8wFMKtwTTFpump",
-   "age_s": 45,
-   "sol_in": 4.82,
+   "age_s": 73,
+   "sol_in": 3.98,
    "buys": 14,
-   "sells": 12,
-   "rise_pct": 33.5,
-   "mcap_sol": 39.8,
+   "sells": 16,
+   "rise_pct": 27.3,
+   "mcap_sol": 38.0,
    "dev_pct": 3.4,
    "big_sell": 3.66,
    "x": "https://x.com/fawfwa387428/status/2129131974216257611",
@@ -4589,12 +4643,12 @@
    "symbol": "SPIDERRAT",
    "name": "spider-rat",
    "mint": "76C2fjEfAwQW4begW4Z5Nr8miuKgsGqJ7RgSHhkdpump",
-   "age_s": 93,
-   "sol_in": 1.69,
-   "buys": 10,
-   "sells": 5,
-   "rise_pct": 4.4,
-   "mcap_sol": 199.3,
+   "age_s": 121,
+   "sol_in": 1.64,
+   "buys": 11,
+   "sells": 6,
+   "rise_pct": 4.2,
+   "mcap_sol": 199.0,
    "dev_pct": 66.2,
    "big_sell": 0.13,
    "x": "https://x.com/spider_rat_dev",
@@ -4607,7 +4661,7 @@
    "symbol": "2028",
    "name": "$RSA",
    "mint": "4YShkpiXHWHCw7ZeXX5XrN18iHESc1bQtbxyC36ypump",
-   "age_s": 124,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4679,7 @@
    "symbol": "CLEAN",
    "name": "Clean Air Act",
    "mint": "7Twhsba2aiAPGZ5L9Kc7Ri7j1sa6ataDk8ZbLcAopump",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4638,24 +4692,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PACE8",
-   "name": "Pace Run 8",
-   "mint": "AEQhwkmZnZeU3BQvaZW3EdBCrQQYpZ3dW7AEg8uN9AWK",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
   }
  ],
  "strategies": [
