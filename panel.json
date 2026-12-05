@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:24:32Z",
+ "updated": "2026-12-05T10:25:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1218,
   "checked": 0,
   "filtered": 0,
-  "lines": 2266,
+  "lines": 2268,
   "last_rug": null
  },
  "flags": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T09:23:12Z",
-   "time": "10:23:12",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 15 rejected (serial launcher 5, snipe not bought: only to size 5, mayhem mode 4)",
-   "n": 2067
-  },
-  {
-   "t": "2026-12-05T09:23:31Z",
-   "time": "10:23:31",
-   "agent": "SCANNER",
-   "coin": "QRL",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 2.7 SOL in · +19% since the create · mcap 33 SOL",
-   "n": 2068
-  },
-  {
    "t": "2026-12-05T09:23:35Z",
    "time": "10:23:35",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "migrate",
    "text": "migrated: the curve is complete (pump-amm)",
    "n": 2266
+  },
+  {
+   "t": "2026-12-05T10:24:47Z",
+   "time": "11:24:47",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 3 rejected (snipe not bought: only to size 2, odd curve reading: virtual SOL i 1)",
+   "n": 2267
+  },
+  {
+   "t": "2026-12-05T10:24:51Z",
+   "time": "11:24:51",
+   "agent": "SCANNER",
+   "coin": "Bill",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 4.69 is not 30 + real SOL 0.3983 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1526 odd readings from 205 coins tonight",
+   "n": 2268
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1525 (204 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1538 (205 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 870,
-    "last_event_age_s": 23.0,
+    "events": 874,
+    "last_event_age_s": 5.9,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13274,
+    "events": 13347,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 476,
-    "last_event_age_s": 51.5,
+    "events": 477,
+    "last_event_age_s": 12.8,
     "errors": 43,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4513,8 +4513,8 @@
   "creates_per_min": 3.0,
   "watching": 0,
   "followed": 4,
-  "odd_readings": 1525,
-  "odd_coins": 204
+  "odd_readings": 1538,
+  "odd_coins": 205
  },
  "learner": {
   "samples": 182,
@@ -4561,30 +4561,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11197,
+   "sent": 11231,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11201,
+   "sent": 11235,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$GOAT",
+   "name": "goat coin",
+   "mint": "XWttoPA7HxZux7zvHSBK5aywxABYDpcpCgEw7E9pump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Bill",
+   "name": "Bill",
+   "mint": "MFfgYKoxGP2KtQGTSwxUbjRTJu6qNod1qkpSfFi7oND",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.3,
+   "dev_pct": 4.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/StepCoinsol8/status/2129159838538121556",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "Dauren",
    "name": "The Nietzschean Freighter",
    "mint": "6Nqvx88aYYLKzZAYkE3YRWMqYMgpMF45fGQfh3Papump",
-   "age_s": 51,
-   "sol_in": 26.95,
-   "buys": 24,
-   "sells": 20,
-   "rise_pct": 249.6,
-   "mcap_sol": 104.3,
+   "age_s": 83,
+   "sol_in": 28.51,
+   "buys": 39,
+   "sells": 35,
+   "rise_pct": 268.6,
+   "mcap_sol": 110.0,
    "dev_pct": 3.4,
-   "big_sell": 1.31,
+   "big_sell": 4.35,
    "x": "https://x.com/uncquant/status/2129159742316507626",
    "tg": false,
    "web": "https://www.reddit.com/r/interestingasfuck/comments/1yd1bgq/in_astana_kazakhstan_on_friday_morning_dec_4_2026/",
@@ -4595,7 +4631,7 @@
    "symbol": "HILLIP",
    "name": "Hillip",
    "mint": "9GpANM9Lg45VJaXdjhEHrtY8Ww238HcPV3uM1dcZpump",
-   "age_s": 70,
+   "age_s": 102,
    "sol_in": -2.4,
    "buys": 2,
    "sells": 5,
@@ -4613,7 +4649,7 @@
    "symbol": "fiat",
    "name": "fiat",
    "mint": "BFoxczUhXVavXB7hmYyY9HFhZqNWJGumadwwALaYpCQH",
-   "age_s": 134,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4626,24 +4662,6 @@
    "web": false,
    "status": "rejected: odd curve reading: virtual SOL 4.719 is not 30 + real SOL 0.4266 (off -25.71 SOL)",
    "why": "odd curve reading: virtual SOL 4.719 is not 30 + real SOL 0.4266 (off -25.71 SOL)"
-  },
-  {
-   "symbol": "q/acc",
-   "name": "Quantum Accelerationism",
-   "mint": "Hne9qpp64VpKHuWwC6T4D188M5hCT2hbgB9CVvaEEugB",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
   }
  ],
  "strategies": [
