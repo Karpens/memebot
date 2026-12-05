@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:58:20Z",
+ "updated": "2026-12-05T12:58:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1425,
+  "flagged": 1427,
   "checked": 0,
   "filtered": 0,
-  "lines": 2696,
+  "lines": 2698,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QG",
-   "why": "snipe",
-   "t": "2026-12-05T12:53:49Z"
-  },
-  {
-   "coin": "BRT",
-   "why": "snipe",
-   "t": "2026-12-05T12:54:00Z"
-  },
   {
    "coin": "QUANTUM",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "FUD",
    "why": "snipe",
    "t": "2026-12-05T12:58:05Z"
+  },
+  {
+   "coin": "SLOOP",
+   "why": "snipe",
+   "t": "2026-12-05T12:58:20Z"
+  },
+  {
+   "coin": "Boom",
+   "why": "snipe",
+   "t": "2026-12-05T12:58:25Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T11:41:34Z",
-   "time": "12:41:34",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, serial launcher 4, mayhem mode 2)",
-   "n": 2497
-  },
-  {
-   "t": "2026-12-05T11:41:51Z",
-   "time": "12:41:51",
-   "agent": "SCANNER",
-   "coin": "RATCOIN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1952 odd readings from 231 coins tonight",
-   "n": 2498
-  },
-  {
    "t": "2026-12-05T11:42:34Z",
    "time": "12:42:34",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, odd curve reading: virtual SOL i 1, dump 1)",
    "n": 2696
+  },
+  {
+   "t": "2026-12-05T12:58:20Z",
+   "time": "13:58:20",
+   "agent": "SCANNER",
+   "coin": "SLOOP",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 3.0 SOL in · +19% since the create · mcap 39 SOL",
+   "n": 2697
+  },
+  {
+   "t": "2026-12-05T12:58:25Z",
+   "time": "13:58:25",
+   "agent": "SCANNER",
+   "coin": "Boom",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 5.1 SOL in · +30% since the create · mcap 52 SOL",
+   "n": 2698
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 2009 (238 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 2009 (238 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1608,
-    "last_event_age_s": 0.1,
+    "events": 1609,
+    "last_event_age_s": 22.8,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26163,
-    "last_event_age_s": 0.7,
+    "events": 26194,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 973,
-    "last_event_age_s": 0.0,
+    "events": 974,
+    "last_event_age_s": 22.7,
     "errors": 99,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4511,7 +4511,7 @@
   "exit_last_ms": null,
   "launch_to_entry_s": null,
   "creates_per_min": 4.2,
-  "watching": 1,
+  "watching": 0,
   "followed": 8,
   "odd_readings": 2009,
   "odd_coins": 238
@@ -4561,48 +4561,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21018,
+   "sent": 21047,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21022,
+   "sent": 21051,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Boom",
+   "name": "Boomcat",
+   "mint": "BHCR7LKyUZ4FwoprfdkpeMpwm1tuQsUguEMt2WTFpump",
+   "age_s": 22,
+   "sol_in": 17.43,
+   "buys": 13,
+   "sells": 8,
+   "rise_pct": 120.3,
+   "mcap_sol": 88.7,
+   "dev_pct": 17.9,
+   "big_sell": 1.17,
+   "x": "https://x.com/devilsiopf/status/2129198620641505578",
+   "tg": false,
+   "web": "https://www.instagram.com/b00mcat?cnvx",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SLOOP",
    "name": "Swift Loop",
    "mint": "6BiGDUZ8Qbm3ALejH4zo4MYdoXg3ChxQ3EeK93BQpump",
-   "age_s": 0,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 32.4,
+   "age_s": 27,
+   "sol_in": -2.27,
+   "buys": 1,
+   "sells": 4,
+   "rise_pct": -13.6,
+   "mcap_sol": 28.0,
    "dev_pct": 7.6,
-   "big_sell": 0.0,
+   "big_sell": 4.96,
    "x": "https://x.com/swiftloop_sol/status/2129187817730877972",
    "tg": "https://t.me/swiftlooponsol",
    "web": "https://github.com/swiftloop-fun/swiftloop",
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   },
   {
    "symbol": "STONKS",
    "name": "STONKS",
    "mint": "HG2UzTg7ps2TXGrEpdzYi1Vgvv9qbgeJYZ9bVuykpump",
-   "age_s": 7,
-   "sol_in": 0.0,
+   "age_s": 34,
+   "sol_in": -0.06,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "sells": 2,
+   "rise_pct": -0.4,
+   "mcap_sol": 28.0,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.06,
    "x": false,
    "tg": false,
    "web": false,
@@ -4613,12 +4631,12 @@
    "symbol": "FUD",
    "name": "FUD",
    "mint": "8mJ3vDxCAaEMNZVbrQcg98qZNGUSYQi62b8tMSUEpump",
-   "age_s": 15,
-   "sol_in": -0.9,
-   "buys": 4,
-   "sells": 4,
-   "rise_pct": -5.5,
-   "mcap_sol": 30.8,
+   "age_s": 42,
+   "sol_in": -0.13,
+   "buys": 5,
+   "sells": 5,
+   "rise_pct": -0.8,
+   "mcap_sol": 32.4,
    "dev_pct": 7.9,
    "big_sell": 3.21,
    "x": "https://x.com/hako99x/status/2129198603881304186",
@@ -4631,12 +4649,12 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "7XtswBayeCfuYjJU8WvZ8cKq2oB8CbnfmicH6qFaaheQ",
-   "age_s": 32,
-   "sol_in": -4.84,
-   "buys": 0,
+   "age_s": 59,
+   "sol_in": -4.74,
+   "buys": 1,
    "sells": 2,
-   "rise_pct": -25.9,
-   "mcap_sol": 28.0,
+   "rise_pct": -25.3,
+   "mcap_sol": 28.2,
    "dev_pct": 14.9,
    "big_sell": 4.62,
    "x": "https://x.com/QRLedger?utm_source=chatgpt.com",
@@ -4649,7 +4667,7 @@
    "symbol": "nothingbur",
    "name": "nothingburger",
    "mint": "Qfts6uGAL88RhQAbHZs4bp8R8x7Mzv4Ms8D7xkcYrAj",
-   "age_s": 41,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "B44SMny8LiLz7kqhFwiF6t2W8f7i4csyryASUpe4HKhW",
-   "age_s": 49,
+   "age_s": 76,
    "sol_in": -4.84,
    "buys": 1,
    "sells": 9,
@@ -4685,7 +4703,7 @@
    "symbol": "Satoshi",
    "name": "Satoshi Nakamoto",
    "mint": "EoPDBXqjgeNGsyEmXHUfjf8XMNXGX9q3JTwQw8hDVjbe",
-   "age_s": 59,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -4703,7 +4721,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "8NtnfYBaaUKfUTxVT8DwcToDyEv7BKjFBvQqRMo1pump",
-   "age_s": 61,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4739,7 @@
    "symbol": "OFFLINE",
    "name": "offline",
    "mint": "4y44nLYa73aJyjnjKebyrsWxvywPbq6WUFdCUvXSpump",
-   "age_s": 97,
+   "age_s": 124,
    "sol_in": -2.4,
    "buys": 7,
    "sells": 5,
@@ -4734,24 +4752,6 @@
    "web": "https://x.com/wearetheretail/status/2129198255108190406",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PERP",
-   "name": "Pump Exit Repeat Profit",
-   "mint": "89CowR9kwmNAj7LhNQ46ko5533PAfThFW1ocFFQYY1iG",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/th3onlyoneleft/status/2129197967093494079",
-   "tg": false,
-   "web": false,
-   "status": "rejected: odd curve reading: virtual SOL 50.38 is not 30 + real SOL 0 (off +20.38 SOL)",
-   "why": "odd curve reading: virtual SOL 50.38 is not 30 + real SOL 0 (off +20.38 SOL)"
   }
  ],
  "strategies": [
