@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:59:34Z",
+ "updated": "2026-12-05T09:00:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1080,
+  "flagged": 1081,
   "checked": 0,
   "filtered": 0,
-  "lines": 1998,
+  "lines": 2001,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MSlayer",
-   "why": "snipe",
-   "t": "2026-12-05T08:55:04Z"
-  },
   {
    "coin": "bip360",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QCAT",
    "why": "snipe",
    "t": "2026-12-05T08:59:15Z"
+  },
+  {
+   "coin": "HTF",
+   "why": "snipe",
+   "t": "2026-12-05T08:59:35Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T07:50:57Z",
-   "time": "08:50:57",
-   "agent": "SIZER",
-   "coin": "WEASEL",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1799
-  },
-  {
-   "t": "2026-12-05T07:51:18Z",
-   "time": "08:51:18",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.6 a minute · 0 watched · 25 rejected (mayhem mode 18, snipe not bought: only to size 5, serial launcher 1)",
-   "n": 1800
-  },
-  {
-   "t": "2026-12-05T07:51:28Z",
-   "time": "08:51:28",
-   "agent": "SCANNER",
-   "coin": "RENT",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 2.1 SOL in · +14% since the create · mcap 32 SOL",
-   "n": 1801
-  },
-  {
    "t": "2026-12-05T07:52:02Z",
    "time": "08:52:02",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 1.2 SOL in · +8% since the create · mcap 30 SOL",
    "n": 1998
+  },
+  {
+   "t": "2026-12-05T08:59:35Z",
+   "time": "09:59:35",
+   "agent": "SCANNER",
+   "coin": "HTF",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 4.3 SOL in · +27% since the create · mcap 45 SOL",
+   "n": 1999
+  },
+  {
+   "t": "2026-12-05T08:59:57Z",
+   "time": "09:59:57",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 13 rejected (snipe not bought: only to size 9, serial launcher 2, mayhem mode 2)",
+   "n": 2000
+  },
+  {
+   "t": "2026-12-05T09:00:00Z",
+   "time": "10:00:00",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape 2026-12-05T08 · 5596 lines (4112 curve readings) · 0.9 MB · 210 coins",
+   "n": 2001
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1199 (181 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1199 (181 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 527,
-    "last_event_age_s": 12.1,
+    "events": 528,
+    "last_event_age_s": 30.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6006,
+    "events": 6040,
     "last_event_age_s": 1.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 228,
-    "last_event_age_s": 16.8,
+    "connected": true,
+    "events": 229,
+    "last_event_age_s": 30.1,
     "errors": 25,
     "last_error": "qrig.fun: timeout after 2 s"
    }
@@ -4510,7 +4510,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 10,
   "odd_readings": 1199,
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5772,
+   "sent": 5806,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5776,
+   "sent": 5810,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "HTF",
+   "name": "HowTheFuck",
+   "mint": "8apnQjM8mXkL3VNKMcHZmNVG9GUEhymXKXo9Typppump",
+   "age_s": 30,
+   "sol_in": -3.78,
+   "buys": 1,
+   "sells": 7,
+   "rise_pct": -21.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 12.0,
+   "big_sell": 3.78,
+   "x": "https://x.com/dabaovwr14c/status/2129036925743014257",
+   "tg": false,
+   "web": "https://x.com/dabaovwr14c/status/2129036925743014257",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "Bb45LxFeE4S2P82N6APqKSXqR75fG6GX4gCFMAbBpump",
-   "age_s": 12,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,14 +4613,14 @@
    "symbol": "QCAT",
    "name": "qrig cat",
    "mint": "5txFj2QFrbRHtkK1vJdynMsActX3JwKVWhezKUydGsTc",
-   "age_s": 18,
-   "sol_in": 1.55,
+   "age_s": 50,
+   "sol_in": 0.71,
    "buys": 2,
-   "sells": 0,
-   "rise_pct": 10.5,
-   "mcap_sol": 31.1,
+   "sells": 1,
+   "rise_pct": 4.8,
+   "mcap_sol": 29.5,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
+   "big_sell": 0.84,
    "x": false,
    "tg": false,
    "web": false,
@@ -4613,14 +4631,14 @@
    "symbol": "bleeeeh",
    "name": "bleeeeh",
    "mint": "FqTsGw8k17ju4NqzyuwH4tEiCrCu6U5SRunpRTCypump",
-   "age_s": 50,
+   "age_s": 82,
    "sol_in": 1.72,
-   "buys": 3,
-   "sells": 2,
+   "buys": 4,
+   "sells": 3,
    "rise_pct": 11.2,
    "mcap_sol": 34.2,
    "dev_pct": 5.0,
-   "big_sell": 0.18,
+   "big_sell": 3.23,
    "x": false,
    "tg": false,
    "web": false,
@@ -4631,7 +4649,7 @@
    "symbol": "Doormat",
    "name": "Doormat",
    "mint": "kmzKswot2mKJqWfhp1iBs4E4KywM5uqJtCKa69zpump",
-   "age_s": 66,
+   "age_s": 98,
    "sol_in": -2.96,
    "buys": 2,
    "sells": 5,
@@ -4649,7 +4667,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "C3Sv8Mc8bX7zUXfm6pMD3sWQgFs5YfBAvs8xFKwMpump",
-   "age_s": 67,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "P=NIS",
    "name": "P=NIS",
    "mint": "BGC16XNJv3nhycbWvCn6EQACEY9MWhaxRqxKrEzHpump",
-   "age_s": 87,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4685,7 +4703,7 @@
    "symbol": "Brokemas",
    "name": "Brokemas",
    "mint": "5nsbjQ6nnyYG8RWoDfBs4LeS2cNte2H7RqheAncxpump",
-   "age_s": 102,
+   "age_s": 134,
    "sol_in": -0.97,
    "buys": 2,
    "sells": 3,
@@ -4703,7 +4721,7 @@
    "symbol": "CASH",
    "name": "Cash Is King",
    "mint": "DLnMxwkGP9gLyLmFWFZcqLeE4qWRoeR9p6w5USBBpump",
-   "age_s": 105,
+   "age_s": 137,
    "sol_in": -1.48,
    "buys": 4,
    "sells": 6,
@@ -4721,7 +4739,7 @@
    "symbol": "bip360",
    "name": "bip360",
    "mint": "9pYnJELY6SotM8UQ13cQgyJ4jFdVXDwPtomnuJCtpump",
-   "age_s": 108,
+   "age_s": 140,
    "sol_in": 0.17,
    "buys": 6,
    "sells": 12,
@@ -4739,7 +4757,7 @@
    "symbol": "faucat",
    "name": "faucat",
    "mint": "CxrGtcSa9S6GjhZjpofppEYUYyqqePEpNi7jewHtpump",
-   "age_s": 123,
+   "age_s": 155,
    "sol_in": 0.92,
    "buys": 8,
    "sells": 17,
@@ -4757,7 +4775,7 @@
    "symbol": "QCAT",
    "name": "QCat",
    "mint": "EpNrtTje6hLy2NUPD2eFVKrmEhCUUHHhK7eNpk45NxrM",
-   "age_s": 141,
+   "age_s": 173,
    "sol_in": 0.78,
    "buys": 1,
    "sells": 0,
@@ -4770,24 +4788,6 @@
    "web": "https://qrig.fun/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "AMAZON",
-   "name": "ICBMs Amazon",
-   "mint": "DGWqrYxk2Q4X8kwhnspu8P8AzdSnoV6t8tQKkrsrpump",
-   "age_s": 151,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.8,
-   "big_sell": 0.0,
-   "x": "https://x.com/A1RING2RULE",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
