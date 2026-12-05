@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:59:05Z",
+ "updated": "2026-12-05T08:59:34Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1079,
+  "flagged": 1080,
   "checked": 0,
   "filtered": 0,
-  "lines": 1997,
+  "lines": 1998,
   "last_rug": null
  },
  "flags": [
@@ -32,11 +32,6 @@
    "coin": "MSlayer",
    "why": "snipe",
    "t": "2026-12-05T08:55:04Z"
-  },
-  {
-   "coin": "QCAT",
-   "why": "snipe",
-   "t": "2026-12-05T08:57:13Z"
   },
   {
    "coin": "bip360",
@@ -67,6 +62,11 @@
    "coin": "bleeeeh",
    "why": "snipe",
    "t": "2026-12-05T08:58:44Z"
+  },
+  {
+   "coin": "QCAT",
+   "why": "snipe",
+   "t": "2026-12-05T08:59:15Z"
   }
  ],
  "curve": [
@@ -2465,6 +2465,10 @@
   [
    1796461087,
    48.9
+  ],
+  [
+   1796461147,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2473,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T07:50:57Z",
-   "time": "08:50:57",
-   "agent": "SCANNER",
-   "coin": "WEASEL",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · -0.6 SOL in · -4% since the create · mcap 29 SOL",
-   "n": 1798
-  },
   {
    "t": "2026-12-05T07:50:57Z",
    "time": "08:50:57",
@@ -4272,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 7, serial launcher 3, no bonding curve key 1)",
    "n": 1997
+  },
+  {
+   "t": "2026-12-05T08:59:15Z",
+   "time": "09:59:15",
+   "agent": "SCANNER",
+   "coin": "QCAT",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 1.2 SOL in · +8% since the create · mcap 30 SOL",
+   "n": 1998
   }
  ],
  "nights": [
@@ -4476,26 +4480,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 524,
-    "last_event_age_s": 21.0,
+    "events": 527,
+    "last_event_age_s": 12.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5981,
-    "last_event_age_s": 2.2,
+    "events": 6006,
+    "last_event_age_s": 1.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 227,
-    "last_event_age_s": 20.9,
-    "errors": 24,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 228,
+    "last_event_age_s": 16.8,
+    "errors": 25,
+    "last_error": "qrig.fun: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4506,7 +4510,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.6,
   "watching": 0,
   "followed": 10,
   "odd_readings": 1199,
@@ -4557,28 +4561,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5741,
+   "sent": 5772,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5745,
+   "sent": 5776,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$AURA",
+   "name": "AURACOIN",
+   "mint": "Bb45LxFeE4S2P82N6APqKSXqR75fG6GX4gCFMAbBpump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QCAT",
+   "name": "qrig cat",
+   "mint": "5txFj2QFrbRHtkK1vJdynMsActX3JwKVWhezKUydGsTc",
+   "age_s": 18,
+   "sol_in": 1.55,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 10.5,
+   "mcap_sol": 31.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "bleeeeh",
    "name": "bleeeeh",
    "mint": "FqTsGw8k17ju4NqzyuwH4tEiCrCu6U5SRunpRTCypump",
-   "age_s": 21,
-   "sol_in": 0.0,
-   "buys": 2,
+   "age_s": 50,
+   "sol_in": 1.72,
+   "buys": 3,
    "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 30.8,
+   "rise_pct": 11.2,
+   "mcap_sol": 34.2,
    "dev_pct": 5.0,
    "big_sell": 0.18,
    "x": false,
@@ -4591,7 +4631,7 @@
    "symbol": "Doormat",
    "name": "Doormat",
    "mint": "kmzKswot2mKJqWfhp1iBs4E4KywM5uqJtCKa69zpump",
-   "age_s": 37,
+   "age_s": 66,
    "sol_in": -2.96,
    "buys": 2,
    "sells": 5,
@@ -4609,7 +4649,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "C3Sv8Mc8bX7zUXfm6pMD3sWQgFs5YfBAvs8xFKwMpump",
-   "age_s": 38,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,7 +4667,7 @@
    "symbol": "P=NIS",
    "name": "P=NIS",
    "mint": "BGC16XNJv3nhycbWvCn6EQACEY9MWhaxRqxKrEzHpump",
-   "age_s": 58,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4645,7 +4685,7 @@
    "symbol": "Brokemas",
    "name": "Brokemas",
    "mint": "5nsbjQ6nnyYG8RWoDfBs4LeS2cNte2H7RqheAncxpump",
-   "age_s": 73,
+   "age_s": 102,
    "sol_in": -0.97,
    "buys": 2,
    "sells": 3,
@@ -4663,7 +4703,7 @@
    "symbol": "CASH",
    "name": "Cash Is King",
    "mint": "DLnMxwkGP9gLyLmFWFZcqLeE4qWRoeR9p6w5USBBpump",
-   "age_s": 76,
+   "age_s": 105,
    "sol_in": -1.48,
    "buys": 4,
    "sells": 6,
@@ -4681,12 +4721,12 @@
    "symbol": "bip360",
    "name": "bip360",
    "mint": "9pYnJELY6SotM8UQ13cQgyJ4jFdVXDwPtomnuJCtpump",
-   "age_s": 79,
-   "sol_in": 1.59,
+   "age_s": 108,
+   "sol_in": 0.17,
    "buys": 6,
-   "sells": 11,
-   "rise_pct": 10.9,
-   "mcap_sol": 31.2,
+   "sells": 12,
+   "rise_pct": 1.1,
+   "mcap_sol": 28.5,
    "dev_pct": 0.4,
    "big_sell": 1.75,
    "x": "https://x.com/LIOR_IVGI/status/2129137856182640751?a=1EcRFqwTYmZhTXZOo58&s=20",
@@ -4699,7 +4739,7 @@
    "symbol": "faucat",
    "name": "faucat",
    "mint": "CxrGtcSa9S6GjhZjpofppEYUYyqqePEpNi7jewHtpump",
-   "age_s": 94,
+   "age_s": 123,
    "sol_in": 0.92,
    "buys": 8,
    "sells": 17,
@@ -4717,7 +4757,7 @@
    "symbol": "QCAT",
    "name": "QCat",
    "mint": "EpNrtTje6hLy2NUPD2eFVKrmEhCUUHHhK7eNpk45NxrM",
-   "age_s": 112,
+   "age_s": 141,
    "sol_in": 0.78,
    "buys": 1,
    "sells": 0,
@@ -4735,7 +4775,7 @@
    "symbol": "AMAZON",
    "name": "ICBMs Amazon",
    "mint": "DGWqrYxk2Q4X8kwhnspu8P8AzdSnoV6t8tQKkrsrpump",
-   "age_s": 122,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4746,24 +4786,6 @@
    "x": "https://x.com/A1RING2RULE",
    "tg": false,
    "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "0",
-   "name": "0coin",
-   "mint": "BEuv2heVrKQxY36PunPygWhy745tamSsj7YNX4Hwpump",
-   "age_s": 165,
-   "sol_in": -7.52,
-   "buys": 24,
-   "sells": 30,
-   "rise_pct": -35.8,
-   "mcap_sol": 28.7,
-   "dev_pct": 22.4,
-   "big_sell": 4.72,
-   "x": "https://x.com/ZzzzzSol/status/2129137782366834895",
-   "tg": false,
-   "web": "https://bitcointalk.org/index.php?topic=177499.msg1848662",
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
   }
