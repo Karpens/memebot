@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:20:51Z",
+ "updated": "2026-12-05T10:21:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1215,
+  "flagged": 1216,
   "checked": 0,
   "filtered": 0,
-  "lines": 2257,
+  "lines": 2258,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Bliss",
-   "why": "snipe",
-   "t": "2026-12-05T10:17:26Z"
-  },
   {
    "coin": "CANTLARP",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "QCOIN",
    "why": "snipe",
    "t": "2026-12-05T10:20:46Z"
+  },
+  {
+   "coin": "TEST",
+   "why": "snipe",
+   "t": "2026-12-05T10:21:23Z"
   }
  ],
  "curve": [
-  [
-   1796430060,
-   48.9
-  ],
   [
    1796430120,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796466007,
    48.9
+  ],
+  [
+   1796466067,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T09:20:26Z",
-   "time": "10:20:26",
-   "agent": "SCANNER",
-   "coin": "Prawns",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1289 odd readings from 186 coins tonight",
-   "n": 2058
-  },
   {
    "t": "2026-12-05T09:20:46Z",
    "time": "10:20:46",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2257
+  },
+  {
+   "t": "2026-12-05T10:21:23Z",
+   "time": "11:21:23",
+   "agent": "SCANNER",
+   "coin": "TEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 2258
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1427 (202 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 1445 (202 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 860,
-    "last_event_age_s": 4.7,
+    "events": 862,
+    "last_event_age_s": 0.6,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12840,
-    "last_event_age_s": 0.2,
+    "events": 12900,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 469,
-    "last_event_age_s": 4.5,
+    "events": 470,
+    "last_event_age_s": 0.4,
     "errors": 42,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4510,10 +4510,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.8,
   "watching": 0,
-  "followed": 9,
-  "odd_readings": 1427,
+  "followed": 10,
+  "odd_readings": 1445,
   "odd_coins": 202
  },
  "learner": {
@@ -4561,30 +4561,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10962,
+   "sent": 10997,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10966,
+   "sent": 11001,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "QCOIN",
-   "name": "Quantum Coin",
-   "mint": "9B5CHtA6ZZS52N5nbvY3MMjvqhA1vXfTyBEGDRadpump",
-   "age_s": 4,
-   "sol_in": 0.23,
+   "symbol": "TEST",
+   "name": "TEST",
+   "mint": "GhjY6xuqDkf1YV5ecjbAWTbnSFZHUkKU4RtrfNrspump",
+   "age_s": 0,
+   "sol_in": 0.22,
    "buys": 1,
    "sells": 0,
    "rise_pct": 1.5,
    "mcap_sol": 28.4,
    "dev_pct": 0.0,
    "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "kittylick",
+   "name": "Freaky ah",
+   "mint": "2ZRVA1zWwayxUcmeR2kbPavHs4XjyRwvUFbYycR2pump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QCOIN",
+   "name": "Quantum Coin",
+   "mint": "9B5CHtA6ZZS52N5nbvY3MMjvqhA1vXfTyBEGDRadpump",
+   "age_s": 37,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.22,
    "x": "https://x.com/AxTrades32/status/2129058006109474816?s=20",
    "tg": false,
    "web": false,
@@ -4595,7 +4631,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "Du8aZDZoMGFLYaTTj3EZNb9fWFyeRCFFCz671Mcqpump",
-   "age_s": 10,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4649,7 @@
    "symbol": "cashcat",
    "name": "cashcat",
    "mint": "ELFYyQehJDTtndCKyYEFTf8drgedMoV11CfxtUhUDwqg",
-   "age_s": 32,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "2JaatEdfZ9mAM6PWKuKoeoL5WKcqBzUFWSpcVr8ipump",
-   "age_s": 38,
+   "age_s": 71,
    "sol_in": 0.42,
    "buys": 7,
    "sells": 3,
@@ -4649,7 +4685,7 @@
    "symbol": "vrl",
    "name": "VRL",
    "mint": "7JMwYWBVRHqZvjDcZ6gGd4x2PaoKZJqj7f2RYhX8pump",
-   "age_s": 39,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "P=NIS",
    "name": "P=NIS",
    "mint": "G5z8QhYRzYHtGndrdgXgUEYuXpwXjReMcxwDvDxppump",
-   "age_s": 49,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 6,
@@ -4685,14 +4721,14 @@
    "symbol": "ACE",
    "name": "Ace",
    "mint": "9cRVU4eftrzBNA8zjmfz7jCDk9t22KnStQ5aVnwyTK35",
-   "age_s": 59,
-   "sol_in": 6.1,
-   "buys": 10,
-   "sells": 2,
-   "rise_pct": 44.0,
-   "mcap_sol": 41.7,
+   "age_s": 92,
+   "sol_in": -0.32,
+   "buys": 11,
+   "sells": 9,
+   "rise_pct": -2.1,
+   "mcap_sol": 28.3,
    "dev_pct": 1.8,
-   "big_sell": 0.16,
+   "big_sell": 6.22,
    "x": false,
    "tg": false,
    "web": false,
@@ -4703,12 +4739,12 @@
    "symbol": "Barron",
    "name": "Official Barron Trump",
    "mint": "xuJeveN5jWvSWVQnWcp8VEb5UEzUEicxtXXVWv2pump",
-   "age_s": 89,
-   "sol_in": 2.29,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 11.8,
-   "mcap_sol": 55.2,
+   "age_s": 122,
+   "sol_in": 2.35,
+   "buys": 7,
+   "sells": 5,
+   "rise_pct": 12.1,
+   "mcap_sol": 55.4,
    "dev_pct": 26.6,
    "big_sell": 0.22,
    "x": "https://x.com/BARRONTRUMP",
@@ -4721,7 +4757,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "6YU1GKECVBh1aeCxfDdo16TbNsMYZRZnTiQtbk4ppump",
-   "age_s": 112,
+   "age_s": 145,
    "sol_in": 0.47,
    "buys": 7,
    "sells": 3,
@@ -4739,7 +4775,7 @@
    "symbol": "SC-FI",
    "name": "sci-fi money",
    "mint": "673YPpC6UZ7uLZuDvZGJrH7Ho2Eva7EAPhYBLyf3tXTG",
-   "age_s": 117,
+   "age_s": 150,
    "sol_in": -4.41,
    "buys": 10,
    "sells": 14,
@@ -4757,7 +4793,7 @@
    "symbol": "att",
    "name": "attention",
    "mint": "5P9NQp64Vdk81g4oH1XJL28YfL38QmeF15bt1Ynupump",
-   "age_s": 120,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4811,7 @@
    "symbol": "FARTCOIN",
    "name": "Fart Quantum Coin",
    "mint": "5gYqMhinEyzpBx15Rx3YbVbnmmnAoVPZMZoVMYW5pump",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": -0.72,
    "buys": 5,
    "sells": 5,
@@ -4788,24 +4824,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "$CAT",
-   "name": "CATECOIN",
-   "mint": "q5bGobq9n3TZDeSLEF3sBzG3TFvDEfinGFXicYkpump",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
