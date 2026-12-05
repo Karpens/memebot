@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:46:33Z",
+ "updated": "2026-12-05T08:47:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1060,
+  "flagged": 1061,
   "checked": 0,
   "filtered": 0,
-  "lines": 1962,
+  "lines": 1964,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "REKTAG",
-   "why": "snipe",
-   "t": "2026-12-05T08:43:18Z"
-  },
   {
    "coin": "CERTDUCK",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "FERRET",
    "why": "snipe",
    "t": "2026-12-05T08:45:57Z"
+  },
+  {
+   "coin": "msbunsie",
+   "why": "snipe",
+   "t": "2026-12-05T08:46:53Z"
   }
  ],
  "curve": [
@@ -2426,24 +2426,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T07:38:34Z",
-   "time": "08:38:34",
-   "agent": "SCANNER",
-   "coin": "FIVEQBS",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 1763
-  },
-  {
-   "t": "2026-12-05T07:39:12Z",
-   "time": "08:39:12",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.2 a minute · 0 watched · 33 rejected (mayhem mode 20, snipe not bought: only to size 11, serial launcher 1)",
-   "n": 1764
-  },
-  {
    "t": "2026-12-05T07:39:33Z",
    "time": "08:39:33",
    "agent": "SCANNER",
@@ -4224,6 +4206,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 1.5 SOL in · +10% since the create · mcap 32 SOL",
    "n": 1962
+  },
+  {
+   "t": "2026-12-05T08:46:50Z",
+   "time": "09:46:50",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 7, mayhem mode 3)",
+   "n": 1963
+  },
+  {
+   "t": "2026-12-05T08:46:53Z",
+   "time": "09:46:53",
+   "agent": "SCANNER",
+   "coin": "msbunsie",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 31 SOL",
+   "n": 1964
   }
  ],
  "nights": [
@@ -4428,15 +4428,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 482,
-    "last_event_age_s": 13.6,
+    "events": 483,
+    "last_event_age_s": 12.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4940,
+    "events": 4973,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4444,8 +4444,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 202,
-    "last_event_age_s": 35.4,
+    "events": 203,
+    "last_event_age_s": 12.2,
     "errors": 21,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4458,7 +4458,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.2,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1195,
@@ -4509,23 +4509,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4941,
+   "sent": 4976,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4945,
+   "sent": 4980,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "msbunsie",
+   "name": "msbunsie",
+   "mint": "7gvwGEQ4yoXgPUBvDWtB1dBekVeVnK6x8Gmi3YHbpump",
+   "age_s": 12,
+   "sol_in": 0.98,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 6.3,
+   "mcap_sol": 32.7,
+   "dev_pct": 5.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "6vQ6DMxnWRJ8QKVkXvA6uKT1kZHfot2oDgDYnshspump",
-   "age_s": 13,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4543,11 +4561,11 @@
    "symbol": "FERRET",
    "name": "Dusty Ferret",
    "mint": "3DxhyNZAPUVEQ2ELMpWrtX5fHRsap2JCmXEPXGM6pump",
-   "age_s": 35,
-   "sol_in": -0.53,
+   "age_s": 68,
+   "sol_in": -0.57,
    "buys": 2,
-   "sells": 4,
-   "rise_pct": -3.4,
+   "sells": 5,
+   "rise_pct": -3.7,
    "mcap_sol": 28.0,
    "dev_pct": 2.0,
    "big_sell": 1.49,
@@ -4561,7 +4579,7 @@
    "symbol": "Anthropic",
    "name": "Anthropic | Official Team",
    "mint": "sSFfBsNwMSLXiMcm5UPBymCLmhpfSX9qBGaP1Uopump",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": 0.4,
    "buys": 8,
    "sells": 2,
@@ -4579,10 +4597,10 @@
    "symbol": "mrhubbers",
    "name": "mrhubbers",
    "mint": "876YVe7njZWiyHLWHco8gDXPXeMNireDNVnj6pNKpump",
-   "age_s": 59,
+   "age_s": 92,
    "sol_in": -0.59,
    "buys": 3,
-   "sells": 3,
+   "sells": 4,
    "rise_pct": -3.7,
    "mcap_sol": 29.6,
    "dev_pct": 5.0,
@@ -4597,7 +4615,7 @@
    "symbol": "QISKIT",
    "name": "Qiskit",
    "mint": "4cgjMt1Nsa46C78EAgxMGKa3cw7arLVn7DVpGs3eJH1W",
-   "age_s": 74,
+   "age_s": 107,
    "sol_in": -0.94,
    "buys": 0,
    "sells": 1,
@@ -4615,7 +4633,7 @@
    "symbol": "mrhubbard",
    "name": "mrhubbard",
    "mint": "9DwSUSVJ6DLgqMnLV3XPb1A2STcwKisSVqUtA1Aspump",
-   "age_s": 93,
+   "age_s": 126,
    "sol_in": -1.01,
    "buys": 3,
    "sells": 5,
@@ -4633,7 +4651,7 @@
    "symbol": "SMOG",
    "name": "London Smog",
    "mint": "Fne6pz5vR2g9VvVwSWK6jSaDVLg54Ys2NfQq14nxpump",
-   "age_s": 125,
+   "age_s": 158,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4651,7 +4669,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "3Nuxeno67eS9UufHUJaLCqZKZ7F58weFQV7eCTB7pump",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4664,42 +4682,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "SolAURA",
-   "name": "SolAURA",
-   "mint": "6gaaLfngAPE7UVm1XqPiReiN99LYxvv4Bh6n8beCiNmK",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "CERTDUCK",
-   "name": "Duck Swears It's Fine",
-   "mint": "6T4TGF87c5K3gXu8K6QsxTThPBYRCcPJPQxSxShiTVGC",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
