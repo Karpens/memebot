@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:56:42Z",
+ "updated": "2026-12-05T12:57:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1421,
+  "flagged": 1422,
   "checked": 0,
   "filtered": 0,
-  "lines": 2689,
+  "lines": 2691,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SPILT",
-   "why": "snipe",
-   "t": "2026-12-05T12:48:14Z"
-  },
   {
    "coin": "$COO",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "btc",
    "why": "snipe",
    "t": "2026-12-05T12:55:11Z"
+  },
+  {
+   "coin": "OFFLINE",
+   "why": "snipe",
+   "t": "2026-12-05T12:56:43Z"
   }
  ],
  "curve": [
-  [
-   1796439420,
-   48.9
-  ],
   [
    1796439480,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796475367,
    48.9
+  ],
+  [
+   1796475427,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T11:39:07Z",
-   "time": "12:39:07",
-   "agent": "SIZER",
-   "coin": "$QPOT",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2490
-  },
-  {
-   "t": "2026-12-05T11:39:33Z",
-   "time": "12:39:33",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (serial launcher 6, mayhem mode 3, snipe not bought: only to size 2)",
-   "n": 2491
-  },
   {
    "t": "2026-12-05T11:40:24Z",
    "time": "12:40:24",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, serial launcher 5, odd curve reading: virtual SOL i 1)",
    "n": 2689
+  },
+  {
+   "t": "2026-12-05T12:56:43Z",
+   "time": "13:56:43",
+   "agent": "SCANNER",
+   "coin": "OFFLINE",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 33 SOL",
+   "n": 2690
+  },
+  {
+   "t": "2026-12-05T12:57:17Z",
+   "time": "13:57:17",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, serial launcher 3, odd curve reading: virtual SOL i 1)",
+   "n": 2691
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 2009 (238 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 2009 (238 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1599,
-    "last_event_age_s": 45.6,
+    "events": 1600,
+    "last_event_age_s": 34.8,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26121,
-    "last_event_age_s": 29.7,
+    "events": 26135,
+    "last_event_age_s": 8.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 966,
-    "last_event_age_s": 70.6,
+    "events": 967,
+    "last_event_age_s": 34.5,
     "errors": 99,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 12,
+  "followed": 9,
   "odd_readings": 2009,
   "odd_coins": 238
  },
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20914,
+   "sent": 20951,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20918,
+   "sent": 20955,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "OFFLINE",
+   "name": "offline",
+   "mint": "4y44nLYa73aJyjnjKebyrsWxvywPbq6WUFdCUvXSpump",
+   "age_s": 34,
+   "sol_in": -2.4,
+   "buys": 7,
+   "sells": 5,
+   "rise_pct": -14.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 7.9,
+   "big_sell": 3.21,
+   "x": "https://x.com/wearetheretail/status/2129198255108190406",
+   "tg": false,
+   "web": "https://x.com/wearetheretail/status/2129198255108190406",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PERP",
    "name": "Pump Exit Repeat Profit",
    "mint": "89CowR9kwmNAj7LhNQ46ko5533PAfThFW1ocFFQYY1iG",
-   "age_s": 70,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4613,7 @@
    "symbol": "btc",
    "name": "BEST BTC/SATOSHI NARRA",
    "mint": "2ukSDo9xviGZFR8Bqn3j72UKqHR97tDko8Ms43Lwpump",
-   "age_s": 90,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4631,7 @@
    "symbol": "btc",
    "name": "BEST BTC/SATOSHI NARRA",
    "mint": "9kbpwbd6ecAWKrF91e11haLjKorjwRAwek4jZwtpump",
-   "age_s": 90,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4649,7 @@
    "symbol": "btc",
    "name": "BEST BTC/SATOSHI NARRA",
    "mint": "8XkRniaAjoikTrZHV5sgMUWwYEiZaaPkNDjSvQJZpump",
-   "age_s": 91,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4667,7 @@
    "symbol": "btc",
    "name": "BEST BTC/SATOSHI NARRA",
    "mint": "AQC4speYwPc2NeWv2LNBRL2cxFDpbUT5dTSuzUQqpump",
-   "age_s": 91,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "btc",
    "name": "BEST BTC/SATOSHI NARRA",
    "mint": "H8xNm5N7APb632b9rC5MZ46kxCECsXHZQ7No2ot7pump",
-   "age_s": 91,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 2,
@@ -4685,7 +4703,7 @@
    "symbol": "Milton",
    "name": "Quantum Cat",
    "mint": "8RS18VfrDCG5iNgGXrSNHr57VY8ZmHSqagaq8KZJpump",
-   "age_s": 109,
+   "age_s": 144,
    "sol_in": -0.13,
    "buys": 1,
    "sells": 3,
@@ -4703,7 +4721,7 @@
    "symbol": "QUANTUM",
    "name": "Quantum",
    "mint": "N6wWuREbB9BY3c6kXsL8qzyNwbg7vS993ygxkj3pump",
-   "age_s": 134,
+   "age_s": 169,
    "sol_in": -0.28,
    "buys": 2,
    "sells": 5,
@@ -4716,78 +4734,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BRT",
-   "name": "BRETTA",
-   "mint": "DcC62U38v3HTtnCiwCgefZqsXaNSY1nW95sgeTt6pump",
-   "age_s": 162,
-   "sol_in": 0.02,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.6,
-   "dev_pct": 1.1,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "QCAT",
-   "name": "Quantum Cat",
-   "mint": "4SSvoukQnRWWdfnUt2We6X7ehUEJ6AHh9TFD2j5Spump",
-   "age_s": 164,
-   "sol_in": -0.5,
-   "buys": 11,
-   "sells": 17,
-   "rise_pct": -3.1,
-   "mcap_sol": 30.6,
-   "dev_pct": 6.4,
-   "big_sell": 1.22,
-   "x": "https://x.com/heyquantyou/status/2129197060671021293",
-   "tg": "https://t.me/trench_capital",
-   "web": "https://github.com/CompVis/schroedingers_cat",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "QG",
-   "name": "QUANTUM GIRL",
-   "mint": "GUeKwoZJxL1JuPQzQx6rywHQeiNUjr9fgbpt1449zvAp",
-   "age_s": 173,
-   "sol_in": -0.94,
-   "buys": 2,
-   "sells": 7,
-   "rise_pct": -6.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 4.4,
-   "x": "https://x.com/PetalSoI/status/2128413607767544027?a=4dQYKtCy6q3NUFnHitU&s=20",
-   "tg": false,
-   "web": "https://quantum2025.org/news-link/your-guide-through-the-quantum-world/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Wallet",
-   "name": "Quantum Wallet Guesser",
-   "mint": "2krRzDawbjM1cX1GHVueQ372CuDoYGsanQntxdqHpump",
-   "age_s": 178,
-   "sol_in": -0.15,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -1.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.5,
-   "big_sell": 0.37,
-   "x": "https://x.com/0xfeet__/status/2129197215038030112",
-   "tg": false,
-   "web": "https://github.com/wagmi97/SatoshiGuesser",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
   }
  ],
  "strategies": [
