@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:42:40Z",
+ "updated": "2026-12-05T01:43:08Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 430,
+  "flagged": 431,
   "checked": 0,
   "filtered": 0,
-  "lines": 691,
+  "lines": 692,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GROKBUILD",
-   "why": "snipe",
-   "t": "2026-12-05T01:40:37Z"
-  },
   {
    "coin": "s=x",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "ARACE",
    "why": "snipe",
    "t": "2026-12-05T01:42:22Z"
+  },
+  {
+   "coin": "Guiness",
+   "why": "snipe",
+   "t": "2026-12-05T01:42:48Z"
   }
  ],
  "curve": [
@@ -721,6 +721,10 @@
   [
    1796434920,
    48.9
+  ],
+  [
+   1796434980,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -729,15 +733,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T00:50:10Z",
-   "time": "01:50:10",
-   "agent": "SCANNER",
-   "coin": "Jesus",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 492
-  },
   {
    "t": "2026-12-05T00:50:58Z",
    "time": "01:50:58",
@@ -2528,6 +2523,15 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 22 rejected (snipe not bought: only to size 9, serial launcher 7, odd curve reading: virtual SOL i 3)",
    "n": 691
+  },
+  {
+   "t": "2026-12-05T01:42:48Z",
+   "time": "02:42:48",
+   "agent": "SCANNER",
+   "coin": "Guiness",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 3.9 SOL in · +27% since the create · mcap 37 SOL",
+   "n": 692
   }
  ],
  "nights": [
@@ -2732,24 +2736,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 4664,
-    "last_event_age_s": 1.7,
+    "events": 4667,
+    "last_event_age_s": 5.2,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 37925,
-    "last_event_age_s": 11.2,
+    "events": 37941,
+    "last_event_age_s": 5.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1614,
-    "last_event_age_s": 18.3,
+    "events": 1615,
+    "last_event_age_s": 20.4,
     "errors": 122,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2762,9 +2766,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 5.4,
   "watching": 0,
-  "followed": 17,
+  "followed": 18,
   "odd_readings": 550,
   "odd_coins": 58
  },
@@ -2813,27 +2817,63 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21341,
+   "sent": 21371,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21341,
+   "sent": 21371,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Homerstar",
+   "name": "Homerstar",
+   "mint": "2vEZd4Kc97Rv5GZFFZa5MiTre4VrESoSeibQaxbhpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 1.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Guiness",
+   "name": "Guiness World Record Coin",
+   "mint": "Ay7i12Up7GFcHznUP6gvnnUCkZ2PQJw965TiaPu2pump",
+   "age_s": 20,
+   "sol_in": 0.74,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": 4.9,
+   "mcap_sol": 30.1,
+   "dev_pct": 1.4,
+   "big_sell": 2.24,
+   "x": "https://x.com/PepBoyBrett",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ARACE",
    "name": "Audit Race",
    "mint": "3h6SUbW5QmbX3MmhmE5hezSJNbTFEKF3SNdZkBp3pump",
-   "age_s": 18,
-   "sol_in": 0.01,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.1,
+   "age_s": 46,
+   "sol_in": 0.03,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 0.2,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
@@ -2847,7 +2887,7 @@
    "symbol": "P=OOR",
    "name": "P=OOR",
    "mint": "DK9LuR1GciGvtrVby3M54pXUgmP5Fq7vdqWW5rERpump",
-   "age_s": 29,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -2865,7 +2905,7 @@
    "symbol": "a=s",
    "name": "a=s",
    "mint": "G2jnyZCFPt44zRF63ASvyzwPktKUgaT8AgTsSg7uM1Mj",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2883,10 +2923,10 @@
    "symbol": "PigeGuard",
    "name": "Pige Guard",
    "mint": "C6K7xCnSfgM8sYPHZywXKA6AsqshRBTnT3UFXCjBpump",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": -1.26,
    "buys": 2,
-   "sells": 4,
+   "sells": 5,
    "rise_pct": -7.9,
    "mcap_sol": 28.0,
    "dev_pct": 4.4,
@@ -2901,7 +2941,7 @@
    "symbol": "@ss",
    "name": "@sscoin",
    "mint": "6hLWBHdZepFnmYGshyMZe1MxbaQJD1qz2X9wMhwtDYHh",
-   "age_s": 46,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2919,7 +2959,7 @@
    "symbol": "@ss",
    "name": "@sscoin",
    "mint": "9BXqmqsjnUyjufrZkeJoKpgpEtFNwxi6stR7T5jDoJnK",
-   "age_s": 52,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2937,7 +2977,7 @@
    "symbol": "JBC",
    "name": "Jew Buffet Coin",
    "mint": "92Tj27uNfVCbiyRLE9reAM6imjhbYMDqcXLvbhn8pump",
-   "age_s": 59,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2955,7 +2995,7 @@
    "symbol": "ass",
    "name": "asscoin",
    "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
-   "age_s": 62,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2973,7 +3013,7 @@
    "symbol": "B=OOBS",
    "name": "b=oobs",
    "mint": "D96KgTyBZW5J1HR7UfzAe7Kjem9QhEeUWqWAjA6FgLgo",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": -0.02,
    "buys": 4,
    "sells": 6,
@@ -2991,7 +3031,7 @@
    "symbol": "Goy",
    "name": "MIsha",
    "mint": "6kE9buMrsXMPyhZwDn66UhzNPEjPVRM4FQes6gfupump",
-   "age_s": 95,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 3,
    "sells": 2,
@@ -3009,7 +3049,7 @@
    "symbol": "SAT SAT",
    "name": "Will Satoshi Wake up on Saturday",
    "mint": "HpRwvDJwdmKVu4Wfi1ks9kmmYc7BMTuHKj7a8kC1pump",
-   "age_s": 100,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3027,7 +3067,7 @@
    "symbol": "P=NIS",
    "name": "P=NIS",
    "mint": "EdiGXhYdKW2rFCu5CHTULLJnCqZj5rsm6SHqaw9rWVnq",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": -0.1,
    "buys": 2,
    "sells": 6,
@@ -3045,7 +3085,7 @@
    "symbol": "s=x",
    "name": "Big If True",
    "mint": "4oLLKPoEdWG3FvBg78gNPaXGHUb7FZ4HqxtkaqTBpump",
-   "age_s": 106,
+   "age_s": 134,
    "sol_in": -0.99,
    "buys": 1,
    "sells": 2,
@@ -3063,7 +3103,7 @@
    "symbol": "GROKBUILD",
    "name": "Grok Build",
    "mint": "BrUojhTYqAFbaZA5yepF44hRnxBT8d5RMce5uXRTpump",
-   "age_s": 123,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3081,7 +3121,7 @@
    "symbol": "SNECKY",
    "name": "Snecky",
    "mint": "9cR7chqLUUWFFfiCV7qQB2XR6m1YNUEFJWocn4bDQ8rb",
-   "age_s": 127,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3099,7 +3139,7 @@
    "symbol": "QROK",
    "name": "Quantum Grok",
    "mint": "3MMDxYaKDQzsXKmgzvocbAfm2rdkxirb5eGdFNYEo8GA",
-   "age_s": 137,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3117,7 +3157,7 @@
    "symbol": "QI",
    "name": "Qrok Inu",
    "mint": "332sfz33RRuyyT9yngwxetZw96EdcE8hUVaUUg3y4qyA",
-   "age_s": 141,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3135,7 +3175,7 @@
    "symbol": "PEANUT",
    "name": "Peanutcoin",
    "mint": "7KzY4q8MtB4XFP1JSvpvo6MyPSqEoyYjxRfjr4wGwUmV",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3148,42 +3188,6 @@
    "web": false,
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "QUOKKA",
-   "name": "Spicy Quokka",
-   "mint": "25AGUQfwxsh8Vx9MxSTpp1VupLHmugmGPhBtXfeZpump",
-   "age_s": 148,
-   "sol_in": -1.16,
-   "buys": 0,
-   "sells": 5,
-   "rise_pct": -7.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 4.0,
-   "big_sell": 1.11,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ANKATA",
-   "name": "ANKATA",
-   "mint": "5kb29MvhGXyi45ysVf4qg9yFTTqN1BXrqXMYzTjmpump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.8,
-   "dev_pct": 1.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
