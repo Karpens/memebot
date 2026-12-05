@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:15:31Z",
+ "updated": "2026-12-05T04:16:02Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 669,
+  "flagged": 670,
   "checked": 0,
   "filtered": 0,
-  "lines": 1192,
+  "lines": 1193,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TROLLF5",
-   "why": "snipe",
-   "t": "2026-12-05T04:09:44Z"
-  },
   {
    "coin": "BITSHAT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "TAPIR",
    "why": "snipe",
    "t": "2026-12-05T04:15:21Z"
+  },
+  {
+   "coin": "Meme",
+   "why": "snipe",
+   "t": "2026-12-05T04:15:33Z"
   }
  ],
  "curve": [
@@ -1333,6 +1333,10 @@
   [
    1796444100,
    48.9
+  ],
+  [
+   1796444160,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1341,15 +1345,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:11:10Z",
-   "time": "04:11:10",
-   "agent": "SCANNER",
-   "coin": "NONCE",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 993
-  },
   {
    "t": "2026-12-05T03:11:11Z",
    "time": "04:11:11",
@@ -3140,6 +3135,15 @@
    "action": "scan",
    "text": "new pairs · 2.0 a minute · 0 watched · 4 rejected (snipe not bought: only to size 2, serial launcher 1, mayhem mode 1)",
    "n": 1192
+  },
+  {
+   "t": "2026-12-05T04:15:33Z",
+   "time": "05:15:33",
+   "agent": "SCANNER",
+   "coin": "Meme",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 36 SOL",
+   "n": 1193
   }
  ],
  "nights": [
@@ -3336,7 +3340,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 999 (129 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 999 (129 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3344,24 +3348,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 839,
-    "last_event_age_s": 10.1,
+    "events": 842,
+    "last_event_age_s": 6.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10061,
-    "last_event_age_s": 5.8,
+    "events": 10092,
+    "last_event_age_s": 1.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 452,
-    "last_event_age_s": 9.5,
+    "events": 455,
+    "last_event_age_s": 5.6,
     "errors": 24,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3374,9 +3378,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.6,
+  "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 3,
+  "followed": 6,
   "odd_readings": 999,
   "odd_coins": 129
  },
@@ -3425,28 +3429,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9370,
+   "sent": 9403,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9370,
+   "sent": 9403,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ELF",
+   "name": "Elf on the Chart",
+   "mint": "zp2NXHaZG8bpepTq9L8CFBxxkA7wodPdZQGq1jppump",
+   "age_s": 6,
+   "sol_in": 0.08,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.5,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "BTC",
+   "name": "Buttcoin",
+   "mint": "HaGM8TWSNQCPy8TjkXKER5mzUDs9RuTVyRsSM3aR7Gaq",
+   "age_s": 18,
+   "sol_in": 2.38,
+   "buys": 5,
+   "sells": 7,
+   "rise_pct": 13.5,
+   "mcap_sol": 46.8,
+   "dev_pct": 18.9,
+   "big_sell": 2.76,
+   "x": "https://x.com/nevdevvv/status/2129066995152822657",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "Meme",
+   "name": "The Last Meme",
+   "mint": "75sHjXc4GgvWaW5KytZ8eebbjsGpG5YSSD7Tj8ECpump",
+   "age_s": 29,
+   "sol_in": -3.83,
+   "buys": 2,
+   "sells": 4,
+   "rise_pct": -21.3,
+   "mcap_sol": 28.1,
+   "dev_pct": 12.3,
+   "big_sell": 1.57,
+   "x": "https://x.com/LoreFinder_/status/2129067079114584163",
+   "tg": false,
+   "web": "https://www.tiktok.com/@isaacsolis131/video/7714615649342983454",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "TAPIR",
    "name": "Wobbly Tapir",
    "mint": "9cE95h61k3YHezUHtww8GDdueHvjAnVGBgWJvHAkpump",
-   "age_s": 10,
-   "sol_in": -0.17,
+   "age_s": 41,
+   "sol_in": -0.23,
    "buys": 3,
-   "sells": 1,
-   "rise_pct": -1.1,
-   "mcap_sol": 28.2,
+   "sells": 3,
+   "rise_pct": -1.5,
+   "mcap_sol": 28.1,
    "dev_pct": 1.0,
    "big_sell": 1.45,
    "x": false,
@@ -3459,7 +3517,7 @@
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "BC8HZD6VFH4AznQD8Y6ChDHFfZoqQmLYvEVkyuSrpump",
-   "age_s": 18,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3477,12 +3535,12 @@
    "symbol": "bro",
    "name": "brohowtheFUCKDOBITCOINSWORK",
    "mint": "8MF7ZNtJAi1buu8MyVnKzXdqjuhV3AS6LrmuwM4qyMeU",
-   "age_s": 88,
-   "sol_in": 0.38,
+   "age_s": 119,
+   "sol_in": -0.02,
    "buys": 7,
-   "sells": 5,
-   "rise_pct": 2.6,
-   "mcap_sol": 28.7,
+   "sells": 7,
+   "rise_pct": -0.1,
+   "mcap_sol": 28.0,
    "dev_pct": 0.1,
    "big_sell": 0.74,
    "x": "https://x.com/dabaovwr14c/status/2129036925743014257",
@@ -3495,10 +3553,10 @@
    "symbol": "LIQ",
    "name": "THE LIQUOR",
    "mint": "4tNgqry6YrphpxhmFvVMUZneT2AfAYwZZKecXjpopump",
-   "age_s": 104,
+   "age_s": 135,
    "sol_in": 0.82,
-   "buys": 3,
-   "sells": 3,
+   "buys": 4,
+   "sells": 4,
    "rise_pct": 5.5,
    "mcap_sol": 30.1,
    "dev_pct": 1.0,
