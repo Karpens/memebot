@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:18:49Z",
+ "updated": "2026-12-05T10:19:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1210,
+  "flagged": 1211,
   "checked": 0,
   "filtered": 0,
-  "lines": 2248,
+  "lines": 2249,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PUMPFORK",
-   "why": "snipe",
-   "t": "2026-12-05T10:15:02Z"
-  },
   {
    "coin": "PumpFork",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "FARTCOIN",
    "why": "snipe",
    "t": "2026-12-05T10:18:35Z"
+  },
+  {
+   "coin": "SC-FI",
+   "why": "snipe",
+   "t": "2026-12-05T10:18:53Z"
   }
  ],
  "curve": [
-  [
-   1796429940,
-   48.9
-  ],
   [
    1796430000,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796465887,
    48.9
+  ],
+  [
+   1796465947,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T09:17:08Z",
-   "time": "10:17:08",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 7, serial launcher 3)",
-   "n": 2049
-  },
   {
    "t": "2026-12-05T09:17:56Z",
    "time": "10:17:56",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, serial launcher 4, mayhem mode 2)",
    "n": 2248
+  },
+  {
+   "t": "2026-12-05T10:18:53Z",
+   "time": "11:18:53",
+   "agent": "SCANNER",
+   "coin": "SC-FI",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 42 SOL",
+   "n": 2249
   }
  ],
  "nights": [
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 848,
-    "last_event_age_s": 5.2,
+    "events": 851,
+    "last_event_age_s": 22.5,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12632,
-    "last_event_age_s": 0.1,
+    "events": 12687,
+    "last_event_age_s": 2.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 461,
-    "last_event_age_s": 14.3,
+    "events": 463,
+    "last_event_age_s": 22.3,
     "errors": 41,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 9,
+  "followed": 11,
   "odd_readings": 1409,
   "odd_coins": 201
  },
@@ -4561,30 +4561,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10832,
+   "sent": 10866,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10836,
+   "sent": 10870,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SpaceX",
+   "name": "SpaceX",
+   "mint": "6YU1GKECVBh1aeCxfDdo16TbNsMYZRZnTiQtbk4ppump",
+   "age_s": 22,
+   "sol_in": 2.08,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": 14.4,
+   "mcap_sol": 32.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.03,
+   "x": "https://x.com/SpaceX",
+   "tg": false,
+   "web": "https://www.spacex.com/",
+   "status": "rejected: serial launcher: 9 more coins in 60 min",
+   "why": "serial launcher: 9 more coins in 60 min"
+  },
+  {
+   "symbol": "SC-FI",
+   "name": "sci-fi money",
+   "mint": "673YPpC6UZ7uLZuDvZGJrH7Ho2Eva7EAPhYBLyf3tXTG",
+   "age_s": 27,
+   "sol_in": -5.17,
+   "buys": 7,
+   "sells": 11,
+   "rise_pct": -26.0,
+   "mcap_sol": 31.3,
+   "dev_pct": 20.1,
+   "big_sell": 7.03,
+   "x": "https://x.com/BasedAltman/status/2129158558134509804",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "att",
+   "name": "attention",
+   "mint": "5P9NQp64Vdk81g4oH1XJL28YfL38QmeF15bt1Ynupump",
+   "age_s": 30,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "FARTCOIN",
    "name": "Fart Quantum Coin",
    "mint": "5gYqMhinEyzpBx15Rx3YbVbnmmnAoVPZMZoVMYW5pump",
-   "age_s": 14,
-   "sol_in": 0.26,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 1.7,
-   "mcap_sol": 30.0,
+   "age_s": 46,
+   "sol_in": -0.65,
+   "buys": 5,
+   "sells": 4,
+   "rise_pct": -4.2,
+   "mcap_sol": 28.2,
    "dev_pct": 2.8,
-   "big_sell": 0.04,
+   "big_sell": 0.81,
    "x": "https://x.com/Urnauss422/status/2129158214788813121?a=ybck1o10BG9dRxmz4pU&s=20",
    "tg": false,
    "web": false,
@@ -4595,7 +4649,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "q5bGobq9n3TZDeSLEF3sBzG3TFvDEfinGFXicYkpump",
-   "age_s": 35,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4667,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "5jcCVNVjtQCmsF1WYBCscSyLxmwTqu2Dpu1XHvh4pump",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": 0.52,
    "buys": 7,
    "sells": 5,
@@ -4631,7 +4685,7 @@
    "symbol": "CANTLARP",
    "name": "I cant larp",
    "mint": "i9cj3PYFhqkmwHCmGdaKbYChYZtLNC2cmGKYjy4J6Jr",
-   "age_s": 70,
+   "age_s": 102,
    "sol_in": 0.13,
    "buys": 2,
    "sells": 2,
@@ -4649,7 +4703,7 @@
    "symbol": "Bliss",
    "name": "DIED FROM CANCER CHARITY NARRA",
    "mint": "FePbAgGaF6L9wcRfxuKQGB4Nd1P8JQPQMwUTcsSdyrLy",
-   "age_s": 80,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,11 +4721,11 @@
    "symbol": "Bliss",
    "name": "DIED FROM CANCER CHARITY NARRA",
    "mint": "GsGv4WD1nybsfkLEhPrc7PTgAefc4tnsw9pPyHvZEUZy",
-   "age_s": 80,
-   "sol_in": 0.01,
+   "age_s": 112,
+   "sol_in": 0.0,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.1,
+   "sells": 2,
+   "rise_pct": 0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.22,
@@ -4685,7 +4739,7 @@
    "symbol": "Bliss",
    "name": "DIED FROM CANCER CHARITY NARRA",
    "mint": "FJAiS4tMtc7A2SdXvtDi29sx97qvKVrwvrTNZhmSz3P8",
-   "age_s": 83,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4703,7 +4757,7 @@
    "symbol": "Bliss",
    "name": "DIED FROM CANCER CHARITY NARRA",
    "mint": "9ixh9yR58dTB8ukjw54ZRgsNp3evuvBoJNkySyh8eV97",
-   "age_s": 84,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4721,7 +4775,7 @@
    "symbol": "FERSPE",
    "name": "Feral Specter",
    "mint": "DzCVT53otr8nD3s6wP1VxhdfqdkeVXRUe34R7RZjpump",
-   "age_s": 99,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4793,7 @@
    "symbol": "tst",
    "name": "tst",
    "mint": "AxDP5FoBpCHYfpjxYouRBscmRfPnTeXkmMkmiKUR1Nzw",
-   "age_s": 130,
+   "age_s": 162,
    "sol_in": -6.33,
    "buys": 2,
    "sells": 7,
@@ -4757,7 +4811,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "HbtV9Zwfspr2zNPS45rVK3QsxvvVq9zQWLXVRy8bpump",
-   "age_s": 131,
+   "age_s": 163,
    "sol_in": 0.57,
    "buys": 7,
    "sells": 2,
