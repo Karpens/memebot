@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:05:40Z",
+ "updated": "2026-12-05T12:06:09Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1360,
+  "flagged": 1361,
   "checked": 0,
   "filtered": 0,
-  "lines": 2560,
+  "lines": 2562,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LPASS",
-   "why": "snipe",
-   "t": "2026-12-05T11:59:09Z"
-  },
   {
    "coin": "MINER",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "VIDEOB",
    "why": "snipe",
    "t": "2026-12-05T12:03:06Z"
+  },
+  {
+   "coin": "liquidated",
+   "why": "snipe",
+   "t": "2026-12-05T12:06:04Z"
   }
  ],
  "curve": [
-  [
-   1796436360,
-   48.9
-  ],
   [
    1796436420,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796472307,
    48.9
+  ],
+  [
+   1796472367,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T10:53:13Z",
-   "time": "11:53:13",
-   "agent": "SCANNER",
-   "coin": "NOGOING",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2361
-  },
-  {
-   "t": "2026-12-05T10:53:22Z",
-   "time": "11:53:22",
-   "agent": "SCANNER",
-   "coin": "qSOL",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.3 SOL in · +1% since the create · mcap 67 SOL",
-   "n": 2362
-  },
   {
    "t": "2026-12-05T10:53:29Z",
    "time": "11:53:29",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 1.8 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, serial launcher 1, mayhem mode 1)",
    "n": 2560
+  },
+  {
+   "t": "2026-12-05T12:05:46Z",
+   "time": "13:05:46",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.6 a minute · 0 watched · 6 rejected (snipe not bought: only to size 4, serial launcher 1, mayhem mode 1)",
+   "n": 2561
+  },
+  {
+   "t": "2026-12-05T12:06:04Z",
+   "time": "13:06:04",
+   "agent": "SCANNER",
+   "coin": "liquidated",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.3 SOL in · +2% since the create · mcap 34 SOL",
+   "n": 2562
   }
  ],
  "nights": [
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1416,
-    "last_event_age_s": 103.0,
+    "events": 1417,
+    "last_event_age_s": 4.9,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22504,
-    "last_event_age_s": 1.1,
+    "events": 22533,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 846,
-    "last_event_age_s": 114.0,
+    "connected": true,
+    "events": 847,
+    "last_event_age_s": 4.3,
     "errors": 90,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.6,
+  "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 5,
+  "followed": 2,
   "odd_readings": 1978,
   "odd_coins": 233
  },
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17655,
+   "sent": 17686,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17659,
+   "sent": 17690,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "liquidated",
+   "name": "liquidated",
+   "mint": "AqiCimz7FCsJojRiabnruHb46hCJVnRJSjpXTJrWpump",
+   "age_s": 4,
+   "sol_in": 0.51,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 3.1,
+   "mcap_sol": 34.8,
+   "dev_pct": 9.6,
+   "big_sell": 0.05,
+   "x": "https://x.com/onchainmidas_/status/2129185533398024384",
+   "tg": false,
+   "web": "https://x.com/search?q=liquidated&src=typed_query",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Netanyahuu",
    "name": "Netanyahuu",
    "mint": "CTpukrbTPAMZn6gBMttoQDeT4tbBVYzGJPKxVzRHpump",
-   "age_s": 103,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4613,7 @@
    "symbol": "COFFEEBENCH",
    "name": "CoffeeBench",
    "mint": "6Kz5b1uyQBXyNtCGmzcGCfnKjNuK8KSY52PkkCAHHMDZ",
-   "age_s": 114,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4608,78 +4626,6 @@
    "web": false,
    "status": "rejected: serial launcher: 11 more coins in 60 min",
    "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "VIDEOB",
-   "name": "Video Call Vigil",
-   "mint": "Dds6BRufFWjzwJRewni1owuoPb8FaiNYCy96yWzqpump",
-   "age_s": 154,
-   "sol_in": 0.27,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 1.8,
-   "mcap_sol": 29.4,
-   "dev_pct": 1.7,
-   "big_sell": 0.21,
-   "x": false,
-   "tg": false,
-   "web": "https://www.essentiallysports.com/ufc-mma-news-ufc-fighter-reveals-family-tragedy-that-led-him-to-america-from-brazil/?mint=",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "nic51983676",
-   "name": "nic51983676",
-   "mint": "2crLxiXUpXHGiUuRwhi3ie3S4AXjzR4sgdJgQ863pump",
-   "age_s": 155,
-   "sol_in": -2.95,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": -17.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 9.6,
-   "big_sell": 3.94,
-   "x": "https://x.com/nic51983676/status/1886759896043196466",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "QCOAL",
-   "name": "Santas Quantum",
-   "mint": "5ZtxG3dwHLp1MET8dy8pnCs9a9GUqDr6pdJxaBjopump",
-   "age_s": 157,
-   "sol_in": 11.94,
-   "buys": 12,
-   "sells": 31,
-   "rise_pct": 94.0,
-   "mcap_sol": 55.8,
-   "dev_pct": 1.5,
-   "big_sell": 1.79,
-   "x": "https://x.com/qcoal_on_sol?s=11",
-   "tg": "https://t.me/QCOALtelegram",
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "4SKIN",
-   "name": "4SKIN",
-   "mint": "48Uqr88DKGipUmhbEFYRyHimgsu2kZx3akEhNVRwpump",
-   "age_s": 171,
-   "sol_in": 0.09,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 0.6,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.1,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
