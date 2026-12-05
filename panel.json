@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T03:43:47Z",
+ "updated": "2026-12-05T03:44:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 627,
+  "flagged": 628,
   "checked": 0,
   "filtered": 0,
-  "lines": 1100,
+  "lines": 1103,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ㅤ",
-   "why": "snipe",
-   "t": "2026-12-05T03:33:21Z"
-  },
   {
    "coin": "DUSTGOD",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "RED",
    "why": "snipe",
    "t": "2026-12-05T03:37:38Z"
+  },
+  {
+   "coin": "PAVE",
+   "why": "snipe",
+   "t": "2026-12-05T03:44:08Z"
   }
  ],
  "curve": [
@@ -1205,6 +1205,10 @@
   [
    1796442180,
    48.9
+  ],
+  [
+   1796442240,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1213,33 +1217,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T02:45:22Z",
-   "time": "03:45:22",
-   "agent": "SCANNER",
-   "coin": "ILY",
-   "action": "flag",
-   "text": "snipe · first reading 1.3 s after the create · 3.6 SOL in · +23% since the create · mcap 42 SOL",
-   "n": 901
-  },
-  {
-   "t": "2026-12-05T02:45:36Z",
-   "time": "03:45:36",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 4, serial launcher 4, mayhem mode 3)",
-   "n": 902
-  },
-  {
-   "t": "2026-12-05T02:46:12Z",
-   "time": "03:46:12",
-   "agent": "SCANNER",
-   "coin": "QTRUMP",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
-   "n": 903
-  },
   {
    "t": "2026-12-05T02:46:36Z",
    "time": "03:46:36",
@@ -3012,6 +2989,33 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 21.31 is not 30 + real SOL 0 (off -8.687 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 951 odd readings from 119 coins tonight",
    "n": 1100
+  },
+  {
+   "t": "2026-12-05T03:44:08Z",
+   "time": "04:44:08",
+   "agent": "SCANNER",
+   "coin": "PAVE",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.2 SOL in · +1% since the create · mcap 31 SOL",
+   "n": 1101
+  },
+  {
+   "t": "2026-12-05T03:44:08Z",
+   "time": "04:44:08",
+   "agent": "SIZER",
+   "coin": "PAVE",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1102
+  },
+  {
+   "t": "2026-12-05T03:44:09Z",
+   "time": "04:44:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.6 a minute · 0 watched · 6 rejected (serial launcher 3, snipe not bought: only to size 1, mayhem mode 1)",
+   "n": 1103
   }
  ],
  "nights": [
@@ -3208,7 +3212,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 951 (119 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 951 (119 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3216,24 +3220,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 711,
-    "last_event_age_s": 7.3,
+    "events": 712,
+    "last_event_age_s": 6.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8604,
-    "last_event_age_s": 4.1,
+    "events": 8612,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 366,
-    "last_event_age_s": 7.1,
+    "events": 367,
+    "last_event_age_s": 6.6,
     "errors": 18,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3248,7 +3252,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 1.4,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 951,
   "odd_coins": 119
  },
@@ -3297,30 +3301,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7344,
+   "sent": 7373,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7344,
+   "sent": 7373,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PAVE",
+   "name": "Minty Pave",
+   "mint": "5w3CL21r85zymDqwMeud11kZzDWXKZtUU4SEU2y7pump",
+   "age_s": 6,
+   "sol_in": 0.12,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 0.8,
+   "mcap_sol": 30.4,
+   "dev_pct": 4.1,
+   "big_sell": 0.11,
+   "x": "https://x.com/paveonsol",
+   "tg": false,
+   "web": "https://paveonsol.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "LAMP",
    "name": "Under the Sun Lamp",
    "mint": "9TtFHviKsc6vhMQq8EgCxmnmuHup2v1ok1rbRnqEQ9F6",
-   "age_s": 7,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "age_s": 34,
+   "sol_in": 0.05,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.3,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://twitter.com/BrianRoemmele/status/2129059081021506042",
    "tg": false,
    "web": false,
@@ -3331,7 +3353,7 @@
    "symbol": "qCat",
    "name": "Quantum Cat",
    "mint": "9CMRLYc4R7KVENDSo6EDt79q3XeLFwn13PEcdy6EzPKN",
-   "age_s": 15,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3349,7 +3371,7 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "HBoXT31mDn6ZGRm9o57XG1SkwHwq55UEvGbWWoAcpump",
-   "age_s": 19,
+   "age_s": 46,
    "sol_in": 0.3,
    "buys": 5,
    "sells": 1,
@@ -3367,7 +3389,7 @@
    "symbol": "?",
    "name": "",
    "mint": "EfFhS5WeYnZgucWVczayErsXr9psVr9S6XGRjCs7hS4Y",
-   "age_s": 55,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3385,7 +3407,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "GFAGFJ2eMVeuBuHLxu8SmPBm7cy7WtUp4qW31wxapump",
-   "age_s": 80,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
