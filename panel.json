@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:07:52Z",
+ "updated": "2026-12-05T10:08:20Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1195,
+  "flagged": 1196,
   "checked": 0,
   "filtered": 0,
-  "lines": 2219,
+  "lines": 2221,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MUBEAR",
-   "why": "snipe",
-   "t": "2026-12-05T10:03:17Z"
-  },
   {
    "coin": "2DIP",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "PQSP",
    "why": "snipe",
    "t": "2026-12-05T10:07:00Z"
+  },
+  {
+   "coin": "QEPE",
+   "why": "snipe",
+   "t": "2026-12-05T10:07:56Z"
   }
  ],
  "curve": [
-  [
-   1796429280,
-   48.9
-  ],
   [
    1796429340,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796465227,
    48.9
+  ],
+  [
+   1796465287,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T09:08:23Z",
-   "time": "10:08:23",
-   "agent": "SCANNER",
-   "coin": "LIFE",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.2 SOL in · +1% since the create · mcap 39 SOL",
-   "n": 2020
-  },
-  {
-   "t": "2026-12-05T09:08:23Z",
-   "time": "10:08:23",
-   "agent": "SIZER",
-   "coin": "LIFE",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2021
-  },
   {
    "t": "2026-12-05T09:08:30Z",
    "time": "10:08:30",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 10 rejected (mayhem mode 4, snipe not bought: only to size 3, serial launcher 2)",
    "n": 2219
+  },
+  {
+   "t": "2026-12-05T10:07:56Z",
+   "time": "11:07:56",
+   "agent": "SCANNER",
+   "coin": "QEPE",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.9 SOL in · +6% since the create · mcap 31 SOL",
+   "n": 2220
+  },
+  {
+   "t": "2026-12-05T10:07:59Z",
+   "time": "11:07:59",
+   "agent": "SCANNER",
+   "coin": "HOPE",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.007105 is not 30 + real SOL 0.0009038 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1405 odd readings from 201 coins tonight",
+   "n": 2221
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 1404 (200 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 1409 (201 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 803,
-    "last_event_age_s": 2.4,
+    "events": 805,
+    "last_event_age_s": 20.7,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11700,
-    "last_event_age_s": 0.2,
+    "events": 11746,
+    "last_event_age_s": 1.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 426,
-    "last_event_age_s": 22.9,
+    "events": 428,
+    "last_event_age_s": 20.1,
     "errors": 39,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,11 +4510,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 5,
-  "odd_readings": 1404,
-  "odd_coins": 200
+  "followed": 4,
+  "odd_readings": 1409,
+  "odd_coins": 201
  },
  "learner": {
   "samples": 182,
@@ -4561,28 +4561,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10133,
+   "sent": 10163,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10137,
+   "sent": 10167,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "HOPE",
+   "name": "There is still hope",
+   "mint": "Dv5bNP8HTstFXdxpe61hxb3t1DX9BCCU8sXF32eMonJ",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.4,
+   "dev_pct": 6.1,
+   "big_sell": 0.0,
+   "x": "https://twitter.com/dogeofficialceo/status/2129155728049049986",
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 0.007105 is not 30 + real SOL 0.0009038 (off -29.99 SOL)",
+   "why": "odd curve reading: virtual SOL 0.007105 is not 30 + real SOL 0.0009038 (off -29.99 SOL)"
+  },
+  {
+   "symbol": "QEPE",
+   "name": "Quantum Pepe",
+   "mint": "3JsVjR2vWuMr82A3P6vFYTNd83xKfYLNfn9tdF3mpump",
+   "age_s": 23,
+   "sol_in": 0.22,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 1.4,
+   "mcap_sol": 29.9,
+   "dev_pct": 2.8,
+   "big_sell": 0.81,
+   "x": "https://x.com/Urnauss422/status/2129155742557208698?a=i2cuc60KwJC-dEWQT_k&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "5FLDhkEfzeJqB1azT8pdbLsP857UukXjYLU3rJpwpump",
-   "age_s": 23,
-   "sol_in": 8.28,
-   "buys": 5,
+   "age_s": 51,
+   "sol_in": 8.3,
+   "buys": 7,
    "sells": 0,
-   "rise_pct": 62.8,
-   "mcap_sol": 45.5,
+   "rise_pct": 63.0,
+   "mcap_sol": 45.6,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/SpaceX",
@@ -4595,7 +4631,7 @@
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "F8iFbvNoGnZTEhGpUdMMxESwwgQWp1g4tbZ884Hqpump",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4649,7 @@
    "symbol": "PQSP",
    "name": "Post-Quantum Support Program",
    "mint": "5SL7DhYamMPWhhF3sPin56xummWVkDAjEXfNQQSspump",
-   "age_s": 52,
+   "age_s": 80,
    "sol_in": -1.48,
    "buys": 5,
    "sells": 6,
@@ -4631,7 +4667,7 @@
    "symbol": "MCAGAIN",
    "name": "Mcagain",
    "mint": "A7wcMAYBx1MAgnzNMfWvzsC4tt6KxbhcVmc9yNKFpump",
-   "age_s": 96,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "?",
    "name": "",
    "mint": "CKTBm94FCSyjMradFFxKnDGj7wtc7mDcNd388q3Epump",
-   "age_s": 110,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "HALH",
    "name": "Haaland Hair",
    "mint": "AGGobL1kx9y62xNVtoTThNGTEiGDMgag8sehGTyKpump",
-   "age_s": 138,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4680,78 +4716,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "TWIC",
-   "name": "THE WINTER IS COMING",
-   "mint": "DiyJtZj7ZZbHMe1RFu2MFGef1GBCCnmr8bjTY7fpump",
-   "age_s": 156,
-   "sol_in": -0.76,
-   "buys": 3,
-   "sells": 3,
-   "rise_pct": -4.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.8,
-   "big_sell": 0.79,
-   "x": "https://x.com/_btcdi/status/2129023346386129172",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SolAURA",
-   "name": "SolAURA",
-   "mint": "PNRDHXXtXewi6DKM3KtmRd7mEhjDqZJUZyTxvjrwmG4",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "QSHIB",
-   "name": "Qubit Shibe",
-   "mint": "9fpUWctpt6sM4GA4ngcgTvw54bEi7NdmRknUnwh6PeYQ",
-   "age_s": 162,
-   "sol_in": -0.49,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -3.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.7,
-   "big_sell": 0.49,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FERRARI",
-   "name": "Ferrari",
-   "mint": "4zWVzmiNEMrRGJj7ipE4YDZfc6PFHAjqwPvvLCEzbrTA",
-   "age_s": 173,
-   "sol_in": -0.1,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
