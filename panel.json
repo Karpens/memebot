@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T19:15:23Z",
+ "updated": "2026-12-05T19:15:52Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2194,
+  "flagged": 2195,
   "checked": 0,
   "filtered": 0,
-  "lines": 4076,
+  "lines": 4077,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BOGLINS",
-   "why": "snipe",
-   "t": "2026-12-05T19:08:38Z"
-  },
   {
    "coin": "JONESY",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "over",
    "why": "snipe",
    "t": "2026-12-05T19:14:58Z"
+  },
+  {
+   "coin": "SKEW",
+   "why": "snipe",
+   "t": "2026-12-05T19:15:41Z"
   }
  ],
  "curve": [
-  [
-   1796462107,
-   48.9
-  ],
   [
    1796462167,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796498085,
    48.9
+  ],
+  [
+   1796498145,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T18:21:35Z",
-   "time": "19:21:35",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.4 a minute · 0 watched · 16 rejected (serial launcher 9, snipe not bought: only to size 4, mayhem mode 3)",
-   "n": 3877
-  },
   {
    "t": "2026-12-05T18:21:37Z",
    "time": "19:21:37",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 5.8 a minute · 0 watched · 13 rejected (mayhem mode 6, snipe not bought: only to size 4, no symbol or name 2)",
    "n": 4076
+  },
+  {
+   "t": "2026-12-05T19:15:41Z",
+   "time": "20:15:41",
+   "agent": "SCANNER",
+   "coin": "SKEW",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 31 SOL",
+   "n": 4077
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 3076 (390 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 3076 (390 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 159,
-    "last_event_age_s": 17.5,
+    "events": 161,
+    "last_event_age_s": 8.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 990,
-    "last_event_age_s": 1.7,
+    "events": 1019,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 91,
-    "last_event_age_s": 25.3,
+    "events": 92,
+    "last_event_age_s": 10.8,
     "errors": 29,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,7 +4510,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.8,
   "watching": 0,
   "followed": 4,
   "odd_readings": 3076,
@@ -4561,23 +4561,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1636,
+   "sent": 1667,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1637,
+   "sent": 1668,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Avra",
+   "name": "Avra",
+   "mint": "993unAnKsNj851BvDuNMXU7AeVVCq7t36p2TaUS8pump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 1.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SKEW",
+   "name": "PQC Perps",
+   "mint": "D38NGLk7W1dPPr4DBKs6PbLX4oD3ZMC3Je9jSaYnQQE5",
+   "age_s": 10,
+   "sol_in": -1.4,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -8.7,
+   "mcap_sol": 28.1,
+   "dev_pct": 5.0,
+   "big_sell": 1.51,
+   "x": "https://x.com/skewperpetuals",
+   "tg": false,
+   "web": "https://skewperp.app/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ABTC",
    "name": "Antibitcoin",
    "mint": "2KYqV6w8CnuoZaGYkVSEJHHXyfKu7o8tqEA3w5mtpump",
-   "age_s": 17,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,12 +4631,12 @@
    "symbol": "over",
    "name": "it's over",
    "mint": "GjNNWVGWVrZxfx3nryzgx7B9nc1GMgEjZt1oMMsbpump",
-   "age_s": 25,
-   "sol_in": 9.34,
+   "age_s": 54,
+   "sol_in": 7.21,
    "buys": 5,
-   "sells": 8,
-   "rise_pct": 70.5,
-   "mcap_sol": 49.4,
+   "sells": 14,
+   "rise_pct": 52.8,
+   "mcap_sol": 44.3,
    "dev_pct": 1.9,
    "big_sell": 1.51,
    "x": "https://x.com/overforcrypto/status/2129291646319964616?a=LZZl38NazLtEKX43-XA&s=20",
@@ -4613,7 +4649,7 @@
    "symbol": "FAROKH",
    "name": "Farokh Advent",
    "mint": "6iBn3LSxdKpoZ3u1oig2xKdk7YW1QSaKS2AFVHpoJE2E",
-   "age_s": 28,
+   "age_s": 57,
    "sol_in": 0.04,
    "buys": 2,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "LUNAGOAT",
    "name": "LUNATIC GOAT",
    "mint": "BxonRh9M2yDBe8cfW4gva876j7J58TjTzDvFiaHGpump",
-   "age_s": 30,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "?",
    "name": "",
    "mint": "QNTMzcEgmsTDz4wT7WPqRunJur6qWXUg4xDE2HWgC9M",
-   "age_s": 56,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "Avra",
    "name": "Avra",
    "mint": "4jxZyTJ8DhNyULhroGzWHhQMGrY34cAX7fT1di7zpump",
-   "age_s": 63,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-   "age_s": 65,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4739,7 @@
    "symbol": "SON",
    "name": "Father and Son",
    "mint": "35ELe3uxgwVXr7zQXvR4hZ5Q7b1uUskqXMbjdab53Z1j",
-   "age_s": 82,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "Avra",
    "name": "Avra",
    "mint": "F7khgqZh28Sg6XFPV13LKen7xFVo4aqBe8YV1o4Tpump",
-   "age_s": 95,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,12 +4775,12 @@
    "symbol": "GOONGOD",
    "name": "The GoonGod",
    "mint": "Akzc5o9yrKKF14x7fyzDb18xaKFNMKhHwmtKYxnLpump",
-   "age_s": 126,
-   "sol_in": 0.51,
-   "buys": 26,
-   "sells": 46,
-   "rise_pct": 3.1,
-   "mcap_sol": 35.8,
+   "age_s": 155,
+   "sol_in": 7.59,
+   "buys": 33,
+   "sells": 53,
+   "rise_pct": 50.5,
+   "mcap_sol": 52.3,
    "dev_pct": 11.1,
    "big_sell": 3.62,
    "x": "https://x.com/slndr3000/status/2129292989021208670?a=vBLaV7rRXbSSHIrsxdI&s=20",
@@ -4752,60 +4788,6 @@
    "web": "https://www.youtube.com/watch?v=MvnjVVUggIc",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Avra",
-   "name": "Avra",
-   "mint": "9QdXn1yow7qPirMe5W4HNDA3aavKU8a3UzyS1UjJpump",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.0,
-   "dev_pct": 1.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "P=NIS",
-   "name": "p=nis",
-   "mint": "5goVBZhkDdKcxG2nxkYg8BoTayTU5bYUgS4Bgw7Qpump",
-   "age_s": 169,
-   "sol_in": -0.19,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": -1.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.8,
-   "big_sell": 0.22,
-   "x": "https://twitter.com/beffjezos/status/2129010843090358287",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "XMONEY",
-   "name": "X money",
-   "mint": "HuUevwoBLoJHiWae77PsCtMx93j4MquEchuGJiUWpump",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
