@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:46:19Z",
+ "updated": "2026-12-05T05:46:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 783,
+  "flagged": 785,
   "checked": 0,
   "filtered": 0,
-  "lines": 1437,
+  "lines": 1439,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PQS",
-   "why": "snipe",
-   "t": "2026-12-05T05:40:17Z"
-  },
   {
    "coin": "QEEP",
    "why": "snipe",
@@ -49,11 +44,6 @@
    "t": "2026-12-05T05:43:39Z"
   },
   {
-   "coin": "DOGE",
-   "why": "snipe",
-   "t": "2026-12-05T05:45:06Z"
-  },
-  {
    "coin": "LUCERNA",
    "why": "snipe",
    "t": "2026-12-05T05:45:14Z"
@@ -67,6 +57,16 @@
    "coin": "XX",
    "why": "snipe",
    "t": "2026-12-05T05:45:50Z"
+  },
+  {
+   "coin": "DOGE",
+   "why": "snipe",
+   "t": "2026-12-05T05:46:33Z"
+  },
+  {
+   "coin": "QAFFR",
+   "why": "snipe",
+   "t": "2026-12-05T05:46:38Z"
   }
  ],
  "curve": [
@@ -1705,24 +1705,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T04:31:52Z",
-   "time": "05:31:52",
-   "agent": "SCANNER",
-   "coin": "Timmy",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1003 odd readings from 133 coins tonight",
-   "n": 1238
-  },
-  {
-   "t": "2026-12-05T04:32:00Z",
-   "time": "05:32:00",
-   "agent": "SCANNER",
-   "coin": "chudmas",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 2.8 SOL in · +18% since the create · mcap 37 SOL",
-   "n": 1239
-  },
   {
    "t": "2026-12-05T04:32:29Z",
    "time": "05:32:29",
@@ -3504,6 +3486,24 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (snipe not bought: only to size 6, mayhem mode 2, serial launcher 1)",
    "n": 1437
+  },
+  {
+   "t": "2026-12-05T05:46:33Z",
+   "time": "06:46:33",
+   "agent": "SCANNER",
+   "coin": "DOGE",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.1 SOL in · +0% since the create · mcap 41 SOL",
+   "n": 1438
+  },
+  {
+   "t": "2026-12-05T05:46:38Z",
+   "time": "06:46:38",
+   "agent": "SCANNER",
+   "coin": "QAFFR",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1439
   }
  ],
  "nights": [
@@ -3700,7 +3700,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 1086 (152 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1086 (152 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3708,15 +3708,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1154,
-    "last_event_age_s": 5.7,
+    "events": 1156,
+    "last_event_age_s": 10.1,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17079,
+    "events": 17123,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -3724,9 +3724,9 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 643,
-    "last_event_age_s": 29.2,
-    "errors": 53,
+    "events": 645,
+    "last_event_age_s": 9.8,
+    "errors": 54,
     "last_error": "gg.sc: HTTP 404"
    }
   ],
@@ -3738,7 +3738,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1086,
@@ -3789,23 +3789,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15168,
+   "sent": 15198,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15168,
+   "sent": 15198,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QAFFR",
+   "name": "QUANTUM AFFAIR",
+   "mint": "DNJDQEFdBQGH3Nz9W2aFDrHy94VT4qjLUoPPfuodpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DOGE",
+   "name": "Department of Government Errors",
+   "mint": "CM2Amu5r4qPCq2GwBnyLZ1QFSYoBAUR8xz1ooYFi8PXh",
+   "age_s": 14,
+   "sol_in": -1.32,
+   "buys": 6,
+   "sells": 2,
+   "rise_pct": -7.1,
+   "mcap_sol": 38.3,
+   "dev_pct": 18.9,
+   "big_sell": 3.7,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "FIXA10X",
    "name": "FIXA10X",
    "mint": "6E8jWF5yXavAqJ9XAz3BDaSnMBcgfmXJb6Rd2uPVpump",
-   "age_s": 5,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3823,14 +3859,14 @@
    "symbol": "XX",
    "name": "xx",
    "mint": "DUD9b5NCkaCpRpszh12KFvXv857JNgHfQQ7qJ7Q6pump",
-   "age_s": 29,
-   "sol_in": -0.02,
+   "age_s": 57,
+   "sol_in": -0.4,
    "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.1,
-   "mcap_sol": 29.6,
+   "sells": 4,
+   "rise_pct": -2.6,
+   "mcap_sol": 28.9,
    "dev_pct": 3.1,
-   "big_sell": 0.04,
+   "big_sell": 0.19,
    "x": false,
    "tg": false,
    "web": false,
@@ -3841,12 +3877,12 @@
    "symbol": "QUARTZ",
    "name": "Quartz",
    "mint": "Yp1QwzCGf8a9YK4RtmE6vc9UnfsXWo3f69sCtDoQart",
-   "age_s": 52,
-   "sol_in": 7.15,
-   "buys": 17,
-   "sells": 24,
-   "rise_pct": 50.7,
-   "mcap_sol": 46.2,
+   "age_s": 80,
+   "sol_in": 5.43,
+   "buys": 20,
+   "sells": 29,
+   "rise_pct": 37.6,
+   "mcap_sol": 42.1,
    "dev_pct": 4.8,
    "big_sell": 2.64,
    "x": "https://x.com/QuartzPad/status/2129089623620002104?a=5C4V0-RWDQHh0Txz42Q&s=20",
@@ -3859,14 +3895,14 @@
    "symbol": "LUCERNA",
    "name": "Lucerna",
    "mint": "CJauiH2XDQRPPtyAhskqHF5nWjwmNDRoNmqR3cpZpump",
-   "age_s": 65,
-   "sol_in": 2.09,
+   "age_s": 93,
+   "sol_in": -0.23,
    "buys": 7,
-   "sells": 11,
-   "rise_pct": 14.1,
-   "mcap_sol": 33.2,
+   "sells": 13,
+   "rise_pct": -1.5,
+   "mcap_sol": 28.6,
    "dev_pct": 2.1,
-   "big_sell": 0.94,
+   "big_sell": 1.55,
    "x": "https://x.com/lucerna_sol/status/2129089580326633850?a=FiqYXL5jSTMsXdeBFJU&s=20",
    "tg": false,
    "web": "https://lucerna.lol",
@@ -3877,12 +3913,12 @@
    "symbol": "DOGE",
    "name": "Doge of Government Errors",
    "mint": "34R9PSXtdKWaVKjQfL13wvY1VLaYq4tZfVkXDVwkRQfk",
-   "age_s": 73,
-   "sol_in": -3.8,
+   "age_s": 101,
+   "sol_in": -3.88,
    "buys": 8,
-   "sells": 11,
-   "rise_pct": -19.8,
-   "mcap_sol": 33.1,
+   "sells": 12,
+   "rise_pct": -20.2,
+   "mcap_sol": 32.9,
    "dev_pct": 18.9,
    "big_sell": 3.2,
    "x": false,
@@ -3895,11 +3931,11 @@
    "symbol": "DOGE",
    "name": "DOGE OF GOVERMENT ERRORS",
    "mint": "83yPd9KGR9ceHWYQ9BPhQrm7MpBKHLoQcDrHqMpcpump",
-   "age_s": 91,
-   "sol_in": 0.0,
+   "age_s": 119,
+   "sol_in": -0.01,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
+   "sells": 2,
+   "rise_pct": -0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.01,
@@ -3913,7 +3949,7 @@
    "symbol": "FUCK ART",
    "name": "FUCK ART",
    "mint": "Fnx6X49QoodHi91KaMohge6UANesRAJgKWeCNmoFpump",
-   "age_s": 96,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3926,60 +3962,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "SAVEME",
-   "name": "MAYHEM SAVE ME",
-   "mint": "JDNT2bTEBqk1Sbg5tiLnE7MntBeLGHmJTwXNXdGQpump",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GROK",
-   "name": "GROKMAS",
-   "mint": "8weD1iwAPwM4jDY63uwA8cjipFqedMytxKo3sDxmpump",
-   "age_s": 160,
-   "sol_in": 0.51,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 3.4,
-   "mcap_sol": 29.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.49,
-   "x": "https://x.com/GroxmasOnSolana",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TWIN",
-   "name": "TWIN SENDER",
-   "mint": "7J4f5LLWmv5jQhUUeEyouRVCKUcJ9x92yU54qYizpump",
-   "age_s": 171,
-   "sol_in": 0.06,
-   "buys": 16,
-   "sells": 3,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.5,
-   "dev_pct": 0.8,
-   "big_sell": 1.07,
-   "x": "https://x.com/QuantTwins/status/2129088937297617337?a=7YwUYa0a3_8Ioe3AFgs&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
