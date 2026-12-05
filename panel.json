@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T09:03:47Z",
+ "updated": "2026-12-05T09:04:15Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1084,
+  "flagged": 1085,
   "checked": 0,
   "filtered": 0,
-  "lines": 2008,
+  "lines": 2010,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Brokemas",
-   "why": "snipe",
-   "t": "2026-12-05T08:57:51Z"
-  },
   {
    "coin": "P=NIS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "XMASINU",
    "why": "snipe",
    "t": "2026-12-05T09:03:11Z"
+  },
+  {
+   "coin": "QUANTFUN",
+   "why": "snipe",
+   "t": "2026-12-05T09:03:57Z"
   }
  ],
  "curve": [
-  [
-   1796425440,
-   48.9
-  ],
   [
    1796425500,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796461387,
    48.9
+  ],
+  [
+   1796461447,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T07:56:21Z",
-   "time": "08:56:21",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 8.0 a minute · 0 watched · 22 rejected (mayhem mode 19, serial launcher 2, no symbol or name 1)",
-   "n": 1809
-  },
-  {
-   "t": "2026-12-05T07:56:25Z",
-   "time": "08:56:25",
-   "agent": "SCANNER",
-   "coin": "PlanB",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1189 odd readings from 176 coins tonight",
-   "n": 1810
-  },
   {
    "t": "2026-12-05T07:56:58Z",
    "time": "08:56:58",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2008
+  },
+  {
+   "t": "2026-12-05T09:03:57Z",
+   "time": "10:03:57",
+   "agent": "SCANNER",
+   "coin": "QUANTFUN",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 7.8 SOL in · +57% since the create · mcap 47 SOL",
+   "n": 2009
+  },
+  {
+   "t": "2026-12-05T09:04:00Z",
+   "time": "10:04:00",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 1)",
+   "n": 2010
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1199 (181 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1199 (181 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 538,
-    "last_event_age_s": 36.1,
+    "events": 539,
+    "last_event_age_s": 18.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6259,
+    "events": 6297,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 233,
-    "last_event_age_s": 35.9,
+    "events": 234,
+    "last_event_age_s": 17.9,
     "errors": 25,
     "last_error": "qrig.fun: timeout after 2 s"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 1199,
   "odd_coins": 181
  },
@@ -4561,28 +4561,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6041,
+   "sent": 6071,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6045,
+   "sent": 6075,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QUANTFUN",
+   "name": "quantokens.fun",
+   "mint": "qCJf7UB4KN8dTY8sVbGY9qkki4m13X3ZYQK8isipump",
+   "age_s": 18,
+   "sol_in": 2.95,
+   "buys": 4,
+   "sells": 9,
+   "rise_pct": 20.0,
+   "mcap_sol": 35.6,
+   "dev_pct": 3.1,
+   "big_sell": 1.5,
+   "x": "https://x.com/sandydevsol/status/2129139630343610468?a=HyXc9MKc-ypCCV3JYTE&s=20",
+   "tg": false,
+   "web": "https://quantokens.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "XMASINU",
    "name": "Xmas Inu",
    "mint": "Eo7Zrnn7kAXfiBxuTA2brh5Zov1mr959iHesyqrfpump",
-   "age_s": 36,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 64,
+   "sol_in": 0.03,
+   "buys": 1,
    "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.2,
    "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
@@ -4595,7 +4613,7 @@
    "symbol": "ROYALE",
    "name": "Pump Royale",
    "mint": "ATM8kuLNKxvgCqNnHPChiF38QtJkTwKVQTsjskC5Hray",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4631,7 @@
    "symbol": "FMONU",
    "name": "FROST MONU",
    "mint": "8PjYVdfXhoC5c8geuzNe537opuYJevE1B82LAKqYpump",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,12 +4649,12 @@
    "symbol": "STC",
    "name": "SantaCoin",
    "mint": "6VZJNz77xfeFGF4tZXCbticqmXE7j15XuezTejXZpump",
-   "age_s": 72,
-   "sol_in": -0.73,
+   "age_s": 100,
+   "sol_in": -0.99,
    "buys": 4,
-   "sells": 14,
-   "rise_pct": -4.7,
-   "mcap_sol": 28.4,
+   "sells": 15,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 1.62,
    "x": "https://x.com/SantaCoinPF/status/2124666926420951499",
@@ -4649,7 +4667,7 @@
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "H8Rb73tAaBEtivYb7xKUonmz9gQEagccEvWGJYPipump",
-   "age_s": 76,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "86FCBs61sCPzzLkmEx86pUHszsamwZLd3FGBDXqpump",
-   "age_s": 82,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4703,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "A64bHXDurFiiAakKnsMXbYTtPur9rrb728rwCdUpump",
-   "age_s": 131,
+   "age_s": 159,
    "sol_in": 0.41,
    "buys": 4,
    "sells": 8,
@@ -4703,7 +4721,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "6dnyByvPzAbg6eSHMD7kY2D53CKoD5ejczWN6L3NcHDt",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 1,
