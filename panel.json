@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:52:15Z",
+ "updated": "2026-12-05T08:52:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1067,
+  "flagged": 1068,
   "checked": 0,
   "filtered": 0,
-  "lines": 1976,
+  "lines": 1977,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FERRET",
-   "why": "snipe",
-   "t": "2026-12-05T08:45:57Z"
-  },
   {
    "coin": "msbunsie",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SPIDERRAT",
    "why": "snipe",
    "t": "2026-12-05T08:51:48Z"
+  },
+  {
+   "coin": "Satoshi",
+   "why": "snipe",
+   "t": "2026-12-05T08:52:36Z"
   }
  ],
  "curve": [
@@ -2450,15 +2450,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T07:42:17Z",
-   "time": "08:42:17",
-   "agent": "SCANNER",
-   "coin": "S3X",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 7.1 SOL in · +51% since the create · mcap 45 SOL",
-   "n": 1777
-  },
-  {
    "t": "2026-12-05T07:42:52Z",
    "time": "08:42:52",
    "agent": "SCANNER",
@@ -4248,6 +4239,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 2, serial launcher 1)",
    "n": 1976
+  },
+  {
+   "t": "2026-12-05T08:52:36Z",
+   "time": "09:52:36",
+   "agent": "SCANNER",
+   "coin": "Satoshi",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 2.7 SOL in · +18% since the create · mcap 35 SOL",
+   "n": 1977
   }
  ],
  "nights": [
@@ -4444,7 +4444,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1195 (180 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1195 (180 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4452,24 +4452,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 495,
-    "last_event_age_s": 27.3,
+    "events": 496,
+    "last_event_age_s": 12.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5254,
-    "last_event_age_s": 1.2,
+    "events": 5287,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 210,
-    "last_event_age_s": 27.4,
+    "events": 211,
+    "last_event_age_s": 11.9,
     "errors": 22,
     "last_error": "no uri"
    }
@@ -4482,9 +4482,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 1195,
   "odd_coins": 180
  },
@@ -4533,30 +4533,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5305,
+   "sent": 5340,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5309,
+   "sent": 5344,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Satoshi",
+   "name": "The Frozen Bull",
+   "mint": "3hamUuepnnrm9p4hX8FgQw1iNEeAZx8wFMKtwTTFpump",
+   "age_s": 12,
+   "sol_in": 2.22,
+   "buys": 6,
+   "sells": 3,
+   "rise_pct": 14.9,
+   "mcap_sol": 34.3,
+   "dev_pct": 3.4,
+   "big_sell": 1.44,
+   "x": "https://x.com/fawfwa387428/status/2129131974216257611",
+   "tg": false,
+   "web": "https://nakamotoinstitute.org/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SPIDERRAT",
    "name": "spider-rat",
    "mint": "76C2fjEfAwQW4begW4Z5Nr8miuKgsGqJ7RgSHhkdpump",
-   "age_s": 27,
-   "sol_in": 1.36,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 3.5,
-   "mcap_sol": 197.6,
+   "age_s": 60,
+   "sol_in": 1.44,
+   "buys": 8,
+   "sells": 5,
+   "rise_pct": 3.7,
+   "mcap_sol": 198.0,
    "dev_pct": 66.2,
-   "big_sell": 0.0,
+   "big_sell": 0.13,
    "x": "https://x.com/spider_rat_dev",
    "tg": false,
    "web": "https://spider-rat.fun/",
@@ -4567,7 +4585,7 @@
    "symbol": "2028",
    "name": "$RSA",
    "mint": "4YShkpiXHWHCw7ZeXX5XrN18iHESc1bQtbxyC36ypump",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4585,7 +4603,7 @@
    "symbol": "CLEAN",
    "name": "Clean Air Act",
    "mint": "7Twhsba2aiAPGZ5L9Kc7Ri7j1sa6ataDk8ZbLcAopump",
-   "age_s": 82,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4603,7 +4621,7 @@
    "symbol": "PACE8",
    "name": "Pace Run 8",
    "mint": "AEQhwkmZnZeU3BQvaZW3EdBCrQQYpZ3dW7AEg8uN9AWK",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4621,31 +4639,13 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "6v9Jkt3hGuQYJivxuW5qaW85nNb9mtVp2kZqBg1zpump",
-   "age_s": 143,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "DOSHI",
-   "name": "DonaldObamaSonicHillaryInu",
-   "mint": "GArfgr7EmfxWjxk4AiqUDzahEL6E1e6XsTTc8TLhpump",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
