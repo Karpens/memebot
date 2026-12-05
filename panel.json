@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T03:43:14Z",
+ "updated": "2026-12-05T03:43:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 627,
   "checked": 0,
   "filtered": 0,
-  "lines": 1099,
+  "lines": 1100,
   "last_rug": null
  },
  "flags": [
@@ -1213,15 +1213,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T02:45:10Z",
-   "time": "03:45:10",
-   "agent": "SCANNER",
-   "coin": "GRAVE",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 900
-  },
   {
    "t": "2026-12-05T02:45:22Z",
    "time": "03:45:22",
@@ -3012,6 +3003,15 @@
    "action": "scan",
    "text": "new pairs · 1.0 a minute · 0 watched · 2 rejected (mayhem mode 1, no symbol or name 1)",
    "n": 1099
+  },
+  {
+   "t": "2026-12-05T03:43:32Z",
+   "time": "04:43:32",
+   "agent": "SCANNER",
+   "coin": "qCat",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 21.31 is not 30 + real SOL 0 (off -8.687 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 951 odd readings from 119 coins tonight",
+   "n": 1100
   }
  ],
  "nights": [
@@ -3208,7 +3208,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 13 watched · ws off · odd curve readings 950 (118 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 951 (119 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3216,24 +3216,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 708,
-    "last_event_age_s": 22.5,
+    "events": 711,
+    "last_event_age_s": 7.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8595,
-    "last_event_age_s": 45.1,
+    "events": 8604,
+    "last_event_age_s": 4.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 363,
-    "last_event_age_s": 208.6,
+    "events": 366,
+    "last_event_age_s": 7.1,
     "errors": 18,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3246,11 +3246,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.0,
+  "creates_per_min": 1.4,
   "watching": 0,
-  "followed": 0,
-  "odd_readings": 950,
-  "odd_coins": 118
+  "followed": 3,
+  "odd_readings": 951,
+  "odd_coins": 119
  },
  "learner": {
   "samples": 182,
@@ -3297,23 +3297,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7309,
+   "sent": 7344,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7309,
+   "sent": 7344,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "LAMP",
+   "name": "Under the Sun Lamp",
+   "mint": "9TtFHviKsc6vhMQq8EgCxmnmuHup2v1ok1rbRnqEQ9F6",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://twitter.com/BrianRoemmele/status/2129059081021506042",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 11 more coins in 60 min",
+   "why": "serial launcher: 11 more coins in 60 min"
+  },
+  {
+   "symbol": "qCat",
+   "name": "Quantum Cat",
+   "mint": "9CMRLYc4R7KVENDSo6EDt79q3XeLFwn13PEcdy6EzPKN",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/Brekfres/status/2129058970258014460",
+   "tg": false,
+   "web": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?cid=11432&ope=2&request_locale=en",
+   "status": "rejected: serial launcher: 27 more coins in 60 min",
+   "why": "serial launcher: 27 more coins in 60 min"
+  },
+  {
+   "symbol": "Grok Bot",
+   "name": "Grok Bot",
+   "mint": "HBoXT31mDn6ZGRm9o57XG1SkwHwq55UEvGbWWoAcpump",
+   "age_s": 19,
+   "sol_in": 0.3,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": 2.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 0.0,
+   "big_sell": 0.04,
+   "x": "https://x.com/bot",
+   "tg": false,
+   "web": "https://x.ai/bot",
+   "status": "rejected: serial launcher: 6 more coins in 60 min",
+   "why": "serial launcher: 6 more coins in 60 min"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "EfFhS5WeYnZgucWVczayErsXr9psVr9S6XGRjCs7hS4Y",
-   "age_s": 22,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3331,7 +3385,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "GFAGFJ2eMVeuBuHLxu8SmPBm7cy7WtUp4qW31wxapump",
-   "age_s": 47,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
