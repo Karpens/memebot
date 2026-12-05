@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T07:30:27Z",
+ "updated": "2026-12-05T07:30:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 929,
   "checked": 0,
   "filtered": 0,
-  "lines": 1728,
+  "lines": 1729,
   "last_rug": null
  },
  "flags": [
@@ -2122,15 +2122,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T06:24:34Z",
-   "time": "07:24:34",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.4 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, mayhem mode 2, odd curve reading: virtual SOL i 1)",
-   "n": 1529
-  },
-  {
    "t": "2026-12-05T06:25:34Z",
    "time": "07:25:34",
    "agent": "SCANNER",
@@ -3920,6 +3911,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
    "n": 1728
+  },
+  {
+   "t": "2026-12-05T07:30:43Z",
+   "time": "08:30:43",
+   "agent": "SCANNER",
+   "coin": "REKT",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1142 odd readings from 168 coins tonight",
+   "n": 1729
   }
  ],
  "nights": [
@@ -4116,7 +4116,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 6 watched · ws off · odd curve readings 1141 (167 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 7 watched · ws off · odd curve readings 1142 (168 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4124,25 +4124,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 11,
-    "last_event_age_s": 6.2,
+    "events": 12,
+    "last_event_age_s": 16.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 59,
-    "last_event_age_s": 1.9,
+    "events": 60,
+    "last_event_age_s": 15.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 6,
-    "last_event_age_s": 5.5,
-    "errors": 1,
+    "connected": false,
+    "events": 7,
+    "last_event_age_s": 11.4,
+    "errors": 2,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -4154,11 +4154,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 1141,
-  "odd_coins": 167
+  "followed": 7,
+  "odd_readings": 1142,
+  "odd_coins": 168
  },
  "learner": {
   "samples": 182,
@@ -4205,23 +4205,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 82,
+   "sent": 116,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 86,
+   "sent": 120,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "REKT",
+   "name": "REKT",
+   "mint": "4x9tyZapk4wnvxr1289FQVGMy18vwDpxA4D2DmB7cr6n",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL)",
+   "why": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL)"
+  },
+  {
    "symbol": "PUMPVO",
    "name": "Pump vO",
    "mint": "BgxKVQi1Pz5eSA1g92WE9De6RmKpGYJvGshx12emAHCF",
-   "age_s": 6,
+   "age_s": 38,
    "sol_in": -1.94,
    "buys": 2,
    "sells": 1,
@@ -4239,7 +4257,7 @@
    "symbol": "Qscribe",
    "name": "Qscribe",
    "mint": "4ombEfKuG5L2aBu2jF9aYia9GUSQbLNGpfHKfsRPpump",
-   "age_s": 13,
+   "age_s": 45,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4257,7 +4275,7 @@
    "symbol": "asdf",
    "name": "asdf",
    "mint": "3GuY5EGcYv2KbZPGDvWmpsk74vntBWHu3ski2nigpump",
-   "age_s": 18,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4275,7 +4293,7 @@
    "symbol": "asd",
    "name": "fasdf",
    "mint": "6LAwoZ8AVYkfVdsWYbrH1GURNNKWSE7Rh9vQr7r1pump",
-   "age_s": 33,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4293,7 +4311,7 @@
    "symbol": "QI",
    "name": "Quantum Inu",
    "mint": "9HR1touhRGmnawmuofFxCBgTXAr473F6KdUUbMawsud6",
-   "age_s": 41,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4311,7 +4329,7 @@
    "symbol": "1NU",
    "name": "1NU",
    "mint": "TsVs5PJ7siJmee1tEpb5bgUEfSbGwNN63ToDtPypump",
-   "age_s": 46,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4329,7 +4347,7 @@
    "symbol": "P=U55Y",
    "name": "P=U55Y",
    "mint": "mRxyJcNBgZTHH2spbGTo9r842Ut5gkS7RxXQyzXj6aZ",
-   "age_s": 46,
+   "age_s": 78,
    "sol_in": 0.28,
    "buys": 2,
    "sells": 1,
@@ -4347,7 +4365,7 @@
    "symbol": "1NU",
    "name": "1NU",
    "mint": "6NWprRcjjMvTSSxYBAjJn9u2RjPMMGmY1pjSKAVppump",
-   "age_s": 65,
+   "age_s": 97,
    "sol_in": -5.08,
    "buys": 16,
    "sells": 28,
@@ -4365,7 +4383,7 @@
    "symbol": "QCAT",
    "name": "Qscribe Cat",
    "mint": "9vU3hqHCyvVAyaaaaVEBo6914sQ63cvoMhebtUGwNpY5",
-   "age_s": 66,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4383,7 +4401,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "4RQUBhZBihFgQHDnEyuwzpCNmQoNM4zkBrJTrdckeS3y",
-   "age_s": 78,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
