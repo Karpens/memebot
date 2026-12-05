@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T18:38:58Z",
+ "updated": "2026-12-05T18:39:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2132,
+  "flagged": 2133,
   "checked": 0,
   "filtered": 0,
-  "lines": 3961,
+  "lines": 3963,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PURRSEC",
-   "why": "snipe",
-   "t": "2026-12-05T18:35:22Z"
-  },
   {
    "coin": "Elves",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "NVIDIA",
    "why": "snipe",
    "t": "2026-12-05T18:38:56Z"
+  },
+  {
+   "coin": "COAN",
+   "why": "snipe",
+   "t": "2026-12-05T18:39:07Z"
   }
  ],
  "curve": [
-  [
-   1796459947,
-   48.9
-  ],
   [
    1796460007,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796495906,
    48.9
+  ],
+  [
+   1796495966,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T17:52:18Z",
-   "time": "18:52:18",
-   "agent": "SCANNER",
-   "coin": "RETRINU",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3762
-  },
-  {
-   "t": "2026-12-05T17:52:23Z",
-   "time": "18:52:23",
-   "agent": "SCANNER",
-   "coin": "SPACEXSI",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3763
-  },
   {
    "t": "2026-12-05T17:53:19Z",
    "time": "18:53:19",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 10.0 SOL in · +78% since the create · mcap 50 SOL",
    "n": 3961
+  },
+  {
+   "t": "2026-12-05T18:38:58Z",
+   "time": "19:38:58",
+   "agent": "SCANNER",
+   "coin": "PQXM",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.02361 is not 30 + real SOL 2.071e-05 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 3025 odd readings from 385 coins tonight",
+   "n": 3962
+  },
+  {
+   "t": "2026-12-05T18:39:07Z",
+   "time": "19:39:07",
+   "agent": "SCANNER",
+   "coin": "COAN",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 2.9 SOL in · +19% since the create · mcap 36 SOL",
+   "n": 3963
   }
  ],
  "nights": [
@@ -4475,7 +4475,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 50 watched · ws off · odd curve readings 3024 (384 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 51 watched · ws off · odd curve readings 3040 (385 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4483,24 +4483,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2121,
-    "last_event_age_s": 0.6,
+    "events": 2123,
+    "last_event_age_s": 12.6,
     "errors": 2,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27767,
-    "last_event_age_s": 0.6,
+    "events": 27810,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 1251,
-    "last_event_age_s": 0.2,
+    "connected": true,
+    "events": 1252,
+    "last_event_age_s": 18.4,
     "errors": 120,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4513,11 +4513,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
-  "watching": 1,
-  "followed": 11,
-  "odd_readings": 3024,
-  "odd_coins": 384
+  "creates_per_min": 5.6,
+  "watching": 0,
+  "followed": 10,
+  "odd_readings": 3040,
+  "odd_coins": 385
  },
  "learner": {
   "samples": 182,
@@ -4564,23 +4564,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21044,
+   "sent": 21074,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21043,
+   "sent": 21073,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Post quant",
+   "name": "Post quantum money",
+   "mint": "FGywdoRnRrPsoNLo3zWb6voHUTxrmyB8t1MqCbmLpump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "COAN",
+   "name": "Coanfi",
+   "mint": "9zHPPuBW2jQfMjLuUPHV8oAEZ1sBxpUMxt5PvBapump",
+   "age_s": 18,
+   "sol_in": -0.98,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 3.4,
+   "big_sell": 3.85,
+   "x": "https://x.com/usecoanfi",
+   "tg": false,
+   "web": "https://coanfi.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PQXM",
    "name": "Post Quantum X Money",
    "mint": "G44qhBjrpGh4gv8wWQw3ykPJbT7T92xdC4EEogfjiSTz",
-   "age_s": 0,
+   "age_s": 28,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4591,21 +4627,21 @@
    "x": false,
    "tg": false,
    "web": false,
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: odd curve reading: virtual SOL 0.02361 is not 30 + real SOL 2.071e-05 (off -29.98 SOL)",
+   "why": "odd curve reading: virtual SOL 0.02361 is not 30 + real SOL 2.071e-05 (off -29.98 SOL)"
   },
   {
    "symbol": "NVIDIA",
    "name": "NVIDIA",
    "mint": "EiME3Q5e4Hv4D3dcmdExbYTRScPixj2HjeWbHyXjpump",
-   "age_s": 2,
-   "sol_in": 10.02,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 77.9,
-   "mcap_sol": 49.7,
+   "age_s": 30,
+   "sol_in": 0.19,
+   "buys": 7,
+   "sells": 3,
+   "rise_pct": 1.3,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 10.1,
    "x": "https://x.com/nvidia",
    "tg": false,
    "web": "https://www.nvidia.cn/",
@@ -4616,7 +4652,7 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "HyZVeFDinhEoa1w9H9vypFJvSPQZzSSoTgdqBpkgpump",
-   "age_s": 19,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4634,14 +4670,14 @@
    "symbol": "HODL",
    "name": "Diamond Hands Gang",
    "mint": "EvAwsBjE7xfUUcG5hw8PZw542QsYBtUaMDPNY2Nfpump",
-   "age_s": 22,
-   "sol_in": 0.83,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 5.5,
-   "mcap_sol": 30.0,
+   "age_s": 50,
+   "sol_in": 0.27,
+   "buys": 3,
+   "sells": 3,
+   "rise_pct": 1.8,
+   "mcap_sol": 28.9,
    "dev_pct": 0.8,
-   "big_sell": 0.48,
+   "big_sell": 0.57,
    "x": "https://x.com/DiamondHandsGng",
    "tg": false,
    "web": "https://hodl-gang.surge.sh/",
@@ -4652,7 +4688,7 @@
    "symbol": "Post quant",
    "name": "Post quantum money",
    "mint": "3UFeH58Mm4geH5KADMqqhkwfgtKfHH3jNR1QbQtfpump",
-   "age_s": 25,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4670,7 +4706,7 @@
    "symbol": "QXM",
    "name": "Quantum X Money",
    "mint": "Aoz85C72tz922HfbYS8P9nzrw1N2LiD8CtFwwqACET9M",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4688,7 +4724,7 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "EZPpo3m61vdHoEwxsoissh2o5WufuT9wXUFcr7BYpump",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4706,7 +4742,7 @@
    "symbol": "Post quant",
    "name": "Post quantum money",
    "mint": "2cM6k1gyQX8sQ9HKyaCeBGAjPtCm8YFXveLopdPApump",
-   "age_s": 65,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4724,7 +4760,7 @@
    "symbol": "QXOGE",
    "name": "Quantum Xoge",
    "mint": "HWeF5YjeHRwiqp1BtkmyHNuhWUZ6WF4dRYNe6raZ2Vk1",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4742,7 +4778,7 @@
    "symbol": "QXOGE",
    "name": "Quantum Xoge",
    "mint": "2vNSLhYupdBjvZiYE9gZRcdmBsNv2ru3dSsF27bdkHux",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4760,7 +4796,7 @@
    "symbol": "Jensen 206",
    "name": "Jensen 2067",
    "mint": "3JsKVgJS7RJkxpSYuicYkFDtZzzkjdw6s1TpeZmCpump",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4778,7 +4814,7 @@
    "symbol": "FRIESONBAG",
    "name": "Fries On Bag",
    "mint": "8ZZETSAB3GD5PnFCjKbM6vZpUMi9m92aA16ZdavZpump",
-   "age_s": 117,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4796,7 +4832,7 @@
    "symbol": "Bitbomb",
    "name": "bitbomb",
    "mint": "cYY8BuneaFazsJuQDBjYHSRT9Urtcm3atdkweqEpump",
-   "age_s": 122,
+   "age_s": 150,
    "sol_in": 4.29,
    "buys": 4,
    "sells": 3,
@@ -4814,10 +4850,10 @@
    "symbol": "HiAnime",
    "name": "FreeHiAnime",
    "mint": "Fkj9nAgAZY5vGw3bqAt4QRFoPfBXSc9zmJhhjfcTpump",
-   "age_s": 132,
+   "age_s": 160,
    "sol_in": -0.05,
    "buys": 0,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": -0.3,
    "mcap_sol": 28.0,
    "dev_pct": 0.2,
@@ -4832,7 +4868,7 @@
    "symbol": "PQM",
    "name": "Post Quantum Money",
    "mint": "7kaomJyRcWhsZ4ExroTVYi53CZ1fe7wZTwS3r1TWZNXP",
-   "age_s": 136,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4850,7 +4886,7 @@
    "symbol": "?",
    "name": "",
    "mint": "CVzrZwLcZMYyAsPCToqyZPFbbpkvyCqZZywMvQwapump",
-   "age_s": 139,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4868,7 +4904,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "7FK8NMe2MXxxBoxuz2KGFgYMReVmmm8Fe88r8nBipump",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4881,42 +4917,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "PQK",
-   "name": "PQK",
-   "mint": "49h6MvMefHjoX2vrHTE3BAFkSbeaSGuEncyahhQdpump",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 3,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 1.78,
-   "x": "https://x.com/PQKlabfun",
-   "tg": false,
-   "web": "https://pqklab.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "clanker",
-   "name": "clanker",
-   "mint": "GZVCyQSfEDoYGX3y1q8ZXQMoPVsfm3prFu76nCkMpump",
-   "age_s": 163,
-   "sol_in": -0.99,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.99,
-   "x": "https://x.com/theclankeronpf",
-   "tg": false,
-   "web": "https://theclanker.wtf/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
