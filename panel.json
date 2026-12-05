@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:41:05Z",
+ "updated": "2026-12-05T04:41:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 701,
+  "flagged": 702,
   "checked": 0,
   "filtered": 0,
-  "lines": 1262,
+  "lines": 1264,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "グラコロ",
-   "why": "snipe",
-   "t": "2026-12-05T04:32:29Z"
-  },
   {
    "coin": "unprofitable",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QEPE",
    "why": "snipe",
    "t": "2026-12-05T04:39:53Z"
+  },
+  {
+   "coin": "qubitcoin",
+   "why": "snipe",
+   "t": "2026-12-05T04:41:30Z"
   }
  ],
  "curve": [
@@ -1445,24 +1445,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:30:32Z",
-   "time": "04:30:32",
-   "agent": "SCANNER",
-   "coin": "SNIFFER",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · -1.0 SOL in · -6% since the create · mcap 28 SOL",
-   "n": 1063
-  },
-  {
-   "t": "2026-12-05T03:30:51Z",
-   "time": "04:30:51",
-   "agent": "SCANNER",
-   "coin": "Carcal",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.5343 is not 30 + real SOL 0 (off -29.47 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 935 odd readings from 110 coins tonight",
-   "n": 1064
-  },
   {
    "t": "2026-12-05T03:31:00Z",
    "time": "04:31:00",
@@ -3244,6 +3226,24 @@
    "action": "scan",
    "text": "new pairs · 2.0 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, serial launcher 2, mayhem mode 1)",
    "n": 1262
+  },
+  {
+   "t": "2026-12-05T04:41:30Z",
+   "time": "05:41:30",
+   "agent": "SCANNER",
+   "coin": "qubitcoin",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · -0.0 SOL in · +0% since the create · mcap 34 SOL",
+   "n": 1263
+  },
+  {
+   "t": "2026-12-05T04:41:37Z",
+   "time": "05:41:37",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.8 a minute · 0 watched · 7 rejected (serial launcher 4, snipe not bought: only to size 2, mayhem mode 1)",
+   "n": 1264
   }
  ],
  "nights": [
@@ -3440,7 +3440,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 1016 (137 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1016 (137 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3448,15 +3448,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 911,
-    "last_event_age_s": 30.0,
+    "events": 914,
+    "last_event_age_s": 7.6,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12323,
+    "events": 12401,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -3464,10 +3464,10 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 505,
-    "last_event_age_s": 48.0,
-    "errors": 31,
-    "last_error": "gateway.irys.xyz: timeout after 2 s"
+    "events": 508,
+    "last_event_age_s": 7.2,
+    "errors": 32,
+    "last_error": "example.com: HTTP 404"
    }
   ],
   "strategies": [
@@ -3478,9 +3478,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 6,
   "odd_readings": 1016,
   "odd_coins": 137
  },
@@ -3529,30 +3529,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11003,
+   "sent": 11037,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11003,
+   "sent": 11037,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "qubitcoin",
+   "name": "qubitcoin",
+   "mint": "5LkQzgWXPo8gULPCTwDYTSYeAzSSpf7D8xkn7vqZKGSW",
+   "age_s": 7,
+   "sol_in": 0.32,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 1.9,
+   "mcap_sol": 34.4,
+   "dev_pct": 9.6,
+   "big_sell": 1.08,
+   "x": "https://x.com/cented/status/2129073539907002867",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "QRES",
+   "name": "Quantum Resistant",
+   "mint": "AhenAf5fHiWKEjjCfyZfxgS5wbukmZfks8bSbZegpPX8",
+   "age_s": 19,
+   "sol_in": 0.49,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 3.3,
+   "mcap_sol": 28.9,
+   "dev_pct": 0.0,
+   "big_sell": 2.44,
+   "x": "https://x.com/whop/status/2128909843406995958",
+   "tg": false,
+   "web": "https://polymarketbro.com/coin-lab/quantum-resistant/",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "ANCHOR",
+   "name": "Red Anchor",
+   "mint": "D9HVa3eMiFCvkbN9kdV9FKrj6ZaBWQ9RgEXVn6o1YzjT",
+   "age_s": 21,
+   "sol_in": 0.08,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.5,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.01,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "BDB",
    "name": "Big Dick Bottom",
    "mint": "4uNoEWaFa9KXhhdqopXwS313rqEdPUkSwR12AN9Qpump",
-   "age_s": 48,
-   "sol_in": 4.12,
-   "buys": 9,
-   "sells": 11,
-   "rise_pct": 24.4,
-   "mcap_sol": 49.3,
+   "age_s": 80,
+   "sol_in": -3.27,
+   "buys": 10,
+   "sells": 17,
+   "rise_pct": -17.4,
+   "mcap_sol": 32.7,
    "dev_pct": 17.2,
-   "big_sell": 1.91,
+   "big_sell": 3.2,
    "x": "https://x.com/binancesuperman/status/2129073331643228670",
    "tg": false,
    "web": false,
@@ -3563,12 +3617,12 @@
    "symbol": "QEPE",
    "name": "Quantum Pepe",
    "mint": "CdDdccjxcXzuFfnoqX3J1MBZnTJE21wxWw7WPcfTpump",
-   "age_s": 72,
-   "sol_in": 22.08,
-   "buys": 35,
-   "sells": 35,
-   "rise_pct": 193.3,
-   "mcap_sol": 87.5,
+   "age_s": 104,
+   "sol_in": 31.96,
+   "buys": 52,
+   "sells": 44,
+   "rise_pct": 312.6,
+   "mcap_sol": 123.1,
    "dev_pct": 3.4,
    "big_sell": 3.08,
    "x": "https://x.com/QepePF/status/2129073195798184126",
@@ -3581,7 +3635,7 @@
    "symbol": "BILLYCHAN",
    "name": "BillyChan",
    "mint": "3umwviTEjuomkpxnSbFE3eq4o3DFWj2MTh6rkL1kqGPy",
-   "age_s": 123,
+   "age_s": 155,
    "sol_in": -17.52,
    "buys": 2,
    "sells": 11,
@@ -3599,7 +3653,7 @@
    "symbol": "henry",
    "name": "henry",
    "mint": "64mTQyun8knUjTA8tocjM4vjXrkZ5zbyfWH7acqtpump",
-   "age_s": 141,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3612,24 +3666,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "VERZA",
-   "name": "Verza Chain",
-   "mint": "8gVzwEhkyJXS3JyRjpWij4ZfKjjLgeuALsNbAdhZVbL4",
-   "age_s": 152,
-   "sol_in": 1.38,
-   "buys": 7,
-   "sells": 25,
-   "rise_pct": 9.4,
-   "mcap_sol": 30.6,
-   "dev_pct": 0.0,
-   "big_sell": 5.67,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
