@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:34:10Z",
+ "updated": "2026-12-05T13:34:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1476,
   "checked": 0,
   "filtered": 0,
-  "lines": 2800,
+  "lines": 2801,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796441640,
-   48.9
-  ],
   [
    1796441700,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796477606,
    48.9
+  ],
+  [
+   1796477666,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T12:18:26Z",
-   "time": "13:18:26",
-   "agent": "SCANNER",
-   "coin": "Solquant",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.2 SOL in · +1% since the create · mcap 30 SOL",
-   "n": 2601
-  },
   {
    "t": "2026-12-05T12:18:31Z",
    "time": "13:18:31",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.1 s after the create · 3.5 SOL in · +23% since the create · mcap 39 SOL",
    "n": 2800
+  },
+  {
+   "t": "2026-12-05T13:34:40Z",
+   "time": "14:34:40",
+   "agent": "SCANNER",
+   "coin": "Worthless",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2103 odd readings from 247 coins tonight",
+   "n": 2801
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 2102 (246 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 2103 (247 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 93,
-    "last_event_age_s": 6.0,
+    "events": 94,
+    "last_event_age_s": 2.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1232,
-    "last_event_age_s": 2.7,
+    "events": 1252,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 61,
-    "last_event_age_s": 11.2,
+    "events": 62,
+    "last_event_age_s": 0.4,
     "errors": 8,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,11 +4510,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 12,
-  "odd_readings": 2102,
-  "odd_coins": 246
+  "followed": 13,
+  "odd_readings": 2103,
+  "odd_coins": 247
  },
  "learner": {
   "samples": 182,
@@ -4561,23 +4561,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1580,
+   "sent": 1615,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1579,
+   "sent": 1614,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Worthless",
+   "name": "Worthless Coin",
+   "mint": "Dkpu3LHZLbdE3aqXxh6RNKhsFdqbUg7meBN2phw1Rw8X",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/thealexmorgan15/status/2129207819647729902",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "SATOSHI",
    "name": "SATOSHI",
    "mint": "EwFdALzg9AmLf6kpsjo2DKCn8rryKqCeawpkMPVmYqEn",
-   "age_s": 5,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,14 +4613,14 @@
    "symbol": "QMEME",
    "name": "Quantum Resistant Meme",
    "mint": "5aAzRACEdTyyjtAi1r2UWGGvdrHPnNpNERY6JG71pump",
-   "age_s": 11,
-   "sol_in": 1.74,
-   "buys": 3,
-   "sells": 7,
-   "rise_pct": 11.1,
-   "mcap_sol": 35.5,
+   "age_s": 44,
+   "sol_in": -1.02,
+   "buys": 5,
+   "sells": 13,
+   "rise_pct": -6.3,
+   "mcap_sol": 30.0,
    "dev_pct": 7.0,
-   "big_sell": 0.83,
+   "big_sell": 1.17,
    "x": "https://x.com/heyquantyou/status/2129206740164198655",
    "tg": "https://t.me/trench_capital",
    "web": false,
@@ -4613,7 +4631,7 @@
    "symbol": "STSH",
    "name": "Satoshi is Alive!",
    "mint": "9qbZiKNw3WVzUTdPMAfw3dMAYCeuGCMZQUfARZsSpump",
-   "age_s": 35,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 4,
@@ -4631,12 +4649,12 @@
    "symbol": "Survive",
    "name": "i didn’t hear no bell",
    "mint": "CbXUYVndXtEpVFA9SpKAqiPdo3FEQaACdwY27pqBpump",
-   "age_s": 36,
-   "sol_in": -3.79,
-   "buys": 4,
-   "sells": 10,
-   "rise_pct": -20.5,
-   "mcap_sol": 30.1,
+   "age_s": 69,
+   "sol_in": -4.05,
+   "buys": 5,
+   "sells": 11,
+   "rise_pct": -21.8,
+   "mcap_sol": 29.6,
    "dev_pct": 15.2,
    "big_sell": 3.17,
    "x": "https://x.com/NJPigeon/status/2129207551946273153",
@@ -4649,7 +4667,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "8WgWM8rxMTk1YmboYSS51y9Y2PadWEVffx2zEcVopump",
-   "age_s": 43,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "IVD",
    "name": "International Volunteer Day",
    "mint": "QGnshd54KjZR177F5PJgBH7pVVy5TVNpeY6omfGTi77",
-   "age_s": 68,
+   "age_s": 101,
    "sol_in": -0.06,
    "buys": 1,
    "sells": 1,
@@ -4685,7 +4703,7 @@
    "symbol": "QBTC",
    "name": "QBTC",
    "mint": "4kFJCicBXSDnDrjbdvg8Ny8HGqCGTqcVWiBgL8o3pump",
-   "age_s": 86,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4703,7 +4721,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "65txLLbqQcca2EhByeoGVDL58UDQ5UdrRa4ihxT5saZq",
-   "age_s": 128,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4739,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "4WNdyZaLCC2hhTii1X34EyeKbZV3P4cPv3zdYXuTSwM8",
-   "age_s": 132,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4739,7 +4757,7 @@
    "symbol": "JOHN",
    "name": "John Wayne",
    "mint": "HgqEL5bBuTdTfzysjJzK4yvz237TTENFzhGrQzP7CQEZ",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -4757,7 +4775,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "BEHX9xAaP4KwJU56SwGScqdwBQQ5ezb6cejQxG9iexEj",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4775,7 +4793,7 @@
    "symbol": "USELESS",
    "name": "USELESS COIN",
    "mint": "EBt7ttEE6mU8twksnh73zxj266zPNipdQBn1DjW8czni",
-   "age_s": 137,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,7 +4811,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "7UkwWWgwUyJ8FYNNXE5u3u5Jd5skN3au81YH7UXSgwQo",
-   "age_s": 140,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4811,7 +4829,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "5f5gX8wwYu2NoyweFJXrGTjpUku1RRMXogPKN5oxfwoA",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": 0.18,
    "buys": 1,
    "sells": 1,
@@ -4824,24 +4842,6 @@
    "web": "https://playjob.fun/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "wind",
-   "name": "wind",
-   "mint": "ddUmGSPxH1tcYVXB7Ntt1Nz8zCZYLY8ZKCE3kM2pump",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
