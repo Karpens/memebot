@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T10:59:59Z",
+ "updated": "2026-12-05T11:00:29Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1277,
+  "flagged": 1278,
   "checked": 0,
   "filtered": 0,
-  "lines": 2382,
+  "lines": 2385,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PATOSHI",
-   "why": "snipe",
-   "t": "2026-12-05T10:54:04Z"
-  },
   {
    "coin": "MARMOT",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "PELICAN",
    "why": "snipe",
    "t": "2026-12-05T10:58:53Z"
+  },
+  {
+   "coin": "FPRL",
+   "why": "snipe",
+   "t": "2026-12-05T11:00:09Z"
   }
  ],
  "curve": [
-  [
-   1796432400,
-   48.9
-  ],
   [
    1796432460,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796468347,
    48.9
+  ],
+  [
+   1796468407,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T09:56:31Z",
-   "time": "10:56:31",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.4 a minute · 0 watched · 16 rejected (snipe not bought: only to size 7, serial launcher 5, mayhem mode 2)",
-   "n": 2183
-  },
-  {
-   "t": "2026-12-05T09:56:50Z",
-   "time": "10:56:50",
-   "agent": "SCANNER",
-   "coin": "Fyrje",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 2.9 SOL in · +19% since the create · mcap 37 SOL",
-   "n": 2184
-  },
-  {
-   "t": "2026-12-05T09:56:59Z",
-   "time": "10:56:59",
-   "agent": "SCANNER",
-   "coin": "Fyrje",
-   "action": "flag",
-   "text": "snipe · first reading 1.2 s after the create · 0.0 SOL in · +0% since the create · mcap 34 SOL",
-   "n": 2185
-  },
   {
    "t": "2026-12-05T09:57:31Z",
    "time": "10:57:31",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 5.2 a minute · 0 watched · 10 rejected (snipe not bought: only to size 3, serial launcher 3, mayhem mode 3)",
    "n": 2382
+  },
+  {
+   "t": "2026-12-05T11:00:00Z",
+   "time": "12:00:00",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape 2026-12-05T10 · 7984 lines (5999 curve readings) · 1.4 MB · 331 coins",
+   "n": 2383
+  },
+  {
+   "t": "2026-12-05T11:00:09Z",
+   "time": "12:00:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 1 watched · 7 rejected (mayhem mode 4, serial launcher 2, snipe not bought: only to size 1) · closest FPRL: no curve reading yet",
+   "n": 2384
+  },
+  {
+   "t": "2026-12-05T11:00:09Z",
+   "time": "12:00:09",
+   "agent": "SCANNER",
+   "coin": "FPRL",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.5 SOL in · +3% since the create · mcap 29 SOL",
+   "n": 2385
   }
  ],
  "nights": [
@@ -4474,30 +4474,30 @@
   "gt_sec": 20,
   "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 1782 (217 coins, never a price) · live 1s",
   "last_scan_ms": null,
-  "watch_ms": 0,
+  "watch_ms": 1,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1119,
-    "last_event_age_s": 12.0,
+    "events": 1123,
+    "last_event_age_s": 1.5,
     "errors": 6,
     "last_error": "ConnectionRefusedError: [Errno 111] Connection refused"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16970,
-    "last_event_age_s": 1.8,
+    "events": 16993,
+    "last_event_age_s": 2.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 618,
-    "last_event_age_s": 49.5,
+    "events": 620,
+    "last_event_age_s": 13.5,
     "errors": 64,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4561,23 +4561,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13461,
+   "sent": 13493,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13465,
+   "sent": 13497,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "cap",
+   "name": "dog wif cap",
+   "mint": "7ANxUL5KSjmpbZcPeCVZjPibyH89WGbfKhDm4mvvpump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "vrl",
+   "name": "VRL",
+   "mint": "96AScN43jpF4PtgnqGBMj8G3th233oX3RCssZfMspump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "MrBeast",
+   "name": "MrBeast",
+   "mint": "EjzJaBDzNgVW5BBx2mU4Hb153Ao8Yp3GpCgGs1VApump",
+   "age_s": 13,
+   "sol_in": 2.0,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 13.7,
+   "mcap_sol": 31.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/MrBeast",
+   "tg": false,
+   "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
+   "status": "rejected: serial launcher: 12 more coins in 60 min",
+   "why": "serial launcher: 12 more coins in 60 min"
+  },
+  {
+   "symbol": "FPRL",
+   "name": "FoidPearl",
+   "mint": "6iHH9v8FyZx87KeTe2YCpWB2XHj3odXJwqzMZXLbpump",
+   "age_s": 20,
+   "sol_in": 0.49,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 3.3,
+   "mcap_sol": 29.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "Ac63G3WJZAAzWiy1r29GC5y8mb9FVWZjfBRVQyxZpump",
-   "age_s": 12,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4667,7 @@
    "symbol": "wind",
    "name": "wind",
    "mint": "kj4kVCeKrAVmvKRrnrfQDd713AkQNfSnSoWpamcpump",
-   "age_s": 47,
+   "age_s": 77,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4685,7 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "92x3uCdZd4sWYH8h2H8GMzAa3FdWX6jPArzRNfnSpump",
-   "age_s": 49,
+   "age_s": 79,
    "sol_in": 0.61,
    "buys": 5,
    "sells": 1,
@@ -4631,7 +4703,7 @@
    "symbol": "PELICAN",
    "name": "Wobbly Pelican",
    "mint": "CXZorXvggRSd4QCmKEFVGXuZBYYsCbun5ZDWCLicpump",
-   "age_s": 66,
+   "age_s": 96,
    "sol_in": -0.95,
    "buys": 0,
    "sells": 2,
@@ -4649,14 +4721,14 @@
    "symbol": "PQSD",
    "name": "Post Quantum Stress Disorder",
    "mint": "7k5u4ZdMbKeHGxj137ESbPfezkLwYvDfFpWC7o1eQjbp",
-   "age_s": 80,
-   "sol_in": 6.07,
-   "buys": 26,
-   "sells": 18,
-   "rise_pct": 40.1,
-   "mcap_sol": 47.6,
+   "age_s": 110,
+   "sol_in": -2.83,
+   "buys": 27,
+   "sells": 26,
+   "rise_pct": -16.4,
+   "mcap_sol": 28.4,
    "dev_pct": 9.9,
-   "big_sell": 4.41,
+   "big_sell": 7.04,
    "x": "https://x.com/nonanon124/status/2129168542763225261",
    "tg": false,
    "web": false,
@@ -4667,7 +4739,7 @@
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "4r156A8LkJTpQMn7aNqYHBRY89RVrFAnC7ACDPXdpump",
-   "age_s": 109,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4757,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "4hCLtiTTSh9uNAuhqEVFM8QfKf57tp8kUi5QEJoipump",
-   "age_s": 112,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4698,42 +4770,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "MrBeast",
-   "name": "MrBeast",
-   "mint": "C8G2HWBu14zyNZ7wkMFazaCGWt5Vj8TwNTULG7Jxpump",
-   "age_s": 177,
-   "sol_in": 0.36,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 2.4,
-   "mcap_sol": 28.6,
-   "dev_pct": 0.0,
-   "big_sell": 1.64,
-   "x": "https://x.com/MrBeast",
-   "tg": false,
-   "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "PSYOP",
-   "name": "Psyop Cat",
-   "mint": "DyYmDTphHVwKTk1ao9Bxr7bNABZN7G2aUnFHCaeAoccd",
-   "age_s": 179,
-   "sol_in": -4.95,
-   "buys": 11,
-   "sells": 12,
-   "rise_pct": -24.9,
-   "mcap_sol": 32.1,
-   "dev_pct": 20.5,
-   "big_sell": 6.07,
-   "x": "https://x.com/StepCoinsol8/status/2129168129200693502",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
   }
  ],
  "strategies": [
