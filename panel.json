@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T11:52:06Z",
+ "updated": "2026-12-05T11:52:34Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1339,
+  "flagged": 1341,
   "checked": 0,
   "filtered": 0,
-  "lines": 2522,
+  "lines": 2524,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SQTPISS",
-   "why": "snipe",
-   "t": "2026-12-05T11:43:32Z"
-  },
-  {
-   "coin": "PNM",
-   "why": "snipe",
-   "t": "2026-12-05T11:44:26Z"
-  },
   {
    "coin": "Clanker",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "BLZ",
    "why": "snipe",
    "t": "2026-12-05T11:51:39Z"
+  },
+  {
+   "coin": "fomo",
+   "why": "snipe",
+   "t": "2026-12-05T11:52:06Z"
+  },
+  {
+   "coin": "BTCX",
+   "why": "snipe",
+   "t": "2026-12-05T11:52:33Z"
   }
  ],
  "curve": [
-  [
-   1796435520,
-   48.9
-  ],
   [
    1796435580,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796471467,
    48.9
+  ],
+  [
+   1796471527,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T10:41:41Z",
-   "time": "11:41:41",
-   "agent": "SIZER",
-   "coin": "caT",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2323
-  },
-  {
-   "t": "2026-12-05T10:41:56Z",
-   "time": "11:41:56",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 10.8 a minute · 0 watched · 35 rejected (serial launcher 17, mayhem mode 10, snipe not bought: only to size 7)",
-   "n": 2324
-  },
   {
    "t": "2026-12-05T10:42:57Z",
    "time": "11:42:57",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 0.2 SOL in · +1% since the create · mcap 34 SOL",
    "n": 2522
+  },
+  {
+   "t": "2026-12-05T11:52:06Z",
+   "time": "12:52:06",
+   "agent": "SCANNER",
+   "coin": "fomo",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 2.4 SOL in · +16% since the create · mcap 33 SOL",
+   "n": 2523
+  },
+  {
+   "t": "2026-12-05T11:52:33Z",
+   "time": "12:52:33",
+   "agent": "SCANNER",
+   "coin": "BTCX",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.7 SOL in · +5% since the create · mcap 30 SOL",
+   "n": 2524
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1966 (232 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1966 (232 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1376,
-    "last_event_age_s": 0.1,
+    "events": 1379,
+    "last_event_age_s": 1.1,
     "errors": 9,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21211,
-    "last_event_age_s": 0.3,
+    "events": 21284,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 814,
-    "last_event_age_s": 7.0,
+    "events": 818,
+    "last_event_age_s": 0.5,
     "errors": 84,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
-  "watching": 1,
-  "followed": 8,
+  "creates_per_min": 3.4,
+  "watching": 0,
+  "followed": 10,
   "odd_readings": 1966,
   "odd_coins": 232
  },
@@ -4561,48 +4561,102 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16789,
+   "sent": 16819,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16793,
+   "sent": 16823,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "fomo",
-   "name": "fomo",
-   "mint": "En5gRWpzTscPnZ1BAbMQWziKQXJQePkmKsKuKNJcpump",
-   "age_s": 0,
+   "symbol": "BTCX",
+   "name": "Bitcoin2X",
+   "mint": "J2omM8X7cdWpFwjWbLZNFuep9or3g3Dwfzv7hvZopump",
+   "age_s": 1,
+   "sol_in": 0.68,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 4.6,
+   "mcap_sol": 29.8,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/ashthebonder/status/2129182131439931558",
+   "tg": false,
+   "web": "https://bitcoin2x.org/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "QLOCKOUT",
+   "name": "Qubit Lockout",
+   "mint": "Hbp7ikVupz7RwZ7pBGHu672Ckzffam9Kgk48yhY2pump",
+   "age_s": 9,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
+   "web": "https://www.quantamagazine.org/post-quantum-cryptography-scheme-is-cracked-on-a-laptop-20220824/",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "sol",
+   "name": "save our lives",
+   "mint": "2WB3zeihjyF43DZ2seAHSkSdDF7c4nwUBEDjRYtqpump",
+   "age_s": 25,
+   "sol_in": -0.48,
+   "buys": 3,
+   "sells": 4,
+   "rise_pct": -3.0,
+   "mcap_sol": 30.8,
+   "dev_pct": 6.6,
+   "big_sell": 2.19,
+   "x": "https://x.com/munnyonly/status/2129181979950350437",
+   "tg": false,
    "web": false,
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "En5gRWpzTscPnZ1BAbMQWziKQXJQePkmKsKuKNJcpump",
+   "age_s": 28,
+   "sol_in": 0.29,
+   "buys": 4,
+   "sells": 3,
+   "rise_pct": 1.9,
+   "mcap_sol": 28.5,
+   "dev_pct": 0.0,
+   "big_sell": 2.04,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   },
   {
    "symbol": "nic51983676",
    "name": "nic51983676",
    "mint": "88B3pefEfSUea6iDHnmL9Z1DCNEwBfx8waE1Ns2LARSe",
-   "age_s": 7,
-   "sol_in": 12.76,
-   "buys": 5,
-   "sells": 3,
-   "rise_pct": 92.4,
-   "mcap_sol": 64.9,
+   "age_s": 35,
+   "sol_in": 16.57,
+   "buys": 19,
+   "sells": 11,
+   "rise_pct": 125.8,
+   "mcap_sol": 76.2,
    "dev_pct": 9.6,
-   "big_sell": 0.81,
+   "big_sell": 2.31,
    "x": "https://x.com/nic51983676/status/2129181886618485097",
    "tg": false,
    "web": false,
@@ -4613,7 +4667,7 @@
    "symbol": "BLZ",
    "name": "BLAZE COIN",
    "mint": "EVEHAKKtjQa2KvD9kizr57sQCbw2m8XSHprhYZrdpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 3,
@@ -4631,7 +4685,7 @@
    "symbol": "FREE",
    "name": "FREEDOM",
    "mint": "B1VS61gf7pb6WRWhnLdeP8Nn3ChdftxMhbCV7Pt3pump",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.31,
    "buys": 3,
    "sells": 2,
@@ -4649,12 +4703,12 @@
    "symbol": "nic51983676",
    "name": "nic51983676",
    "mint": "HkXayngK99228QXguRgWn51xoh71ZBr7vq2hJH3Xpump",
-   "age_s": 66,
-   "sol_in": 7.79,
-   "buys": 18,
-   "sells": 13,
-   "rise_pct": 52.0,
-   "mcap_sol": 52.9,
+   "age_s": 94,
+   "sol_in": 3.82,
+   "buys": 20,
+   "sells": 20,
+   "rise_pct": 24.1,
+   "mcap_sol": 43.2,
    "dev_pct": 11.1,
    "big_sell": 2.62,
    "x": "https://x.com/histologyN3RD/status/2129181264695767099",
@@ -4667,7 +4721,7 @@
    "symbol": "STONK",
    "name": "STONKS",
    "mint": "Q5ivqvAbpgv9sWf59ebz57fr79j8kXt62QgvT7upump",
-   "age_s": 79,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4739,7 @@
    "symbol": "tremp",
    "name": "doland tremp",
    "mint": "Cu9K7emS9ZeDexnbCYPy4FpfjwN5bvnpQJEFE4XkSJtv",
-   "age_s": 111,
+   "age_s": 139,
    "sol_in": -2.96,
    "buys": 3,
    "sells": 5,
@@ -4703,12 +4757,12 @@
    "symbol": "LTPASS",
    "name": "LTPASS",
    "mint": "8Aq4uA3ZvnPBPSkKdEWE6aoQLkJHqbCRHYSVh4Sepump",
-   "age_s": 114,
-   "sol_in": -2.2,
-   "buys": 6,
+   "age_s": 142,
+   "sol_in": -1.68,
+   "buys": 7,
    "sells": 5,
-   "rise_pct": -12.6,
-   "mcap_sol": 31.3,
+   "rise_pct": -9.7,
+   "mcap_sol": 32.3,
    "dev_pct": 12.5,
    "big_sell": 4.55,
    "x": "https://x.com/lanternpasg8",
@@ -4721,7 +4775,7 @@
    "symbol": "beer",
    "name": "beer",
    "mint": "HpRHhrXvHVtvMhHfSaG9sWeShMeNLPDwLs1E8zdEpump",
-   "age_s": 134,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4734,24 +4788,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "nic51983676",
-   "name": "nic51983676",
-   "mint": "3jtowMEku4Bgm1J1Nt9gy2XctFNXFEADbTgaxv52pump",
-   "age_s": 167,
-   "sol_in": -1.98,
-   "buys": 5,
-   "sells": 10,
-   "rise_pct": -12.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.6,
-   "big_sell": 1.08,
-   "x": "https://x.com/histologyN3RD/status/2129181264695767099",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
