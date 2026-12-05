@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:38:29Z",
+ "updated": "2026-12-05T04:39:02Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 699,
+  "flagged": 700,
   "checked": 0,
   "filtered": 0,
-  "lines": 1256,
+  "lines": 1259,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SLOP",
-   "why": "snipe",
-   "t": "2026-12-05T04:31:02Z"
-  },
   {
    "coin": "chudmas",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "life",
    "why": "snipe",
    "t": "2026-12-05T04:37:08Z"
+  },
+  {
+   "coin": "VERZA",
+   "why": "snipe",
+   "t": "2026-12-05T04:38:33Z"
   }
  ],
  "curve": [
@@ -1425,6 +1425,10 @@
   [
    1796445480,
    48.9
+  ],
+  [
+   1796445540,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1433,33 +1437,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:27:59Z",
-   "time": "04:27:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 12 rejected (mayhem mode 6, serial launcher 4, snipe not bought: only to size 2)",
-   "n": 1057
-  },
-  {
-   "t": "2026-12-05T03:29:00Z",
-   "time": "04:29:00",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 12 rejected (mayhem mode 9, serial launcher 2, snipe not bought: only to size 1)",
-   "n": 1058
-  },
-  {
-   "t": "2026-12-05T03:29:16Z",
-   "time": "04:29:16",
-   "agent": "SCANNER",
-   "coin": "PQSB",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 1059
-  },
   {
    "t": "2026-12-05T03:29:21Z",
    "time": "04:29:21",
@@ -3232,6 +3209,33 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 5 rejected (snipe not bought: only to size 4, serial launcher 1)",
    "n": 1256
+  },
+  {
+   "t": "2026-12-05T04:38:33Z",
+   "time": "05:38:33",
+   "agent": "SCANNER",
+   "coin": "VERZA",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 9.1 SOL in · +70% since the create · mcap 48 SOL",
+   "n": 1257
+  },
+  {
+   "t": "2026-12-05T04:38:33Z",
+   "time": "05:38:33",
+   "agent": "SIZER",
+   "coin": "VERZA",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1258
+  },
+  {
+   "t": "2026-12-05T04:38:36Z",
+   "time": "05:38:36",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.8 a minute · 0 watched · 6 rejected (snipe not bought: only to size 5, serial launcher 1)",
+   "n": 1259
   }
  ],
  "nights": [
@@ -3428,7 +3432,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 1016 (137 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1016 (137 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3436,26 +3440,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 905,
-    "last_event_age_s": 81.8,
+    "events": 908,
+    "last_event_age_s": 0.6,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12034,
-    "last_event_age_s": 0.6,
+    "events": 12088,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 501,
-    "last_event_age_s": 81.7,
-    "errors": 30,
-    "last_error": "139-59-170-147.sslip.io: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "events": 503,
+    "last_event_age_s": 0.5,
+    "errors": 31,
+    "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -3466,9 +3470,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.6,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 5,
+  "followed": 7,
   "odd_readings": 1016,
   "odd_coins": 137
  },
@@ -3517,28 +3521,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10837,
+   "sent": 10872,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10837,
+   "sent": 10872,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BILLYCHAN",
+   "name": "BillyChan",
+   "mint": "3umwviTEjuomkpxnSbFE3eq4o3DFWj2MTh6rkL1kqGPy",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 73.9,
+   "dev_pct": 41.3,
+   "big_sell": 0.0,
+   "x": "https://x.com/BillyM2k/status/2129073009583628501",
+   "tg": false,
+   "web": "https://x.com/bitgoynx",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "henry",
+   "name": "henry",
+   "mint": "64mTQyun8knUjTA8tocjM4vjXrkZ5zbyfWH7acqtpump",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "VERZA",
+   "name": "Verza Chain",
+   "mint": "8gVzwEhkyJXS3JyRjpWij4ZfKjjLgeuALsNbAdhZVbL4",
+   "age_s": 29,
+   "sol_in": 8.29,
+   "buys": 3,
+   "sells": 12,
+   "rise_pct": 62.9,
+   "mcap_sol": 45.5,
+   "dev_pct": 0.0,
+   "big_sell": 5.67,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "life",
    "name": "life before AI",
    "mint": "Yt8pUhaftYaNxgHszaHyVhrXQhNchyTwsreBaxYpump",
-   "age_s": 81,
-   "sol_in": 0.74,
+   "age_s": 114,
+   "sol_in": 0.57,
    "buys": 9,
-   "sells": 16,
-   "rise_pct": 4.6,
-   "mcap_sol": 34.1,
+   "sells": 18,
+   "rise_pct": 3.6,
+   "mcap_sol": 33.8,
    "dev_pct": 7.9,
    "big_sell": 3.4,
    "x": "https://x.com/LifeOnPF_/status/2129072509635162302",
@@ -3551,14 +3609,14 @@
    "symbol": "WAYNE",
    "name": "RIP LIL WAYNE",
    "mint": "m3SAHszxZWDL4szAA5L1MQVmZh94YDaDoA9Af3Zpump",
-   "age_s": 113,
-   "sol_in": 4.67,
+   "age_s": 146,
+   "sol_in": 0.21,
    "buys": 7,
-   "sells": 9,
-   "rise_pct": 33.5,
-   "mcap_sol": 37.4,
+   "sells": 14,
+   "rise_pct": 1.4,
+   "mcap_sol": 28.4,
    "dev_pct": 0.1,
-   "big_sell": 0.61,
+   "big_sell": 3.75,
    "x": "https://x.com/perez_no9/status/2128939048928514259?a=EIbnTfogTFn3DW6VHpQ&s=20",
    "tg": false,
    "web": false,
@@ -3569,7 +3627,7 @@
    "symbol": "BRO",
    "name": "bro",
    "mint": "HyjcQAawFkH5ghc188sP272sBSyHVqtyKPb2XR8Rpump",
-   "age_s": 130,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -3587,7 +3645,7 @@
    "symbol": "QRCoin",
    "name": "Quantum-Resistant Coin",
    "mint": "4GYnQGqTftj47BB2a5ezbuxpMuxQLVBnkLWMKFfzBxXP",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3605,7 +3663,7 @@
    "symbol": "this test",
    "name": "test",
    "mint": "4AuYAawJzYZG6K9bkoBppeu9qZELmy8yY9sNsscez91T",
-   "age_s": 134,
+   "age_s": 167,
    "sol_in": -0.73,
    "buys": 3,
    "sells": 4,
