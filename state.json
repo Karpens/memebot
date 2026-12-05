@@ -189,42 +189,6 @@
   "started": "2026-12-04T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-04T23:22:46Z",
-    "time": "00:22:46",
-    "agent": "SCANNER",
-    "coin": "FEAR",
-    "action": "flag",
-    "text": "snipe · first reading 0.2 s after the create · 22.8 SOL in · +202% since the create · mcap 90 SOL",
-    "n": 108
-   },
-   {
-    "t": "2026-12-04T23:22:48Z",
-    "time": "00:22:48",
-    "agent": "SCANNER",
-    "coin": "QDAY",
-    "action": "flag",
-    "text": "snipe · first reading 0.8 s after the create · 0.9 SOL in · +6% since the create · mcap 31 SOL",
-    "n": 109
-   },
-   {
-    "t": "2026-12-04T23:23:06Z",
-    "time": "00:23:06",
-    "agent": "SCANNER",
-    "coin": "LIPS",
-    "action": "flag",
-    "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-    "n": 110
-   },
-   {
-    "t": "2026-12-04T23:23:06Z",
-    "time": "00:23:06",
-    "agent": "SCANNER",
-    "coin": "BFC",
-    "action": "odd",
-    "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 116 odd readings from 13 coins tonight",
-    "n": 111
-   },
-   {
     "t": "2026-12-04T23:23:08Z",
     "time": "00:23:08",
     "agent": "SCANNER",
@@ -5587,6 +5551,42 @@
     "action": "tape",
     "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
     "n": 707
+   },
+   {
+    "t": "2026-12-05T01:49:05Z",
+    "time": "02:49:05",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "scan",
+    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (no bonding curve key 1)",
+    "n": 708
+   },
+   {
+    "t": "2026-12-05T01:49:15Z",
+    "time": "02:49:15",
+    "agent": "LEARNER",
+    "coin": null,
+    "action": "snipe",
+    "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+    "n": 709
+   },
+   {
+    "t": "2026-12-05T01:49:15Z",
+    "time": "02:49:15",
+    "agent": "SCANNER",
+    "coin": "N=T",
+    "action": "flag",
+    "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+    "n": 710
+   },
+   {
+    "t": "2026-12-05T01:49:15Z",
+    "time": "02:49:15",
+    "agent": "SIZER",
+    "coin": "N=T",
+    "action": "skip",
+    "text": "only $4.89 left to size",
+    "n": 711
    }
   ],
   "trades": [],
@@ -5594,16 +5594,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 431,
+  "flagged": 432,
   "checked": 0,
   "filtered": 0,
-  "lines": 707,
+  "lines": 711,
   "flags": [
-   {
-    "coin": "s=x",
-    "why": "snipe",
-    "t": "2026-12-05T01:40:55Z"
-   },
    {
     "coin": "Goy",
     "why": "snipe",
@@ -5638,6 +5633,11 @@
     "coin": "Guiness",
     "why": "snipe",
     "t": "2026-12-05T01:42:48Z"
+   },
+   {
+    "coin": "N=T",
+    "why": "snipe",
+    "t": "2026-12-05T01:49:15Z"
    }
   ],
   "curve": [
@@ -6323,7 +6323,7 @@
    ]
   ],
   "last_rug": null,
-  "np_said": 1796435255.514835,
+  "np_said": 1796435345.264886,
   "odd": {
    "readings": 579,
    "coins": 65,
@@ -6398,7 +6398,7 @@
   },
   "sizer_said": {
    "why": "cash",
-   "at": 1796434812.314389
+   "at": 1796435355.532783
   },
   "risk_said": {
    "why": "last 5 min of this job: no new entries (the next job takes over)",
