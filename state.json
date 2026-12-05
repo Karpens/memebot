@@ -189,51 +189,6 @@
   "started": "2026-12-04T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-05T09:40:22Z",
-    "time": "10:40:22",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 3.2 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, serial launcher 2, odd curve reading: virtual SOL i 1)",
-    "n": 2124
-   },
-   {
-    "t": "2026-12-05T09:40:54Z",
-    "time": "10:40:54",
-    "agent": "SCANNER",
-    "coin": "QTC",
-    "action": "flag",
-    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-    "n": 2125
-   },
-   {
-    "t": "2026-12-05T09:40:54Z",
-    "time": "10:40:54",
-    "agent": "SIZER",
-    "coin": "QTC",
-    "action": "skip",
-    "text": "only $4.89 left to size",
-    "n": 2126
-   },
-   {
-    "t": "2026-12-05T09:41:12Z",
-    "time": "10:41:12",
-    "agent": "SCANNER",
-    "coin": "$CHILL",
-    "action": "flag",
-    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-    "n": 2127
-   },
-   {
-    "t": "2026-12-05T09:41:22Z",
-    "time": "10:41:22",
-    "agent": "SCANNER",
-    "coin": "SIP-360",
-    "action": "flag",
-    "text": "snipe · first reading 0.8 s after the create · 1.3 SOL in · +8% since the create · mcap 34 SOL",
-    "n": 2128
-   },
-   {
     "t": "2026-12-05T09:41:23Z",
     "time": "10:41:23",
     "agent": "SCANNER",
@@ -5587,6 +5542,51 @@
     "action": "scan",
     "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
     "n": 2723
+   },
+   {
+    "t": "2026-12-05T13:11:00Z",
+    "time": "14:11:00",
+    "agent": "LEARNER",
+    "coin": null,
+    "action": "snipe",
+    "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+    "n": 2724
+   },
+   {
+    "t": "2026-12-05T13:11:00Z",
+    "time": "14:11:00",
+    "agent": "SCANNER",
+    "coin": "RONIN",
+    "action": "flag",
+    "text": "snipe · first reading 1.1 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+    "n": 2725
+   },
+   {
+    "t": "2026-12-05T13:11:00Z",
+    "time": "14:11:00",
+    "agent": "SIZER",
+    "coin": "RONIN",
+    "action": "skip",
+    "text": "only $4.89 left to size",
+    "n": 2726
+   },
+   {
+    "t": "2026-12-05T13:11:03Z",
+    "time": "14:11:03",
+    "agent": "SCANNER",
+    "coin": "Red",
+    "action": "flag",
+    "text": "snipe · first reading 0.4 s after the create · 5.4 SOL in · +37% since the create · mcap 43 SOL",
+    "n": 2727
+   },
+   {
+    "t": "2026-12-05T13:11:05Z",
+    "time": "14:11:05",
+    "agent": "SCANNER",
+    "coin": "988HODL",
+    "action": "flag",
+    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+    "n": 2728
    }
   ],
   "trades": [],
@@ -5594,26 +5594,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 1433,
+  "flagged": 1436,
   "checked": 0,
   "filtered": 0,
-  "lines": 2723,
+  "lines": 2728,
   "flags": [
-   {
-    "coin": "SLOOP",
-    "why": "snipe",
-    "t": "2026-12-05T12:58:20Z"
-   },
-   {
-    "coin": "Boom",
-    "why": "snipe",
-    "t": "2026-12-05T12:58:25Z"
-   },
-   {
-    "coin": "grass",
-    "why": "snipe",
-    "t": "2026-12-05T12:59:56Z"
-   },
    {
     "coin": "NOFEED",
     "why": "snipe",
@@ -5638,6 +5623,21 @@
     "coin": "BDWC",
     "why": "snipe",
     "t": "2026-12-05T13:02:51Z"
+   },
+   {
+    "coin": "RONIN",
+    "why": "snipe",
+    "t": "2026-12-05T13:11:00Z"
+   },
+   {
+    "coin": "Red",
+    "why": "snipe",
+    "t": "2026-12-05T13:11:03Z"
+   },
+   {
+    "coin": "988HODL",
+    "why": "snipe",
+    "t": "2026-12-05T13:11:05Z"
    }
   ],
   "curve": [
@@ -8294,7 +8294,7 @@
   },
   "sizer_said": {
    "why": "cash",
-   "at": 1796475771.403784
+   "at": 1796476260.229773
   },
   "risk_said": {
    "why": "last 5 min of this job: no new entries (the next job takes over)",
