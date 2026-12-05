@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:48:12Z",
+ "updated": "2026-12-05T23:48:45Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 96,
+  "flagged": 97,
   "checked": 0,
   "filtered": 0,
-  "lines": 193,
+  "lines": 195,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "link",
-   "why": "snipe",
-   "t": "2026-12-05T23:44:53Z"
-  },
   {
    "coin": "CUH",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "rockbottom",
    "why": "snipe",
    "t": "2026-12-05T23:47:48Z"
+  },
+  {
+   "coin": "QDAY",
+   "why": "snipe",
+   "t": "2026-12-05T23:48:29Z"
   }
  ],
  "curve": [
@@ -2009,6 +2009,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.02366 is not 30 + real SOL 7.474e-05 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 560 odd readings from 38 coins tonight",
    "n": 193
+  },
+  {
+   "t": "2026-12-05T23:48:25Z",
+   "time": "00:48:25",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.2 a minute · 0 watched · 13 rejected (snipe not bought: only to size 6, mayhem mode 4, no symbol or name 2)",
+   "n": 194
+  },
+  {
+   "t": "2026-12-05T23:48:29Z",
+   "time": "00:48:29",
+   "agent": "SCANNER",
+   "coin": "QDAY",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 195
   }
  ],
  "nights": [
@@ -2217,7 +2235,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 563 (38 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 564 (38 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2225,24 +2243,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2089,
-    "last_event_age_s": 17.5,
+    "events": 2092,
+    "last_event_age_s": 5.6,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 34050,
-    "last_event_age_s": 0.2,
+    "events": 34065,
+    "last_event_age_s": 4.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1299,
-    "last_event_age_s": 17.4,
+    "events": 1300,
+    "last_event_age_s": 16.3,
     "errors": 114,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2257,8 +2275,8 @@
   "launch_to_entry_s": null,
   "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 7,
-  "odd_readings": 563,
+  "followed": 8,
+  "odd_readings": 564,
   "odd_coins": 38
  },
  "learner": {
@@ -2306,23 +2324,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19057,
+   "sent": 19092,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19058,
+   "sent": 19093,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QDAY",
+   "name": "QuantDayFun",
+   "mint": "CeSvTjQQsTJD9wWsYq4sThAeTEVF1QM5e8jhnwq7pump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/QuantDayFun",
+   "tg": false,
+   "web": "https://usequantday.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "QFT",
+   "name": "QuantumFortress",
+   "mint": "542Lagocj3uvXpMXLBnupUEZRR767mgg9yaThJNdpump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Schrödinger",
    "name": "Schrödinger",
    "mint": "6sx8sWZmU8hEK1MzTFpsdvFUx3e6yMnjnt1kEhUBbWMf",
-   "age_s": 17,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2340,7 +2394,7 @@
    "symbol": "fffffff",
    "name": "fffff",
    "mint": "8BYRWJ95N7va8oJhJj23gKcpDfbPSpkovnQRqSdYpump",
-   "age_s": 23,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2358,7 +2412,7 @@
    "symbol": "rockbottom",
    "name": "rock bottom",
    "mint": "Eyf5Jqv4BXKZ6HBedmRFoAxaHLDzayC8rYwBRPutpump",
-   "age_s": 24,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -2376,7 +2430,7 @@
    "symbol": "fffffff",
    "name": "ffff",
    "mint": "ASwQxSQJ68N8ZZqLi8nGyQfpZP6U1EADsD5W5S3Jpump",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2394,7 +2448,7 @@
    "symbol": "KRONO",
    "name": "Krono",
    "mint": "8WhhAhWDLmNvimYk8y3TYKy1WR1aMH4dp1rnVN8Zpump",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": -1.42,
    "buys": 13,
    "sells": 12,
@@ -2412,7 +2466,7 @@
    "symbol": "gggggg",
    "name": "gg",
    "mint": "FvECUcEeoVEbgFLDJKy3rzFxYhBJ4hCChh3JLBN1pump",
-   "age_s": 66,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2430,7 +2484,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8rf8CmrQoU35hpzVsHKKNvJnyQdjhkK4XZmc1gcDVhSw",
-   "age_s": 91,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2448,7 +2502,7 @@
    "symbol": "PINGO",
    "name": "Pingo No Way",
    "mint": "4tGwQPNLzaKG1mw3zHzd6Es7z3A3g2baNhJRu3dmpump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 0.04,
    "buys": 4,
    "sells": 1,
@@ -2466,7 +2520,7 @@
    "symbol": "?",
    "name": "",
    "mint": "HTg4rX14jzZFM9dizYEQ5qtGUeTAvfJYGRXxQX1ppump",
-   "age_s": 108,
+   "age_s": 141,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2484,7 +2538,7 @@
    "symbol": "IGU",
    "name": "I Give Up",
    "mint": "Hk86efYyUD8Z5ifs2dVo15h5tkQGoDninsSjZtwUpump",
-   "age_s": 121,
+   "age_s": 154,
    "sol_in": -1.25,
    "buys": 3,
    "sells": 3,
@@ -2502,12 +2556,12 @@
    "symbol": "INTEGRITY",
    "name": "INTEGRITY COIN",
    "mint": "FYC2vBQie7M6ofddSkbunpS2d7SsKmoFq5mmoc9Lpump",
-   "age_s": 129,
-   "sol_in": 0.38,
-   "buys": 6,
+   "age_s": 162,
+   "sol_in": 0.41,
+   "buys": 8,
    "sells": 0,
-   "rise_pct": 2.6,
-   "mcap_sol": 28.8,
+   "rise_pct": 2.8,
+   "mcap_sol": 28.9,
    "dev_pct": 0.3,
    "big_sell": 0.0,
    "x": false,
@@ -2520,7 +2574,7 @@
    "symbol": "DEGENX",
    "name": "DegenX Launchpad",
    "mint": "zu5mn9nA7qdebpZDNFrKGct1z7U4kmgweeNG34apump",
-   "age_s": 145,
+   "age_s": 178,
    "sol_in": -0.25,
    "buys": 32,
    "sells": 24,
