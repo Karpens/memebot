@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:57:48Z",
+ "updated": "2026-12-05T04:58:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 720,
+  "flagged": 722,
   "checked": 0,
   "filtered": 0,
-  "lines": 1305,
+  "lines": 1307,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "VRZA",
-   "why": "snipe",
-   "t": "2026-12-05T04:49:27Z"
-  },
-  {
-   "coin": "NVIDIA AI",
-   "why": "snipe",
-   "t": "2026-12-05T04:50:16Z"
-  },
   {
    "coin": "Timmy",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "SYNC",
    "why": "snipe",
    "t": "2026-12-05T04:57:01Z"
+  },
+  {
+   "coin": "VERZA",
+   "why": "snipe",
+   "t": "2026-12-05T04:57:50Z"
+  },
+  {
+   "coin": "MANIFEST",
+   "why": "snipe",
+   "t": "2026-12-05T04:57:59Z"
   }
  ],
  "curve": [
@@ -1501,6 +1501,10 @@
   [
    1796446620,
    48.9
+  ],
+  [
+   1796446680,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1509,24 +1513,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:45:10Z",
-   "time": "04:45:10",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.8 a minute · 0 watched · 9 rejected (serial launcher 3, snipe not bought: only to size 3, mayhem mode 2)",
-   "n": 1106
-  },
-  {
-   "t": "2026-12-05T03:45:22Z",
-   "time": "04:45:22",
-   "agent": "SCANNER",
-   "coin": "BIKKURI",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.1 SOL in · +1% since the create · mcap 29 SOL",
-   "n": 1107
-  },
   {
    "t": "2026-12-05T03:45:30Z",
    "time": "04:45:30",
@@ -3308,6 +3294,24 @@
    "action": "scan",
    "text": "new pairs · 1.6 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, serial launcher 2, mayhem mode 1)",
    "n": 1305
+  },
+  {
+   "t": "2026-12-05T04:57:50Z",
+   "time": "05:57:50",
+   "agent": "SCANNER",
+   "coin": "VERZA",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 3.0 SOL in · +21% since the create · mcap 34 SOL",
+   "n": 1306
+  },
+  {
+   "t": "2026-12-05T04:57:59Z",
+   "time": "05:57:59",
+   "agent": "SCANNER",
+   "coin": "MANIFEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · -0.7 SOL in · -4% since the create · mcap 29 SOL",
+   "n": 1307
   }
  ],
  "nights": [
@@ -3504,7 +3508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 1037 (141 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 1037 (141 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3512,26 +3516,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 965,
-    "last_event_age_s": 24.2,
+    "events": 968,
+    "last_event_age_s": 3.4,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13481,
-    "last_event_age_s": 7.5,
+    "events": 13504,
+    "last_event_age_s": 2.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 544,
-    "last_event_age_s": 46.2,
-    "errors": 38,
-    "last_error": "example.com: HTTP 404"
+    "events": 546,
+    "last_event_age_s": 22.0,
+    "errors": 39,
+    "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -3542,9 +3546,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.6,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 4,
+  "followed": 6,
   "odd_readings": 1037,
   "odd_coins": 141
  },
@@ -3593,30 +3597,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12070,
+   "sent": 12105,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12070,
+   "sent": 12105,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MANIFEST",
+   "name": "Manifest",
+   "mint": "C8eKft1c6zsd1BGXfrpnxARQ2wMMLjJd7kqydNN2pump",
+   "age_s": 22,
+   "sol_in": -0.99,
+   "buys": 0,
+   "sells": 2,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 3.4,
+   "big_sell": 0.66,
+   "x": "https://x.com/manifessstttt",
+   "tg": false,
+   "web": "https://www.instagram.com/p/DW1kuwrjze5/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "VERZA",
+   "name": "Verza",
+   "mint": "28f67J7PsZfHnaEx4BFBVrgEroJk4PCpWkTuzMic6qND",
+   "age_s": 30,
+   "sol_in": 2.4,
+   "buys": 5,
+   "sells": 7,
+   "rise_pct": 16.6,
+   "mcap_sol": 32.6,
+   "dev_pct": 0.0,
+   "big_sell": 3.58,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SYNC",
    "name": "See You Next Cycle",
    "mint": "HKgsbE3cZLBdBKRrLhyYy8VtHwJWkXX7VTvUqY41pump",
-   "age_s": 46,
-   "sol_in": -1.11,
-   "buys": 4,
-   "sells": 10,
-   "rise_pct": -6.4,
-   "mcap_sol": 33.5,
+   "age_s": 79,
+   "sol_in": -1.73,
+   "buys": 8,
+   "sells": 11,
+   "rise_pct": -9.9,
+   "mcap_sol": 32.2,
    "dev_pct": 12.5,
-   "big_sell": 1.39,
+   "big_sell": 1.7,
    "x": "https://x.com/CoachPatNFT/status/2129077560814297176",
    "tg": false,
    "web": false,
@@ -3627,7 +3667,7 @@
    "symbol": "fiat",
    "name": "fiat",
    "mint": "5gmYQqyr66EaLi6Rpk2zTm6DRXA9wE61ofeNjMmxHTsZ",
-   "age_s": 56,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3645,11 +3685,11 @@
    "symbol": "Jeuas",
    "name": "So Did Jesus",
    "mint": "AXPpPRawGs1M1sjaWD2F3fUNr8xRaqPvjGgyH9SZpump",
-   "age_s": 67,
+   "age_s": 100,
    "sol_in": 0.04,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.2,
+   "sells": 2,
+   "rise_pct": 0.1,
    "mcap_sol": 77.0,
    "dev_pct": 42.6,
    "big_sell": 0.01,
@@ -3663,11 +3703,11 @@
    "symbol": "Y2Q",
    "name": "Quantum",
    "mint": "8rDk21LycWgKUiL9K28j2B6xCAcHWAU4WgoEtmuspump",
-   "age_s": 93,
-   "sol_in": 0.71,
+   "age_s": 126,
+   "sol_in": 0.69,
    "buys": 11,
-   "sells": 22,
-   "rise_pct": 4.4,
+   "sells": 23,
+   "rise_pct": 4.3,
    "mcap_sol": 34.2,
    "dev_pct": 8.2,
    "big_sell": 2.83,
@@ -3681,7 +3721,7 @@
    "symbol": "JKR",
    "name": "joker",
    "mint": "4ypTthU9ySEGnM6cAtCrLdJFLsHXuR1WdudvjYTTpump",
-   "age_s": 131,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
