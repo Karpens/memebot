@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:11:48Z",
+ "updated": "2026-12-05T13:12:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1436,
+  "flagged": 1438,
   "checked": 0,
   "filtered": 0,
-  "lines": 2729,
+  "lines": 2731,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "NOFEED",
-   "why": "snipe",
-   "t": "2026-12-05T13:00:53Z"
-  },
-  {
-   "coin": "P11",
-   "why": "snipe",
-   "t": "2026-12-05T13:01:17Z"
-  },
   {
    "coin": "SPUR",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "988HODL",
    "why": "snipe",
    "t": "2026-12-05T13:11:05Z"
+  },
+  {
+   "coin": "FC",
+   "why": "snipe",
+   "t": "2026-12-05T13:11:48Z"
+  },
+  {
+   "coin": "RAGE",
+   "why": "snipe",
+   "t": "2026-12-05T13:12:14Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T11:53:40Z",
-   "time": "12:53:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 13 rejected (snipe not bought: only to size 9, serial launcher 3, mayhem mode 1)",
-   "n": 2530
-  },
-  {
-   "t": "2026-12-05T11:54:40Z",
-   "time": "12:54:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, serial launcher 3, mayhem mode 1)",
-   "n": 2531
-  },
-  {
    "t": "2026-12-05T11:54:54Z",
    "time": "12:54:54",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 1.0 a minute · 0 watched · 5 rejected (snipe not bought: only to size 3, mayhem mode 2)",
    "n": 2729
+  },
+  {
+   "t": "2026-12-05T13:11:48Z",
+   "time": "14:11:48",
+   "agent": "SCANNER",
+   "coin": "FC",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 1.0 SOL in · +7% since the create · mcap 35 SOL",
+   "n": 2730
+  },
+  {
+   "t": "2026-12-05T13:12:14Z",
+   "time": "14:12:14",
+   "agent": "SCANNER",
+   "coin": "RAGE",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 4.0 SOL in · +28% since the create · mcap 38 SOL",
+   "n": 2731
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 4 watched · ws off · odd curve readings 2014 (241 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 5 watched · ws off · odd curve readings 2014 (241 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 7,
-    "last_event_age_s": 0.6,
+    "events": 9,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19,
-    "last_event_age_s": 9.8,
+    "events": 52,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 4,
-    "last_event_age_s": 0.4,
+    "events": 5,
+    "last_event_age_s": 7.7,
     "errors": 1,
     "last_error": "arweave.net: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.2,
-  "watching": 1,
-  "followed": 4,
+  "creates_per_min": 1.6,
+  "watching": 0,
+  "followed": 5,
   "odd_readings": 2014,
   "odd_coins": 241
  },
@@ -4561,41 +4561,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 152,
+   "sent": 187,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 151,
+   "sent": 186,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "FC",
-   "name": "Fuck Crypto",
-   "mint": "3KELztDr1uuS5ixkoiD3nxgDvc2LHrZ1CrjdEFEvpump",
+   "symbol": "?",
+   "name": "",
+   "mint": "7hj4zs4Tbp8cwtwDpe9i4kxuXgRPiCWp35en5jQx4QyJ",
    "age_s": 0,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 32.6,
-   "dev_pct": 7.9,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
    "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "RAGE",
+   "name": "IM DONE WITH CRYPTO",
+   "mint": "94TNhv5pjzvwGNU4arSbGTbTTnNz5A3C2mTRffocpump",
+   "age_s": 7,
+   "sol_in": 3.23,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 22.1,
+   "mcap_sol": 35.9,
+   "dev_pct": 2.8,
+   "big_sell": 1.03,
+   "x": "https://x.com/KriptonunUzmani/status/2129047579866349788",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "FC",
+   "name": "Fuck Crypto",
+   "mint": "3KELztDr1uuS5ixkoiD3nxgDvc2LHrZ1CrjdEFEvpump",
+   "age_s": 33,
+   "sol_in": 7.87,
+   "buys": 12,
+   "sells": 14,
+   "rise_pct": 54.5,
+   "mcap_sol": 50.4,
+   "dev_pct": 7.9,
+   "big_sell": 2.37,
    "x": "https://x.com/ramentrade/status/2129202046892994840",
    "tg": false,
    "web": "https://www.youtube.com/watch?v=DDEMr_sIsDg",
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   },
   {
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "2DfbWF2u1KLo9yHHyZzDRKnug1S3wVrfzCydjvg3pump",
-   "age_s": 26,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,12 +4649,12 @@
    "symbol": "988HODL",
    "name": "Never Kill Yourself",
    "mint": "EGdPmK1c8nLP788Nb7NunBiVGFtMRLSDuWZfPKJUjUWs",
-   "age_s": 43,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 76,
+   "sol_in": 0.05,
+   "buys": 1,
    "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.1,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4631,12 +4667,12 @@
    "symbol": "Red",
    "name": "Redcoin",
    "mint": "4oHfJhAaroRJsA5gSTDsnzZFeNDihdvGRPkRR6wPpump",
-   "age_s": 45,
-   "sol_in": -1.55,
+   "age_s": 78,
+   "sol_in": -1.66,
    "buys": 3,
-   "sells": 10,
-   "rise_pct": -9.5,
-   "mcap_sol": 28.8,
+   "sells": 11,
+   "rise_pct": -10.1,
+   "mcap_sol": 28.6,
    "dev_pct": 6.6,
    "big_sell": 2.72,
    "x": "https://x.com/KingVampCT/status/2129201834518810980",
@@ -4649,7 +4685,7 @@
    "symbol": "RONIN",
    "name": "Ronin",
    "mint": "CEXBVTe1EjuPspoE7AQWE4kPJABgGKQZLpAHEFvhx5nt",
-   "age_s": 48,
+   "age_s": 81,
    "sol_in": 0.03,
    "buys": 3,
    "sells": 2,
@@ -4667,7 +4703,7 @@
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "B4yebXaUfFEWVfWp7S9St6Xk48kxBxJGjqLiFRSKpump",
-   "age_s": 62,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
