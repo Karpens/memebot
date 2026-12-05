@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:00:25Z",
+ "updated": "2026-12-05T04:00:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 646,
+  "flagged": 647,
   "checked": 0,
   "filtered": 0,
-  "lines": 1146,
+  "lines": 1148,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BTCTO",
-   "why": "snipe",
-   "t": "2026-12-05T03:51:13Z"
-  },
   {
    "coin": "shovel",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "JOB",
    "why": "snipe",
    "t": "2026-12-05T03:59:16Z"
+  },
+  {
+   "coin": "TRAUMA",
+   "why": "snipe",
+   "t": "2026-12-05T04:00:42Z"
   }
  ],
  "curve": [
@@ -1281,24 +1281,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:00:00Z",
-   "time": "04:00:00",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape 2026-12-05T02 · 6843 lines (5037 curve readings) · 1.2 MB · 312 coins",
-   "n": 947
-  },
-  {
-   "t": "2026-12-05T03:00:01Z",
-   "time": "04:00:01",
-   "agent": "SCANNER",
-   "coin": "Potatude",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 1.4 SOL in · +9% since the create · mcap 34 SOL",
-   "n": 948
-  },
   {
    "t": "2026-12-05T03:00:01Z",
    "time": "04:00:01",
@@ -3080,6 +3062,24 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, serial launcher 2, no bonding curve key 1)",
    "n": 1146
+  },
+  {
+   "t": "2026-12-05T04:00:42Z",
+   "time": "05:00:42",
+   "agent": "SCANNER",
+   "coin": "TRAUMA",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1147
+  },
+  {
+   "t": "2026-12-05T04:00:42Z",
+   "time": "05:00:42",
+   "agent": "SIZER",
+   "coin": "TRAUMA",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1148
   }
  ],
  "nights": [
@@ -3284,15 +3284,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 788,
-    "last_event_age_s": 4.7,
+    "events": 789,
+    "last_event_age_s": 17.8,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9227,
+    "events": 9240,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -3300,8 +3300,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 415,
-    "last_event_age_s": 19.5,
+    "events": 416,
+    "last_event_age_s": 17.6,
     "errors": 20,
     "last_error": "iinowmkmoqfbwqtxpajv.supabase.co: timeout after 2 s"
    }
@@ -3314,9 +3314,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 958,
   "odd_coins": 124
  },
@@ -3365,23 +3365,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8406,
+   "sent": 8442,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8406,
+   "sent": 8442,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TRAUMA",
+   "name": "TRAUMATISED",
+   "mint": "DSp5aHSGknHfrokQCJbjW9VsS8WSVUL6dgWxesqApump",
+   "age_s": 17,
+   "sol_in": 0.04,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/HOWLUMINATI",
+   "tg": "https://t.me/HOWLIHR",
+   "web": "https://layer0.ticassociation.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "WIFPLUNGER",
    "name": "Lil Jon Wif Plunger",
    "mint": "91rAE6Sw6zNXFfw98deN85mPc5ztCh9xhGrpPS75TRiX",
-   "age_s": 14,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3399,7 +3417,7 @@
    "symbol": "PQC",
    "name": "Post Quantum Cards",
    "mint": "FDeA5UbVxsg9M1M1CCqPhdHMR5TH9b7FNccouKFGgLSN",
-   "age_s": 21,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3417,14 +3435,14 @@
    "symbol": "WOMS",
    "name": "Wolf of Meme Street",
    "mint": "GGeZWDdQPG5pkkQdeZV1PbK7CNcwCGUnDJdDRXcxpump",
-   "age_s": 27,
-   "sol_in": 0.05,
+   "age_s": 61,
+   "sol_in": 0.02,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
+   "sells": 3,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
    "dev_pct": 0.1,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": false,
    "tg": false,
    "web": false,
@@ -3435,14 +3453,14 @@
    "symbol": "JOB",
    "name": "DogWifJob",
    "mint": "26i7sMykrfg12rnX7n5bQBhuLcXHGjDuZuoBKvEhpump",
-   "age_s": 69,
-   "sol_in": 0.54,
+   "age_s": 103,
+   "sol_in": 0.34,
    "buys": 14,
-   "sells": 8,
-   "rise_pct": 3.6,
-   "mcap_sol": 29.0,
+   "sells": 10,
+   "rise_pct": 2.3,
+   "mcap_sol": 28.6,
    "dev_pct": 0.1,
-   "big_sell": 0.02,
+   "big_sell": 0.11,
    "x": "https://x.com/dogwifjob_sol",
    "tg": "https://t.me/dogwifjob",
    "web": "https://dogwifjob.com",
@@ -3453,7 +3471,7 @@
    "symbol": "РONTRICK",
    "name": "Pondering Patrick",
    "mint": "2qH9auSbYo6UqpNRpUJUtqWsJVXZnvdkhRscdeempump",
-   "age_s": 145,
+   "age_s": 179,
    "sol_in": -1.96,
    "buys": 2,
    "sells": 9,
