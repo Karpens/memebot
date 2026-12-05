@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T23:30:17Z",
+ "updated": "2026-12-05T23:30:52Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 59,
+  "flagged": 61,
   "checked": 0,
   "filtered": 0,
-  "lines": 106,
+  "lines": 108,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "COLD",
-   "why": "snipe",
-   "t": "2026-12-05T23:23:53Z"
-  },
-  {
-   "coin": "AGIRL",
-   "why": "snipe",
-   "t": "2026-12-05T23:24:32Z"
-  },
   {
    "coin": "INU",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "TEM",
    "why": "snipe",
    "t": "2026-12-05T23:29:49Z"
+  },
+  {
+   "coin": "FUD",
+   "why": "snipe",
+   "t": "2026-12-05T23:30:42Z"
+  },
+  {
+   "coin": "spaghetti",
+   "why": "snipe",
+   "t": "2026-12-05T23:30:44Z"
   }
  ],
  "curve": [
@@ -1154,6 +1154,24 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, mayhem mode 3, serial launcher 2)",
    "n": 106
+  },
+  {
+   "t": "2026-12-05T23:30:42Z",
+   "time": "00:30:42",
+   "agent": "SCANNER",
+   "coin": "FUD",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 107
+  },
+  {
+   "t": "2026-12-05T23:30:44Z",
+   "time": "00:30:44",
+   "agent": "SCANNER",
+   "coin": "spaghetti",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 33 SOL",
+   "n": 108
   }
  ],
  "nights": [
@@ -1370,15 +1388,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1956,
-    "last_event_age_s": 11.1,
+    "events": 1960,
+    "last_event_age_s": 9.3,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 31663,
+    "events": 31740,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -1386,8 +1404,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1222,
-    "last_event_age_s": 28.4,
+    "events": 1224,
+    "last_event_age_s": 8.9,
     "errors": 111,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -1400,9 +1418,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 7,
+  "followed": 8,
   "odd_readings": 8,
   "odd_coins": 8
  },
@@ -1451,23 +1469,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17913,
+   "sent": 17951,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17914,
+   "sent": 17952,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "spaghetti",
+   "name": "Will Smith eating spaghetti",
+   "mint": "2hLtgz5tGUoKTbVzpoykRbHdRJsxJgHxuMC6wfCTpump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 32.7,
+   "dev_pct": 8.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/henrys0x/status/2129357763339805028",
+   "tg": false,
+   "web": "https://x.com/henrys0x/status/2129357763339805028",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "FUD",
+   "name": "Fud",
+   "mint": "2rESpaTQV5T9wtJfa6ws8vGfYhxHG5e1hRtokarXpump",
+   "age_s": 10,
+   "sol_in": 0.01,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "asdf",
+   "name": "asdf",
+   "mint": "FAKcTr7sLVe6BdyWfH9hWT5uwUmzKPfRfa6y98kYpump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "asdf",
+   "name": "sdaf",
+   "mint": "9G4685SPBLCy7mK6z5vHioKqYRfRmk8pqzqyp4bgpump",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "asdf",
    "name": "sdf",
    "mint": "HqHK1V4wJmocKVfeyMSpihvDbhGqz8eMTjtjN86Hpump",
-   "age_s": 11,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1485,7 +1575,7 @@
    "symbol": "satoshi",
    "name": "satoshi",
    "mint": "8njLDBD6Nfj8BenZXdzgXSetzbHPYBveyDG9XqDwpump",
-   "age_s": 24,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1503,14 +1593,14 @@
    "symbol": "TEM",
    "name": "emporarilyEmbarrassedMillionaire",
    "mint": "AzrGP1aTm4dC91BHUcPL3j5DdzJeFYYpQMxZNSs4pump",
-   "age_s": 28,
-   "sol_in": 6.75,
-   "buys": 12,
-   "sells": 11,
-   "rise_pct": 45.2,
-   "mcap_sol": 49.0,
+   "age_s": 63,
+   "sol_in": -0.89,
+   "buys": 15,
+   "sells": 22,
+   "rise_pct": -5.3,
+   "mcap_sol": 32.0,
    "dev_pct": 9.6,
-   "big_sell": 1.89,
+   "big_sell": 2.86,
    "x": "https://x.com/zoozaabaa/status/2129357465515147298",
    "tg": false,
    "web": "https://dictionary.reverso.net/english-definition/temporarily%2Bembarrassed%2Bmillionaire",
@@ -1521,12 +1611,12 @@
    "symbol": "racmoon",
    "name": "Racmoon",
    "mint": "1Ews8mBLPQ4jnBrBXfxxaVdBDmfHj494P1wM8pEpump",
-   "age_s": 36,
-   "sol_in": 0.55,
-   "buys": 23,
-   "sells": 12,
-   "rise_pct": 3.6,
-   "mcap_sol": 30.9,
+   "age_s": 71,
+   "sol_in": -0.66,
+   "buys": 24,
+   "sells": 23,
+   "rise_pct": -4.2,
+   "mcap_sol": 28.6,
    "dev_pct": 3.4,
    "big_sell": 27.28,
    "x": "https://x.com/racmoonfun",
@@ -1539,7 +1629,7 @@
    "symbol": "PYRE",
    "name": "Pyrekey",
    "mint": "HSUbwGiYRYuDFPGZpaD4RPtL19taC4fUUM739d3Qpump",
-   "age_s": 48,
+   "age_s": 83,
    "sol_in": -2.44,
    "buys": 3,
    "sells": 5,
@@ -1557,7 +1647,7 @@
    "symbol": "ABTC",
    "name": "ABTC",
    "mint": "CMqxHAorgDcX93Popi1YCfDdjfEg8oHbAz2PFfcy5mSQ",
-   "age_s": 76,
+   "age_s": 111,
    "sol_in": -0.48,
    "buys": 6,
    "sells": 5,
@@ -1575,7 +1665,7 @@
    "symbol": "GPTCHAN",
    "name": "GPT-chan",
    "mint": "xNmS81gm3zE3kzgSWAZ1iZQ3DXMHN6onC5VuSaYLtXW",
-   "age_s": 89,
+   "age_s": 124,
    "sol_in": 0.1,
    "buys": 3,
    "sells": 1,
@@ -1593,7 +1683,7 @@
    "symbol": "BOT",
    "name": "bottom",
    "mint": "BUbkz3YtsEU5b2h2X9QJRUxo4Fze3Vys9xdeCcjpump",
-   "age_s": 103,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1611,7 +1701,7 @@
    "symbol": "GPTCHAN",
    "name": "GPT-chan",
    "mint": "C17WSJKBHg58sVgC29ytkkrCUjeiSG2w9S8bD8RCBJgb",
-   "age_s": 133,
+   "age_s": 168,
    "sol_in": -9.63,
    "buys": 3,
    "sells": 8,
@@ -1624,24 +1714,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "GPTCHAN",
-   "name": "GPT-chan",
-   "mint": "G7mRHmj84Yo22D8xAbippbSL3E5JJfESrLWc2CLmDtFy",
-   "age_s": 161,
-   "sol_in": -9.7,
-   "buys": 18,
-   "sells": 17,
-   "rise_pct": -42.7,
-   "mcap_sol": 28.3,
-   "dev_pct": 26.6,
-   "big_sell": 18.87,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
