@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T06:36:48Z",
+ "updated": "2026-12-05T06:37:23Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 839,
+  "flagged": 840,
   "checked": 0,
   "filtered": 0,
-  "lines": 1558,
+  "lines": 1559,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QIM",
-   "why": "snipe",
-   "t": "2026-12-05T06:32:14Z"
-  },
   {
    "coin": "QSYNC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QUANTUM",
    "why": "snipe",
    "t": "2026-12-05T06:36:25Z"
+  },
+  {
+   "coin": "PQC",
+   "why": "snipe",
+   "t": "2026-12-05T06:36:59Z"
   }
  ],
  "curve": [
@@ -1897,6 +1897,10 @@
   [
    1796452560,
    48.9
+  ],
+  [
+   1796452620,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1905,15 +1909,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T05:17:49Z",
-   "time": "06:17:49",
-   "agent": "SCANNER",
-   "coin": "QTGN",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1359
-  },
   {
    "t": "2026-12-05T05:17:58Z",
    "time": "06:17:58",
@@ -3704,6 +3699,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 6 rejected (serial launcher 3, snipe not bought: only to size 2, mayhem mode 1)",
    "n": 1558
+  },
+  {
+   "t": "2026-12-05T06:36:59Z",
+   "time": "07:36:59",
+   "agent": "SCANNER",
+   "coin": "PQC",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 38 SOL",
+   "n": 1559
   }
  ],
  "nights": [
@@ -3900,7 +3904,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1092 (157 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1092 (157 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3908,15 +3912,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1337,
-    "last_event_age_s": 23.3,
+    "events": 1340,
+    "last_event_age_s": 9.6,
     "errors": 8,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21093,
+    "events": 21118,
     "last_event_age_s": 2.8,
     "errors": 0,
     "last_error": null
@@ -3924,8 +3928,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 739,
-    "last_event_age_s": 23.2,
+    "events": 741,
+    "last_event_age_s": 9.5,
     "errors": 61,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3989,30 +3993,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18391,
+   "sent": 18429,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18391,
+   "sent": 18429,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FINE",
+   "name": "Everything Is Fine",
+   "mint": "5cDmf6yckoKUfn4S18wkitV95Xdi2VwSHwRp76C7aCTk",
+   "age_s": 9,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/CryptoFvcker/status/2128978983538807195",
+   "tg": false,
+   "web": "https://polymarketbro.com/coin-lab/everything-is-fine/",
+   "status": "rejected: serial launcher: 9 more coins in 60 min",
+   "why": "serial launcher: 9 more coins in 60 min"
+  },
+  {
+   "symbol": "PQC",
+   "name": "post-quantum Cat",
+   "mint": "Ddf7hCUGtua4bsQCo86KnmKNCkPZzS3hWFBGYFtiY52u",
+   "age_s": 23,
+   "sol_in": -4.94,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -26.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 15.2,
+   "big_sell": 4.95,
+   "x": "https://x.com/toly/status/2129097080509702604",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QUANTUM",
    "name": "Quantum Pad",
    "mint": "GaqZHSALSE9qv88LHYM4H9br8v5pFb7QDNcsZxjppump",
-   "age_s": 23,
-   "sol_in": 1.19,
+   "age_s": 58,
+   "sol_in": -0.72,
    "buys": 3,
-   "sells": 1,
-   "rise_pct": 7.8,
-   "mcap_sol": 32.0,
+   "sells": 2,
+   "rise_pct": -4.6,
+   "mcap_sol": 28.3,
    "dev_pct": 3.1,
-   "big_sell": 0.05,
+   "big_sell": 1.91,
    "x": "https://x.com/schrodingerPs/status/2129102520287183007?a=24Z95mjWITVVHZnsMPY&s=20",
    "tg": false,
    "web": "https://payday.direct/l/UH5xRLh5",
@@ -4023,7 +4063,7 @@
    "symbol": "FROZEN",
    "name": "Frozen Coin",
    "mint": "3FTQ8WVTiSY3RVdpzLQUcqbG4W6T65XhW6UCkfnBtNDF",
-   "age_s": 36,
+   "age_s": 71,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4036,60 +4076,6 @@
    "web": false,
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "FOMOBAT",
-   "name": "Fomo Bat",
-   "mint": "ByMBecmGcF4ZEHaiKZYqNo7Z8VjEUNYgvRnVFpvJpump",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Atriker",
-   "name": "BMT",
-   "mint": "FyQK53shr9URsRgj2eBG1r8jfCpyQYBQy1W6jcLfpump",
-   "age_s": 171,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MM",
-   "name": "MonkeyMan",
-   "mint": "8xDfqN8PQMyKJuAp39NAnQLcTxKy6MbzioGygxH1pump",
-   "age_s": 173,
-   "sol_in": -0.09,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": -0.6,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.12,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
