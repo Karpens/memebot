@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:09:07Z",
+ "updated": "2026-12-05T13:09:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1433,
   "checked": 0,
   "filtered": 0,
-  "lines": 2720,
+  "lines": 2722,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796440140,
-   48.9
-  ],
   [
    1796440200,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796476087,
    48.9
+  ],
+  [
+   1796476166,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T11:51:39Z",
-   "time": "12:51:39",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 1)",
-   "n": 2521
-  },
-  {
-   "t": "2026-12-05T11:51:39Z",
-   "time": "12:51:39",
-   "agent": "SCANNER",
-   "coin": "BLZ",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.2 SOL in · +1% since the create · mcap 34 SOL",
-   "n": 2522
-  },
   {
    "t": "2026-12-05T11:52:06Z",
    "time": "12:52:06",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: last min of th 3, serial launcher 3, dev bought 1)",
    "n": 2720
+  },
+  {
+   "t": "2026-12-05T13:09:26Z",
+   "time": "14:09:26",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 2721
+  },
+  {
+   "t": "2026-12-05T13:09:26Z",
+   "time": "14:09:26",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 2722
   }
  ],
  "nights": [
@@ -4472,34 +4472,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 25 watched · ws off · odd curve readings 2014 (241 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 2014 (241 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 1643,
-    "last_event_age_s": 26.2,
-    "errors": 10,
-    "last_error": "silent for 90 s · reconnecting"
+    "connected": true,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": false,
-    "events": 26878,
-    "last_event_age_s": 0.7,
+    "events": 0,
+    "last_event_age_s": null,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1006,
-    "last_event_age_s": 26.1,
-    "errors": 99,
-    "last_error": "meta.changpengzhaotracker.com: HTTP 404"
+    "connected": false,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 0.0,
   "watching": 0,
-  "followed": 7,
+  "followed": 0,
   "odd_readings": 2014,
   "odd_coins": 241
  },
@@ -4561,163 +4561,18 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21707,
+   "sent": 19,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21711,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   }
  },
- "watch": [
-  {
-   "symbol": "EDH",
-   "name": "Elon Diamond Hands",
-   "mint": "Ej2tsQrBa8hCYqyoGiAGfN6PvKvRdKghQPBqopmJpump",
-   "age_s": 26,
-   "sol_in": 4.51,
-   "buys": 11,
-   "sells": 2,
-   "rise_pct": 31.6,
-   "mcap_sol": 38.5,
-   "dev_pct": 2.3,
-   "big_sell": 0.28,
-   "x": "https://x.com/cb_doge/status/2129200090242023638",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "DORMANT",
-   "name": "Dormant Whale",
-   "mint": "Leiq4WVkX5ks8o8yf38hX3FcMFsQNYojwFnVYR1SRdF",
-   "age_s": 28,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.22,
-   "x": "https://x.com/whale_alert/status/2129162795644063995",
-   "tg": false,
-   "web": "https://otcdesks.cash/coin/Leiq4WVkX5ks8o8yf38hX3FcMFsQNYojwFnVYR1SRdF",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "988",
-   "name": "OG 988 2 months old",
-   "mint": "4AmiisfYetN9umfkQv6eyAZBFbQSnoV5h1Sn7zuXB9ES",
-   "age_s": 66,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/arlenellaban/status/2129199648879366255?a=qmuA3B15EgnHuZE3seY&s=20",
-   "tg": false,
-   "web": "https://boards.4chan.org/biz/thread/63007877/help-is-available",
-   "status": "rejected: serial launcher: 13 more coins in 60 min",
-   "why": "serial launcher: 13 more coins in 60 min"
-  },
-  {
-   "symbol": "988",
-   "name": "OG 988 2 months old",
-   "mint": "4Yjzs99WnE6rJM8eDCmYrj4BWRcuuN34gxp2n8P4z1XG",
-   "age_s": 66,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.22,
-   "x": "https://x.com/arlenellaban/status/2129199648879366255?a=qmuA3B15EgnHuZE3seY&s=20",
-   "tg": false,
-   "web": "https://boards.4chan.org/biz/thread/63007877/help-is-available",
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "BOTTOM",
-   "name": "BOTTOM",
-   "mint": "AtP57Ee33Hf8F9CW2KYv6z5RMJs2KhdVGmFiuQMiVTDZ",
-   "age_s": 96,
-   "sol_in": -0.25,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": -1.6,
-   "mcap_sol": 29.3,
-   "dev_pct": 3.4,
-   "big_sell": 0.25,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "LASER",
-   "name": "LASER CAT",
-   "mint": "HaqUcaYsu7d4yyTjvNfPoAiUoYkZXKHrpZwnP9Wdpump",
-   "age_s": 98,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 33.8,
-   "dev_pct": 9.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "dip",
-   "name": "buy the dip",
-   "mint": "BFTNUWkeEyyaibKYNS8y9dgVBBUBMw8CFokaGy5qpump",
-   "age_s": 135,
-   "sol_in": 0.05,
-   "buys": 40,
-   "sells": 43,
-   "rise_pct": 0.3,
-   "mcap_sol": 36.0,
-   "dev_pct": 12.6,
-   "big_sell": 2.9,
-   "x": "https://x.com/dip_on_pf/status/2129200756280463543?a=-ppnjpiN_UOqibZntg8&s=20",
-   "tg": false,
-   "web": "https://dipcoin.fun/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "Satoshi",
-   "name": "Satoshi Coin",
-   "mint": "7kNK6yCCt3esEEvnYHoycGt5XMEGGQtYevkGWVBUpump",
-   "age_s": 139,
-   "sol_in": 1.38,
-   "buys": 10,
-   "sells": 6,
-   "rise_pct": 2.8,
-   "mcap_sol": 313.9,
-   "dev_pct": 74.8,
-   "big_sell": 0.26,
-   "x": false,
-   "tg": false,
-   "web": "https://nakamotoinstitute.org/",
-   "status": "rejected: dev bought 74.8% (max 70%)",
-   "why": "dev bought 74.8% (max 70%)"
-  }
- ],
+ "watch": [],
  "strategies": [
   "new_pairs"
  ],
