@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:58:17Z",
+ "updated": "2026-12-05T22:58:45Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2745,
+  "flagged": 2746,
   "checked": 0,
   "filtered": 0,
-  "lines": 4980,
+  "lines": 4982,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GR8",
-   "why": "snipe",
-   "t": "2026-12-05T22:53:19Z"
-  },
   {
    "coin": "EMPLOYIMS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "AIESCAPE",
    "why": "snipe",
    "t": "2026-12-05T22:55:51Z"
+  },
+  {
+   "coin": "Stripmas",
+   "why": "snipe",
+   "t": "2026-12-05T22:58:28Z"
   }
  ],
  "curve": [
-  [
-   1796475487,
-   48.9
-  ],
   [
    1796475547,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796511465,
    48.9
+  ],
+  [
+   1796511525,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T22:10:19Z",
-   "time": "23:10:19",
-   "agent": "SCANNER",
-   "coin": "BBFT",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.9 SOL in · +6% since the create · mcap 31 SOL",
-   "n": 4781
-  },
-  {
-   "t": "2026-12-05T22:10:19Z",
-   "time": "23:10:19",
-   "agent": "SIZER",
-   "coin": "BBFT",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 4782
-  },
   {
    "t": "2026-12-05T22:10:36Z",
    "time": "23:10:36",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 5.2 a minute · 0 watched · 14 rejected (serial launcher 7, mayhem mode 4, snipe not bought: only to size 3)",
    "n": 4980
+  },
+  {
+   "t": "2026-12-05T22:58:28Z",
+   "time": "23:58:28",
+   "agent": "SCANNER",
+   "coin": "Stripmas",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 4981
+  },
+  {
+   "t": "2026-12-05T22:58:28Z",
+   "time": "23:58:28",
+   "agent": "SIZER",
+   "coin": "Stripmas",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 4982
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 3610 (474 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 3617 (474 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1793,
-    "last_event_age_s": 17.2,
+    "events": 1795,
+    "last_event_age_s": 0.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27467,
-    "last_event_age_s": 0.6,
+    "events": 27487,
+    "last_event_age_s": 1.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1118,
-    "last_event_age_s": 17.0,
+    "events": 1120,
+    "last_event_age_s": 0.3,
     "errors": 105,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4510,10 +4510,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
-  "watching": 0,
-  "followed": 9,
-  "odd_readings": 3610,
+  "creates_per_min": 4.6,
+  "watching": 1,
+  "followed": 11,
+  "odd_readings": 3617,
   "odd_coins": 474
  },
  "learner": {
@@ -4561,28 +4561,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15870,
+   "sent": 15900,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15871,
+   "sent": 15901,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "$COOKED",
-   "name": "COOKED COIN",
-   "mint": "Fy5nxR2StRGL8Q6WEP48sn2mx6YsXkCMkkBXLCSupump",
-   "age_s": 17,
+   "symbol": "bro",
+   "name": "bro",
+   "mint": "8x3JouBx5FNBSLuxDkg4NywhbNRFSUtiwSCBBJHtpump",
+   "age_s": 0,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.3,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "Stripmas",
+   "name": "Stripmas",
+   "mint": "HvjApNRL1rXmvBDFHYCLyTPgLLT6vP29NV3o7MdYpump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.03,
+   "x": "https://x.com/stripmasPF",
+   "tg": false,
+   "web": "https://www.stripmas.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "$COOKED",
+   "name": "COOKED COIN",
+   "mint": "Fy5nxR2StRGL8Q6WEP48sn2mx6YsXkCMkkBXLCSupump",
+   "age_s": 45,
+   "sol_in": 0.43,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 2.8,
+   "mcap_sol": 29.1,
    "dev_pct": 0.7,
    "big_sell": 0.0,
    "x": false,
@@ -4595,7 +4631,7 @@
    "symbol": "ONWARD",
    "name": "We already won",
    "mint": "87b5XG95DWJ1NidMnjMZbENTk6FR2PXyqt4EccVN7pLA",
-   "age_s": 21,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4649,7 @@
    "symbol": "HODL",
    "name": "Hold for my life",
    "mint": "2qcVdQz8ButfJTE3RagNwLgx1USGaBtbQrHjY5hXpump",
-   "age_s": 23,
+   "age_s": 51,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "ONWARD",
    "name": "We already won",
    "mint": "JBUDLd2jy53jUN39YuvAoMtsiLWCDRbEXYBKUpQFbsur",
-   "age_s": 31,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "SCAT",
    "name": "Shielded cat",
    "mint": "4mhv579eVZiwws3as9ho6n23ghU2NxbsWz7Qi4zZxV7q",
-   "age_s": 36,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "ONWARD",
    "name": "We already won",
    "mint": "3vpJRbJ9nJPzK8stukCSJh4rDsoNVKSrRYFSdGLDqztB",
-   "age_s": 44,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "QCAT",
    "name": "Quantum Cat",
    "mint": "2PxxL5hUK3bqS9owBuXyw7etvyegp7Srbpuj86FYYBkM",
-   "age_s": 49,
+   "age_s": 77,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4739,7 @@
    "symbol": "HODL",
    "name": "Hold for my life",
    "mint": "AsHhtTnBmoNf1WGLnHfaZAw51unSqBpKYXgsdpsFpump",
-   "age_s": 62,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "8ptt1CAVyeMRtgrKGstXS8PFiWSwKEF1qUMPJASopump",
-   "age_s": 89,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4775,7 @@
    "symbol": "TWENTY",
    "name": "Twenty in the Jeans",
    "mint": "8hvqmCkBf7Pgyr38mPoE9ssu9kTXBhoyZSV1C5QBpump",
-   "age_s": 95,
+   "age_s": 123,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -4757,7 +4793,7 @@
    "symbol": "HODL",
    "name": "Hold for my life",
    "mint": "8UNbj7H3CpN3hZ8be9VU6jtZRLKPwNAscLydhhcXpump",
-   "age_s": 135,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4811,7 @@
    "symbol": "AIESCAPE",
    "name": "AI escape",
    "mint": "BhuNVRPdCuZWyozjovnbgBcEFcW7tibcLTqWXAAfpump",
-   "age_s": 146,
+   "age_s": 174,
    "sol_in": 0.04,
    "buys": 3,
    "sells": 3,
@@ -4793,7 +4829,7 @@
    "symbol": "KNOWER",
    "name": "The Knower",
    "mint": "8baww2bBtFpPKijza3WustFLkZ6ZKJf94NGuQjKANNG7",
-   "age_s": 150,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
