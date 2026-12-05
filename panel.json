@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:30:03Z",
+ "updated": "2026-12-05T13:30:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1471,
   "checked": 0,
   "filtered": 0,
-  "lines": 2788,
+  "lines": 2789,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796441400,
-   48.9
-  ],
   [
    1796441460,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796477366,
    48.9
+  ],
+  [
+   1796477426,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T12:15:02Z",
-   "time": "13:15:02",
-   "agent": "SCANNER",
-   "coin": "Sitoshi",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 2589
-  },
   {
    "t": "2026-12-05T12:15:09Z",
    "time": "13:15:09",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, mayhem mode 2, serial launcher 1)",
    "n": 2788
+  },
+  {
+   "t": "2026-12-05T13:30:27Z",
+   "time": "14:30:27",
+   "agent": "SCANNER",
+   "coin": "RCG4",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 5888 is not 30 + real SOL 146.8 (off +5711 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 2097 odd readings from 245 coins tonight",
+   "n": 2789
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 2096 (244 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 2098 (245 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 72,
-    "last_event_age_s": 11.1,
+    "events": 74,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1017,
+    "events": 1046,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4496,10 +4496,10 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 46,
-    "last_event_age_s": 80.0,
-    "errors": 6,
-    "last_error": "ipfs.io: HTTP 403"
+    "events": 48,
+    "last_event_age_s": 0.1,
+    "errors": 7,
+    "last_error": "j7m.io: HTTP 404"
    }
   ],
   "strategies": [
@@ -4510,11 +4510,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
-  "watching": 0,
+  "creates_per_min": 4.2,
+  "watching": 1,
   "followed": 8,
-  "odd_readings": 2096,
-  "odd_coins": 244
+  "odd_readings": 2098,
+  "odd_coins": 245
  },
  "learner": {
   "samples": 182,
@@ -4561,23 +4561,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1317,
+   "sent": 1347,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1316,
+   "sent": 1346,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "JOB",
+   "name": "JOB",
+   "mint": "5PYTDrGNAFWFmdFrPGgkQjFpU2qnXo8Kz1vfsf5kHMTS",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.5,
+   "dev_pct": 2.9,
+   "big_sell": 0.0,
+   "x": "https://x.com/jobdotsfun",
+   "tg": false,
+   "web": "https://playjob.fun/",
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "RCG4",
+   "name": "Raccoon-G-44",
+   "mint": "GfdENKJ8qnVS77LtyGM1sKWcniv2gQbLK7EofcG52UR7",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 5888 is not 30 + real SOL 146.8 (off +5711 SOL)",
+   "why": "odd curve reading: virtual SOL 5888 is not 30 + real SOL 146.8 (off +5711 SOL)"
+  },
+  {
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "HL49b9nodNfmW43jjYig72d2WNq7uPdFg6fSV94vpump",
-   "age_s": 11,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4631,7 @@
    "symbol": "DEAD",
    "name": "BITCOIN IS DEAD AGAIN",
    "mint": "Gcs4JXatuEkbvxRk62uHgoKYuBsQQFGpmim6Da2Ppump",
-   "age_s": 80,
+   "age_s": 108,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 4,
@@ -4613,7 +4649,7 @@
    "symbol": "BIO",
    "name": "Bitcoin Its Over",
    "mint": "9Dm1kPHi9mh2kHVLXQ8iwZgjVc8eHazQBpvgFi6eraid",
-   "age_s": 107,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "58YJCw2gc7iPG9CGoR9xTNQxTJFpMfEXqoPB8gPPpump",
-   "age_s": 109,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "GOATRUN",
    "name": "Goat Any% Glitch Run",
    "mint": "59J7cBtQbF9tmtQ5C2YsUKUUEja5qyQW6HaBcPQ6xt53",
-   "age_s": 126,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4667,7 +4703,7 @@
    "symbol": "Dauren",
    "name": "The Heroic Firefighter",
    "mint": "GuLhQggwFAgzKPvPckHrJFdV9s6UBEQfWQ9sKjTDpump",
-   "age_s": 145,
+   "age_s": 173,
    "sol_in": -2.35,
    "buys": 4,
    "sells": 17,
@@ -4685,7 +4721,7 @@
    "symbol": "DOG",
    "name": "Dog",
    "mint": "CcZBdQjDyEE8HdLWvxWE74XsgNcvpnN2PepzBUEWwL3e",
-   "age_s": 146,
+   "age_s": 174,
    "sol_in": 0.99,
    "buys": 1,
    "sells": 1,
@@ -4703,7 +4739,7 @@
    "symbol": "SURVIVE",
    "name": "I Will Survive",
    "mint": "DY5XmPSaCt6DuNy17Rgrw23h95Fb46aX3V3FZNAbQxWV",
-   "age_s": 149,
+   "age_s": 177,
    "sol_in": -2.96,
    "buys": 2,
    "sells": 5,
@@ -4713,42 +4749,6 @@
    "big_sell": 3.26,
    "x": "https://x.com/Ga__ke/status/2129205909847154729",
    "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "HOPIUM",
-   "name": "Hopium",
-   "mint": "8MbW8A3sqgqpeVyecNUVdPK3MsGZoQjdYQMymdiEpump",
-   "age_s": 160,
-   "sol_in": 0.93,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 6.3,
-   "mcap_sol": 29.7,
-   "dev_pct": 0.0,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CAPYMANGO",
-   "name": "Capy Mango",
-   "mint": "81XPGXrkXmuhBC6ZZsb4dhUs3xxUS9o8Q7w3e6vTpump",
-   "age_s": 170,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.22,
-   "x": false,
-   "tg": "https://t.me/CapyMangoOfficial",
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
