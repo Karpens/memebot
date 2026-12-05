@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:36:22Z",
+ "updated": "2026-12-05T04:36:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 697,
+  "flagged": 698,
   "checked": 0,
   "filtered": 0,
-  "lines": 1252,
+  "lines": 1254,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GBOAT",
-   "why": "snipe",
-   "t": "2026-12-05T04:30:47Z"
-  },
   {
    "coin": "Myron",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "BRO",
    "why": "snipe",
    "t": "2026-12-05T04:36:19Z"
+  },
+  {
+   "coin": "WAYNE",
+   "why": "snipe",
+   "t": "2026-12-05T04:36:36Z"
   }
  ],
  "curve": [
@@ -1425,24 +1425,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:26:38Z",
-   "time": "04:26:38",
-   "agent": "SIZER",
-   "coin": "RE₿OUND",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1053
-  },
-  {
-   "t": "2026-12-05T03:26:58Z",
-   "time": "04:26:58",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 10 rejected (mayhem mode 5, snipe not bought: only to size 3, serial launcher 2)",
-   "n": 1054
-  },
   {
    "t": "2026-12-05T03:27:19Z",
    "time": "04:27:19",
@@ -3224,6 +3206,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
    "n": 1252
+  },
+  {
+   "t": "2026-12-05T04:36:34Z",
+   "time": "05:36:34",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 6 rejected (serial launcher 4, snipe not bought: only to size 2)",
+   "n": 1253
+  },
+  {
+   "t": "2026-12-05T04:36:36Z",
+   "time": "05:36:36",
+   "agent": "SCANNER",
+   "coin": "WAYNE",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 4.9 SOL in · +36% since the create · mcap 38 SOL",
+   "n": 1254
   }
  ],
  "nights": [
@@ -3420,7 +3420,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1016 (137 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 1016 (137 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3428,15 +3428,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 903,
-    "last_event_age_s": 3.3,
+    "events": 904,
+    "last_event_age_s": 19.7,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11857,
+    "events": 11904,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -3444,8 +3444,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 499,
-    "last_event_age_s": 3.1,
+    "events": 500,
+    "last_event_age_s": 19.4,
     "errors": 30,
     "last_error": "139-59-170-147.sslip.io: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -3509,30 +3509,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10701,
+   "sent": 10736,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10701,
+   "sent": 10736,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WAYNE",
+   "name": "RIP LIL WAYNE",
+   "mint": "m3SAHszxZWDL4szAA5L1MQVmZh94YDaDoA9Af3Zpump",
+   "age_s": 19,
+   "sol_in": 4.04,
+   "buys": 3,
+   "sells": 4,
+   "rise_pct": 28.7,
+   "mcap_sol": 36.1,
+   "dev_pct": 0.1,
+   "big_sell": 0.61,
+   "x": "https://x.com/perez_no9/status/2128939048928514259?a=EIbnTfogTFn3DW6VHpQ&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "BRO",
    "name": "bro",
    "mint": "HyjcQAawFkH5ghc188sP272sBSyHVqtyKPb2XR8Rpump",
-   "age_s": 3,
-   "sol_in": 0.38,
+   "age_s": 36,
+   "sol_in": 0.0,
    "buys": 2,
-   "sells": 0,
-   "rise_pct": 2.5,
-   "mcap_sol": 29.4,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.6,
    "dev_pct": 1.3,
-   "big_sell": 0.0,
+   "big_sell": 0.35,
    "x": "https://x.com/dabaovwr14c/status/2129036925743014257",
    "tg": false,
    "web": "https://www.blockchain.com/explorer/transactions/btc/1edc2f5428e87b494fed5fb8e0553369b179c1eab5efaf487d20f914e75b8613",
@@ -3543,7 +3561,7 @@
    "symbol": "QRCoin",
    "name": "Quantum-Resistant Coin",
    "mint": "4GYnQGqTftj47BB2a5ezbuxpMuxQLVBnkLWMKFfzBxXP",
-   "age_s": 6,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3561,12 +3579,12 @@
    "symbol": "this test",
    "name": "test",
    "mint": "4AuYAawJzYZG6K9bkoBppeu9qZELmy8yY9sNsscez91T",
-   "age_s": 7,
-   "sol_in": -0.42,
+   "age_s": 40,
+   "sol_in": -0.73,
    "buys": 3,
-   "sells": 2,
-   "rise_pct": -2.7,
-   "mcap_sol": 29.0,
+   "sells": 4,
+   "rise_pct": -4.7,
+   "mcap_sol": 28.4,
    "dev_pct": 3.4,
    "big_sell": 1.07,
    "x": false,
@@ -3579,14 +3597,14 @@
    "symbol": "Cassie",
    "name": "Cassie The Chimpanzee",
    "mint": "6npjPaaVf3CbkwDPrd8753BTEGPDDf9PvRK91vmXpump",
-   "age_s": 115,
-   "sol_in": 33.54,
-   "buys": 67,
-   "sells": 42,
-   "rise_pct": 255.3,
-   "mcap_sol": 158.5,
+   "age_s": 148,
+   "sol_in": 26.57,
+   "buys": 86,
+   "sells": 55,
+   "rise_pct": 189.4,
+   "mcap_sol": 129.1,
    "dev_pct": 22.4,
-   "big_sell": 4.69,
+   "big_sell": 4.99,
    "x": "https://x.com/ZzzzzSol/status/2129071877830185419",
    "tg": false,
    "web": "https://www.abc.net.au/news/2026-12-04/female-chimp-dies-in-queensland-zoo-aged-20/107462230",
@@ -3597,7 +3615,7 @@
    "symbol": "ELONDOZER",
    "name": "Elondozer",
    "mint": "BF1CQZ5JqpYEo3qyWoVSYNV9HvmcFPQxZ3PH3G4TpVXJ",
-   "age_s": 121,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3610,24 +3628,6 @@
    "web": "https://x.com/bitgoynx",
    "status": "rejected: serial launcher: 18 more coins in 60 min",
    "why": "serial launcher: 18 more coins in 60 min"
-  },
-  {
-   "symbol": "ELON",
-   "name": "The Bulldozer",
-   "mint": "cRNq4igjVunE6pJwH4xVqjUMG3XZ9moAKcgosHZQ3CU",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
   }
  ],
  "strategies": [
