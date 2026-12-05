@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T11:31:46Z",
+ "updated": "2026-12-05T11:32:15Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1313,
+  "flagged": 1315,
   "checked": 0,
   "filtered": 0,
-  "lines": 2467,
+  "lines": 2469,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "JS",
-   "why": "snipe",
-   "t": "2026-12-05T11:24:44Z"
-  },
-  {
-   "coin": "CUTELABA",
-   "why": "snipe",
-   "t": "2026-12-05T11:25:13Z"
-  },
   {
    "coin": "P=NIS",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "Jackal",
    "why": "snipe",
    "t": "2026-12-05T11:30:34Z"
+  },
+  {
+   "coin": "PACE11",
+   "why": "snipe",
+   "t": "2026-12-05T11:31:52Z"
+  },
+  {
+   "coin": "WEASEL",
+   "why": "snipe",
+   "t": "2026-12-05T11:31:55Z"
   }
  ],
  "curve": [
-  [
-   1796434320,
-   48.9
-  ],
   [
    1796434380,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796470267,
    48.9
+  ],
+  [
+   1796470327,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T10:24:51Z",
-   "time": "11:24:51",
-   "agent": "SCANNER",
-   "coin": "Bill",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.69 is not 30 + real SOL 0.3983 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1526 odd readings from 205 coins tonight",
-   "n": 2268
-  },
-  {
-   "t": "2026-12-05T10:25:29Z",
-   "time": "11:25:29",
-   "agent": "SCANNER",
-   "coin": "TheNietzs",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 8.5 SOL in · +65% since the create · mcap 46 SOL",
-   "n": 2269
-  },
   {
    "t": "2026-12-05T10:25:29Z",
    "time": "11:25:29",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 1.2 a minute · 0 watched · 3 rejected (snipe not bought: only to size 2, serial launcher 1)",
    "n": 2467
+  },
+  {
+   "t": "2026-12-05T11:31:52Z",
+   "time": "12:31:52",
+   "agent": "SCANNER",
+   "coin": "PACE11",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.5 SOL in · +4% since the create · mcap 29 SOL",
+   "n": 2468
+  },
+  {
+   "t": "2026-12-05T11:31:55Z",
+   "time": "12:31:55",
+   "agent": "SCANNER",
+   "coin": "WEASEL",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 1.2 SOL in · +8% since the create · mcap 31 SOL",
+   "n": 2469
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 1916 (227 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1916 (227 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1298,
-    "last_event_age_s": 6.9,
+    "events": 1300,
+    "last_event_age_s": 20.0,
     "errors": 8,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20058,
+    "events": 20115,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4496,9 +4496,9 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 757,
-    "last_event_age_s": 46.4,
-    "errors": 72,
+    "events": 759,
+    "last_event_age_s": 19.7,
+    "errors": 73,
     "last_error": "no uri"
    }
   ],
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.4,
+  "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 3,
+  "followed": 5,
   "odd_readings": 1916,
   "odd_coins": 227
  },
@@ -4561,23 +4561,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15491,
+   "sent": 15522,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15495,
+   "sent": 15526,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WEASEL",
+   "name": "Bouncy Weasel",
+   "mint": "4NvDY4A9FLRqEN1fjdvPDK94LEVA8VaAB71SvdYSpump",
+   "age_s": 19,
+   "sol_in": -0.47,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -3.1,
+   "mcap_sol": 28.1,
+   "dev_pct": 2.0,
+   "big_sell": 1.44,
+   "x": false,
+   "tg": false,
+   "web": "https://tabstocks.fun/WEASEL",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PACE11",
+   "name": "Pace Run 11",
+   "mint": "7eX9asDy3Gqs4GjHz4i6NteEs5yzaf7YK59WSJLZ8jeB",
+   "age_s": 23,
+   "sol_in": 0.3,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 2.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 0.0,
+   "big_sell": 0.22,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CRYPTO",
    "name": "crypto is dying",
    "mint": "EcS4yu2YxiEhw9wTUmopQhM7XJRu8nJD57QfLsDkpump",
-   "age_s": 6,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4631,7 @@
    "symbol": "RIZZMAS3",
    "name": "The RIZZMAS3",
    "mint": "6t2bkNRjLXN2WiaU67iMHwd9k1UW49pFhZANq71pump",
-   "age_s": 46,
+   "age_s": 75,
    "sol_in": -2.17,
    "buys": 1,
    "sells": 3,
@@ -4613,7 +4649,7 @@
    "symbol": "Jackal",
    "name": "Jackal",
    "mint": "DBcmKukzGjBKyh4y6ALooaBkdchZX2X361DWamXopump",
-   "age_s": 72,
+   "age_s": 101,
    "sol_in": 0.03,
    "buys": 3,
    "sells": 1,
@@ -4631,7 +4667,7 @@
    "symbol": "PACE10",
    "name": "Pace Run 10",
    "mint": "GsRFenvzXzezKvFm7Rcy9CtMwkQhEYXE41dmky9UPQho",
-   "age_s": 130,
+   "age_s": 159,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 2,
