@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T14:41:57Z",
+ "updated": "2026-12-05T14:42:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1607,
+  "flagged": 1608,
   "checked": 0,
   "filtered": 0,
-  "lines": 3042,
+  "lines": 3043,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CLAVICULAR",
-   "why": "snipe",
-   "t": "2026-12-05T14:35:41Z"
-  },
   {
    "coin": "HOMESCHOOL",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "schutze",
    "why": "snipe",
    "t": "2026-12-05T14:41:23Z"
+  },
+  {
+   "coin": "Holdy",
+   "why": "snipe",
+   "t": "2026-12-05T14:42:04Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T13:50:34Z",
-   "time": "14:50:34",
-   "agent": "SCANNER",
-   "coin": "988",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.1 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2843
-  },
-  {
    "t": "2026-12-05T13:50:40Z",
    "time": "14:50:40",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 3, mayhem mode 3, odd curve reading: virtual SOL i 1)",
    "n": 3042
+  },
+  {
+   "t": "2026-12-05T14:42:04Z",
+   "time": "15:42:04",
+   "agent": "SCANNER",
+   "coin": "Holdy",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 12.7 SOL in · +83% since the create · mcap 74 SOL",
+   "n": 3043
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 2366 (276 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 2370 (276 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 524,
-    "last_event_age_s": 29.1,
+    "events": 526,
+    "last_event_age_s": 10.3,
     "errors": 1,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6553,
+    "events": 6607,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 291,
-    "last_event_age_s": 33.1,
+    "events": 293,
+    "last_event_age_s": 10.2,
     "errors": 21,
     "last_error": "hedgepad.app: timeout after 2 s"
    }
@@ -4510,10 +4510,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 2366,
+  "followed": 6,
+  "odd_readings": 2370,
   "odd_coins": 276
  },
  "learner": {
@@ -4561,23 +4561,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5909,
+   "sent": 5937,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5908,
+   "sent": 5936,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "33qwuRoZ2mRhdGaMuyfViFXMkVmcE4d7ks6BmaBHpump",
+   "age_s": 10,
+   "sol_in": 4.96,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 35.8,
+   "mcap_sol": 38.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "Holdy",
+   "name": "Holdy",
+   "mint": "BHyKXzfkaeoBDjhtLL66NiH7c2fJp8obhcgQjrtFpump",
+   "age_s": 20,
+   "sol_in": 9.34,
+   "buys": 8,
+   "sells": 12,
+   "rise_pct": 58.6,
+   "mcap_sol": 63.9,
+   "dev_pct": 17.9,
+   "big_sell": 3.81,
+   "x": "https://x.com/devilsiopf/status/2129224732658618817",
+   "tg": false,
+   "web": "https://www.holdyfamily.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CRUMB",
    "name": "CRUMB WARS",
    "mint": "qATXULukDCBa9U2wpgmEuzBUcdbmph6gigcSEWHpump",
-   "age_s": 29,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4631,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "4twa9vz5RPHDduaRB1dJqiE5ctJW3pQk9KyAoH7xpump",
-   "age_s": 30,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4649,7 @@
    "symbol": "schutze",
    "name": "schutze",
    "mint": "tcR9FRrDWdVWo8u2KU3fExqZm2xZLTZLP1a8scrpump",
-   "age_s": 34,
+   "age_s": 61,
    "sol_in": -0.04,
    "buys": 4,
    "sells": 5,
@@ -4631,7 +4667,7 @@
    "symbol": "?",
    "name": "",
    "mint": "5Q1CuNmYRTbN9toLwrdz1DU7HFJRKLyXdGdns5B8zWeY",
-   "age_s": 47,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,14 +4685,14 @@
    "symbol": "FEAR",
    "name": "Fearcoin",
    "mint": "CDVkvZLaqTjh78JWBDC8DT1uYdP7zVGFJL5sVJWQpump",
-   "age_s": 64,
-   "sol_in": 31.68,
-   "buys": 29,
-   "sells": 34,
-   "rise_pct": 268.6,
-   "mcap_sol": 135.9,
+   "age_s": 91,
+   "sol_in": 29.46,
+   "buys": 43,
+   "sells": 46,
+   "rise_pct": 244.2,
+   "mcap_sol": 126.9,
    "dev_pct": 13.8,
-   "big_sell": 3.4,
+   "big_sell": 5.81,
    "x": "https://x.com/chrisxsolana/status/2129224465099674060",
    "tg": false,
    "web": "https://coinmarketcap.com/charts/fear-and-greed-index/",
@@ -4667,7 +4703,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "8a8RocxGne9G5v2TA9F2DnQLFhnqSyUzmu4Hyycdpump",
-   "age_s": 104,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "SOLBO",
    "name": "Lucky Ridge",
    "mint": "337SvAdLfzAUZmBJ2p5LpJ3ZwD6zJf2vM3PUY12MERh9",
-   "age_s": 127,
+   "age_s": 154,
    "sol_in": 0.08,
    "buys": 4,
    "sells": 4,
@@ -4703,7 +4739,7 @@
    "symbol": "HCAT",
    "name": "Hedge Cat",
    "mint": "Dr4DLhoRdgsZaJftivyVJx64XvLx8nPtSPtDiSf5WZyk",
-   "age_s": 135,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
