@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:15:03Z",
+ "updated": "2026-12-05T04:15:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 668,
+  "flagged": 669,
   "checked": 0,
   "filtered": 0,
-  "lines": 1190,
+  "lines": 1192,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CkzyBUQ59Z",
-   "why": "snipe",
-   "t": "2026-12-05T04:09:11Z"
-  },
   {
    "coin": "TROLLF5",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "bro",
    "why": "snipe",
    "t": "2026-12-05T04:14:03Z"
+  },
+  {
+   "coin": "TAPIR",
+   "why": "snipe",
+   "t": "2026-12-05T04:15:21Z"
   }
  ],
  "curve": [
@@ -1341,24 +1341,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:10:49Z",
-   "time": "04:10:49",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.2 a minute · 0 watched · 17 rejected (snipe not bought: only to size 12, serial launcher 5)",
-   "n": 991
-  },
-  {
-   "t": "2026-12-05T03:10:57Z",
-   "time": "04:10:57",
-   "agent": "SCANNER",
-   "coin": "HODL",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 6.4 SOL in · +45% since the create · mcap 43 SOL",
-   "n": 992
-  },
   {
    "t": "2026-12-05T03:11:10Z",
    "time": "04:11:10",
@@ -3140,6 +3122,24 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 4 rejected (snipe not bought: only to size 2, serial launcher 2)",
    "n": 1190
+  },
+  {
+   "t": "2026-12-05T04:15:21Z",
+   "time": "05:15:21",
+   "agent": "SCANNER",
+   "coin": "TAPIR",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 1.2 SOL in · +8% since the create · mcap 31 SOL",
+   "n": 1191
+  },
+  {
+   "t": "2026-12-05T04:15:25Z",
+   "time": "05:15:25",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.0 a minute · 0 watched · 4 rejected (snipe not bought: only to size 2, serial launcher 1, mayhem mode 1)",
+   "n": 1192
   }
  ],
  "nights": [
@@ -3344,24 +3344,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 837,
-    "last_event_age_s": 44.8,
+    "events": 839,
+    "last_event_age_s": 10.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10046,
-    "last_event_age_s": 2.8,
+    "events": 10061,
+    "last_event_age_s": 5.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 451,
-    "last_event_age_s": 60.0,
+    "events": 452,
+    "last_event_age_s": 9.5,
     "errors": 24,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3374,7 +3374,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.8,
+  "creates_per_min": 1.6,
   "watching": 0,
   "followed": 3,
   "odd_readings": 999,
@@ -3425,28 +3425,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9340,
+   "sent": 9370,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9340,
+   "sent": 9370,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TAPIR",
+   "name": "Wobbly Tapir",
+   "mint": "9cE95h61k3YHezUHtww8GDdueHvjAnVGBgWJvHAkpump",
+   "age_s": 10,
+   "sol_in": -0.17,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": -1.1,
+   "mcap_sol": 28.2,
+   "dev_pct": 1.0,
+   "big_sell": 1.45,
+   "x": false,
+   "tg": false,
+   "web": "https://tabstocks.fun/TAPIR",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "TRUST",
+   "name": "Mayhem Farmer",
+   "mint": "BC8HZD6VFH4AznQD8Y6ChDHFfZoqQmLYvEVkyuSrpump",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "bro",
    "name": "brohowtheFUCKDOBITCOINSWORK",
    "mint": "8MF7ZNtJAi1buu8MyVnKzXdqjuhV3AS6LrmuwM4qyMeU",
-   "age_s": 60,
-   "sol_in": 1.08,
+   "age_s": 88,
+   "sol_in": 0.38,
    "buys": 7,
-   "sells": 4,
-   "rise_pct": 7.3,
-   "mcap_sol": 30.1,
+   "sells": 5,
+   "rise_pct": 2.6,
+   "mcap_sol": 28.7,
    "dev_pct": 0.1,
    "big_sell": 0.74,
    "x": "https://x.com/dabaovwr14c/status/2129036925743014257",
@@ -3459,11 +3495,11 @@
    "symbol": "LIQ",
    "name": "THE LIQUOR",
    "mint": "4tNgqry6YrphpxhmFvVMUZneT2AfAYwZZKecXjpopump",
-   "age_s": 76,
-   "sol_in": 0.83,
+   "age_s": 104,
+   "sol_in": 0.82,
    "buys": 3,
-   "sells": 2,
-   "rise_pct": 5.6,
+   "sells": 3,
+   "rise_pct": 5.5,
    "mcap_sol": 30.1,
    "dev_pct": 1.0,
    "big_sell": 0.05,
@@ -3472,24 +3508,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "RUDOLPH",
-   "name": "Rudolph the Red Candle",
-   "mint": "2Lk11hBotvjxk1KD6VPr9XsQZL8CDMqywArcPRkQpump",
-   "age_s": 168,
-   "sol_in": 0.08,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.5,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
