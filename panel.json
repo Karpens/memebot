@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T22:48:17Z",
+ "updated": "2026-12-05T22:48:45Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 2728,
+  "flagged": 2729,
   "checked": 0,
   "filtered": 0,
-  "lines": 4946,
+  "lines": 4947,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PQ",
-   "why": "snipe",
-   "t": "2026-12-05T22:44:56Z"
-  },
   {
    "coin": "Suzy",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "krampur",
    "why": "snipe",
    "t": "2026-12-05T22:48:11Z"
+  },
+  {
+   "coin": "Revive",
+   "why": "snipe",
+   "t": "2026-12-05T22:48:43Z"
   }
  ],
  "curve": [
-  [
-   1796474887,
-   48.9
-  ],
   [
    1796474947,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796510865,
    48.9
+  ],
+  [
+   1796510925,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T22:02:53Z",
-   "time": "23:02:53",
-   "agent": "SCANNER",
-   "coin": "FIESTA",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.3462 is not 30 + real SOL 0 (off -29.65 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3564 odd readings from 455 coins tonight",
-   "n": 4747
-  },
   {
    "t": "2026-12-05T22:03:03Z",
    "time": "23:03:03",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 10.0 SOL in · +75% since the create · mcap 52 SOL",
    "n": 4946
+  },
+  {
+   "t": "2026-12-05T22:48:43Z",
+   "time": "23:48:43",
+   "agent": "SCANNER",
+   "coin": "Revive",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+   "n": 4947
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 45 watched · ws off · odd curve readings 3599 (468 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 3599 (468 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1733,
-    "last_event_age_s": 6.5,
+    "events": 1734,
+    "last_event_age_s": 3.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26628,
+    "events": 26675,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1078,
-    "last_event_age_s": 5.9,
+    "events": 1079,
+    "last_event_age_s": 2.8,
     "errors": 103,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 12,
+  "followed": 10,
   "odd_readings": 3599,
   "odd_coins": 468
  },
@@ -4561,30 +4561,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15231,
+   "sent": 15261,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15232,
+   "sent": 15262,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Revive",
+   "name": "Revive The Trenches",
+   "mint": "4FEEy3GHHEYAesZKZS2vCfkGJLiqHAh4pt6X7u4ppump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.8,
+   "dev_pct": 6.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/dafoiddestroyer/status/2129347087934349395?a=1ldwqTM3KNBf9fx1U9w&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "krampur",
    "name": "Krampur",
    "mint": "n6cd1bJbKJmntc8JL9AA13LrinFbbZDhP2EZyk3pump",
-   "age_s": 6,
-   "sol_in": 18.07,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 150.7,
-   "mcap_sol": 74.8,
+   "age_s": 34,
+   "sol_in": -0.69,
+   "buys": 14,
+   "sells": 11,
+   "rise_pct": -4.4,
+   "mcap_sol": 28.5,
    "dev_pct": 3.4,
-   "big_sell": 1.32,
+   "big_sell": 16.24,
    "x": "https://x.com/thekrampur",
    "tg": false,
    "web": "https://krampur.fun/",
@@ -4595,7 +4613,7 @@
    "symbol": "TBULL",
    "name": "THUNDER BULL",
    "mint": "51aZpo4Micm62a45BZgdHDfU8sSmxQAXMmKfTp9Rpump",
-   "age_s": 32,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4631,7 @@
    "symbol": "SKIP",
    "name": "Skip The Edit",
    "mint": "7ga7SU17WMYXkWecTLReyv9ZcwKHKLRTSVKqMot7pump",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -4631,7 +4649,7 @@
    "symbol": "?",
    "name": "",
    "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4667,7 @@
    "symbol": "ESTR",
    "name": "Elon Strategy",
    "mint": "J6MYLsJZGxGwvWLorMX8Tdj87qELMfL4i8RRX19X7Qcz",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4685,7 @@
    "symbol": "HODL",
    "name": "Hold for my life",
    "mint": "7khHgxz4ggqKxoqufqtsw3GUoofdyv1Mxn1nYMEVpump",
-   "age_s": 63,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,12 +4703,12 @@
    "symbol": "quant",
    "name": "quant",
    "mint": "EnHVjo3NTs4jxueF9qtn7T8dndrtLKvyBRcAK93tpump",
-   "age_s": 73,
-   "sol_in": 39.2,
-   "buys": 44,
-   "sells": 29,
-   "rise_pct": 413.1,
-   "mcap_sol": 153.1,
+   "age_s": 101,
+   "sol_in": 35.55,
+   "buys": 58,
+   "sells": 41,
+   "rise_pct": 361.0,
+   "mcap_sol": 137.5,
    "dev_pct": 3.4,
    "big_sell": 3.35,
    "x": "https://x.com/quantpf_/status/2129346777816137865",
@@ -4703,7 +4721,7 @@
    "symbol": "$LDOF",
    "name": "Last Day Of Fortnite",
    "mint": "5q6Y3Lxq6nW2VM4iM1M5V2gqb2MRseeygBdNXz93pump",
-   "age_s": 74,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4739,7 @@
    "symbol": "UNBOTHERED",
    "name": "Unbothered Cat",
    "mint": "2mDeziN3FpScGGSzk7qvytkiZMSzULqmnRA8PRp5pump",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": 0.12,
    "buys": 3,
    "sells": 2,
@@ -4739,7 +4757,7 @@
    "symbol": "belf",
    "name": "buddy the elf",
    "mint": "7nBCJire9Z93jyawVd3kgiYzR5Jvg946p7NJejxWpump",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": 0.37,
    "buys": 3,
    "sells": 2,
@@ -4757,7 +4775,7 @@
    "symbol": "NEXA",
    "name": "NexaDroid",
    "mint": "Bcz3WgUfuQmzWC35cgAmdePvkPTCPue3q342efQopump",
-   "age_s": 132,
+   "age_s": 160,
    "sol_in": -1.57,
    "buys": 7,
    "sells": 17,
@@ -4775,7 +4793,7 @@
    "symbol": "Drake",
    "name": "Captain X",
    "mint": "AMuUk7ynAoNiuxQ5cozztaBLBTeCNf6hkE7vW5PmeS7N",
-   "age_s": 135,
+   "age_s": 163,
    "sol_in": 0.12,
    "buys": 1,
    "sells": 0,
@@ -4793,7 +4811,7 @@
    "symbol": "Suzy",
    "name": "หมูชาซู",
    "mint": "5VB9TscxMkZYwyneYKybjGBaT8LyZAXMVrKpzm8w7KBA",
-   "age_s": 145,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4806,60 +4824,6 @@
    "web": "https://suzyctosol.com/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "OOPS",
-   "name": "Panic Button",
-   "mint": "68y4hdq4aNbHGmfTNaACXeuZ2Pdn8anjpPQcPAeApump",
-   "age_s": 154,
-   "sol_in": 0.05,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.6,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "BROKE",
-   "name": "BROKE",
-   "mint": "GdAjurd4oTyj9QP1dPkA8f4AdgsQD1dbYxhX9Kwhpump",
-   "age_s": 154,
-   "sol_in": 0.06,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "JOB",
-   "name": "JOBTIME",
-   "mint": "ACjEC82ZVqZxY9gVeHghhNBffB8vmaNaKUusrJqApump",
-   "age_s": 158,
-   "sol_in": 0.02,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": "https://x.com/JobTimeOnSolana",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
