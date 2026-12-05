@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:07:41Z",
+ "updated": "2026-12-05T12:08:15Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1364,
   "checked": 0,
   "filtered": 0,
-  "lines": 2566,
+  "lines": 2567,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796436480,
-   48.9
-  ],
   [
    1796436540,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796472427,
    48.9
+  ],
+  [
+   1796472487,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T10:54:04Z",
-   "time": "11:54:04",
-   "agent": "SCANNER",
-   "coin": "PATOSHI",
-   "action": "flag",
-   "text": "snipe · first reading 1.3 s after the create · 2.8 SOL in · +18% since the create · mcap 38 SOL",
-   "n": 2367
-  },
   {
    "t": "2026-12-05T10:54:05Z",
    "time": "11:54:05",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.5 SOL in · +3% since the create · mcap 30 SOL",
    "n": 2566
+  },
+  {
+   "t": "2026-12-05T12:07:48Z",
+   "time": "13:07:48",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 2)",
+   "n": 2567
   }
  ],
  "nights": [
@@ -4472,7 +4472,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1978 (233 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 1978 (233 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4480,24 +4480,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1426,
-    "last_event_age_s": 3.4,
+    "events": 1428,
+    "last_event_age_s": 11.0,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22616,
-    "last_event_age_s": 2.1,
+    "events": 22637,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 852,
-    "last_event_age_s": 2.7,
+    "events": 853,
+    "last_event_age_s": 16.8,
     "errors": 90,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4510,9 +4510,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1978,
   "odd_coins": 233
  },
@@ -4561,30 +4561,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17784,
+   "sent": 17820,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17788,
+   "sent": 17824,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "vrl",
+   "name": "VRL",
+   "mint": "3opzm17qL7QyXBuH3EqvUKPRkrfsTeu731ecG41npump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "JOB",
+   "name": "Jobcoin",
+   "mint": "BG7y6XHFNexN5dLKTAYN2j5aKWLEnKua9vyZiFbrpump",
+   "age_s": 16,
+   "sol_in": 2.02,
+   "buys": 6,
+   "sells": 7,
+   "rise_pct": 13.0,
+   "mcap_sol": 35.9,
+   "dev_pct": 6.6,
+   "big_sell": 1.05,
+   "x": "https://x.com/munnyonly/status/2129185595704701121",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "ohio",
    "name": "ohio",
    "mint": "FpF6Yx8BCMCsbaRTkdvDBAnWi4pQnsHUnFSLRBekpump",
-   "age_s": 3,
-   "sol_in": 0.05,
+   "age_s": 37,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.05,
    "x": false,
    "tg": false,
    "web": false,
@@ -4595,12 +4631,12 @@
    "symbol": "MOOBIG",
    "name": "Moo Deng Too Big",
    "mint": "8LniwGcTeaMdre4KM2ohnSeBrV99wuKzxk557Z83pump",
-   "age_s": 37,
-   "sol_in": 4.45,
+   "age_s": 71,
+   "sol_in": 4.17,
    "buys": 11,
-   "sells": 2,
-   "rise_pct": 31.3,
-   "mcap_sol": 37.9,
+   "sells": 3,
+   "rise_pct": 29.2,
+   "mcap_sol": 37.3,
    "dev_pct": 1.7,
    "big_sell": 0.73,
    "x": "https://x.com/and_khamoo/status/2129185215763583205",
@@ -4613,7 +4649,7 @@
    "symbol": "STONKS",
    "name": "STONKS",
    "mint": "7dhHzsRyk9ize3gVYfdxRM7hsuMLxUxJ6UaZiE3jpump",
-   "age_s": 40,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "Trump",
    "name": "Donald trump",
    "mint": "HiCUhEQPCXW99eSqUvfGDyRA4X9ph8PjeJ2uoLFmpump",
-   "age_s": 68,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "JOB",
    "name": "Jobcoin",
    "mint": "D4g7RKfkoX4vydSR3kkwXNgNKYaXrfMY6xu36eMGpump",
-   "age_s": 73,
+   "age_s": 107,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 3,
@@ -4667,7 +4703,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "mint": "FgAFvkUmmuXte8vqhFV2SKitMXZRvVkit8ETZFMpump",
-   "age_s": 75,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "WEASEL",
    "name": "Dizzy Weasel",
    "mint": "DzpPZFJbKbei9bwsqaJFZfP2GtXsFaaghBCfcGPTpump",
-   "age_s": 82,
+   "age_s": 116,
    "sol_in": -0.55,
    "buys": 1,
    "sells": 4,
@@ -4703,7 +4739,7 @@
    "symbol": "vrl",
    "name": "VRL",
    "mint": "Az2tA7m9TRMtbu2UVgnTqrjMnq3GB5HsSqFefKfpump",
-   "age_s": 88,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "liquidated",
    "name": "liquidated",
    "mint": "AqiCimz7FCsJojRiabnruHb46hCJVnRJSjpXTJrWpump",
-   "age_s": 96,
+   "age_s": 130,
    "sol_in": -2.88,
    "buys": 3,
    "sells": 5,
