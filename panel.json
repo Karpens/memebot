@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T08:26:46Z",
+ "updated": "2026-12-05T08:27:19Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1021,
+  "flagged": 1022,
   "checked": 0,
   "filtered": 0,
-  "lines": 1897,
+  "lines": 1898,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QRL",
-   "why": "snipe",
-   "t": "2026-12-05T08:21:47Z"
-  },
   {
    "coin": "OPSEC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Freeze",
    "why": "snipe",
    "t": "2026-12-05T08:26:24Z"
+  },
+  {
+   "coin": "Cash Paws",
+   "why": "snipe",
+   "t": "2026-12-05T08:26:54Z"
   }
  ],
  "curve": [
@@ -2337,6 +2337,10 @@
   [
    1796459167,
    48.9
+  ],
+  [
+   1796459227,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2345,15 +2349,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T07:21:02Z",
-   "time": "08:21:02",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 17 rejected (snipe not bought: only to size 7, mayhem mode 6, serial launcher 3)",
-   "n": 1698
-  },
   {
    "t": "2026-12-05T07:21:42Z",
    "time": "08:21:42",
@@ -4144,6 +4139,15 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 2)",
    "n": 1897
+  },
+  {
+   "t": "2026-12-05T08:26:54Z",
+   "time": "09:26:54",
+   "agent": "SCANNER",
+   "coin": "Cash Paws",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1898
   }
  ],
  "nights": [
@@ -4348,24 +4352,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 390,
-    "last_event_age_s": 22.5,
+    "events": 392,
+    "last_event_age_s": 24.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4116,
-    "last_event_age_s": 4.4,
+    "events": 4126,
+    "last_event_age_s": 8.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 137,
-    "last_event_age_s": 22.4,
+    "events": 139,
+    "last_event_age_s": 24.1,
     "errors": 14,
     "last_error": "no uri"
    }
@@ -4380,7 +4384,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 8,
   "odd_readings": 1191,
   "odd_coins": 177
  },
@@ -4429,23 +4433,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3678,
+   "sent": 3713,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3682,
+   "sent": 3717,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Cash Paws",
+   "name": "PAWS",
+   "mint": "5RCkjMXGtUm9ba7f91FGRirSh65Zij2NaYe33nVBpump",
+   "age_s": 24,
+   "sol_in": 0.04,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "asdf",
+   "name": "asdf",
+   "mint": "E97bQHfYRspr1u9dUZDZriBUDdWPNHeRPSrzSftJpump",
+   "age_s": 31,
+   "sol_in": -0.2,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -1.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.7,
+   "big_sell": 0.2,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 45 more coins in 60 min",
+   "why": "serial launcher: 45 more coins in 60 min"
+  },
+  {
    "symbol": "Freeze",
    "name": "FreezeCoin",
    "mint": "5NgspLdjQCYMHoqeYBMo4AVk5ciSyLHxrqpAHDpspump",
-   "age_s": 22,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 4,
@@ -4463,7 +4503,7 @@
    "symbol": "Orqur Coin",
    "name": "$Orqur",
    "mint": "oGWd6AQGXRsrD3EeAyj44WznFSRB7V29xHzXqkzpump",
-   "age_s": 67,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4481,7 +4521,7 @@
    "symbol": "PARTY",
    "name": "Pyjama Party",
    "mint": "6LyWSDgw7MX4gDDcoaEuRVjjWFmwu7yjtXF3hmCdpump",
-   "age_s": 69,
+   "age_s": 102,
    "sol_in": -1.19,
    "buys": 1,
    "sells": 1,
@@ -4499,7 +4539,7 @@
    "symbol": "PACE4",
    "name": "Pace Run 4",
    "mint": "C7oCHPHNe52pV9za8uCD6kCy49bkqXqfrR7ZbnzKtikg",
-   "age_s": 73,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4517,7 +4557,7 @@
    "symbol": "SHW",
    "name": "Shadow",
    "mint": "GKPTNSoMJP2T3WPdvDmzUHkuYfwq7Pe3UrhPSxgopump",
-   "age_s": 102,
+   "age_s": 135,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 0,
@@ -4535,7 +4575,7 @@
    "symbol": "PACE3",
    "name": "Pace Run 3",
    "mint": "6w6879m69vcfd6XpNNmWSy7gKpMLYqcD9RGLYjSpjkoH",
-   "age_s": 110,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4553,14 +4593,14 @@
    "symbol": "Wire",
    "name": "Wire",
    "mint": "883kD9yT5YbqYK5J3amqQZopYguafprJ2LJFwRm1pump",
-   "age_s": 142,
-   "sol_in": 10.39,
+   "age_s": 175,
+   "sol_in": -0.17,
    "buys": 10,
-   "sells": 31,
-   "rise_pct": 79.6,
-   "mcap_sol": 52.0,
+   "sells": 37,
+   "rise_pct": -1.1,
+   "mcap_sol": 28.7,
    "dev_pct": 1.9,
-   "big_sell": 2.51,
+   "big_sell": 4.37,
    "x": "https://x.com/TryWire_",
    "tg": false,
    "web": "https://trywire.fun/",
