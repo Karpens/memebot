@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:19:13Z",
+ "updated": "2026-12-05T01:19:45Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 376,
+  "flagged": 377,
   "checked": 0,
   "filtered": 0,
-  "lines": 599,
+  "lines": 601,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "POWERSOL",
-   "why": "snipe",
-   "t": "2026-12-05T01:12:51Z"
-  },
   {
    "coin": "P-ocalypse",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "predink",
    "why": "snipe",
    "t": "2026-12-05T01:18:39Z"
+  },
+  {
+   "coin": "QBIT",
+   "why": "snipe",
+   "t": "2026-12-05T01:19:42Z"
   }
  ],
  "curve": [
@@ -637,24 +637,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T00:26:01Z",
-   "time": "01:26:01",
-   "agent": "SCANNER",
-   "coin": "WORTHLESS",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 512 odd readings from 42 coins tonight",
-   "n": 400
-  },
-  {
-   "t": "2026-12-05T00:26:17Z",
-   "time": "01:26:17",
-   "agent": "SCANNER",
-   "coin": "HOPE",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 1.2 SOL in · +6% since the create · mcap 47 SOL",
-   "n": 401
-  },
   {
    "t": "2026-12-05T00:26:49Z",
    "time": "01:26:49",
@@ -2436,6 +2418,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
    "n": 599
+  },
+  {
+   "t": "2026-12-05T01:19:18Z",
+   "time": "02:19:18",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.6 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, mayhem mode 3, serial launcher 2)",
+   "n": 600
+  },
+  {
+   "t": "2026-12-05T01:19:42Z",
+   "time": "02:19:42",
+   "agent": "SCANNER",
+   "coin": "QBIT",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 27.3 SOL in · +264% since the create · mcap 102 SOL",
+   "n": 601
   }
  ],
  "nights": [
@@ -2640,15 +2640,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 4532,
-    "last_event_age_s": 0.7,
+    "events": 4534,
+    "last_event_age_s": 4.4,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 36023,
+    "events": 36099,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -2656,8 +2656,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1536,
-    "last_event_age_s": 5.0,
+    "events": 1537,
+    "last_event_age_s": 4.2,
     "errors": 110,
     "last_error": "iinowmkmoqfbwqtxpajv.supabase.co: timeout after 2 s"
    }
@@ -2721,23 +2721,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19844,
+   "sent": 19878,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19844,
+   "sent": 19878,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QBIT",
+   "name": "QBIT",
+   "mint": "4ibkXxx1jFDDgcuEFJr6aeR8AWKFY5Abt1kQENPTpump",
+   "age_s": 4,
+   "sol_in": 34.43,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 360.4,
+   "mcap_sol": 129.2,
+   "dev_pct": 0.2,
+   "big_sell": 0.9,
+   "x": "https://x.com/QBITL1Chain",
+   "tg": false,
+   "web": "https://qbitl1.net/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Dacity",
    "name": "Dacity",
    "mint": "E6ssk17xfL7md7BCAtNjDayb3zt8NzfTxTSpDn3dpump",
-   "age_s": 0,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2755,14 +2773,14 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "7WXXo3mjjt2Wq9E4GCr55m3QRF1g53trMpwy9ZoQpump",
-   "age_s": 5,
-   "sol_in": 2.26,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 15.6,
-   "mcap_sol": 32.3,
+   "age_s": 37,
+   "sol_in": 0.27,
+   "buys": 6,
+   "sells": 1,
+   "rise_pct": 1.8,
+   "mcap_sol": 28.5,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 2.06,
    "x": "https://x.com/fomo",
    "tg": false,
    "web": "https://fomo.family/",
@@ -2773,12 +2791,12 @@
    "symbol": "predink",
    "name": "Predink",
    "mint": "68BxrazbFURcyJCAURfQLjCgWomb5sfWuRg31NA6pump",
-   "age_s": 34,
-   "sol_in": -0.47,
+   "age_s": 66,
+   "sol_in": -0.97,
    "buys": 1,
-   "sells": 4,
-   "rise_pct": -3.0,
-   "mcap_sol": 28.9,
+   "sells": 7,
+   "rise_pct": -6.2,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 1.49,
    "x": "https://x.com/Predinkfun",
@@ -2791,12 +2809,12 @@
    "symbol": "P",
    "name": "Polynomial Coin",
    "mint": "8EFmggKTww6qLiGkJuixzpCm1hQ8R8pRUDtKBBqUpump",
-   "age_s": 44,
-   "sol_in": 4.8,
-   "buys": 26,
-   "sells": 18,
-   "rise_pct": 33.4,
-   "mcap_sol": 39.8,
+   "age_s": 76,
+   "sol_in": 4.12,
+   "buys": 28,
+   "sells": 23,
+   "rise_pct": 28.4,
+   "mcap_sol": 38.3,
    "dev_pct": 3.4,
    "big_sell": 48.84,
    "x": "https://x.com/RabbiD0ng_Devs/status/2129022463585468489",
@@ -2809,7 +2827,7 @@
    "symbol": "p-oca",
    "name": "P-ocalypse",
    "mint": "9k37AuT6GfK262M2PB9E9Bu4rRckWLBZ7ArXVEG9pump",
-   "age_s": 52,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2827,12 +2845,12 @@
    "symbol": "$BISCUITS",
    "name": "Head Biscuits",
    "mint": "8xiJsbRLogxrwWGWHLsFSrPhzS8apHm4Q1MeMZhNpump",
-   "age_s": 68,
-   "sol_in": 0.26,
-   "buys": 10,
+   "age_s": 100,
+   "sol_in": 0.41,
+   "buys": 15,
    "sells": 1,
-   "rise_pct": 1.8,
-   "mcap_sol": 28.5,
+   "rise_pct": 2.8,
+   "mcap_sol": 28.7,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/Catsillyness/status/2128925814322233559",
@@ -2845,7 +2863,7 @@
    "symbol": "MENU",
    "name": "Meats Back",
    "mint": "AuyWDhsE9SbTWVsHW9EWe19w8UXxatH4wCfkrwmvTRiX",
-   "age_s": 75,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2863,7 +2881,7 @@
    "symbol": "P",
    "name": "Pcoin",
    "mint": "2VfSbJMj3mFSQxNFwoZPAxeW9kUxBEmEx3NtH4WTpump",
-   "age_s": 102,
+   "age_s": 134,
    "sol_in": 2.91,
    "buys": 17,
    "sells": 17,
@@ -2881,7 +2899,7 @@
    "symbol": "Dacity",
    "name": "Dacity",
    "mint": "3X2c9VsbU46pNWEf6tqPKbnYLpttvwpLtGHYDWh5pump",
-   "age_s": 114,
+   "age_s": 146,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2899,7 +2917,7 @@
    "symbol": "HOODY",
    "name": "Hoody",
    "mint": "8YDDxgwo8AM7BddLqLeBNktsRbAyoVbNbWXdPMiZsT95",
-   "age_s": 135,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2917,7 +2935,7 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "4sm1vgi7F3PdB4EwjNaznhmNTSvC3K8Lgu4PDLCtpump",
-   "age_s": 144,
+   "age_s": 176,
    "sol_in": 0.3,
    "buys": 8,
    "sells": 6,
@@ -2930,24 +2948,6 @@
    "web": "https://fomo.family/",
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "PAIN",
-   "name": "paincoin",
-   "mint": "8caD5mXVJxQwrvYje3KXXC34kby5s5yJcsHYRkvZpump",
-   "age_s": 158,
-   "sol_in": -4.74,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -25.4,
-   "mcap_sol": 28.0,
-   "dev_pct": 14.6,
-   "big_sell": 4.74,
-   "x": "https://x.com/BillyM2k/status/2129021525886124243",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
