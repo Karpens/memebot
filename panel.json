@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:32:37Z",
+ "updated": "2026-12-05T13:33:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 1473,
+  "flagged": 1474,
   "checked": 0,
   "filtered": 0,
-  "lines": 2794,
+  "lines": 2796,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TIRED",
-   "why": "snipe",
-   "t": "2026-12-05T13:26:45Z"
-  },
   {
    "coin": "CAPYMANGO",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "JOB",
    "why": "snipe",
    "t": "2026-12-05T13:31:46Z"
+  },
+  {
+   "coin": "QBTC",
+   "why": "snipe",
+   "t": "2026-12-05T13:32:44Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-05T12:15:53Z",
-   "time": "13:15:53",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.2 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, mayhem mode 4, serial launcher 1)",
-   "n": 2595
-  },
-  {
-   "t": "2026-12-05T12:16:20Z",
-   "time": "13:16:20",
-   "agent": "SCANNER",
-   "coin": "JOE",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006427 is not 30 + real SOL 0.0002253 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1979 odd readings from 234 coins tonight",
-   "n": 2596
-  },
-  {
    "t": "2026-12-05T12:16:48Z",
    "time": "13:16:48",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.2 a minute · 0 watched · 12 rejected (serial launcher 6, mayhem mode 3, snipe not bought: only to size 2)",
    "n": 2794
+  },
+  {
+   "t": "2026-12-05T13:32:44Z",
+   "time": "14:32:44",
+   "agent": "SCANNER",
+   "coin": "QBTC",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 2795
+  },
+  {
+   "t": "2026-12-05T13:32:58Z",
+   "time": "14:32:58",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 13 rejected (serial launcher 7, snipe not bought: only to size 3, mayhem mode 2)",
+   "n": 2796
   }
  ],
  "nights": [
@@ -4480,15 +4480,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 86,
-    "last_event_age_s": 13.6,
+    "events": 88,
+    "last_event_age_s": 8.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1172,
+    "events": 1187,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4496,8 +4496,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 56,
-    "last_event_age_s": 35.3,
+    "events": 58,
+    "last_event_age_s": 8.2,
     "errors": 8,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4512,7 +4512,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 10,
+  "followed": 12,
   "odd_readings": 2102,
   "odd_coins": 246
  },
@@ -4561,23 +4561,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1481,
+   "sent": 1516,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1480,
+   "sent": 1515,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "IVD",
+   "name": "International Volunteer Day",
+   "mint": "QGnshd54KjZR177F5PJgBH7pVVy5TVNpeY6omfGTi77",
+   "age_s": 8,
+   "sol_in": -0.1,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -0.7,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.4,
+   "big_sell": 0.1,
+   "x": "https://twitter.com/Olympics/status/2129207391413526650",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "QBTC",
+   "name": "QBTC",
+   "mint": "4kFJCicBXSDnDrjbdvg8Ny8HGqCGTqcVWiBgL8o3pump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.22,
+   "x": "https://x.com/AdityaAdit95064",
+   "tg": "https://t.me/crypto0world0to0moon",
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "JOB",
    "name": "JOB",
    "mint": "65txLLbqQcca2EhByeoGVDL58UDQ5UdrRa4ihxT5saZq",
-   "age_s": 35,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,7 +4631,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "4WNdyZaLCC2hhTii1X34EyeKbZV3P4cPv3zdYXuTSwM8",
-   "age_s": 39,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4613,7 +4649,7 @@
    "symbol": "JOHN",
    "name": "John Wayne",
    "mint": "HgqEL5bBuTdTfzysjJzK4yvz237TTENFzhGrQzP7CQEZ",
-   "age_s": 40,
+   "age_s": 73,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -4631,7 +4667,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "BEHX9xAaP4KwJU56SwGScqdwBQQ5ezb6cejQxG9iexEj",
-   "age_s": 43,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4649,7 +4685,7 @@
    "symbol": "USELESS",
    "name": "USELESS COIN",
    "mint": "EBt7ttEE6mU8twksnh73zxj266zPNipdQBn1DjW8czni",
-   "age_s": 44,
+   "age_s": 77,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "7UkwWWgwUyJ8FYNNXE5u3u5Jd5skN3au81YH7UXSgwQo",
-   "age_s": 47,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4685,7 +4721,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "5f5gX8wwYu2NoyweFJXrGTjpUku1RRMXogPKN5oxfwoA",
-   "age_s": 51,
+   "age_s": 84,
    "sol_in": 0.18,
    "buys": 1,
    "sells": 1,
@@ -4703,7 +4739,7 @@
    "symbol": "wind",
    "name": "wind",
    "mint": "ddUmGSPxH1tcYVXB7Ntt1Nz8zCZYLY8ZKCE3kM2pump",
-   "age_s": 63,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "PANIC",
    "name": "Proof of Panic",
    "mint": "6L29HA3Uv1BMby8kT3cFe5a4nqajPAtDgqaYpvnKpump",
-   "age_s": 92,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4775,7 @@
    "symbol": "ISATA",
    "name": "Israel's ambassador to America",
    "mint": "8ryQyBuEnQQ4NB8fsHS79gksEYFAZQeiVrWN3hJ3TLBu",
-   "age_s": 99,
+   "age_s": 132,
    "sol_in": 0.99,
    "buys": 1,
    "sells": 1,
@@ -4757,7 +4793,7 @@
    "symbol": "JOB",
    "name": "JOB",
    "mint": "5PYTDrGNAFWFmdFrPGgkQjFpU2qnXo8Kz1vfsf5kHMTS",
-   "age_s": 126,
+   "age_s": 159,
    "sol_in": -0.84,
    "buys": 3,
    "sells": 4,
@@ -4775,7 +4811,7 @@
    "symbol": "RCG4",
    "name": "Raccoon-G-44",
    "mint": "GfdENKJ8qnVS77LtyGM1sKWcniv2gQbLK7EofcG52UR7",
-   "age_s": 130,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4788,24 +4824,6 @@
    "web": false,
    "status": "rejected: odd curve reading: virtual SOL 5888 is not 30 + real SOL 146.8 (off +5711 SOL)",
    "why": "odd curve reading: virtual SOL 5888 is not 30 + real SOL 146.8 (off +5711 SOL)"
-  },
-  {
-   "symbol": "PANIC",
-   "name": "Proof of Panic",
-   "mint": "HL49b9nodNfmW43jjYig72d2WNq7uPdFg6fSV94vpump",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.3,
-   "dev_pct": 2.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
