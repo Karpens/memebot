@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:50:00Z",
+ "updated": "2026-12-05T04:50:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 48.9,
   "started": "2026-12-04T23:00:00Z",
   "scans": 0,
-  "flagged": 713,
+  "flagged": 714,
   "checked": 0,
   "filtered": 0,
-  "lines": 1286,
+  "lines": 1288,
   "last_rug": null
  },
  "flags": [
@@ -59,14 +59,14 @@
    "t": "2026-12-05T04:47:03Z"
   },
   {
-   "coin": "NVIDIA AI",
-   "why": "snipe",
-   "t": "2026-12-05T04:49:25Z"
-  },
-  {
    "coin": "VRZA",
    "why": "snipe",
    "t": "2026-12-05T04:49:27Z"
+  },
+  {
+   "coin": "NVIDIA AI",
+   "why": "snipe",
+   "t": "2026-12-05T04:50:16Z"
   }
  ],
  "curve": [
@@ -1481,24 +1481,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T03:36:49Z",
-   "time": "04:36:49",
-   "agent": "SCANNER",
-   "coin": "DUCO",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 1.3 SOL in · +9% since the create · mcap 33 SOL",
-   "n": 1087
-  },
-  {
-   "t": "2026-12-05T03:37:05Z",
-   "time": "04:37:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 1)",
-   "n": 1088
-  },
   {
    "t": "2026-12-05T03:37:34Z",
    "time": "04:37:34",
@@ -3280,6 +3262,24 @@
    "action": "scan",
    "text": "new pairs · 4.6 a minute · 0 watched · 12 rejected (serial launcher 7, snipe not bought: only to size 3, no symbol or name 2)",
    "n": 1286
+  },
+  {
+   "t": "2026-12-05T04:50:16Z",
+   "time": "05:50:16",
+   "agent": "SCANNER",
+   "coin": "NVIDIA AI",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 4.7 SOL in · +34% since the create · mcap 37 SOL",
+   "n": 1287
+  },
+  {
+   "t": "2026-12-05T04:50:16Z",
+   "time": "05:50:16",
+   "agent": "SIZER",
+   "coin": "NVIDIA AI",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1288
   }
  ],
  "nights": [
@@ -3476,7 +3476,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1034 (139 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1034 (139 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3484,24 +3484,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 948,
-    "last_event_age_s": 26.5,
+    "events": 949,
+    "last_event_age_s": 12.0,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13326,
-    "last_event_age_s": 2.5,
+    "events": 13334,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 532,
-    "last_event_age_s": 26.4,
+    "events": 533,
+    "last_event_age_s": 11.8,
     "errors": 38,
     "last_error": "example.com: HTTP 404"
    }
@@ -3514,7 +3514,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.8,
   "watching": 0,
   "followed": 10,
   "odd_readings": 1034,
@@ -3565,23 +3565,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11572,
+   "sent": 11602,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11572,
+   "sent": 11602,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "NVIDIA AI",
+   "name": "NVIDIA AI",
+   "mint": "4AqiddSVgK4R5T43ViS89dvNVf6ejKfFrzmDm9Pupump",
+   "age_s": 12,
+   "sol_in": 5.03,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 36.3,
+   "mcap_sol": 38.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/NVIDIAAI",
+   "tg": false,
+   "web": "https://developer.nvidia.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "P-NS",
    "name": "p=nis",
    "mint": "DZGN6UjEbZiEQan45Beb39cNYbM5EoQcjnLqzLtbpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3599,7 +3617,7 @@
    "symbol": "HARBOR",
    "name": "Pale Harbor",
    "mint": "ESA2EzsYFRsME73mxktbPWBRHiro8ofCKGHFrznY4sLe",
-   "age_s": 27,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3617,7 +3635,7 @@
    "symbol": "?",
    "name": "",
    "mint": "CA7DC3u8rCAQnM3mEcbhXasPAFf17tbSgeRfnVPTQdcu",
-   "age_s": 33,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3635,12 +3653,12 @@
    "symbol": "VRZA",
    "name": "Verza Chain",
    "mint": "DyKGgV9FRiXPCj1JyLcVCrZa6RHAhSX8xoyTcfw6byXw",
-   "age_s": 33,
-   "sol_in": 2.38,
+   "age_s": 61,
+   "sol_in": 1.03,
    "buys": 1,
-   "sells": 7,
-   "rise_pct": 16.5,
-   "mcap_sol": 32.6,
+   "sells": 8,
+   "rise_pct": 7.0,
+   "mcap_sol": 29.9,
    "dev_pct": 0.0,
    "big_sell": 2.81,
    "x": false,
@@ -3653,7 +3671,7 @@
    "symbol": "NVIDIA AI",
    "name": "NVIDIA AI",
    "mint": "9gr9BZSb2dZWvvcgRz421gyqyft9zYX9ZAdk7eLapump",
-   "age_s": 35,
+   "age_s": 63,
    "sol_in": 0.37,
    "buys": 5,
    "sells": 3,
@@ -3671,7 +3689,7 @@
    "symbol": "SHELF",
    "name": "Elf on the Shelf",
    "mint": "Dk1hByqjsxH7SQdWUuzGcCUMyHDSQUksUhCVEC4fpump",
-   "age_s": 44,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3689,7 +3707,7 @@
    "symbol": "LASTCANDLE",
    "name": "Last Candle",
    "mint": "HHQ3FnetaNJJyPEWGbjG4GbWQuE8UAusazbAQhDUpump",
-   "age_s": 59,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3707,7 +3725,7 @@
    "symbol": "STILLHERE",
    "name": "Still Here",
    "mint": "HrfCh4DK3pzxPryQxHnzBRTh8df4Bh8DAjLKxDCEpump",
-   "age_s": 71,
+   "age_s": 99,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 1,
@@ -3725,7 +3743,7 @@
    "symbol": "DELAYED",
    "name": "Doomsday Delayed",
    "mint": "8vtUt2qcHpCkdH4fPnZ5bFjpiiNBoaV1XXd7JsAZpump",
-   "age_s": 85,
+   "age_s": 113,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 1,
@@ -3743,7 +3761,7 @@
    "symbol": "PEBBLE",
    "name": "Gray Pebble",
    "mint": "D4g9Gw56HoMvEvAxE25cWpTz2nuk2xpbb5euKmP98BrJ",
-   "age_s": 97,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -3756,42 +3774,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "9bPeU32W83erdeGc1fd5yUeQREGJpWWTszKmM15Kpump",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "mtQ",
-   "name": "mutnauQ",
-   "mint": "3ugWcNqdP2QaNxWkBdRvpuR4ab3xnYJRTKtDTiPspump",
-   "age_s": 176,
-   "sol_in": 1.1,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 7.2,
-   "mcap_sol": 32.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.96,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
