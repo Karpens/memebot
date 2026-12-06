@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T12:38:18Z",
+ "updated": "2026-12-06T12:38:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1396,
+  "flagged": 1398,
   "checked": 0,
   "filtered": 0,
-  "lines": 2627,
+  "lines": 2630,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "boobies",
-   "why": "snipe",
-   "t": "2026-12-06T12:31:40Z"
-  },
-  {
-   "coin": "poins",
-   "why": "snipe",
-   "t": "2026-12-06T12:32:11Z"
-  },
   {
    "coin": "LEVERAGED",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "hexumlite",
    "why": "snipe",
    "t": "2026-12-06T12:38:07Z"
+  },
+  {
+   "coin": "BOUNCE",
+   "why": "snipe",
+   "t": "2026-12-06T12:38:33Z"
+  },
+  {
+   "coin": "APPLE",
+   "why": "snipe",
+   "t": "2026-12-06T12:38:40Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T11:49:43Z",
-   "time": "12:49:43",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 8 rejected (snipe not bought: last min of th 3, mayhem mode 3, serial launcher 2)",
-   "n": 2428
-  },
-  {
-   "t": "2026-12-06T11:50:56Z",
-   "time": "12:50:56",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 2429
-  },
-  {
-   "t": "2026-12-06T11:50:57Z",
-   "time": "12:50:57",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 2430
-  },
-  {
    "t": "2026-12-06T11:51:09Z",
    "time": "12:51:09",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2627
+  },
+  {
+   "t": "2026-12-06T12:38:33Z",
+   "time": "13:38:33",
+   "agent": "SCANNER",
+   "coin": "BOUNCE",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · -0.2 SOL in · -1% since the create · mcap 38 SOL",
+   "n": 2628
+  },
+  {
+   "t": "2026-12-06T12:38:36Z",
+   "time": "13:38:36",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 6 rejected (mayhem mode 3, snipe not bought: only to size 2, no symbol or name 1)",
+   "n": 2629
+  },
+  {
+   "t": "2026-12-06T12:38:40Z",
+   "time": "13:38:40",
+   "agent": "SCANNER",
+   "coin": "APPLE",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2630
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1587 (231 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 1587 (231 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,25 +4492,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 250,
-    "last_event_age_s": 12.0,
+    "events": 253,
+    "last_event_age_s": 3.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3739,
-    "last_event_age_s": 2.5,
+    "events": 3765,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 174,
-    "last_event_age_s": 11.7,
-    "errors": 3,
+    "events": 177,
+    "last_event_age_s": 2.6,
+    "errors": 5,
     "last_error": "arweave.net: HTTP 302"
    }
   ],
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 1587,
   "odd_coins": 231
  },
@@ -4573,23 +4573,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3021,
+   "sent": 3052,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2983,
+   "sent": 3014,
    "errors": 5,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "Dormice",
+   "name": "Dormicecoin",
+   "mint": "56UEomHNsDhtcqZ8G1Pfttjnvh13C8ot4pkcXqEgvkwE",
+   "age_s": 3,
+   "sol_in": 6.39,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 42.4,
+   "mcap_sol": 48.4,
+   "dev_pct": 9.9,
+   "big_sell": 0.09,
+   "x": "https://x.com/StepCoinsol8/status/2129556009039622655",
+   "tg": false,
+   "web": "https://www.theguardian.com/environment/2026/dec/05/country-diary-dormice-v-datacentre-i-know-which-side-im-on",
+   "status": "rejected: serial launcher: 6 more coins in 60 min",
+   "why": "serial launcher: 6 more coins in 60 min"
+  },
+  {
+   "symbol": "APPLE",
+   "name": "Apple",
+   "mint": "4ab1Jjf2hL8GA5How8HZs3iekFG9nmhpu8nJjctZVWvY",
+   "age_s": 8,
+   "sol_in": 0.05,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BOUNCE",
+   "name": "Generational Bounce",
+   "mint": "4AFmmuoB5EH65VQ6RC3f6RWdRNUsrmwmZP4dgX2Cpump",
+   "age_s": 15,
+   "sol_in": -3.09,
+   "buys": 5,
+   "sells": 9,
+   "rise_pct": -16.7,
+   "mcap_sol": 32.4,
+   "dev_pct": 16.3,
+   "big_sell": 3.41,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "hexumlite",
    "name": "hexumlite",
    "mint": "9J9Jk5mrLYGCQqqLXeAF2N8LnGVEvZN8SoVFjFqVpump",
-   "age_s": 11,
+   "age_s": 40,
    "sol_in": 0.15,
    "buys": 2,
    "sells": 0,
@@ -4607,7 +4661,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "4o67TPg1zZJ9m71ZUJUE7URfYhUpC7JeEumeBwvtgiEd",
-   "age_s": 74,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4679,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-   "age_s": 117,
+   "age_s": 146,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4697,7 @@
    "symbol": "ALM",
    "name": "AsianLivesMatter",
    "mint": "2agKSkKsuE5nHMeLCSDXtHPE9DvQJ5Gx1VwvwBJJpump",
-   "age_s": 138,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4715,7 @@
    "symbol": "MARS",
    "name": "Mars Money",
    "mint": "BzZVSoBzKzzKkibLebU5BthJyKhPD2o8oLGWcN59pump",
-   "age_s": 149,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4674,42 +4728,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "COO",
-   "name": "Coo",
-   "mint": "GhnF2brmvpWEMgKaotEWciBAUjjxAJzRzeV9VSLTpump",
-   "age_s": 174,
-   "sol_in": -0.0,
-   "buys": 4,
-   "sells": 5,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 1.5,
-   "x": "https://x.com/coo_onsol",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MSTR",
-   "name": "bonded isnt paired to SPCX",
-   "mint": "676A8YAAi3XsoKChp9JHEf8As8kHTfx2D4HrXvZapump",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/captain__crunch/status/2129554582275863007",
-   "tg": false,
-   "web": "https://launchblitz.ai",
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
