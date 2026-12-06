@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:57:47Z",
+ "updated": "2026-12-06T08:58:19Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 978,
+  "flagged": 979,
   "checked": 0,
   "filtered": 0,
-  "lines": 1926,
+  "lines": 1928,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DOGWIFHAT",
-   "why": "snipe",
-   "t": "2026-12-06T08:46:23Z"
-  },
   {
    "coin": "Bitmass Tree",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "addadad",
    "why": "snipe",
    "t": "2026-12-06T08:56:57Z"
+  },
+  {
+   "coin": "Barron",
+   "why": "snipe",
+   "t": "2026-12-06T08:58:05Z"
   }
  ],
  "curve": [
@@ -2470,24 +2470,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T07:38:41Z",
-   "time": "08:38:41",
-   "agent": "SCANNER",
-   "coin": "FEPE",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 1727
-  },
-  {
-   "t": "2026-12-06T07:38:57Z",
-   "time": "08:38:57",
-   "agent": "SCANNER",
-   "coin": "CKDZ",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1728
-  },
-  {
    "t": "2026-12-06T07:38:57Z",
    "time": "08:38:57",
    "agent": "SIZER",
@@ -4268,6 +4250,24 @@
    "action": "scan",
    "text": "new pairs · 1.4 a minute · 0 watched · 5 rejected (snipe not bought: only to size 3, mayhem mode 2)",
    "n": 1926
+  },
+  {
+   "t": "2026-12-06T08:58:05Z",
+   "time": "09:58:05",
+   "agent": "SCANNER",
+   "coin": "Barron",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.9 SOL in · +5% since the create · mcap 52 SOL",
+   "n": 1927
+  },
+  {
+   "t": "2026-12-06T08:58:09Z",
+   "time": "09:58:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.6 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 2, serial launcher 1)",
+   "n": 1928
   }
  ],
  "nights": [
@@ -4486,24 +4486,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 851,
-    "last_event_age_s": 1.9,
+    "events": 854,
+    "last_event_age_s": 13.6,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14200,
+    "events": 14268,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 443,
-    "last_event_age_s": 1.4,
+    "connected": true,
+    "events": 444,
+    "last_event_age_s": 14.7,
     "errors": 31,
     "last_error": "meta.uxento.io: HTTP 404"
    }
@@ -4516,9 +4516,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.4,
+  "creates_per_min": 1.6,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 1442,
   "odd_coins": 215
  },
@@ -4567,30 +4567,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10671,
+   "sent": 10705,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10678,
+   "sent": 10712,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Barron",
+   "name": "Official Barron Trump",
+   "mint": "62UrScBW3ub4vECuazJjtafHe3PQ86fo4gENdtDipump",
+   "age_s": 14,
+   "sol_in": 0.79,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 4.0,
+   "mcap_sol": 51.4,
+   "dev_pct": 26.6,
+   "big_sell": 0.1,
+   "x": "https://x.com/BARRONTRUMP",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "MINER",
    "name": "Gave Up",
    "mint": "7LCt1zzTaJpedd1hvpkjGnr1hges1DjtKq9rxLbPpump",
-   "age_s": 1,
-   "sol_in": 4.04,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 22.5,
-   "mcap_sol": 54.7,
+   "age_s": 33,
+   "sol_in": -1.91,
+   "buys": 5,
+   "sells": 15,
+   "rise_pct": -9.8,
+   "mcap_sol": 40.2,
    "dev_pct": 22.4,
-   "big_sell": 0.0,
+   "big_sell": 1.95,
    "x": false,
    "tg": false,
    "web": false,
@@ -4601,7 +4619,7 @@
    "symbol": "addadad",
    "name": "rrr",
    "mint": "9kHue2Zi3xWYdfX6zU83xHPEpwtdq7B9Wba73Qk8pump",
-   "age_s": 50,
+   "age_s": 82,
    "sol_in": -2.98,
    "buys": 3,
    "sells": 10,
@@ -4619,7 +4637,7 @@
    "symbol": "SCUM",
    "name": "scum gates",
    "mint": "7yq1ge8y4N73DvWaFpLZoCQwGTCQzKeY2euvXKkwULx6",
-   "age_s": 72,
+   "age_s": 104,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4637,7 +4655,7 @@
    "symbol": "G20SNUB",
    "name": "G20SNUB",
    "mint": "EzusMZJwyaSYqH54cjfvWyNMVg2Np7zYaxF3zY6Kpump",
-   "age_s": 80,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4673,7 @@
    "symbol": "beer",
    "name": "beer",
    "mint": "9tthJbwERYXKFyBmMdo9RbuD3QBFat4z4qMewktvpump",
-   "age_s": 137,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
