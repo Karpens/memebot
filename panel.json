@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T23:57:36Z",
+ "updated": "2026-12-06T23:58:11Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 136,
+  "flagged": 137,
   "checked": 0,
   "filtered": 0,
-  "lines": 253,
+  "lines": 254,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QCRAB",
-   "why": "snipe",
-   "t": "2026-12-06T23:52:26Z"
-  },
   {
    "coin": "PONNYS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Qloud",
    "why": "snipe",
    "t": "2026-12-06T23:55:27Z"
+  },
+  {
+   "coin": "BACK",
+   "why": "snipe",
+   "t": "2026-12-06T23:58:04Z"
   }
  ],
  "curve": [
@@ -301,6 +301,10 @@
   [
    1796601420,
    48.9
+  ],
+  [
+   1796601480,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -309,15 +313,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T23:13:04Z",
-   "time": "00:13:04",
-   "agent": "SCANNER",
-   "coin": "IRL",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 54
-  },
   {
    "t": "2026-12-06T23:13:08Z",
    "time": "00:13:08",
@@ -2108,6 +2103,15 @@
    "action": "scan",
    "text": "new pairs · 5.2 a minute · 0 watched · 13 rejected (mayhem mode 9, snipe not bought: only to size 2, serial launcher 1)",
    "n": 253
+  },
+  {
+   "t": "2026-12-06T23:58:04Z",
+   "time": "00:58:04",
+   "agent": "SCANNER",
+   "coin": "BACK",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 254
   }
  ],
  "nights": [
@@ -2336,15 +2340,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 461,
-    "last_event_age_s": 2.9,
+    "events": 463,
+    "last_event_age_s": 7.8,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4663,
+    "events": 4716,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -2352,8 +2356,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 169,
-    "last_event_age_s": 109.6,
+    "events": 170,
+    "last_event_age_s": 7.3,
     "errors": 6,
     "last_error": "pf.jake-98f.workers.dev: HTTP 404"
    }
@@ -2366,7 +2370,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 5.2,
   "watching": 0,
   "followed": 4,
   "odd_readings": 110,
@@ -2417,23 +2421,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2932,
+   "sent": 2969,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2934,
+   "sent": 2971,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BACK",
+   "name": "We're So Back",
+   "mint": "CUFSamXHim4eaM6bbRh65zYJDLx4yD5M7PNaXzsohSbd",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/dogeofficialceo/status/2129727075137577256",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "EED",
+   "name": "eeD",
+   "mint": "5R9fXTS15251SiCEzsfdwBfjDMVMH74pgvWLNDwK4abA",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "fomo",
    "name": "fomo",
    "mint": "HGFVG8NLdAj2aNxvwtGYPSKjoXTA4jMHvhnuuWCUrGCM",
-   "age_s": 2,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2451,7 +2491,7 @@
    "symbol": "EEJ",
    "name": "Elon è jensen",
    "mint": "6oLYZB4HzmmLnnZec9YH9qzh22yGXBgy5eHkgXa8pump",
-   "age_s": 26,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2469,7 +2509,7 @@
    "symbol": "HENRY",
    "name": "Henry The Bitcoin Badger",
    "mint": "F4XcHED5wW21DfDwNJRH2bQjiAFPT6XRwiyH9b1NTgA1",
-   "age_s": 64,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2487,7 +2527,7 @@
    "symbol": "SXB",
    "name": "SixBit",
    "mint": "FJA139Gcx4E4LDQuuu3NqrGZTwbwQcs1dN4XCWJu3yPy",
-   "age_s": 109,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2505,7 +2545,7 @@
    "symbol": "CHINKBEAM",
    "name": "CHINKBEAM",
    "mint": "7uYJZXd1j2SxHkC3KgAnBbjQ5aTcZNYxPa7D1sBE6M5A",
-   "age_s": 122,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2523,7 +2563,7 @@
    "symbol": "Lostsock",
    "name": "MissingSock",
    "mint": "9dMd7bzCZjwu9TkW3GMRry3HqdZAWZX6c3AAFktFpump",
-   "age_s": 125,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2541,12 +2581,12 @@
    "symbol": "Qloud",
    "name": "Qloud",
    "mint": "CZswvrfRSWpvbwPviKymDsPUtFLU1sHdXw9qq8Yzpump",
-   "age_s": 130,
-   "sol_in": 9.49,
+   "age_s": 165,
+   "sol_in": 9.36,
    "buys": 7,
-   "sells": 30,
-   "rise_pct": 72.9,
-   "mcap_sol": 48.8,
+   "sells": 36,
+   "rise_pct": 71.7,
+   "mcap_sol": 48.5,
    "dev_pct": 0.5,
    "big_sell": 0.83,
    "x": "https://x.com/qloudfun",
@@ -2559,7 +2599,7 @@
    "symbol": "SLOP",
    "name": "SLOP TAKEOVER 2027",
    "mint": "F1NzbEQaq3i83A7eMpUi9GRbpbesxCapBMeBi7RDpump",
-   "age_s": 137,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2577,7 +2617,7 @@
    "symbol": "Inupixel",
    "name": "Inupixel",
    "mint": "9i2TwK9Z43rkXNAXEfiE7vdohgBSDUixuCS5rwuJpump",
-   "age_s": 139,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2595,12 +2635,12 @@
    "symbol": "RIZZMAS",
    "name": "RIZZMAS 4",
    "mint": "3CpEkdmunJqBD8vjihRAYaeG3wioMoyq64yK9LVUpump",
-   "age_s": 140,
-   "sol_in": 12.97,
-   "buys": 34,
-   "sells": 31,
-   "rise_pct": 97.6,
-   "mcap_sol": 62.8,
+   "age_s": 175,
+   "sol_in": 10.22,
+   "buys": 38,
+   "sells": 37,
+   "rise_pct": 74.2,
+   "mcap_sol": 55.3,
    "dev_pct": 6.6,
    "big_sell": 2.36,
    "x": "https://x.com/i/communities/1990210380807737806",
@@ -2608,78 +2648,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "HOLDCOIN",
-   "name": "Hold",
-   "mint": "73vcWHN5kAZ7x897W9XkCZ7xmzrZePsCEvjpHTx8pump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.3,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "👍",
-   "name": "👍",
-   "mint": "62x4TrMxfA3ViRtvFRDthM2ZxS9T3QRfokNMpzP57KRG",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PCAT",
-   "name": "p-ump cat",
-   "mint": "4GGKWjCm4FBr9eEfZXxprzAAUBp8NDGn9jDbEozisb3m",
-   "age_s": 162,
-   "sol_in": 3.61,
-   "buys": 7,
-   "sells": 9,
-   "rise_pct": 25.5,
-   "mcap_sol": 35.1,
-   "dev_pct": 0.0,
-   "big_sell": 3.16,
-   "x": false,
-   "tg": false,
-   "web": "https://x.com/sk1lost/status/2129726268136403382",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "Inupixel",
-   "name": "Inupixel",
-   "mint": "CfQQdf8RvbgeG3YGRWYMuCQ3Q11rKJhDbWDaLAvmpump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.2,
-   "dev_pct": 2.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
