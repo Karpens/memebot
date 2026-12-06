@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:04:29Z",
+ "updated": "2026-12-06T20:05:02Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 2473,
+  "flagged": 2474,
   "checked": 0,
   "filtered": 0,
-  "lines": 4537,
+  "lines": 4540,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SVR",
-   "why": "snipe",
-   "t": "2026-12-06T20:01:54Z"
-  },
   {
    "coin": "$PQI",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "GARY",
    "why": "snipe",
    "t": "2026-12-06T20:03:55Z"
+  },
+  {
+   "coin": "TAYLOYS",
+   "why": "snipe",
+   "t": "2026-12-06T20:04:49Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T19:09:55Z",
-   "time": "20:09:55",
-   "agent": "SCANNER",
-   "coin": "CC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2954 odd readings from 496 coins tonight",
-   "n": 4338
-  },
-  {
-   "t": "2026-12-06T19:10:16Z",
-   "time": "20:10:16",
-   "agent": "SCANNER",
-   "coin": "MOGMAS",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 1.6 SOL in · +11% since the create · mcap 31 SOL",
-   "n": 4339
-  },
-  {
-   "t": "2026-12-06T19:10:22Z",
-   "time": "20:10:22",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.2 a minute · 0 watched · 20 rejected (serial launcher 9, snipe not bought: only to size 7, mayhem mode 4)",
-   "n": 4340
-  },
-  {
    "t": "2026-12-06T19:10:31Z",
    "time": "20:10:31",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 1.1 SOL in · +6% since the create · mcap 38 SOL",
    "n": 4537
+  },
+  {
+   "t": "2026-12-06T20:04:42Z",
+   "time": "21:04:42",
+   "agent": "SCANNER",
+   "coin": "GARY",
+   "action": "migrate",
+   "text": "migrated: the curve is complete (pump-amm)",
+   "n": 4538
+  },
+  {
+   "t": "2026-12-06T20:04:49Z",
+   "time": "21:04:49",
+   "agent": "SCANNER",
+   "coin": "TAYLOYS",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.4 SOL in · +3% since the create · mcap 29 SOL",
+   "n": 4539
+  },
+  {
+   "t": "2026-12-06T20:04:51Z",
+   "time": "21:04:51",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.2 a minute · 0 watched · 16 rejected (snipe not bought: only to size 8, mayhem mode 6, serial launcher 1)",
+   "n": 4540
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 3044 (517 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 3044 (517 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,24 +4492,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1413,
-    "last_event_age_s": 6.5,
+    "events": 1417,
+    "last_event_age_s": 4.6,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15921,
-    "last_event_age_s": 0.6,
+    "events": 15969,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 809,
-    "last_event_age_s": 34.2,
+    "events": 810,
+    "last_event_age_s": 12.8,
     "errors": 54,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.0,
+  "creates_per_min": 7.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 8,
   "odd_readings": 3044,
   "odd_coins": 517
  },
@@ -4573,23 +4573,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9780,
+   "sent": 9815,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9780,
+   "sent": 9815,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "XDRK",
+   "name": "Captain X Drake",
+   "mint": "DL7GZX5vjEDijRb4VuU2tTP4WWFfVTspmqzsZee1pump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "TAYLOYS",
+   "name": "Taylor Toy Story",
+   "mint": "44QqZQFxbYxorJMRq1r6uY7EyNh7VYRGSiihgPAmX2hH",
+   "age_s": 12,
+   "sol_in": 0.45,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 3.0,
+   "mcap_sol": 28.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SAVPIR",
+   "name": "Savage Piranha",
+   "mint": "4tP78KX5cbPncbVPgUbc8dYFuda8JZHGEN7m9b2Mpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "4GBxNKaqhjVZdE6i9cKrK984WyPP9b2kF5BpimsX8YF2",
-   "age_s": 18,
+   "age_s": 51,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4604,28 +4658,10 @@
    "why": "no symbol or name"
   },
   {
-   "symbol": "GARY",
-   "name": "Gary",
-   "mint": "DxTdzVQuedcXZYZEDsfnaZq28xNb5oHRd8b3veyDpump",
-   "age_s": 34,
-   "sol_in": 62.25,
-   "buys": 28,
-   "sells": 6,
-   "rise_pct": 697.2,
-   "mcap_sol": 288.6,
-   "dev_pct": 13.0,
-   "big_sell": 5.64,
-   "x": "https://x.com/GaryDog_",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "HBrCqkVmZfAFt3GEGsWbcZwB8GnczWkCR8K7UYEXpump",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4679,7 @@
    "symbol": "decoy",
    "name": "decoy",
    "mint": "BsW9RMeXXcAp4XTG7mibwJnVK3KgF4P58J3KN2eNpump",
-   "age_s": 51,
+   "age_s": 84,
    "sol_in": -0.79,
    "buys": 1,
    "sells": 1,
@@ -4661,7 +4697,7 @@
    "symbol": "MIHAOLC",
    "name": "LowCortisolMiHao",
    "mint": "2tbyvy6iUSR7aZVvGQeomoPxuYzsY5r8xgcXX8LMpump",
-   "age_s": 57,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4715,7 @@
    "symbol": "SCUMGATES",
    "name": "Scum Gates",
    "mint": "7eS42E63NejHRe5bib2o6YY2cbBv1rLiZVxrWa9Upump",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": 0.07,
    "buys": 3,
    "sells": 1,
@@ -4697,7 +4733,7 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "2nGAZZa5h45h4Yf22e3KFrA4n1F65pdQGe6AUoi1pump",
-   "age_s": 81,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,7 +4751,7 @@
    "symbol": "SLUSH",
    "name": "Slush Fund",
    "mint": "J3qr5Wo3z3yroWDBmsvDGwJoKCKk3sZaa9jDpcEGpump",
-   "age_s": 84,
+   "age_s": 117,
    "sol_in": -3.72,
    "buys": 4,
    "sells": 3,
@@ -4733,7 +4769,7 @@
    "symbol": "ai/dec",
    "name": "AI decelerationism",
    "mint": "G2uSeYhvPfQU4AYVfSnRkVEmXkJmFefSYYtdJnUopump",
-   "age_s": 88,
+   "age_s": 121,
    "sol_in": -0.43,
    "buys": 1,
    "sells": 2,
@@ -4751,7 +4787,7 @@
    "symbol": "Goku",
    "name": "Sol Goku",
    "mint": "5AnN9aZjctMBnZwmz6bqAv5SDAhQJmjyusZiYaX2pump",
-   "age_s": 106,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4769,10 +4805,10 @@
    "symbol": "OSSI",
    "name": "Owner of Clavicular",
    "mint": "CwCGyBUhai28GpvhPiRx94oARtrK2STubNF241w5pump",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 1.05,
    "buys": 3,
-   "sells": 15,
+   "sells": 16,
    "rise_pct": 6.9,
    "mcap_sol": 31.9,
    "dev_pct": 3.4,
@@ -4787,7 +4823,7 @@
    "symbol": "$PQI",
    "name": "Pause Quantum Inu",
    "mint": "2M87xAi8ArktqtHgyaphPmbVsY6LUxP5vtt8LYfdpump",
-   "age_s": 127,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 5,
    "sells": 3,
@@ -4805,7 +4841,7 @@
    "symbol": "justice",
    "name": "justice for malaga",
    "mint": "7Skz7E5AMZZVYsWB9rwj27MXdVu4HtXet7gcZ6BTpump",
-   "age_s": 141,
+   "age_s": 174,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4818,42 +4854,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "XDRK",
-   "name": "Captain X Drake",
-   "mint": "EtVAp8zRaMTxVvBbwxBrzAesgXb72L7LM9Z52y7fpump",
-   "age_s": 148,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SVR",
-   "name": "Suns Vs",
-   "mint": "3WPxmzs3RZbD32WQ3pWN5BPBKt8uiptAFuAL6Ca9JLgg",
-   "age_s": 155,
-   "sol_in": 0.3,
-   "buys": 30,
-   "sells": 5,
-   "rise_pct": 2.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 0.0,
-   "big_sell": 0.02,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
