@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T03:24:08Z",
+ "updated": "2026-12-06T03:24:41Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 456,
+  "flagged": 457,
   "checked": 0,
   "filtered": 0,
-  "lines": 896,
+  "lines": 897,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Roblox",
-   "why": "snipe",
-   "t": "2026-12-06T03:19:02Z"
-  },
   {
    "coin": "EXCA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SS",
    "why": "snipe",
    "t": "2026-12-06T03:23:43Z"
+  },
+  {
+   "coin": "WORTHLESS",
+   "why": "snipe",
+   "t": "2026-12-06T03:24:38Z"
   }
  ],
  "curve": [
@@ -1137,15 +1137,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T02:14:07Z",
-   "time": "03:14:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 17 rejected (snipe not bought: only to size 9, mayhem mode 8)",
-   "n": 697
-  },
   {
    "t": "2026-12-06T02:14:22Z",
    "time": "03:14:22",
@@ -2936,6 +2927,15 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 12 rejected (mayhem mode 5, snipe not bought: only to size 4, serial launcher 3)",
    "n": 896
+  },
+  {
+   "t": "2026-12-06T03:24:38Z",
+   "time": "04:24:38",
+   "agent": "SCANNER",
+   "coin": "WORTHLESS",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 8.3 SOL in · +63% since the create · mcap 45 SOL",
+   "n": 897
   }
  ],
  "nights": [
@@ -3152,15 +3152,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1104,
-    "last_event_age_s": 4.5,
+    "events": 1105,
+    "last_event_age_s": 3.8,
     "errors": 6,
     "last_error": "TimeoutError: timed out while waiting for handshake response"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15992,
+    "events": 16028,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3168,8 +3168,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 458,
-    "last_event_age_s": 25.7,
+    "events": 459,
+    "last_event_age_s": 3.4,
     "errors": 20,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3182,9 +3182,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.0,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 4,
   "odd_readings": 1001,
   "odd_coins": 113
  },
@@ -3233,23 +3233,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11117,
+   "sent": 11152,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11117,
+   "sent": 11152,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WORTHLESS",
+   "name": "Worthless Coin",
+   "mint": "7q4TCdD5kgQZ1R41RnoPeqxYXjMvgzDf4Y6EZEtSpump",
+   "age_s": 3,
+   "sol_in": 7.76,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 58.4,
+   "mcap_sol": 44.3,
+   "dev_pct": 0.0,
+   "big_sell": 0.49,
+   "x": "https://x.com/NikolaiHauckx/status/2129416696351891761",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "TESTICULAR",
    "name": "TESTICULAR",
    "mint": "92FYhzeHn2UpzaG2JrH49HXCXHkZixbiK7JQTFtGpump",
-   "age_s": 4,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3267,7 +3285,7 @@
    "symbol": "SS",
    "name": "BlackSun",
    "mint": "5SkGjocbVQfjGA1Le1mSfd9m3kbayP5AW5VwCfGtpump",
-   "age_s": 26,
+   "age_s": 59,
    "sol_in": 0.53,
    "buys": 2,
    "sells": 0,
@@ -3285,12 +3303,12 @@
    "symbol": "GIF",
    "name": "dogwifgif",
    "mint": "NuS825VVfWg1thA6Yf7x7zQ9EPiirL1yBwZp4ZJpump",
-   "age_s": 42,
-   "sol_in": 4.54,
-   "buys": 18,
-   "sells": 20,
-   "rise_pct": 32.3,
-   "mcap_sol": 37.7,
+   "age_s": 75,
+   "sol_in": 2.34,
+   "buys": 20,
+   "sells": 27,
+   "rise_pct": 16.0,
+   "mcap_sol": 33.0,
    "dev_pct": 1.0,
    "big_sell": 8.47,
    "x": "https://x.com/whats_ca/status/2129416317711130724?a=Zyh_FD93JQE9L5VGqu0&s=20",
@@ -3303,7 +3321,7 @@
    "symbol": "SANTA",
    "name": "Santa Sleaze",
    "mint": "3Pbta5oGaLvszJko43H5nKpjC5rsucpfdvFGUtVbpump",
-   "age_s": 48,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3321,7 +3339,7 @@
    "symbol": "SCRVAN",
    "name": "Screaming Vandal",
    "mint": "HMKtd12cuH7mGNbHJmZaJsmjeu6HZDmqRWgM76K8pump",
-   "age_s": 51,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3339,7 +3357,7 @@
    "symbol": "QNT BULL",
    "name": "QUANT BULL",
    "mint": "HhDSr2dFnWdrb7fJJeKziX4axa2GDKdegwstoGjRpump",
-   "age_s": 57,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3357,7 +3375,7 @@
    "symbol": "QNT BULL",
    "name": "QUANT BULL",
    "mint": "7sEVEaeyZNCxDPnaUmJN6rg7qAdfpdjuRqszU8rcpump",
-   "age_s": 83,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3375,7 +3393,7 @@
    "symbol": "$HYPOCRITE",
    "name": "Hamilton The Hypocrite",
    "mint": "2KJadEBwTaKoKeE72wHjigqWBQ5vJwzTeYB2wChVpump",
-   "age_s": 105,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3393,7 +3411,7 @@
    "symbol": "wind",
    "name": "wind",
    "mint": "HaJWxrk6pa2KSabNHQaE9GktsmQ8eyLXt42U6LHSpump",
-   "age_s": 127,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3406,60 +3424,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "CALL-CHAIN",
-   "name": "CALL-CHAIN",
-   "mint": "GJhHfFtFR16L72bWvkLGvBsParKjmT4Yzr6m2N7wpump",
-   "age_s": 147,
-   "sol_in": 4.05,
-   "buys": 10,
-   "sells": 21,
-   "rise_pct": 28.8,
-   "mcap_sol": 36.1,
-   "dev_pct": 0.1,
-   "big_sell": 2.55,
-   "x": "https://x.com/Call2Chain",
-   "tg": false,
-   "web": "https://callchain.app/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Testicless",
-   "name": "Testicless",
-   "mint": "G8E4N3kSvUEHfgXN7NUA9yG11iWC68AWQKDePkCmpump",
-   "age_s": 165,
-   "sol_in": -1.48,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": -9.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 5.0,
-   "big_sell": 3.23,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "SS",
-   "name": "Santa Sleaze",
-   "mint": "BFtgz5SxZnMtGyzJ23aV6ivDCkBKJC5ES6fyPNf3pump",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.02,
-   "x": "https://x.com/santasleaze",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
