@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:39:06Z",
+ "updated": "2026-12-06T11:39:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1240,
+  "flagged": 1241,
   "checked": 0,
   "filtered": 0,
-  "lines": 2387,
+  "lines": 2388,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Qmail",
-   "why": "snipe",
-   "t": "2026-12-06T11:34:11Z"
-  },
   {
    "coin": "Nyazsche",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "FGUN",
    "why": "snipe",
    "t": "2026-12-06T11:38:50Z"
+  },
+  {
+   "coin": "SHIFTED",
+   "why": "snipe",
+   "t": "2026-12-06T11:39:14Z"
   }
  ],
  "curve": [
-  [
-   1796521144,
-   48.9
-  ],
   [
    1796521204,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796557113,
    48.9
+  ],
+  [
+   1796557173,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T10:25:41Z",
-   "time": "11:25:41",
-   "agent": "SCANNER",
-   "coin": "Samsung",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 33 SOL",
-   "n": 2188
-  },
   {
    "t": "2026-12-06T10:25:58Z",
    "time": "11:25:58",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
    "n": 2387
+  },
+  {
+   "t": "2026-12-06T11:39:14Z",
+   "time": "12:39:14",
+   "agent": "SCANNER",
+   "coin": "SHIFTED",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 7.3 SOL in · +53% since the create · mcap 45 SOL",
+   "n": 2388
   }
  ],
  "nights": [
@@ -4494,15 +4494,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1785,
-    "last_event_age_s": 15.7,
+    "events": 1788,
+    "last_event_age_s": 6.5,
     "errors": 14,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29002,
+    "events": 29047,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4510,8 +4510,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 835,
-    "last_event_age_s": 15.2,
+    "events": 836,
+    "last_event_age_s": 21.1,
     "errors": 55,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4524,9 +4524,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 8,
+  "followed": 7,
   "odd_readings": 1497,
   "odd_coins": 222
  },
@@ -4575,27 +4575,63 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20963,
+   "sent": 20994,
    "errors": 1,
    "last_error": "TimeoutError: The write operation timed out"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20980,
+   "sent": 21011,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "test",
+   "name": "test",
+   "mint": "EJJQneAHtf7MA95UCs4Pj4KjZzA5WTkLfWR2UP7GVrsx",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "SHIFTED",
+   "name": "shifted",
+   "mint": "8PRgPNg4YUQhGh2pY15TVujCNGALMbQQ21DeMfhxpump",
+   "age_s": 21,
+   "sol_in": 5.28,
+   "buys": 6,
+   "sells": 9,
+   "rise_pct": 37.5,
+   "mcap_sol": 40.0,
+   "dev_pct": 2.1,
+   "big_sell": 1.84,
+   "x": "https://x.com/tryshifted/status/2129540965241434548?a=xW3xMACCUSksQCGTZGw&s=20",
+   "tg": false,
+   "web": "https://shiftd.lol/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "FGUN",
    "name": "Frog Gunner",
    "mint": "DqrVecyqQFnCo55VfvjB57rBRWR2aAHUEt1uZs6hpump",
-   "age_s": 15,
-   "sol_in": 0.08,
-   "buys": 2,
+   "age_s": 44,
+   "sol_in": 0.1,
+   "buys": 3,
    "sells": 0,
-   "rise_pct": 0.5,
+   "rise_pct": 0.6,
    "mcap_sol": 28.7,
    "dev_pct": 1.0,
    "big_sell": 0.0,
@@ -4609,12 +4645,12 @@
    "symbol": "Fridge",
    "name": "Fridge",
    "mint": "3tbkeBbEverNEkZJLsW7bbA7KjA3X6os3zHHPf3bpump",
-   "age_s": 24,
-   "sol_in": 9.61,
-   "buys": 13,
-   "sells": 12,
-   "rise_pct": 42.4,
-   "mcap_sol": 109.5,
+   "age_s": 53,
+   "sol_in": 16.95,
+   "buys": 28,
+   "sells": 22,
+   "rise_pct": 79.8,
+   "mcap_sol": 138.2,
    "dev_pct": 42.6,
    "big_sell": 1.97,
    "x": "https://x.com/holdfridge/status/2129540863550194149",
@@ -4627,7 +4663,7 @@
    "symbol": "ALM",
    "name": "AsianLivesMatter",
    "mint": "8Xo8XwhtNQiNDkiMAdPwbWGKkiKiiLsyzvK4yi1spump",
-   "age_s": 31,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4645,7 +4681,7 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "94SQu9HCVvVAWcFNM4xFnomCybj8zFu3mBkzokKBpump",
-   "age_s": 38,
+   "age_s": 67,
    "sol_in": 5.11,
    "buys": 5,
    "sells": 0,
@@ -4663,7 +4699,7 @@
    "symbol": "QPANIC",
    "name": "Quantum Panic",
    "mint": "7GJzjAEEJFAMiV76NeEyP7gB9LYsGyR8WfM7U4nNduYc",
-   "age_s": 65,
+   "age_s": 94,
    "sol_in": -0.03,
    "buys": 9,
    "sells": 1,
@@ -4681,10 +4717,10 @@
    "symbol": "PINEAPPLE",
    "name": "Pineapple",
    "mint": "F3maqJadzqScP9GRhXbojAsVkLkLmUfYJyF15zZwNBiG",
-   "age_s": 86,
+   "age_s": 115,
    "sol_in": -0.23,
-   "buys": 6,
-   "sells": 2,
+   "buys": 7,
+   "sells": 3,
    "rise_pct": -1.5,
    "mcap_sol": 28.0,
    "dev_pct": 0.9,
@@ -4699,7 +4735,7 @@
    "symbol": "QPANIC",
    "name": "Quantum Panic",
    "mint": "puBThowVq1a7poCi4SzvufrXuiBPWaqhfLKVLDpA4Ut",
-   "age_s": 146,
+   "age_s": 175,
    "sol_in": -2.54,
    "buys": 6,
    "sells": 3,
@@ -4712,42 +4748,6 @@
    "web": "https://qpanicmeme.site",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "fomo",
-   "name": "fomo",
-   "mint": "7RAnAGYaarZbQsKedhzCfEZyb5AbDA7dWfe2PpYupump",
-   "age_s": 169,
-   "sol_in": 0.23,
-   "buys": 6,
-   "sells": 5,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 4.75,
-   "x": "https://x.com/fomo",
-   "tg": false,
-   "web": "https://fomo.family/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "연필",
-   "name": "The Anti-Al Pеncil",
-   "mint": "F2KRKXNwXTAgzJCZcwguAg7i2Lvqgio9u7qH2GMyrBK8",
-   "age_s": 178,
-   "sol_in": -2.33,
-   "buys": 35,
-   "sells": 43,
-   "rise_pct": -13.7,
-   "mcap_sol": 29.1,
-   "dev_pct": 9.6,
-   "big_sell": 4.37,
-   "x": "https://x.com/deving4R/status/2129540304394928595?a=elz6NJGZ3nD3Pnkqa60&s=20",
-   "tg": false,
-   "web": "https://kdaybreak.com/news/20261203-2pwbsa",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
