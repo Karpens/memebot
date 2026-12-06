@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:27:51Z",
+ "updated": "2026-12-06T09:28:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1013,
+  "flagged": 1014,
   "checked": 0,
   "filtered": 0,
-  "lines": 1998,
+  "lines": 1999,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "App",
-   "why": "snipe",
-   "t": "2026-12-06T09:21:05Z"
-  },
   {
    "coin": "SHILLO",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "COLOSSUS2",
    "why": "snipe",
    "t": "2026-12-06T09:27:39Z"
+  },
+  {
+   "coin": "WENLAMBO",
+   "why": "snipe",
+   "t": "2026-12-06T09:27:56Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T08:05:40Z",
-   "time": "09:05:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.8 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, mayhem mode 3, serial launcher 1)",
-   "n": 1799
-  },
-  {
    "t": "2026-12-06T08:06:40Z",
    "time": "09:06:40",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1444 odd readings from 216 coins tonight",
    "n": 1998
+  },
+  {
+   "t": "2026-12-06T09:27:56Z",
+   "time": "10:27:56",
+   "agent": "SCANNER",
+   "coin": "WENLAMBO",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 1999
   }
  ],
  "nights": [
@@ -4486,7 +4486,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1444 (216 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 1444 (216 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4494,24 +4494,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 937,
-    "last_event_age_s": 4.7,
+    "events": 941,
+    "last_event_age_s": 20.1,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17554,
+    "events": 17602,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 492,
-    "last_event_age_s": 0.4,
+    "connected": true,
+    "events": 495,
+    "last_event_age_s": 20.1,
     "errors": 38,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4524,9 +4524,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.8,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 5,
+  "followed": 8,
   "odd_readings": 1444,
   "odd_coins": 216
  },
@@ -4575,23 +4575,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12591,
+   "sent": 12626,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12598,
+   "sent": 12633,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PICOLAS",
+   "name": "He Predicted Crash",
+   "mint": "ET3TEoQy7N2A5XvqZGAqXS5do1WGUnYNf5CDFkrjpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.11,
+   "x": "https://x.com/picolas_caged/status/2129505701051445498",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "PICOLAS",
+   "name": "He Predicted Crash",
+   "mint": "BFvpt8TXp25gb7ZUGN8nQKoBRFG7h62S7b5CfpLApump",
+   "age_s": 20,
+   "sol_in": 0.11,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/picolas_caged/status/2129505701051445498",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "WENLAMBO",
+   "name": "WenLambo",
+   "mint": "FLyeUS488czxT2hEmLjbdTjQMDHsZYX7XePKLZy1pump",
+   "age_s": 28,
+   "sol_in": 0.16,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 1.1,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PQXM",
    "name": "Post Quantum X Money",
    "mint": "BEYGMUkbvuMJ5cuxs3V7mfTQb4Fh8rjjh73kcTq9DREg",
-   "age_s": 4,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,14 +4663,14 @@
    "symbol": "COLOSSUS2",
    "name": "Colossus 2",
    "mint": "2g1juP3UhZqtG62aH6oWbP5xV6qCzBU99v2nHrj4pump",
-   "age_s": 11,
-   "sol_in": 0.11,
+   "age_s": 44,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.7,
-   "mcap_sol": 28.2,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.11,
    "x": false,
    "tg": false,
    "web": false,
@@ -4627,12 +4681,12 @@
    "symbol": "SEVER",
    "name": "Sever",
    "mint": "BpoK3npY2oT9wosR9N5vMsvPxMQ1RbjERvWMBPhmpump",
-   "age_s": 57,
-   "sol_in": 0.07,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.5,
-   "mcap_sol": 29.0,
+   "age_s": 90,
+   "sol_in": -0.44,
+   "buys": 3,
+   "sells": 4,
+   "rise_pct": -2.9,
+   "mcap_sol": 28.0,
    "dev_pct": 1.7,
    "big_sell": 0.61,
    "x": "https://x.com/SeverOnSol/status/2129503039837057261",
@@ -4645,7 +4699,7 @@
    "symbol": "COSMIC",
    "name": "Cosmic Shark",
    "mint": "GJZoHisyPevrqzty7gzdHhFCqk7EaGCRqnVx74w7y8be",
-   "age_s": 80,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 1,
@@ -4663,10 +4717,10 @@
    "symbol": "COSMIC",
    "name": "Cosmic Shark",
    "mint": "GaGCGGjtr1b1LX6AsFPJMXr5fMgSro1TdUf13RByECRb",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 5,
-   "sells": 1,
+   "sells": 5,
    "rise_pct": 0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
