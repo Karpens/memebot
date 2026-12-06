@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:14:33Z",
+ "updated": "2026-12-06T10:15:02Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1108,
+  "flagged": 1109,
   "checked": 0,
   "filtered": 0,
-  "lines": 2152,
+  "lines": 2155,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CAPKOR",
-   "why": "snipe",
-   "t": "2026-12-06T10:07:50Z"
-  },
   {
    "coin": "NvS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QLOCK",
    "why": "snipe",
    "t": "2026-12-06T10:13:52Z"
+  },
+  {
+   "coin": "BADGER",
+   "why": "snipe",
+   "t": "2026-12-06T10:14:51Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T09:10:15Z",
-   "time": "10:10:15",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.0 a minute · 0 watched · 6 rejected (mayhem mode 3, snipe not bought: only to size 1, odd curve reading: virtual SOL i 1)",
-   "n": 1953
-  },
-  {
-   "t": "2026-12-06T09:11:15Z",
-   "time": "10:11:15",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.4 a minute · 0 watched · 5 rejected (mayhem mode 2, snipe not bought: only to size 1, odd curve reading: virtual SOL i 1)",
-   "n": 1954
-  },
-  {
-   "t": "2026-12-06T09:12:00Z",
-   "time": "10:12:00",
-   "agent": "SCANNER",
-   "coin": "VEIL",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 15.9 SOL in · +127% since the create · mcap 70 SOL",
-   "n": 1955
-  },
-  {
    "t": "2026-12-06T09:12:11Z",
    "time": "10:12:11",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 3, mayhem mode 3, odd curve reading: virtual SOL i 1)",
    "n": 2152
+  },
+  {
+   "t": "2026-12-06T10:14:51Z",
+   "time": "11:14:51",
+   "agent": "SCANNER",
+   "coin": "BADGER",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2153
+  },
+  {
+   "t": "2026-12-06T10:14:51Z",
+   "time": "11:14:51",
+   "agent": "SIZER",
+   "coin": "BADGER",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2154
+  },
+  {
+   "t": "2026-12-06T10:14:53Z",
+   "time": "11:14:53",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.0 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 2, no bonding curve key 1)",
+   "n": 2155
   }
  ],
  "nights": [
@@ -4486,7 +4486,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1450 (219 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1450 (219 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4494,24 +4494,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1448,
-    "last_event_age_s": 42.1,
+    "events": 1449,
+    "last_event_age_s": 11.8,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22496,
-    "last_event_age_s": 4.1,
+    "events": 22513,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 607,
-    "last_event_age_s": 41.9,
+    "events": 608,
+    "last_event_age_s": 11.2,
     "errors": 42,
     "last_error": "no uri"
    }
@@ -4524,7 +4524,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.8,
+  "creates_per_min": 2.0,
   "watching": 0,
   "followed": 3,
   "odd_readings": 1450,
@@ -4575,30 +4575,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15573,
+   "sent": 15604,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15580,
+   "sent": 15611,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BADGER",
+   "name": "Baron Badger",
+   "mint": "HzBV3pyz7E3zAb6qzZ8VyyUZDoum8nZ14RFiJNdkpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QLOCK",
    "name": "qlock",
    "mint": "5yqxU92MiNE8KYjKbw2aWPDEkd3ka1UgHTPqBAhvpump",
-   "age_s": 42,
-   "sol_in": 14.91,
-   "buys": 9,
-   "sells": 16,
-   "rise_pct": 121.2,
-   "mcap_sol": 64.3,
+   "age_s": 71,
+   "sol_in": 0.76,
+   "buys": 14,
+   "sells": 26,
+   "rise_pct": 5.0,
+   "mcap_sol": 30.5,
    "dev_pct": 2.1,
-   "big_sell": 2.36,
+   "big_sell": 3.98,
    "x": "https://x.com/qlocklol/status/2129519433655984195?a=1_ePuGXjk2gdfjOPxtg&s=20",
    "tg": false,
    "web": "https://qlock.lol/",
@@ -4609,7 +4627,7 @@
    "symbol": "SNPL2",
    "name": "Snipe Live 2",
    "mint": "46eLh5gG2LtVXXzQacWD5ztYNQ6G71UHipduX5mTML6G",
-   "age_s": 62,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4627,7 +4645,7 @@
    "symbol": "DGM",
    "name": "DOGEMC",
    "mint": "HgEEVWKneY7VGbZS9RAat3hWZFNfenLkbGVdB3QHpump",
-   "age_s": 69,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4645,7 +4663,7 @@
    "symbol": "COL2",
    "name": "Colossus 2",
    "mint": "B3YvUysiybdoQqmn58Ymx1jVVawoA2rknWqGKKJqpump",
-   "age_s": 75,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4663,7 +4681,7 @@
    "symbol": "SINGULARIT",
    "name": "The Singularity",
    "mint": "EpwPHT6uBLgXkFbrvT9aVaMDHkvN7Cxg6KqCqhqx69an",
-   "age_s": 123,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4676,42 +4694,6 @@
    "web": false,
    "status": "rejected: no bonding curve key",
    "why": "no bonding curve key"
-  },
-  {
-   "symbol": "DGM",
-   "name": "DOGEMC",
-   "mint": "EQGFcK6CT7s1KdvnZj7ohcnCNzEcS1Kt5VqXdM4Apump",
-   "age_s": 167,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BOUNCE",
-   "name": "Bouncing Cat",
-   "mint": "BMiMagPzsFahpi4EE76GiKBs56QoDZVby7myNBh7pump",
-   "age_s": 168,
-   "sol_in": -3.32,
-   "buys": 38,
-   "sells": 59,
-   "rise_pct": -17.6,
-   "mcap_sol": 33.2,
-   "dev_pct": 17.9,
-   "big_sell": 4.45,
-   "x": "https://x.com/devilsiopf/status/2129519067878879709",
-   "tg": false,
-   "web": "https://www.bouncingcat.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
