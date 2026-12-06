@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:56:44Z",
+ "updated": "2026-12-06T16:57:13Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1929,
+  "flagged": 1930,
   "checked": 0,
   "filtered": 0,
-  "lines": 3629,
+  "lines": 3631,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MJ",
-   "why": "snipe",
-   "t": "2026-12-06T16:52:40Z"
-  },
   {
    "coin": "BOPS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Misviork",
    "why": "snipe",
    "t": "2026-12-06T16:55:28Z"
+  },
+  {
+   "coin": "AMC",
+   "why": "snipe",
+   "t": "2026-12-06T16:57:07Z"
   }
  ],
  "curve": [
-  [
-   1796540193,
-   48.9
-  ],
   [
    1796540253,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796576156,
    48.9
+  ],
+  [
+   1796576216,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T16:11:35Z",
-   "time": "17:11:35",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 9, serial launcher 2)",
-   "n": 3430
-  },
-  {
-   "t": "2026-12-06T16:11:55Z",
-   "time": "17:11:55",
-   "agent": "SCANNER",
-   "coin": "CI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2396 odd readings from 337 coins tonight",
-   "n": 3431
-  },
   {
    "t": "2026-12-06T16:12:09Z",
    "time": "17:12:09",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.4905 is not 30 + real SOL 0 (off -29.51 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2782 odd readings from 386 coins tonight",
    "n": 3629
+  },
+  {
+   "t": "2026-12-06T16:56:57Z",
+   "time": "17:56:57",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.4 a minute · 1 watched · 18 rejected (serial launcher 10, snipe not bought: only to size 5, mayhem mode 3) · closest RRR: no curve reading yet",
+   "n": 3630
+  },
+  {
+   "t": "2026-12-06T16:57:07Z",
+   "time": "17:57:07",
+   "agent": "SCANNER",
+   "coin": "AMC",
+   "action": "flag",
+   "text": "snipe · first reading 1.2 s after the create · 4.6 SOL in · +33% since the create · mcap 37 SOL",
+   "n": 3631
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 2782 (386 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 2784 (386 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,25 +4492,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1683,
-    "last_event_age_s": 1.7,
+    "events": 1684,
+    "last_event_age_s": 7.2,
     "errors": 8,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 25866,
+    "events": 25908,
     "last_event_age_s": 0.0,
-    "errors": 37,
+    "errors": 66,
     "last_error": "5Cywpd5G: not a curve account (0 bytes)"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1178,
-    "last_event_age_s": 36.8,
-    "errors": 79,
+    "events": 1180,
+    "last_event_age_s": 7.0,
+    "errors": 80,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -4522,10 +4522,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 5.2,
   "watching": 1,
-  "followed": 16,
-  "odd_readings": 2782,
+  "followed": 15,
+  "odd_readings": 2784,
   "odd_coins": 386
  },
  "learner": {
@@ -4573,23 +4573,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19523,
+   "sent": 19554,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19484,
+   "sent": 19515,
    "errors": 7,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "AMC",
+   "name": "AtomicMailCrypto",
+   "mint": "57AgjHqFdzpxnFSzdqFntAwuQJC72YdFJs9oK5QCpump",
+   "age_s": 7,
+   "sol_in": 6.11,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 44.9,
+   "mcap_sol": 40.5,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/atomicmailcrypt",
+   "tg": false,
+   "web": "https://atomicmailcrypto.xyz/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Assdaq",
    "name": "Assdaq",
    "mint": "4wbr1HprQCYtEbcE3dBuTQzgok8xtpX4AGRa2bwWP6uo",
-   "age_s": 1,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4607,7 +4625,7 @@
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "FNXHP43GMvQgEPLk1uqh63aeWxZ6rMJcXHhXq4PMpump",
-   "age_s": 9,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4643,7 @@
    "symbol": "Betrayed",
    "name": "STARLINK BETRAYAL?!",
    "mint": "DizZ1YTsuK9UzaxUL6TWuMKSQvDk9m8PXwjw6jH3pump",
-   "age_s": 35,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4661,7 @@
    "symbol": "RRR",
    "name": "REERRR",
    "mint": "5Cywpd5GFjocPbHjzP3Sffaok6Z5tMn1ypTEANhWxqb9",
-   "age_s": 36,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,12 +4679,12 @@
    "symbol": "JH",
    "name": "JensenHuang",
    "mint": "4SdPp6oX6W7GkjwBLXziSEX7e4R4SZqCxBsR1qkYpump",
-   "age_s": 58,
-   "sol_in": 0.2,
-   "buys": 1,
+   "age_s": 87,
+   "sol_in": 0.26,
+   "buys": 3,
    "sells": 0,
-   "rise_pct": 1.3,
-   "mcap_sol": 28.7,
+   "rise_pct": 1.7,
+   "mcap_sol": 28.8,
    "dev_pct": 0.7,
    "big_sell": 0.0,
    "x": false,
@@ -4679,7 +4697,7 @@
    "symbol": "nothing",
    "name": "buy and do nothing",
    "mint": "6bBgutquGzhCweH8uN1XUsmXyYki1zQDWemqMbu1oHXk",
-   "age_s": 68,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4697,7 +4715,7 @@
    "symbol": "Misviork",
    "name": "Misviork",
    "mint": "misV9aaQHZ5pWYKKmAB146fE9vR46SWHfT7vS9xuEXM",
-   "age_s": 76,
+   "age_s": 105,
    "sol_in": -1.58,
    "buys": 1,
    "sells": 6,
@@ -4715,7 +4733,7 @@
    "symbol": "Pulse",
    "name": "Pulse",
    "mint": "49SijdUTFw7tNUd81oP7poV7mubCSqr7N3gZvJ37avXM",
-   "age_s": 83,
+   "age_s": 112,
    "sol_in": -1.83,
    "buys": 0,
    "sells": 1,
@@ -4733,7 +4751,7 @@
    "symbol": "EG",
    "name": "Elon Gates",
    "mint": "9Eb4qDmpMdWAqPH9byAS9z9vSkPpJCLvNGC3kpSWpump",
-   "age_s": 89,
+   "age_s": 118,
    "sol_in": -1.0,
    "buys": 2,
    "sells": 5,
@@ -4751,7 +4769,7 @@
    "symbol": "SMC",
    "name": "Smart Money Cat",
    "mint": "AACZQN2MgcmtxXVxL47XCzTQCjwXeokbjbMeeuYcpump",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.05,
    "buys": 2,
    "sells": 4,
@@ -4769,7 +4787,7 @@
    "symbol": "CASINU",
    "name": "Casinu",
    "mint": "DvMDwq9zTg2NmjL1tPAw5K6zEYFD61oWVts5t6YPfQon",
-   "age_s": 119,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4787,7 +4805,7 @@
    "symbol": "VAULT",
    "name": "TEK WORKS",
    "mint": "12uuKiY53Bjcgg6ptdgoF5BShDfaJEguxE2h9eHrn5DL",
-   "age_s": 130,
+   "age_s": 159,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4805,7 +4823,7 @@
    "symbol": "VAULT",
    "name": "TEK WORKS",
    "mint": "4WejZJ383CiefF1sQAQCKraoq4Yv8drwmiMKhabwAnH9",
-   "age_s": 131,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4823,7 +4841,7 @@
    "symbol": "VAULT",
    "name": "TEK WORKS",
    "mint": "9D6rZU4PZ2CNZJf88ULhhavB6NmxeAePGdpe3W9Qz7gk",
-   "age_s": 132,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4841,7 +4859,7 @@
    "symbol": "VAULT",
    "name": "TEK WORKS",
    "mint": "HRLVifvb8WBUD53eYp4XQsAyjFCgBM23n3J2K9yFYNBX",
-   "age_s": 133,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4859,7 +4877,7 @@
    "symbol": "VAULT",
    "name": "TEK WORKS",
    "mint": "3iL3wEZ2WVrbgXTRiq7ga26a1NFtNAP2pHrrLzJ5jxSC",
-   "age_s": 134,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4872,78 +4890,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BULLSHIFT",
-   "name": "Bull Shift",
-   "mint": "7jNRz7m1jjqZugbKV6NuUaMYr2ZbcpeLkoS8SZewpump",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.69,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "cashcow",
-   "name": "cashcow",
-   "mint": "7oNWcJbSDpP2VSaZeQGas6x6zRgcZY2f3Lym6ZTKw17n",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/xyzsdfgsdfsdf/status/2129620330830336149",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 52 more coins in 60 min",
-   "why": "serial launcher: 52 more coins in 60 min"
-  },
-  {
-   "symbol": "DESERVED",
-   "name": "Is this Deserved?",
-   "mint": "utdZgkDjinVfcyzAPk8uVfEwiVcniAM4ymnusW9pump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "DhgLWejs7UsUic4FBy7isxpnvc4oiGnJ1HsZ8nEevjvJ",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 34.9,
-   "dev_pct": 11.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
   }
  ],
  "strategies": [
