@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:34:33Z",
+ "updated": "2026-12-06T14:35:01Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1611,
+  "flagged": 1612,
   "checked": 0,
   "filtered": 0,
-  "lines": 3016,
+  "lines": 3018,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FREE WILLY",
-   "why": "snipe",
-   "t": "2026-12-06T14:29:33Z"
-  },
   {
    "coin": "BROKE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Roburt",
    "why": "snipe",
    "t": "2026-12-06T14:33:57Z"
+  },
+  {
+   "coin": "MINER",
+   "why": "snipe",
+   "t": "2026-12-06T14:34:57Z"
   }
  ],
  "curve": [
-  [
-   1796531644,
-   48.9
-  ],
   [
    1796531704,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796567636,
    48.9
+  ],
+  [
+   1796567696,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T13:33:33Z",
-   "time": "14:33:33",
-   "agent": "SCANNER",
-   "coin": "交易所",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · -0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2817
-  },
-  {
-   "t": "2026-12-06T13:33:37Z",
-   "time": "14:33:37",
-   "agent": "SCANNER",
-   "coin": "CHUDDA",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 1.7 SOL in · +8% since the create · mcap 54 SOL",
-   "n": 2818
-  },
   {
    "t": "2026-12-06T13:33:44Z",
    "time": "14:33:44",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 3016
+  },
+  {
+   "t": "2026-12-06T14:34:45Z",
+   "time": "15:34:45",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, mayhem mode 4, serial launcher 3)",
+   "n": 3017
+  },
+  {
+   "t": "2026-12-06T14:34:57Z",
+   "time": "15:34:57",
+   "agent": "SCANNER",
+   "coin": "MINER",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 3018
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1914 (264 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1914 (264 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,15 +4492,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 817,
-    "last_event_age_s": 9.3,
+    "events": 818,
+    "last_event_age_s": 4.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14193,
+    "events": 14238,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4508,8 +4508,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 577,
-    "last_event_age_s": 7.8,
+    "events": 578,
+    "last_event_age_s": 4.4,
     "errors": 26,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 9,
+  "followed": 8,
   "odd_readings": 1914,
   "odd_coins": 264
  },
@@ -4573,23 +4573,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10444,
+   "sent": 10474,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10405,
+   "sent": 10435,
    "errors": 7,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "MINER",
+   "name": "The miner",
+   "mint": "FUm1UsCvkhcuWbpHXvAi9zKF5bqLzvQjJRpvcwBnpump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.6,
+   "dev_pct": 1.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "TH",
    "name": "Treasure Heroes",
    "mint": "DU5pgpdS8xLQUCAHgxY37GU9UAeKkKq9xbYsmDAGgShi",
-   "age_s": 9,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4607,7 +4625,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "7gLnY5SYR42bcijmkybEA8mrvxqJ2izKSqwfxoBVaeJG",
-   "age_s": 28,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,12 +4643,12 @@
    "symbol": "Roburt",
    "name": "The Poor Dad",
    "mint": "HXBYdcwnUzmAQa8YJDAMoo1ur7abRBMAv8XxNpsmvdax",
-   "age_s": 37,
-   "sol_in": 39.91,
-   "buys": 16,
-   "sells": 19,
-   "rise_pct": 388.8,
-   "mcap_sol": 165.0,
+   "age_s": 65,
+   "sol_in": 45.8,
+   "buys": 30,
+   "sells": 33,
+   "rise_pct": 470.9,
+   "mcap_sol": 192.7,
    "dev_pct": 9.6,
    "big_sell": 3.12,
    "x": "https://x.com/deving4R/status/2129584974441357475?s=20",
@@ -4643,7 +4661,7 @@
    "symbol": "QPB",
    "name": "perfect runner",
    "mint": "J5dZssiwUMZQUgRMpB7WTnDicy48sVCXSy5GYtgZV6c7",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4679,7 @@
    "symbol": "QPB",
    "name": "perfect runner",
    "mint": "8ArpzAi2GWgqq32jmpq3p98bYWQACTAYUnJogbQ9MgyN",
-   "age_s": 42,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4679,7 +4697,7 @@
    "symbol": "GATESNOT",
    "name": "Gatesnot",
    "mint": "239p7dwZPdhYb1tPnh4CQYaW65U4uFCB2FSYxRHVpump",
-   "age_s": 93,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4697,7 +4715,7 @@
    "symbol": "QCATS",
    "name": "Quantum Cats",
    "mint": "CAT5xTZQYymqrY6cSzCqeEpMgHjSb8eezMTLFzNb4MH",
-   "age_s": 98,
+   "age_s": 126,
    "sol_in": -4.61,
    "buys": 1,
    "sells": 10,
@@ -4715,7 +4733,7 @@
    "symbol": "BitMind",
    "name": "BitMind",
    "mint": "rR6xJvRTciry1MCp89AL6LLguR4HuPzrNTAyKBaqhgM",
-   "age_s": 120,
+   "age_s": 148,
    "sol_in": -3.03,
    "buys": 9,
    "sells": 13,
@@ -4733,7 +4751,7 @@
    "symbol": "GREG",
    "name": "Greg Heffley dancing Elf",
    "mint": "8255GTWEcKhnuHX3GePhp5GnMNZcNknibDodvYKfpump",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": 1.89,
    "buys": 5,
    "sells": 3,
@@ -4751,47 +4769,11 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "Fk8Ch3i1JNViLuJmczkDLVY8tSJny77YbiJJJkqTmEYn",
-   "age_s": 129,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "QPB",
-   "name": "Quantum Proof Badger",
-   "mint": "3DxTojFc2XEWxkGoe6GgBRd7vfLpwHA3CETRGhrwq3Ln",
    "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/i/status/2129584611651182809",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
-  },
-  {
-   "symbol": "htp",
-   "name": "how to pepe?",
-   "mint": "DCUvexDvMeceN3gaJVizdeSqG7gFQeDY7usokuHapump",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
    "big_sell": 0.0,
@@ -4800,24 +4782,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "BACK",
-   "name": "Back To Work",
-   "mint": "8TBXY4XXpYhCk5fbW88xQEEMJrNbcEPUFcRBnanipump",
-   "age_s": 173,
-   "sol_in": 0.08,
-   "buys": 5,
-   "sells": 2,
-   "rise_pct": 0.5,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.6,
-   "big_sell": 0.74,
-   "x": "https://x.com/BackToWorkOnSOL",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
