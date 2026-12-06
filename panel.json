@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:25:12Z",
+ "updated": "2026-12-06T22:25:45Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 2845,
+  "flagged": 2846,
   "checked": 0,
   "filtered": 0,
-  "lines": 5140,
+  "lines": 5142,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QSAURZ",
-   "why": "snipe",
-   "t": "2026-12-06T22:18:37Z"
-  },
   {
    "coin": "JUNI",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "DECOY",
    "why": "snipe",
    "t": "2026-12-06T22:22:51Z"
+  },
+  {
+   "coin": "0xc",
+   "why": "snipe",
+   "t": "2026-12-06T22:25:32Z"
   }
  ],
  "curve": [
-  [
-   1796559896,
-   48.9
-  ],
   [
    1796559956,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796595860,
    48.9
+  ],
+  [
+   1796595920,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T21:36:27Z",
-   "time": "22:36:27",
-   "agent": "SCANNER",
-   "coin": "COOKINU",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3150 odd readings from 546 coins tonight",
-   "n": 4941
-  },
-  {
-   "t": "2026-12-06T21:36:42Z",
-   "time": "22:36:42",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.6 a minute · 0 watched · 28 rejected (serial launcher 11, snipe not bought: only to size 8, mayhem mode 4)",
-   "n": 4942
-  },
   {
    "t": "2026-12-06T21:36:51Z",
    "time": "22:36:51",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 5.8 a minute · 0 watched · 16 rejected (serial launcher 7, mayhem mode 6, snipe not bought: only to size 1)",
    "n": 5140
+  },
+  {
+   "t": "2026-12-06T22:25:32Z",
+   "time": "23:25:32",
+   "agent": "SCANNER",
+   "coin": "0xc",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 16.4 SOL in · +137% since the create · mcap 68 SOL",
+   "n": 5141
+  },
+  {
+   "t": "2026-12-06T22:25:32Z",
+   "time": "23:25:32",
+   "agent": "SIZER",
+   "coin": "0xc",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 5142
   }
  ],
  "nights": [
@@ -4490,7 +4490,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 3255 (574 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 3256 (574 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4498,24 +4498,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2632,
-    "last_event_age_s": 9.2,
+    "events": 2636,
+    "last_event_age_s": 10.8,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29243,
-    "last_event_age_s": 4.5,
+    "events": 29267,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1517,
-    "last_event_age_s": 7.7,
+    "events": 1520,
+    "last_event_age_s": 10.8,
     "errors": 133,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4528,10 +4528,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 6.0,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 3255,
+  "followed": 9,
+  "odd_readings": 3256,
   "odd_coins": 574
  },
  "learner": {
@@ -4579,23 +4579,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18765,
+   "sent": 18800,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18765,
+   "sent": 18800,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CNN",
+   "name": "BREAKING",
+   "mint": "ar1wuD1DXkyjNPjG1Wr4F7Fr4qFhNXEGWnGyXT5pump",
+   "age_s": 10,
+   "sol_in": 0.16,
+   "buys": 4,
+   "sells": 0,
+   "rise_pct": 1.0,
+   "mcap_sol": 32.7,
+   "dev_pct": 7.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/CNN",
+   "tg": false,
+   "web": "https://www.instagram.com/cnn/",
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  },
+  {
+   "symbol": "Barron",
+   "name": "Official Barron Trump",
+   "mint": "EDUhduWfW5HbL2t3x8Y3sMd4YRfz3MgMVvgiHMerpump",
+   "age_s": 11,
+   "sol_in": 0.34,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 1.7,
+   "mcap_sol": 50.3,
+   "dev_pct": 26.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/BARRONTRUMP",
+   "tg": false,
+   "web": "https://officialbarrontrump.us/",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "0xc",
+   "name": "/exe0xc[activate]",
+   "mint": "Hk6SvMAuMqWp4ChRQ5YMwwEAVVks14MR2dzDhkg4pump",
+   "age_s": 12,
+   "sol_in": 13.77,
+   "buys": 2,
+   "sells": 8,
+   "rise_pct": 111.3,
+   "mcap_sol": 60.5,
+   "dev_pct": 1.2,
+   "big_sell": 2.06,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Pomp it",
+   "name": "Pomp it",
+   "mint": "GheHS1o7oM2m1tTafYWhqEvEqdGMsA7iRfGJBuhPpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 2.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Jewcoin",
    "name": "Jewcoin",
    "mint": "D871hNaNX87EjTC4FpiZdDkikAReaYcsEyt9vzGp52jj",
-   "age_s": 9,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,7 +4685,7 @@
    "symbol": "TP",
    "name": "thielpill",
    "mint": "FGHimcW4FDhPmwXNkbVCaYnD2kXZ8LV1dm4udzabTXiv",
-   "age_s": 23,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4703,7 @@
    "symbol": "SD",
    "name": "screaming dog",
    "mint": "CeNyAuBbkzZLXautWt2CtYYhymetrpSCDiyCiEjvpump",
-   "age_s": 23,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4721,7 @@
    "symbol": "COCKROACH",
    "name": "Multi Cycle Cockroach",
    "mint": "wRvrozK7tE1Mj7o5FDvGWUVHmtSeEvWsNPB2tC9PjFF",
-   "age_s": 37,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4739,7 @@
    "symbol": "SCAM",
    "name": "SCAM COIN",
    "mint": "5siCp7fQXGPfL9vr193RAyZhL7rkV3FcchnapHdzpump",
-   "age_s": 45,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4757,7 @@
    "symbol": "CNN",
    "name": "BREAKING",
    "mint": "AY5U9Jyzyvyvzu2JuovAhFF9R1yqF5HzrrSzC9spump",
-   "age_s": 49,
+   "age_s": 82,
    "sol_in": -2.0,
    "buys": 5,
    "sells": 2,
@@ -4703,7 +4775,7 @@
    "symbol": "Trump man",
    "name": "Trump man",
    "mint": "6DumH7HCitETFbBwqrGtnpjDb8gLxqfHGiFkJsgzpump",
-   "age_s": 73,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4793,7 @@
    "symbol": "Lil Pump",
    "name": "Lil Pump",
    "mint": "HwyvJGoQWHwSSyyxKQqzVqn1TfATZbP2uQAi3E6GudMS",
-   "age_s": 74,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4811,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "EyMrt1eFZ6wCQ8qLxQUgykHhbxFKXXH8tmRgHwnApump",
-   "age_s": 106,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4757,11 +4829,11 @@
    "symbol": "CNN",
    "name": "BREAKING",
    "mint": "hpAkTaK29JqhXwZSh34yFXM9Nkrk9f1ADYwQMnfpump",
-   "age_s": 118,
-   "sol_in": -2.0,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": -12.0,
+   "age_s": 151,
+   "sol_in": -1.96,
+   "buys": 8,
+   "sells": 4,
+   "rise_pct": -11.8,
    "mcap_sol": 28.5,
    "dev_pct": 7.5,
    "big_sell": 2.31,
@@ -4775,7 +4847,7 @@
    "symbol": "Trump man",
    "name": "Trump man",
    "mint": "XicHoqq6Qrpo9vfouSoFgricXCQyiiQ9XHQvyCVpump",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,7 +4865,7 @@
    "symbol": "DECOY",
    "name": "Decoy",
    "mint": "4o7mAgvjJBonBweH4raW2MqFHm8JNdfHv9rkLs1spump",
-   "age_s": 140,
+   "age_s": 173,
    "sol_in": -0.14,
    "buys": 8,
    "sells": 3,
@@ -4806,60 +4878,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "USD",
-   "name": "Useless Shit Dollar",
-   "mint": "8aTkx95z22hB89fsorfCDtUTi6fz9a24DLvxnwPZxzL3",
-   "age_s": 148,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 40.6,
-   "dev_pct": 18.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "CNN",
-   "name": "BREAKING",
-   "mint": "dMfSjApW4kHQ8M7du9uikF4UDNj5eJUYjErgP1cpump",
-   "age_s": 167,
-   "sol_in": -1.94,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": -11.7,
-   "mcap_sol": 28.6,
-   "dev_pct": 7.5,
-   "big_sell": 2.31,
-   "x": "https://x.com/CNN",
-   "tg": false,
-   "web": "https://www.instagram.com/cnn/",
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "AROMA",
-   "name": "Aroma",
-   "mint": "J57WncMAVc4yRaTsiyDZtmS3TmV4iVFWZJHKwPiHpump",
-   "age_s": 168,
-   "sol_in": 0.09,
-   "buys": 4,
-   "sells": 1,
-   "rise_pct": 0.6,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.4,
-   "big_sell": 0.2,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
