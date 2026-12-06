@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:30:56Z",
+ "updated": "2026-12-06T17:31:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1985,
   "checked": 0,
   "filtered": 0,
-  "lines": 3770,
+  "lines": 3773,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796542233,
-   48.9
-  ],
   [
    1796542293,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796578196,
    48.9
+  ],
+  [
+   1796578280,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T16:43:41Z",
-   "time": "17:43:41",
-   "agent": "SCANNER",
-   "coin": "QOOMER",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.2 SOL in · +1% since the create · mcap 30 SOL",
-   "n": 3571
-  },
-  {
-   "t": "2026-12-06T16:43:41Z",
-   "time": "17:43:41",
-   "agent": "SIZER",
-   "coin": "QOOMER",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 3572
-  },
-  {
-   "t": "2026-12-06T16:43:51Z",
-   "time": "17:43:51",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, mayhem mode 3, serial launcher 1)",
-   "n": 3573
-  },
   {
    "t": "2026-12-06T16:44:09Z",
    "time": "17:44:09",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 6.4 a minute · 0 watched · 18 rejected (snipe not bought: last min of th 7, mayhem mode 5, serial launcher 3)",
    "n": 3770
+  },
+  {
+   "t": "2026-12-06T17:31:20Z",
+   "time": "18:31:20",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 3771
+  },
+  {
+   "t": "2026-12-06T17:31:20Z",
+   "time": "18:31:20",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 3772
+  },
+  {
+   "t": "2026-12-06T17:31:31Z",
+   "time": "18:31:31",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
+   "n": 3773
   }
  ],
  "nights": [
@@ -4484,34 +4484,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 35 watched · ws off · odd curve readings 2864 (430 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 2864 (430 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 1895,
-    "last_event_age_s": 6.5,
-    "errors": 8,
-    "last_error": "closed: no close frame received or sent"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 5.6,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": false,
-    "events": 27817,
-    "last_event_age_s": 0.8,
-    "errors": 181,
-    "last_error": "5Cywpd5G: not a curve account (0 bytes)"
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "metadata",
     "connected": false,
-    "events": 1313,
-    "last_event_age_s": 5.2,
-    "errors": 96,
-    "last_error": "arweave.net: HTTP 302"
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 8,
+  "followed": 0,
   "odd_readings": 2864,
   "odd_coins": 430
  },
@@ -4573,287 +4573,35 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21707,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21668,
-   "errors": 7,
-   "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
+   "sent": 18,
+   "errors": 0,
+   "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "Calvius",
-   "name": "Calvius",
-   "mint": "2SeqJFm8fJtc7t5QRLSTHpX75c6i1TkoLLZJTyHvmvMp",
-   "age_s": 6,
+   "symbol": "QNTC",
+   "name": "QUANTISTIC COMPUTER",
+   "mint": "GhsgcyspmeMt8t3qC7ojwqMY31N79mBYE8NiHDEspump",
+   "age_s": 5,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "sponge",
-   "name": "Spongebob Squarepants",
-   "mint": "FE5VZAjrpGTQykF9fjC2GrympGZPGFdTUFCxE5vSpump",
-   "age_s": 8,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.6,
-   "dev_pct": 1.2,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "SpaceX",
-   "name": "SpaceX",
-   "mint": "7p6PgjaFWtKWYJuPESep66ik1jngrLarRQYCGAwKpump",
-   "age_s": 27,
-   "sol_in": 4.98,
-   "buys": 5,
-   "sells": 0,
-   "rise_pct": 35.9,
-   "mcap_sol": 38.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/SpaceX",
-   "tg": false,
-   "web": "http://spacex.com/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Blip",
-   "name": "Blip",
-   "mint": "B9m1gqRCT9m86N5VzUSVBokGuJCJADTNRjfxYCwLXLia",
-   "age_s": 43,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.02,
-   "x": "https://x.com/NextDropFun",
-   "tg": "https://t.me/NextDropFun",
-   "web": "https://nextdrop.fun/drop/blip/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "QCAT",
-   "name": "Quantum Cat",
-   "mint": "EoQzZKbUjFUNRQ3pLwXc7dgTh9b16VJvVnzRFoHyZ6fQ",
-   "age_s": 44,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "Drive",
-   "name": "Drive",
-   "mint": "fVNDBFdcr6P6wFLA6ZbKoFphKRyPbxF3jQxYbJLpump",
-   "age_s": 48,
-   "sol_in": 0.04,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "STARMAN",
-   "name": "STARMAN",
-   "mint": "3vmDfrnCBcXveWihZfuEMQXen1QdUUQwrqWX9QCBXh1f",
-   "age_s": 61,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "dihvidends",
-   "name": "dihvidends",
-   "mint": "FYNPM8GSHSmSexbB2Ru7BDuUBYU2QzMVzSHAijsc9hZv",
-   "age_s": 66,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Dihvidends_PF/status/2129629007784100130",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 68 more coins in 60 min",
-   "why": "serial launcher: 68 more coins in 60 min"
-  },
-  {
-   "symbol": "PATRICK",
-   "name": "just PATRICK",
-   "mint": "5GzpHbSfrkTFEfvkiuAK2KBc5o3fhLb7SBhb9gZepump",
-   "age_s": 93,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "RALLY",
-   "name": "Santa Clause Rally",
-   "mint": "CEhyho9AnFYFJJMYL9k6tjypkCHP9BK9voiojp1KZR7F",
-   "age_s": 104,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/kuantkid/status/2129629204224602317",
-   "tg": false,
-   "web": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-rally-real-sort-200902788.html",
-   "status": "rejected: serial launcher: 67 more coins in 60 min",
-   "why": "serial launcher: 67 more coins in 60 min"
-  },
-  {
-   "symbol": "igonedrill",
-   "name": "igonedrill",
-   "mint": "3xsXGAQVq2CJX6Tqy5662EFw4BAUovDRjDx4zhPnpump",
-   "age_s": 107,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SCR",
-   "name": "Santa Clause Rally",
-   "mint": "GEKSm6AF92JN6kWAkzEiWUw6DBCX1b2coVeJcYW6pump",
-   "age_s": 109,
-   "sol_in": -2.23,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -13.4,
-   "mcap_sol": 28.0,
-   "dev_pct": 7.4,
-   "big_sell": 2.37,
-   "x": "https://x.com/kuantkid/status/2129629204224602317",
-   "tg": false,
-   "web": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-rally-real-sort-200902788.html",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "SOL",
-   "name": "Dogee dancing",
-   "mint": "FmMuaiEER6XxxoYQ6Fe9n4q9gzBST6HrjzqWgXzipump",
-   "age_s": 111,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "$TITTY",
-   "name": "Milky Ones",
-   "mint": "4Tuobqjh87j5mmqJ6FGjzMLVV2GX7Tp1xS7HjbMTpump",
-   "age_s": 130,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "EPOS",
-   "name": "Epos",
-   "mint": "5w9uY3CK4KrprjY2E5RZre8mPvbv6oXVJqsHbmLoE7Bt",
-   "age_s": 136,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.8,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
