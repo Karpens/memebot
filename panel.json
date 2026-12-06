@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:51:37Z",
+ "updated": "2026-12-06T08:52:03Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 973,
+  "flagged": 974,
   "checked": 0,
   "filtered": 0,
-  "lines": 1914,
+  "lines": 1915,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SI",
-   "why": "snipe",
-   "t": "2026-12-06T08:43:56Z"
-  },
   {
    "coin": "Anthropic",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "クマ",
    "why": "snipe",
    "t": "2026-12-06T08:49:46Z"
+  },
+  {
+   "coin": "Picolas",
+   "why": "snipe",
+   "t": "2026-12-06T08:52:01Z"
   }
  ],
  "curve": [
@@ -2446,15 +2446,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T07:33:59Z",
-   "time": "08:33:59",
-   "agent": "SCANNER",
-   "coin": "Barron",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.4 SOL in · +2% since the create · mcap 50 SOL",
-   "n": 1715
-  },
-  {
    "t": "2026-12-06T07:34:06Z",
    "time": "08:34:06",
    "agent": "SCANNER",
@@ -4244,6 +4235,15 @@
    "action": "scan",
    "text": "new pairs · 2.2 a minute · 0 watched · 7 rejected (mayhem mode 4, snipe not bought: only to size 2, no bonding curve key 1)",
    "n": 1914
+  },
+  {
+   "t": "2026-12-06T08:52:01Z",
+   "time": "09:52:01",
+   "agent": "SCANNER",
+   "coin": "Picolas",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 3.5 SOL in · +24% since the create · mcap 35 SOL",
+   "n": 1915
   }
  ],
  "nights": [
@@ -4462,15 +4462,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 839,
-    "last_event_age_s": 62.7,
+    "events": 842,
+    "last_event_age_s": 2.3,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13527,
+    "events": 13546,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4478,8 +4478,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 436,
-    "last_event_age_s": 110.1,
+    "events": 437,
+    "last_event_age_s": 2.1,
     "errors": 29,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4492,9 +4492,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 2,
+  "followed": 3,
   "odd_readings": 1442,
   "odd_coins": 215
  },
@@ -4543,23 +4543,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10277,
+   "sent": 10305,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10284,
+   "sent": 10312,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Picolas",
+   "name": "Picolas Cage",
+   "mint": "HUstXtGH1icQkwmzZZ7bD988BkBEpe2Fe2MTkvy9pump",
+   "age_s": 2,
+   "sol_in": 3.82,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 27.0,
+   "mcap_sol": 35.7,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/Picolas_Caged/status/2061899710575640999",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "GOLDEP",
+   "name": "GoldenEpstein",
+   "mint": "AdcqEfuvvaN5zNJgBRX9a3D28JGnJXuy64avFEkLpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "G20SNUB",
+   "name": "G20SNUB",
+   "mint": "8F1jg7hU7SiUrEU8bWWxCRcwPA1dsEsjZ9MXs9BCpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "BUTTON",
    "name": "The Buy Button",
    "mint": "8v4HyYXMeDCZ6heWYUko51jw2jM8mJUKeGN1Aaj5e596",
-   "age_s": 94,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4577,7 +4631,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "9ovQKEKRxgEcWVAU1vxq9EFTwDn9BH6AKeCEmsbDdxjY",
-   "age_s": 97,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4595,12 +4649,12 @@
    "symbol": "クマ",
    "name": "The Utsunomiya Bear",
    "mint": "3ZhbDZwYGhdZQ4zfdZ6cNzzmmFVRaELpNdZRaTZEokpG",
-   "age_s": 111,
-   "sol_in": 12.51,
-   "buys": 39,
-   "sells": 35,
-   "rise_pct": 90.3,
-   "mcap_sol": 64.2,
+   "age_s": 137,
+   "sol_in": 19.99,
+   "buys": 50,
+   "sells": 40,
+   "rise_pct": 158.1,
+   "mcap_sol": 87.1,
    "dev_pct": 9.6,
    "big_sell": 8.08,
    "x": "https://x.com/arlenellaban/status/2129498511188402600",
@@ -4613,7 +4667,7 @@
    "symbol": "OA",
    "name": "xOxAx",
    "mint": "3jVcSwyttdATEiVoSMaK7gWPFkV7pJGLzc31YrC5pump",
-   "age_s": 111,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4685,7 @@
    "symbol": "PLEASEINU",
    "name": "Please Bro Inu",
    "mint": "2L29Qde7u73vzn5kjcU33cnrbvMTtQUpRuVhQD3Jpump",
-   "age_s": 118,
+   "age_s": 144,
    "sol_in": 0.14,
    "buys": 1,
    "sells": 1,
@@ -4649,7 +4703,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "FZRYif2yeeabyMfg2PmQv6xxgrCynxM1bBe4F8y1pump",
-   "age_s": 125,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
