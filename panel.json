@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:25:33Z",
+ "updated": "2026-12-06T14:26:01Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1591,
+  "flagged": 1592,
   "checked": 0,
   "filtered": 0,
-  "lines": 2980,
+  "lines": 2982,
   "last_rug": null
  },
  "flags": [
@@ -54,11 +54,6 @@
    "t": "2026-12-06T14:24:14Z"
   },
   {
-   "coin": "MINER",
-   "why": "snipe",
-   "t": "2026-12-06T14:24:18Z"
-  },
-  {
    "coin": "SwarmPane",
    "why": "snipe",
    "t": "2026-12-06T14:25:01Z"
@@ -67,13 +62,14 @@
    "coin": "fomo",
    "why": "snipe",
    "t": "2026-12-06T14:25:13Z"
+  },
+  {
+   "coin": "MINER",
+   "why": "snipe",
+   "t": "2026-12-06T14:25:35Z"
   }
  ],
  "curve": [
-  [
-   1796531104,
-   48.9
-  ],
   [
    1796531164,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796567096,
    48.9
+  ],
+  [
+   1796567156,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T13:24:40Z",
-   "time": "14:24:40",
-   "agent": "SCANNER",
-   "coin": "OSPREY",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · -0.8 SOL in · -5% since the create · mcap 28 SOL",
-   "n": 2781
-  },
-  {
-   "t": "2026-12-06T13:25:05Z",
-   "time": "14:25:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.2 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, mayhem mode 4, serial launcher 1)",
-   "n": 2782
-  },
   {
    "t": "2026-12-06T13:25:08Z",
    "time": "14:25:08",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.006825 is not 30 + real SOL 0.0006232 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1744 odd readings from 259 coins tonight",
    "n": 2980
+  },
+  {
+   "t": "2026-12-06T14:25:35Z",
+   "time": "15:25:35",
+   "agent": "SCANNER",
+   "coin": "MINER",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.3 SOL in · +2% since the create · mcap 30 SOL",
+   "n": 2981
+  },
+  {
+   "t": "2026-12-06T14:25:40Z",
+   "time": "15:25:40",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.6 a minute · 0 watched · 17 rejected (serial launcher 6, snipe not bought: only to size 6, mayhem mode 4)",
+   "n": 2982
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1744 (259 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1767 (259 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,15 +4492,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 775,
-    "last_event_age_s": 0.3,
+    "events": 776,
+    "last_event_age_s": 27.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12835,
+    "events": 12915,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -4508,8 +4508,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 548,
-    "last_event_age_s": 2.4,
+    "events": 549,
+    "last_event_age_s": 27.2,
     "errors": 24,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4522,10 +4522,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 5.2,
   "watching": 0,
-  "followed": 14,
-  "odd_readings": 1744,
+  "followed": 12,
+  "odd_readings": 1767,
   "odd_coins": 259
  },
  "learner": {
@@ -4573,23 +4573,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9870,
+   "sent": 9899,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9831,
+   "sent": 9860,
    "errors": 7,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "MINER",
+   "name": "The Miner",
+   "mint": "8c6Qi8Xnd8xssRQ2NqQMUagzKbJkFQiV1tFs7h7vpump",
+   "age_s": 27,
+   "sol_in": 0.99,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 6.6,
+   "mcap_sol": 30.8,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/puggsyyy/status/2129582539417280930?a=KTyMiiMmE8MZfWu2Sfo&s=20",
+   "tg": false,
+   "web": "https://www.relxnews.com/story/he-spent-27-years-searching-for-diamonds-his-persistence-finally-paid-off/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "POLYBEAR",
    "name": "POLYBEAR",
    "mint": "AMaakiFpJEUzxKQXgw8HMRe39JjqYZAhrci9JQJupump",
-   "age_s": 0,
+   "age_s": 28,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4607,7 +4625,7 @@
    "symbol": "QPM",
    "name": "quantum proof money",
    "mint": "HDDR2ZdupMkij7KJpqkQEsJ5qqqPpZH6VcSGjRz4gQqM",
-   "age_s": 2,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4643,7 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "H9VVDVNVfmzZRFSaWV8fgHHHcr6fnQvooZJP8Xxjpump",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 10.28,
    "buys": 8,
    "sells": 0,
@@ -4643,12 +4661,12 @@
    "symbol": "SwarmPane",
    "name": "SwarmPane",
    "mint": "A8pa5CBpaas64MhFZLNSi4rQ7pmQBhA9Um2fVWNkpump",
-   "age_s": 33,
-   "sol_in": 17.09,
-   "buys": 17,
-   "sells": 15,
-   "rise_pct": 136.8,
-   "mcap_sol": 74.0,
+   "age_s": 61,
+   "sol_in": 13.82,
+   "buys": 27,
+   "sells": 23,
+   "rise_pct": 106.1,
+   "mcap_sol": 64.5,
    "dev_pct": 5.8,
    "big_sell": 3.6,
    "x": "https://x.com/borrhensaidi/status/2129525973230248094?a=ICa8EXvU6sYDn6pWaGM&s=20",
@@ -4661,7 +4679,7 @@
    "symbol": "MINER",
    "name": "The Miner",
    "mint": "DLoR4xAxyCG7EMJr6NFtSzyvFLb3XtQTdb5N7SuLCfim",
-   "age_s": 76,
+   "age_s": 104,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 1,
@@ -4679,14 +4697,14 @@
    "symbol": "Robert",
    "name": "The Miner",
    "mint": "41m8SAf4F9YgWQvVFcZ6ADqSMJ6HTkRCbLGuq3RLpump",
-   "age_s": 80,
-   "sol_in": 36.81,
-   "buys": 41,
-   "sells": 27,
-   "rise_pct": 322.5,
-   "mcap_sol": 159.7,
+   "age_s": 108,
+   "sol_in": 39.75,
+   "buys": 57,
+   "sells": 39,
+   "rise_pct": 357.8,
+   "mcap_sol": 173.0,
    "dev_pct": 15.0,
-   "big_sell": 4.19,
+   "big_sell": 5.33,
    "x": "https://x.com/puggsyyy/status/2129582539417280930?a=KTyMiiMmE8MZfWu2Sfo&s=20",
    "tg": false,
    "web": "https://www.relxnews.com/story/he-spent-27-years-searching-for-diamonds-his-persistence-finally-paid-off/",
@@ -4697,7 +4715,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "mint": "EQokfH46fwvy6zNsq4FGPERU8A7ujZAYTkoN4tytpump",
-   "age_s": 89,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,7 +4733,7 @@
    "symbol": "STOKED",
    "name": "STOKED",
    "mint": "DgYRMUXt5ExbtgbZEzA2TFYqvcCZBc9HnUmhjVWGpump",
-   "age_s": 106,
+   "age_s": 134,
    "sol_in": 0.3,
    "buys": 8,
    "sells": 10,
@@ -4733,7 +4751,7 @@
    "symbol": "Orbitopus",
    "name": "Orbitopus",
    "mint": "HPZpmAxDBkbxwf4fkDmyxmwjp25s7tXHpi6ZiVgypump",
-   "age_s": 122,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4751,7 +4769,7 @@
    "symbol": "Squire",
    "name": "Squire Pac",
    "mint": "EhWtycjJcngVDj4vATgh1EpAVECTdVtm5hkwcTQRpC52",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4769,7 +4787,7 @@
    "symbol": "check lore",
    "name": "the squerrel is bear market meme",
    "mint": "Cs7ocZjKLGM8cKEukGZuyz3ErN1KhQjUMbUeNAHWygMU",
-   "age_s": 135,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4787,7 +4805,7 @@
    "symbol": "check lore",
    "name": "the squerrel is bear market meme",
    "mint": "9TMNXWzq4hq1NYXmw2QGELLjfCeuG5Y33fY64QMupfNp",
-   "age_s": 135,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4805,7 +4823,7 @@
    "symbol": "check lore",
    "name": "the squerrel is bear market meme",
    "mint": "D5oUaA5gTHyeYUbRxmQMWJw4Wnc9axx6j6m8ToSZKhKN",
-   "age_s": 136,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4823,7 +4841,7 @@
    "symbol": "TAKEOFF",
    "name": "The Flying Whale",
    "mint": "nWgS3qXY6QfxZRWNpKPRWQrgHeaNb8JHho4a1P8pump",
-   "age_s": 149,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4836,96 +4854,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "POLYBEAR",
-   "name": "POLYBEAR",
-   "mint": "AouZdKAamW2AhCAdh63NH79m3iMp4M7UHdBArJqKpump",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Nutalot",
-   "name": "Sir Nutalot",
-   "mint": "4HW6ssyT7Tgo6D3FT8H4YQUp45RsEGEzwrZBS2ZuT41F",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/_GodDev/status/2129582318645829778",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 13 more coins in 60 min",
-   "why": "serial launcher: 13 more coins in 60 min"
-  },
-  {
-   "symbol": "PUKTRP",
-   "name": "Punk Trump",
-   "mint": "1DKkkKiN56czHrwdZNzYA1XHWN9TJ2NFpf4cHNzpump",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "cap",
-   "name": "dog wif cap",
-   "mint": "CencnGkUQJwgWcUdvrronFppD2WxriAXoMKYVRmxpump",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "MrBeast",
-   "name": "MrBeast",
-   "mint": "EpMhhxRiuhcXib8YzeeCnJgYAHNYF4FUJeAR1PBZpump",
-   "age_s": 179,
-   "sol_in": 10.21,
-   "buys": 6,
-   "sells": 2,
-   "rise_pct": 79.7,
-   "mcap_sol": 50.2,
-   "dev_pct": 0.0,
-   "big_sell": 0.06,
-   "x": false,
-   "tg": false,
-   "web": "https://x.com/MrBeast",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
