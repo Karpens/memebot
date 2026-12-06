@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:18:45Z",
+ "updated": "2026-12-06T00:19:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 156,
+  "flagged": 158,
   "checked": 0,
   "filtered": 0,
-  "lines": 316,
+  "lines": 318,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QSLIP",
-   "why": "snipe",
-   "t": "2026-12-06T00:12:14Z"
-  },
-  {
-   "coin": "NOCLONE",
-   "why": "snipe",
-   "t": "2026-12-06T00:14:21Z"
-  },
   {
    "coin": "f",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "$QBITCH",
    "why": "snipe",
    "t": "2026-12-06T00:18:00Z"
+  },
+  {
+   "coin": "BOBINA2",
+   "why": "snipe",
+   "t": "2026-12-06T00:18:51Z"
+  },
+  {
+   "coin": "QGA",
+   "why": "snipe",
+   "t": "2026-12-06T00:19:07Z"
   }
  ],
  "curve": [
@@ -385,6 +385,10 @@
   [
    1796516280,
    48.9
+  ],
+  [
+   1796516340,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -393,24 +397,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-05T23:32:49Z",
-   "time": "00:32:49",
-   "agent": "SCANNER",
-   "coin": "SUN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.719e+05 is not 30 + real SOL 0 (off +2.719e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 21 odd readings from 12 coins tonight",
-   "n": 117
-  },
-  {
-   "t": "2026-12-05T23:33:02Z",
-   "time": "00:33:02",
-   "agent": "SCANNER",
-   "coin": "FINE",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.499e+05 is not 30 + real SOL 0 (off +2.498e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 27 odd readings from 13 coins tonight",
-   "n": 118
-  },
   {
    "t": "2026-12-05T23:33:13Z",
    "time": "00:33:13",
@@ -2192,6 +2178,24 @@
    "action": "scan",
    "text": "new pairs · 14.0 a minute · 0 watched · 20 rejected (serial launcher 7, mayhem mode 7, snipe not bought: only to size 5)",
    "n": 316
+  },
+  {
+   "t": "2026-12-06T00:18:51Z",
+   "time": "01:18:51",
+   "agent": "SCANNER",
+   "coin": "BOBINA2",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 23.2 SOL in · +206% since the create · mcap 91 SOL",
+   "n": 317
+  },
+  {
+   "t": "2026-12-06T00:19:07Z",
+   "time": "01:19:07",
+   "agent": "SCANNER",
+   "coin": "QGA",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.9 SOL in · +6% since the create · mcap 33 SOL",
+   "n": 318
   }
  ],
  "nights": [
@@ -2400,7 +2404,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 766 (64 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 766 (64 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2408,24 +2412,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2330,
-    "last_event_age_s": 1.2,
+    "events": 2334,
+    "last_event_age_s": 7.1,
     "errors": 6,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 36674,
-    "last_event_age_s": 1.8,
+    "events": 36704,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1415,
-    "last_event_age_s": 45.2,
+    "events": 1417,
+    "last_event_age_s": 5.9,
     "errors": 114,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2438,9 +2442,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 10.6,
+  "creates_per_min": 6.0,
   "watching": 0,
-  "followed": 12,
+  "followed": 13,
   "odd_readings": 766,
   "odd_coins": 64
  },
@@ -2489,23 +2493,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21008,
+   "sent": 21039,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21009,
+   "sent": 21040,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QGA",
+   "name": "Quantum Goose Alerts",
+   "mint": "CV3V46Yob6ZE3TqTzpRN1x55Rcjz7NXXnjwgKaNnpump",
+   "age_s": 7,
+   "sol_in": 0.52,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 3.4,
+   "mcap_sol": 31.8,
+   "dev_pct": 5.0,
+   "big_sell": 0.37,
+   "x": "https://x.com/QuantumGooseHQ",
+   "tg": "https://t.me/quantumgoosealerts",
+   "web": "https://github.com/herb3x/quantum-canary-record",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BOBINA2",
+   "name": "bobina2",
+   "mint": "A8JKDx5a5HDzG7xFzzkDYpsNj8GLfHNhDU8Hbhqipump",
+   "age_s": 23,
+   "sol_in": 36.43,
+   "buys": 14,
+   "sells": 9,
+   "rise_pct": 373.3,
+   "mcap_sol": 141.2,
+   "dev_pct": 3.4,
+   "big_sell": 5.58,
+   "x": "https://x.com/i/status/2129369802074722787",
+   "tg": false,
+   "web": "https://axiom.trade/token/XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ?chain=sol&chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "TOLY",
+   "name": "The Solana Bull",
+   "mint": "5SwuPE9bWVWuq3qLoE6HjZqjSFpQf8PV4mZhwiZpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "2027MEME",
    "name": "2027 NEW YEARS NEW MEMES",
    "mint": "AfnTh2jAkimrTBBgzBnseA8jG7wKQL8xKAH5hBCmpump",
-   "age_s": 1,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2523,7 +2581,7 @@
    "symbol": "USD",
    "name": "Useless Shit Dollar",
    "mint": "HmYB8ZkHbecYBBrYhN5NThUuZRuuuuPSnYw2SnRXURos",
-   "age_s": 14,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2541,7 +2599,7 @@
    "symbol": "$QBITCH",
    "name": "QUANTUM BITCH",
    "mint": "85fmk63pGzLWnDRRZPuXMAntfPBAjSqurgXhVA5ppump",
-   "age_s": 45,
+   "age_s": 74,
    "sol_in": 0.1,
    "buys": 5,
    "sells": 4,
@@ -2559,7 +2617,7 @@
    "symbol": "Frigii",
    "name": "Niggi",
    "mint": "2tbaDsCUnZipHZc5sQVoA8n3nhqUywLQ2ohmC9frpump",
-   "age_s": 63,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2577,7 +2635,7 @@
    "symbol": "qBlock",
    "name": "qblock",
    "mint": "AEsYCFNjVeCQVghoLau6uJwoKcRk3KKDqQufeT1Ypump",
-   "age_s": 72,
+   "age_s": 101,
    "sol_in": 2.94,
    "buys": 1,
    "sells": 8,
@@ -2595,7 +2653,7 @@
    "symbol": "COIN",
    "name": "coin to end all coins",
    "mint": "Ewf3SsprmzoL9ze1pam755PWS7B3sEB1oMmRB1DFfycN",
-   "age_s": 73,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2613,7 +2671,7 @@
    "symbol": "DOG",
    "name": "haircut",
    "mint": "ArU64HLrTuBjCnzGTwmSj1eXLHsZjvoKNpiuqTcZpump",
-   "age_s": 79,
+   "age_s": 108,
    "sol_in": 0.09,
    "buys": 1,
    "sells": 0,
@@ -2631,7 +2689,7 @@
    "symbol": "TOLY",
    "name": "The Solana Bull",
    "mint": "Abk8gZNYxzohG4yyWzYgJeaiACMtGDDBtVT39ZZWpump",
-   "age_s": 80,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2649,7 +2707,7 @@
    "symbol": "COIN",
    "name": "the closing coin",
    "mint": "CbnzUUiDhTBaY47o5FP1P8gDbbrV97cRKKU4ymqiScDs",
-   "age_s": 83,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2667,7 +2725,7 @@
    "symbol": "mayhami",
    "name": "mayhami",
    "mint": "AwT81KrsA5kq3K8Vk1gv727PLtwyppGT7a94QWVepump",
-   "age_s": 85,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2685,7 +2743,7 @@
    "symbol": "LAIN",
    "name": "Lain",
    "mint": "AhWuyeXUUhbcknbLetSs3Ff2wEz47JmWrTLdt5bSpump",
-   "age_s": 85,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2703,7 +2761,7 @@
    "symbol": "COIN",
    "name": "the end of the trenches",
    "mint": "3fEDQ3eS9PvT8fzYxS8WvDjU3bMsP8tUBcYdktvygUmj",
-   "age_s": 93,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2721,7 +2779,7 @@
    "symbol": "MOGSEM",
    "name": "The Black Mogger",
    "mint": "3niVy3SbFN5WXNVRCTA5RdVXr8xcw27tdAvehwkWAXUp",
-   "age_s": 94,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2739,7 +2797,7 @@
    "symbol": "COIN",
    "name": "final boss coin",
    "mint": "Bf4nRfD6CMrJFSr1XzzmUvCB2QwoUNjxSXnbS1JG5PsD",
-   "age_s": 103,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2757,7 +2815,7 @@
    "symbol": "COIN",
    "name": "the only pair",
    "mint": "2cR2RXHwieqNBbJaP8PqEdS9rh2wE837Ap4rtEjpnFSX",
-   "age_s": 113,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2775,7 +2833,7 @@
    "symbol": "$",
    "name": "$$$",
    "mint": "Gki7Ndac5bvUAzLJJ5xSNme3CvxbBumK7Nw8WacKpump",
-   "age_s": 114,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2793,7 +2851,7 @@
    "symbol": "FTB",
    "name": "Fuck The Bulls",
    "mint": "8aQ2Vp4Cp8gDXEJ155zhc6nHp1V16P7h9GSSpAmBpump",
-   "age_s": 138,
+   "age_s": 167,
    "sol_in": 0.14,
    "buys": 9,
    "sells": 1,
@@ -2804,60 +2862,6 @@
    "x": "https://x.com/valoransd/status/2129368924815077408",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Frigii",
-   "name": "Niggi",
-   "mint": "99Li3F7BSG8eALi7UPm2uB1uBvF5pjZXJPDqjJ33pump",
-   "age_s": 145,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.6,
-   "dev_pct": 6.3,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "sdaf",
-   "name": "asdf",
-   "mint": "GDinVnqAbw1aPkkhdZRGu1oFnG4BdvpHDpxWdnH7pump",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Niggafund",
-   "name": "Niggafund",
-   "mint": "Zgw2cWjaL9kKq8Db7WjFsorLyyAC7CkQNhcE454pump",
-   "age_s": 176,
-   "sol_in": -0.99,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.99,
-   "x": "https://x.com/niggafund_pf",
-   "tg": false,
-   "web": "https://www.instagram.com/reel/CneyZSpojXr/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
