@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:00:28Z",
+ "updated": "2026-12-06T13:01:03Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1445,
+  "flagged": 1446,
   "checked": 0,
   "filtered": 0,
-  "lines": 2707,
+  "lines": 2710,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Banana",
-   "why": "snipe",
-   "t": "2026-12-06T12:54:11Z"
-  },
   {
    "coin": "BlipFake",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "BACKPAY",
    "why": "snipe",
    "t": "2026-12-06T12:58:45Z"
+  },
+  {
+   "coin": "TINSELTOAD",
+   "why": "snipe",
+   "t": "2026-12-06T13:00:59Z"
   }
  ],
  "curve": [
-  [
-   1796526004,
-   48.9
-  ],
   [
    1796526064,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796561996,
    48.9
+  ],
+  [
+   1796562056,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T12:05:22Z",
-   "time": "13:05:22",
-   "agent": "SCANNER",
-   "coin": "Thanos",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 2508
-  },
-  {
-   "t": "2026-12-06T12:06:05Z",
-   "time": "13:06:05",
-   "agent": "SCANNER",
-   "coin": "PUREBAG",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 8.7 SOL in · +65% since the create · mcap 48 SOL",
-   "n": 2509
-  },
-  {
-   "t": "2026-12-06T12:06:14Z",
-   "time": "13:06:14",
-   "agent": "SCANNER",
-   "coin": "bun",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 4.9 SOL in · +32% since the create · mcap 45 SOL",
-   "n": 2510
-  },
   {
    "t": "2026-12-06T12:06:17Z",
    "time": "13:06:17",
@@ -4276,6 +4249,33 @@
    "action": "tape",
    "text": "tape 2026-12-06T12 · 7442 lines (5640 curve readings) · 1.2 MB · 262 coins",
    "n": 2707
+  },
+  {
+   "t": "2026-12-06T13:00:48Z",
+   "time": "14:00:48",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, serial launcher 3, odd curve reading: virtual SOL i 1)",
+   "n": 2708
+  },
+  {
+   "t": "2026-12-06T13:00:59Z",
+   "time": "14:00:59",
+   "agent": "SCANNER",
+   "coin": "TINSELTOAD",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.2 SOL in · +1% since the create · mcap 29 SOL",
+   "n": 2709
+  },
+  {
+   "t": "2026-12-06T13:00:59Z",
+   "time": "14:00:59",
+   "agent": "SIZER",
+   "coin": "TINSELTOAD",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2710
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 1591 (234 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1591 (234 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,24 +4492,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 357,
-    "last_event_age_s": 25.1,
+    "events": 361,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6462,
-    "last_event_age_s": 1.3,
+    "events": 6512,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 258,
-    "last_event_age_s": 24.8,
+    "events": 260,
+    "last_event_age_s": 3.2,
     "errors": 6,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 8,
+  "followed": 10,
   "odd_readings": 1591,
   "odd_coins": 234
  },
@@ -4573,30 +4573,102 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4437,
+   "sent": 4474,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4398,
+   "sent": 4435,
    "errors": 6,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "?",
+   "name": "",
+   "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 100.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "SI",
+   "name": "Shit Inu",
+   "mint": "DmfeYG2GzWC2SQqbAGBEimZZLMdbBp1n5t6nouT7pump",
+   "age_s": 3,
+   "sol_in": 0.85,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 4.4,
+   "mcap_sol": 50.1,
+   "dev_pct": 25.4,
+   "big_sell": 1.55,
+   "x": "https://x.com/vvvvvvvvvhvv/status/2129561506807197987",
+   "tg": false,
+   "web": "https://www.youtube.com/watch?v=K5jWOpPEL3w",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "TINSELTOAD",
+   "name": "Tinsel Toad",
+   "mint": "AjmHGVoDEUjUoA8f6UZp88CgnYkgWsKWVjrRhaNTa4PK",
+   "age_s": 4,
+   "sol_in": 0.22,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 1.4,
+   "mcap_sol": 29.3,
+   "dev_pct": 1.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/Rayledrum25",
+   "tg": false,
+   "web": "https://rayledrum.github.io/coins/AjmHGVoDEUjUoA8f6UZp88CgnYkgWsKWVjrRhaNTa4PK/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DLM",
+   "name": "DogLovesMiku",
+   "mint": "FjPUeZGQsX1RFxdWEygBtgiSUwojmg7s59QTBdYRpump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "shitinu",
    "name": "shitinu",
    "mint": "7sDnpbtKwn3N1VGVbgbfpjKz5rmwKi2UTtmaL96qpump",
-   "age_s": 25,
-   "sol_in": -4.55,
-   "buys": 8,
-   "sells": 13,
-   "rise_pct": -21.8,
-   "mcap_sol": 37.5,
+   "age_s": 60,
+   "sol_in": -0.83,
+   "buys": 17,
+   "sells": 18,
+   "rise_pct": -4.2,
+   "mcap_sol": 46.0,
    "dev_pct": 25.4,
-   "big_sell": 2.69,
+   "big_sell": 3.0,
    "x": "https://x.com/vvvvvvvvvhvv/status/2129561506807197987",
    "tg": false,
    "web": "https://www.youtube.com/watch?v=K5jWOpPEL3w",
@@ -4607,7 +4679,7 @@
    "symbol": "DAWDWD",
    "name": "dadaadad",
    "mint": "FRfvF3pJCWZFg14ZKStwRQf6rqDrZmvD2nR8HmKMchan",
-   "age_s": 40,
+   "age_s": 75,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4697,7 @@
    "symbol": "Jim",
    "name": "Justice For Slim Jim",
    "mint": "H8eHrhtpmj6g9BiUeVfV8UugFk6kJ3sYu3qbcQjQBJ4D",
-   "age_s": 51,
+   "age_s": 86,
    "sol_in": -3.06,
    "buys": 3,
    "sells": 8,
@@ -4643,7 +4715,7 @@
    "symbol": "DLM",
    "name": "DogLovesMiku",
    "mint": "5uD713UTR1iwQenaZ76hULckBnfNUhZrNg5LcEg2pump",
-   "age_s": 58,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4733,7 @@
    "symbol": "blipfake",
    "name": "blipfk",
    "mint": "ACAPpxe845f8ug6Uji31hG9UKWjGz1ER6GXCtqz4pump",
-   "age_s": 100,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4679,10 +4751,10 @@
    "symbol": "BACKPAY",
    "name": "BackPay",
    "mint": "ABk1h3Pkr3YF468NUEge44P1wBCneLatft7qj76zpump",
-   "age_s": 103,
+   "age_s": 138,
    "sol_in": -0.55,
    "buys": 2,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": -3.5,
    "mcap_sol": 28.0,
    "dev_pct": 2.1,
@@ -4697,14 +4769,14 @@
    "symbol": "Tried",
    "name": "I Tried My Best",
    "mint": "CYwtTeo5mDzsfDzBnZU38ex4qrDiAKFQsXWi5Efkpump",
-   "age_s": 114,
-   "sol_in": 10.98,
-   "buys": 38,
-   "sells": 38,
-   "rise_pct": 75.2,
-   "mcap_sol": 62.7,
+   "age_s": 149,
+   "sol_in": -0.83,
+   "buys": 42,
+   "sells": 57,
+   "rise_pct": -4.9,
+   "mcap_sol": 34.1,
    "dev_pct": 12.5,
-   "big_sell": 1.83,
+   "big_sell": 2.48,
    "x": "https://x.com/Zeeko__Dev/status/2129561114237157562",
    "tg": false,
    "web": "https://x.com/i/trending/2129127424222794185",
@@ -4715,7 +4787,7 @@
    "symbol": "guy",
    "name": "the little guy",
    "mint": "5zwHABPpwYbikhodX6Pzc7wbJdKjqstCRfLYrRsLpump",
-   "age_s": 126,
+   "age_s": 161,
    "sol_in": -0.94,
    "buys": 3,
    "sells": 2,
@@ -4733,12 +4805,12 @@
    "symbol": "KWIBO",
    "name": "Kwibo",
    "mint": "HYRbPmcD74Y448NraQrJaeBp2EDY6aXqy41WcMBxpump",
-   "age_s": 144,
-   "sol_in": -0.91,
-   "buys": 1,
+   "age_s": 179,
+   "sol_in": -0.77,
+   "buys": 2,
    "sells": 1,
-   "rise_pct": -5.8,
-   "mcap_sol": 28.0,
+   "rise_pct": -4.9,
+   "mcap_sol": 28.2,
    "dev_pct": 3.2,
    "big_sell": 1.01,
    "x": "https://x.com/kwibofun",
