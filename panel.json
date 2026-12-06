@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:14:23Z",
+ "updated": "2026-12-06T09:14:56Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 994,
+  "flagged": 995,
   "checked": 0,
   "filtered": 0,
-  "lines": 1962,
+  "lines": 1964,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LSDog",
-   "why": "snipe",
-   "t": "2026-12-06T09:04:24Z"
-  },
   {
    "coin": "BEAR20741",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SENDMAS",
    "why": "snipe",
    "t": "2026-12-06T09:13:09Z"
+  },
+  {
+   "coin": "SEVER",
+   "why": "snipe",
+   "t": "2026-12-06T09:14:26Z"
   }
  ],
  "curve": [
-  [
-   1796512440,
-   48.9
-  ],
   [
    1796512500,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796548413,
    48.9
+  ],
+  [
+   1796548473,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T07:51:33Z",
-   "time": "08:51:33",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 7 rejected (mayhem mode 4, snipe not bought: only to size 2, serial launcher 1)",
-   "n": 1763
-  },
-  {
-   "t": "2026-12-06T07:52:01Z",
-   "time": "08:52:01",
-   "agent": "SCANNER",
-   "coin": "CLOWNWORLD",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 4.7 SOL in · +34% since the create · mcap 38 SOL",
-   "n": 1764
-  },
   {
    "t": "2026-12-06T07:52:10Z",
    "time": "08:52:10",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 1.4 a minute · 0 watched · 5 rejected (snipe not bought: only to size 5)",
    "n": 1962
+  },
+  {
+   "t": "2026-12-06T09:14:26Z",
+   "time": "10:14:26",
+   "agent": "SCANNER",
+   "coin": "SEVER",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.7 SOL in · +5% since the create · mcap 30 SOL",
+   "n": 1963
+  },
+  {
+   "t": "2026-12-06T09:14:26Z",
+   "time": "10:14:26",
+   "agent": "SIZER",
+   "coin": "SEVER",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1964
   }
  ],
  "nights": [
@@ -4494,15 +4494,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 901,
-    "last_event_age_s": 74.0,
+    "events": 902,
+    "last_event_age_s": 30.4,
     "errors": 9,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15987,
+    "events": 16049,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4510,8 +4510,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 467,
-    "last_event_age_s": 73.0,
+    "events": 468,
+    "last_event_age_s": 30.2,
     "errors": 34,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4526,7 +4526,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 1.2,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 1443,
   "odd_coins": 215
  },
@@ -4575,28 +4575,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11731,
+   "sent": 11766,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11738,
+   "sent": 11773,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SEVER",
+   "name": "Sever",
+   "mint": "33o7x9qGALrWcucBYQjyoTpyFL5ufQfNjQ9zmANEpump",
+   "age_s": 30,
+   "sol_in": 0.08,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 0.5,
+   "mcap_sol": 29.0,
+   "dev_pct": 1.7,
+   "big_sell": 0.74,
+   "x": "https://x.com/SeverOnSol/status/2129503039837057261",
+   "tg": false,
+   "web": "https://sever-sol.surge.sh/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SENDMAS",
    "name": "SENDMAS",
    "mint": "5aTLSKNuy283kKF7wqwB1HxUGDY1KVw3XdtbGFfLpm2M",
-   "age_s": 73,
-   "sol_in": 0.19,
+   "age_s": 106,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 1.3,
-   "mcap_sol": 28.3,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.4,
    "x": "https://x.com/whats_ca/status/2129504274249859510?a=lUm60a_gL4RckBRBfhU&s=20",
@@ -4609,12 +4627,12 @@
    "symbol": "SENDMAS",
    "name": "SENDMAS",
    "mint": "8jD3UzbyiB4W3uJw2A1DtNonTsgQXLhhJ294DcZFpump",
-   "age_s": 75,
-   "sol_in": 36.77,
-   "buys": 36,
-   "sells": 25,
-   "rise_pct": 394.4,
-   "mcap_sol": 138.7,
+   "age_s": 108,
+   "sol_in": 37.34,
+   "buys": 44,
+   "sells": 43,
+   "rise_pct": 402.8,
+   "mcap_sol": 141.1,
    "dev_pct": 0.2,
    "big_sell": 1.91,
    "x": "https://x.com/whats_ca/status/2129504274249859510?a=lUm60a_gL4RckBRBfhU&s=20",
@@ -4627,7 +4645,7 @@
    "symbol": "SLOPAGANDA",
    "name": "Slopaganda",
    "mint": "DVXfdsN2iMRBzp3J24GXMbsgXUJbbnt1N945urVhpump",
-   "age_s": 128,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4645,14 +4663,14 @@
    "symbol": "Qdash",
    "name": "Quantum Dash",
    "mint": "ArGbqQj9ndsXArwnLLfY8yFL3arxmJkMRaoVDd4Cpump",
-   "age_s": 132,
-   "sol_in": 28.53,
-   "buys": 48,
-   "sells": 47,
-   "rise_pct": 274.0,
-   "mcap_sol": 108.4,
+   "age_s": 165,
+   "sol_in": 9.02,
+   "buys": 62,
+   "sells": 59,
+   "rise_pct": 67.8,
+   "mcap_sol": 48.7,
    "dev_pct": 1.9,
-   "big_sell": 3.05,
+   "big_sell": 15.26,
    "x": "https://x.com/QuantumBoard/status/2129504086747689375?a=VavMjwNBi-A2p0Fv9AM&s=20",
    "tg": false,
    "web": "https://www.qdash.info/",
@@ -4663,7 +4681,7 @@
    "symbol": "VEIL",
    "name": "Veil",
    "mint": "FbeJuw3ebepCYYM4fF24JthmvX4WSju8HsZPmpNopump",
-   "age_s": 143,
+   "age_s": 176,
    "sol_in": -1.32,
    "buys": 19,
    "sells": 53,
