@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:46:06Z",
+ "updated": "2026-12-06T16:46:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1908,
+  "flagged": 1909,
   "checked": 0,
   "filtered": 0,
-  "lines": 3582,
+  "lines": 3584,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BANANA",
-   "why": "snipe",
-   "t": "2026-12-06T16:41:52Z"
-  },
   {
    "coin": "WSBN",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QBTC",
    "why": "snipe",
    "t": "2026-12-06T16:45:38Z"
+  },
+  {
+   "coin": "ELEPHANT",
+   "why": "snipe",
+   "t": "2026-12-06T16:46:33Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T15:59:16Z",
-   "time": "16:59:16",
-   "agent": "SCANNER",
-   "coin": "NFL",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 2.4 SOL in · +17% since the create · mcap 33 SOL",
-   "n": 3383
-  },
-  {
-   "t": "2026-12-06T15:59:29Z",
-   "time": "16:59:29",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.6 a minute · 0 watched · 19 rejected (snipe not bought: only to size 7, serial launcher 7, mayhem mode 4)",
-   "n": 3384
-  },
-  {
    "t": "2026-12-06T15:59:34Z",
    "time": "16:59:34",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, serial launcher 4, mayhem mode 1)",
    "n": 3582
+  },
+  {
+   "t": "2026-12-06T16:46:33Z",
+   "time": "17:46:33",
+   "agent": "SCANNER",
+   "coin": "ELEPHANT",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 1.2 SOL in · +8% since the create · mcap 32 SOL",
+   "n": 3583
+  },
+  {
+   "t": "2026-12-06T16:46:37Z",
+   "time": "17:46:37",
+   "agent": "SCANNER",
+   "coin": "NDQA",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.5177 is not 30 + real SOL 0.02726 (off -29.51 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2765 odd readings from 374 coins tonight",
+   "n": 3584
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 2764 (373 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 2766 (374 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,15 +4492,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1614,
-    "last_event_age_s": 1.0,
+    "events": 1616,
+    "last_event_age_s": 4.2,
     "errors": 8,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 25101,
+    "events": 25157,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -4508,10 +4508,10 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1132,
-    "last_event_age_s": 14.1,
-    "errors": 72,
-    "last_error": "arweave.net: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "events": 1134,
+    "last_event_age_s": 1.8,
+    "errors": 73,
+    "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
   ],
   "strategies": [
@@ -4522,11 +4522,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 2764,
-  "odd_coins": 373
+  "followed": 10,
+  "odd_readings": 2766,
+  "odd_coins": 374
  },
  "learner": {
   "samples": 182,
@@ -4573,23 +4573,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18844,
+   "sent": 18880,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18805,
+   "sent": 18841,
    "errors": 7,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "NDQA",
+   "name": "Nasdanq",
+   "mint": "6ZbZg1L7uKvTpNajfuz2PjicPtwSqPQXG88kSkoWCntU",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/ddddddd8a/status/2129618498838011925",
+   "tg": false,
+   "web": "https://www.tallahassee.com/story/money/2017/06/21/meme-dream-humor-and-virality-sell-nasdanq/409586001/#:~:text=Screenshot%20from%20the%20beta%20version%20of%20Nasdanq%27s%20home%20page.%20Nasdanq,-T",
+   "status": "rejected: serial launcher: 47 more coins in 60 min",
+   "why": "serial launcher: 47 more coins in 60 min"
+  },
+  {
+   "symbol": "ELEPHANT",
+   "name": "White Elephant",
+   "mint": "5RGq96bZjNTusFLGB5Ltv19RiDX9xCRcexCuUdwWpump",
+   "age_s": 7,
+   "sol_in": -0.99,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 3.4,
+   "big_sell": 1.19,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "JFG",
    "name": "Jenna Forrester is the GOAT",
    "mint": "Gw6fvYBhWDcEJ3JanFqftc7d3N2Vt5XWQQByQb2Ypump",
-   "age_s": 1,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4607,7 +4643,7 @@
    "symbol": "Humilton",
    "name": "Humilton the hypocrite",
    "mint": "5TsJ4UBTMByFwoR54NQckP1DaPbqoro394rkijrSMfMc",
-   "age_s": 14,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,14 +4661,14 @@
    "symbol": "QBTC",
    "name": "QUANTUM SAFE BITCOIN",
    "mint": "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump",
-   "age_s": 28,
-   "sol_in": 4.1,
-   "buys": 9,
-   "sells": 4,
-   "rise_pct": 19.6,
-   "mcap_sol": 71.4,
+   "age_s": 62,
+   "sol_in": 3.7,
+   "buys": 11,
+   "sells": 6,
+   "rise_pct": 17.6,
+   "mcap_sol": 70.2,
    "dev_pct": 33.9,
-   "big_sell": 0.37,
+   "big_sell": 1.01,
    "x": "https://x.com/QuantumSafeBTC",
    "tg": false,
    "web": false,
@@ -4643,14 +4679,14 @@
    "symbol": "COCK",
    "name": "COCK",
    "mint": "BvGqvtGBPkc9c3f5rwdMR8U9LTA6bR8AGBFdtMhgpump",
-   "age_s": 29,
-   "sol_in": 3.5,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 24.6,
-   "mcap_sol": 35.1,
+   "age_s": 63,
+   "sol_in": 3.31,
+   "buys": 9,
+   "sells": 6,
+   "rise_pct": 23.2,
+   "mcap_sol": 34.7,
    "dev_pct": 0.4,
-   "big_sell": 0.1,
+   "big_sell": 0.56,
    "x": "https://x.com/StepCoinsol8/status/2129613408508981468",
    "tg": false,
    "web": false,
@@ -4661,7 +4697,7 @@
    "symbol": "Nasdaqistan",
    "name": "Nasdaqistan",
    "mint": "DCL4epMMXpkNKjtuVHAXF4RS65VoVJ8tyMWpu4u5MDnG",
-   "age_s": 53,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4715,7 @@
    "symbol": "elephants",
    "name": "this coin will attract elephants",
    "mint": "BKKXhzGMY3AQ9JWYjCME4GyVNJLearaDbLJ4dfmpump",
-   "age_s": 73,
+   "age_s": 107,
    "sol_in": 0.89,
    "buys": 9,
    "sells": 17,
@@ -4697,7 +4733,7 @@
    "symbol": "YARROW",
    "name": "Yarrow",
    "mint": "AhvFpSWj9uWyxQS3UUssDmMCHUHq3GRbZftRtHEvAfer",
-   "age_s": 77,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,7 +4751,7 @@
    "symbol": "Nasdanq",
    "name": "nasduck is reran slop",
    "mint": "5x8c2wncA6xeVNXYGw79T2y1tuPB5PzhAUrodWPQZHTw",
-   "age_s": 106,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4769,7 @@
    "symbol": "elephants",
    "name": "this coin will attract elephants",
    "mint": "7r5srf6Y7AoWhGXaVKoyVQEtKFiQEJp5moXbMRK3QpWE",
-   "age_s": 118,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4751,7 +4787,7 @@
    "symbol": "R",
    "name": "SUPPAR CAR",
    "mint": "CAzBmRRGHWkDbQ7xv8cLK81ACAiwXzeSddzqK9w7pump",
-   "age_s": 126,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4769,7 +4805,7 @@
    "symbol": "QOOMER",
    "name": "Qoomer",
    "mint": "DfwXfgRL4XPzEfzhm9MNjU1C4JGc1vdwDdRj3JEepump",
-   "age_s": 145,
+   "age_s": 179,
    "sol_in": -0.97,
    "buys": 3,
    "sells": 3,
