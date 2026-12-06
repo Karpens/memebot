@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:30:40Z",
+ "updated": "2026-12-06T07:31:12Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 878,
+  "flagged": 879,
   "checked": 0,
   "filtered": 0,
-  "lines": 1704,
+  "lines": 1705,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TEST1",
-   "why": "snipe",
-   "t": "2026-12-06T07:26:14Z"
-  },
   {
    "coin": "RCPT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DUSTPRIME",
    "why": "snipe",
    "t": "2026-12-06T07:30:40Z"
+  },
+  {
+   "coin": "TEST3",
+   "why": "snipe",
+   "t": "2026-12-06T07:30:54Z"
   }
  ],
  "curve": [
@@ -2122,15 +2122,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T06:33:32Z",
-   "time": "07:33:32",
-   "agent": "SCANNER",
-   "coin": "Muffin",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 6.3 SOL in · +44% since the create · mcap 44 SOL",
-   "n": 1505
-  },
-  {
    "t": "2026-12-06T06:33:38Z",
    "time": "07:33:38",
    "agent": "SCANNER",
@@ -3920,6 +3911,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 1704
+  },
+  {
+   "t": "2026-12-06T07:30:54Z",
+   "time": "08:30:54",
+   "agent": "SCANNER",
+   "coin": "TEST3",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1705
   }
  ],
  "nights": [
@@ -4130,7 +4130,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1268 (200 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1269 (200 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4138,24 +4138,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 546,
-    "last_event_age_s": 0.4,
+    "events": 547,
+    "last_event_age_s": 18.5,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6536,
-    "last_event_age_s": 0.1,
+    "events": 6559,
+    "last_event_age_s": 3.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 258,
-    "last_event_age_s": 0.4,
+    "connected": true,
+    "events": 259,
+    "last_event_age_s": 18.3,
     "errors": 17,
     "last_error": "example.com: HTTP 404"
    }
@@ -4168,10 +4168,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.0,
+  "creates_per_min": 5.2,
   "watching": 0,
-  "followed": 13,
-  "odd_readings": 1268,
+  "followed": 11,
+  "odd_readings": 1269,
   "odd_coins": 200
  },
  "learner": {
@@ -4219,23 +4219,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5109,
+   "sent": 5143,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5116,
+   "sent": 5150,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TEST3",
+   "name": "test3",
+   "mint": "6xm8YD44f9xjzgmeGFqs6Qmtjd2o7Lo53Nsht9s2cKMa",
+   "age_s": 18,
+   "sol_in": 0.03,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DUSTPRIME",
    "name": "DUSTY RPC PRIME",
    "mint": "4Lxj1FjQPYE9LqzYX3THDNtUeoYjt6j2wxZ3B8mHzzEw",
-   "age_s": 0,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4253,7 +4271,7 @@
    "symbol": "USAID",
    "name": "UnitedStatesAgencyInterDev",
    "mint": "DabDnVxWLJVcDt6a9YAvi1msHLbJ7yr9PnZgijk1pump",
-   "age_s": 27,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4271,7 +4289,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "53UuTf7nFMUxC9GSUfypxpmGBrEXL3WVw8tGwY6apump",
-   "age_s": 57,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4289,7 +4307,7 @@
    "symbol": "BASE",
    "name": "Basecoin",
    "mint": "9bZ8G2BFJfjz6suGDQwnBJGyJn38VzdHVsVtBriSratr",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4307,7 +4325,7 @@
    "symbol": "SIDEROO",
    "name": "Side Eye Roo",
    "mint": "CE1JNRNwz3jRx1PsWehrRVNvDnUz5nF5eTxkQP2NjMwU",
-   "age_s": 71,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4325,7 +4343,7 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "8oPGqx2V2Q1G9KJHpPhrPNUh6affW2KSceUqrZkENPsv",
-   "age_s": 98,
+   "age_s": 130,
    "sol_in": 3.11,
    "buys": 8,
    "sells": 0,
@@ -4343,7 +4361,7 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "G7LKRcnQyQPMgxFp8grb7j31LL6AiYwhjfJYqtPCD8rp",
-   "age_s": 110,
+   "age_s": 142,
    "sol_in": 3.12,
    "buys": 7,
    "sells": 0,
@@ -4361,7 +4379,7 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "FJW8kNomHKYbkjxPL1TRcUoC3Wkm789nWRBr8AfGLTtb",
-   "age_s": 117,
+   "age_s": 149,
    "sol_in": 3.18,
    "buys": 7,
    "sells": 0,
@@ -4379,7 +4397,7 @@
    "symbol": "ARK",
    "name": "Noahs Ark",
    "mint": "E357kQeZm8gbtTHZYfVn7VkSUgYbZHi8K7JeSmAepump",
-   "age_s": 130,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4397,7 +4415,7 @@
    "symbol": "QRL",
    "name": "Quantum Resistant Ledger",
    "mint": "ExFWN75dA5j3cgi1HEGRz13LCxKLanVApJZtXJsxUMxL",
-   "age_s": 133,
+   "age_s": 165,
    "sol_in": 3.07,
    "buys": 5,
    "sells": 1,
@@ -4415,7 +4433,7 @@
    "symbol": "BPM",
    "name": "BRITISH PATRIOT MEDAL",
    "mint": "F23RGLXcpK9efGSZxUkQERXnLXJfQjmeRRRcAozHpump",
-   "age_s": 136,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4433,7 +4451,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "33XdnuAVNrYor3soNcAJvv1wBMQtQNYQrYF4jcyGpump",
-   "age_s": 140,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4451,7 +4469,7 @@
    "symbol": "SCUM",
    "name": "Scam Altman did 15M",
    "mint": "FqCPUXmPMHA6Lu5WoUfSu8VSCmJ5VfZJyzohnj6bpump",
-   "age_s": 140,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4469,12 +4487,12 @@
    "symbol": "PQSB",
    "name": "Quantum Practical Quantum Safe B",
    "mint": "EaRyfZAPBfS1PisBC2fRYkzk6jLccg3NcZaSwfoHCV3L",
-   "age_s": 143,
-   "sol_in": 0.31,
+   "age_s": 175,
+   "sol_in": 0.22,
    "buys": 7,
-   "sells": 6,
-   "rise_pct": 2.1,
-   "mcap_sol": 28.5,
+   "sells": 9,
+   "rise_pct": 1.4,
+   "mcap_sol": 28.4,
    "dev_pct": 0.0,
    "big_sell": 0.08,
    "x": false,
@@ -4482,60 +4500,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SCUM",
-   "name": "Scam Altman ran to 20M",
-   "mint": "3HSjDdTZ3dxaVxWoF83cbro4CYtyPNdX1jor3mNvpump",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/elonmusk/status/2129472287548010885",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 14 more coins in 60 min",
-   "why": "serial launcher: 14 more coins in 60 min"
-  },
-  {
-   "symbol": "QRL",
-   "name": "Quantum Resistant Ledger",
-   "mint": "CNxf88YzpxRTHQWQbibJ3wcy98XpR5acPai36xHfY4Jh",
-   "age_s": 154,
-   "sol_in": 3.05,
-   "buys": 4,
-   "sells": 1,
-   "rise_pct": 21.4,
-   "mcap_sol": 33.9,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://twitter.com/QRLedger",
-   "tg": false,
-   "web": "https://theqrl.org/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BASE",
-   "name": "Basecoin",
-   "mint": "GKqk325ok5vDj1QyQXLQAkJiPEQAFhc8KLmRQyrSpump",
-   "age_s": 176,
-   "sol_in": -1.43,
-   "buys": 70,
-   "sells": 60,
-   "rise_pct": -7.4,
-   "mcap_sol": 41.3,
-   "dev_pct": 22.4,
-   "big_sell": 6.35,
-   "x": "https://x.com/ZzzzzSol/status/2129477874511958387",
-   "tg": false,
-   "web": "https://www.coindesk.com/markets/2017/10/13/basecoin-revealed-a16z-metastable-seek-crypto-holy-grail-with-stable-token?utm_",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
