@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T14:01:44Z",
+ "updated": "2026-12-06T14:02:16Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1562,
   "checked": 0,
   "filtered": 0,
-  "lines": 2909,
+  "lines": 2910,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796529664,
-   48.9
-  ],
   [
    1796529724,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796565656,
    48.9
+  ],
+  [
+   1796565716,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T13:00:59Z",
-   "time": "14:00:59",
-   "agent": "SIZER",
-   "coin": "TINSELTOAD",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2710
-  },
   {
    "t": "2026-12-06T13:01:48Z",
    "time": "14:01:48",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 14 rejected (snipe not bought: only to size 5, mayhem mode 5, serial launcher 4)",
    "n": 2909
+  },
+  {
+   "t": "2026-12-06T14:01:55Z",
+   "time": "15:01:55",
+   "agent": "SCANNER",
+   "coin": "POLYBEAR",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 29.43 is not 30 + real SOL 0 (off -0.5729 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1660 odd readings from 245 coins tonight",
+   "n": 2910
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1659 (244 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1661 (245 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,26 +4492,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 662,
-    "last_event_age_s": 4.6,
+    "events": 664,
+    "last_event_age_s": 5.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10913,
+    "events": 10955,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 475,
-    "last_event_age_s": 4.5,
-    "errors": 17,
-    "last_error": "tmpfiles.org: timeout after 2 s"
+    "connected": false,
+    "events": 476,
+    "last_event_age_s": 17.5,
+    "errors": 18,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4525,8 +4525,8 @@
   "creates_per_min": 4.8,
   "watching": 0,
   "followed": 10,
-  "odd_readings": 1659,
-  "odd_coins": 244
+  "odd_readings": 1661,
+  "odd_coins": 245
  },
  "learner": {
   "samples": 182,
@@ -4573,28 +4573,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8349,
+   "sent": 8383,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8310,
+   "sent": 8344,
    "errors": 7,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "satoshi",
+   "name": "satoshi",
+   "mint": "Fq9D69NMe63oKsySG72i1YbYq2SjjB3Li7NDMLLvpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "POLYBEAR",
+   "name": "Polybear",
+   "mint": "5M9zSLQ3NQKHkrzcc7cbYN18MdgPVVW8xDgTekEWMSsu",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "God",
    "name": "God",
    "mint": "3wTVhEXcPGwEM84dwUvVfR8p4wVWgpLohqvLt548bKJU",
-   "age_s": 4,
-   "sol_in": 2.47,
+   "age_s": 36,
+   "sol_in": -2.35,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 15.5,
-   "mcap_sol": 39.2,
+   "sells": 5,
+   "rise_pct": -13.7,
+   "mcap_sol": 29.3,
    "dev_pct": 9.9,
    "big_sell": 2.06,
    "x": "https://x.com/StepCoinsol8/status/2129576596919173291",
@@ -4607,7 +4643,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "4diwRruTSM5zUHBWkZCuq6w4GZVByLwJPZoE4qe8pump",
-   "age_s": 8,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4661,7 @@
    "symbol": "Barron",
    "name": "Official Barron Trump",
    "mint": "tjtT5RGWuiYgYgurrABUfjXs8ERTNCjYMgbdVPRpump",
-   "age_s": 25,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,14 +4679,14 @@
    "symbol": "Orion",
    "name": "Flying Whale Dick",
    "mint": "8S2wgvrxSgCBiufuBmEbvVncFVnhNv6VrWXtFVajpump",
-   "age_s": 34,
-   "sol_in": 36.99,
-   "buys": 25,
-   "sells": 9,
-   "rise_pct": 259.8,
-   "mcap_sol": 190.2,
+   "age_s": 66,
+   "sol_in": -10.61,
+   "buys": 31,
+   "sells": 22,
+   "rise_pct": -44.8,
+   "mcap_sol": 29.2,
    "dev_pct": 29.3,
-   "big_sell": 4.26,
+   "big_sell": 30.24,
    "x": "https://x.com/PetalSoI/status/2129575013690839375",
    "tg": false,
    "web": "https://www.reddit.com/r/AbsoluteUnits/comments/1ydi1kp/of_a_whale/?solution=4a2ca53f5d2eb8544a2ca53f5d2eb854&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c3315c397acf0821c6e2c0c883c4c159dfd3&",
@@ -4661,12 +4697,12 @@
    "symbol": "Rabbit",
    "name": "The Last Run",
    "mint": "Em7bTuh4wcHo5GoXvbbn55Xzy8qH77d7Kg1jzduTqx9W",
-   "age_s": 42,
-   "sol_in": -1.89,
+   "age_s": 74,
+   "sol_in": -1.93,
    "buys": 8,
-   "sells": 15,
-   "rise_pct": -11.1,
-   "mcap_sol": 30.2,
+   "sells": 17,
+   "rise_pct": -11.3,
+   "mcap_sol": 30.1,
    "dev_pct": 9.9,
    "big_sell": 3.45,
    "x": "https://x.com/candel1st/status/2129576699301859485",
@@ -4679,7 +4715,7 @@
    "symbol": "Orion",
    "name": "Flying Whale Dick",
    "mint": "6BLpKa6rkPsoyYDUmo8Tr1WcnbLRQZSkwdQsstGnpump",
-   "age_s": 46,
+   "age_s": 78,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4697,7 +4733,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "DUg6gXG9rSbd6DxJVd5uij2TXS9aZFyskq4pp9DXpump",
-   "age_s": 58,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,7 +4751,7 @@
    "symbol": "satoshi",
    "name": "satoshi",
    "mint": "F3vKFwjm9Q9kdNwgifYpodwiingP8zwuk1W3Pmuspump",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4769,7 @@
    "symbol": "YELLUMP",
    "name": "The Yellow Lump",
    "mint": "5mDw1NQkigBhnoYDgA3ryYFW13pCH78B96wfXENPpump",
-   "age_s": 86,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4751,12 +4787,12 @@
    "symbol": "aura",
    "name": "aura",
    "mint": "48aDqzvg5LoGbaFiKqTphpadz9vC2hAxRHv4hrZdpump",
-   "age_s": 87,
-   "sol_in": -0.71,
+   "age_s": 119,
+   "sol_in": -0.81,
    "buys": 9,
-   "sells": 15,
-   "rise_pct": -4.4,
-   "mcap_sol": 30.4,
+   "sells": 16,
+   "rise_pct": -5.0,
+   "mcap_sol": 30.2,
    "dev_pct": 6.6,
    "big_sell": 1.78,
    "x": "https://x.com/munnyonly/status/2129576625864052745",
@@ -4769,7 +4805,7 @@
    "symbol": "mihao",
    "name": "ni hao cat",
    "mint": "G9z5NSxxzXadbmHoHF5zUJLLax3eS3vtAZqbKxU1dnsH",
-   "age_s": 94,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4787,7 +4823,7 @@
    "symbol": "God",
    "name": "God",
    "mint": "zD3Am42iHzfWKmP6JnPqCzdwywQYy6NR2WteP3RD8Uj",
-   "age_s": 94,
+   "age_s": 126,
    "sol_in": -3.06,
    "buys": 5,
    "sells": 10,
@@ -4805,10 +4841,10 @@
    "symbol": "SVD",
    "name": "Schalke Vs",
    "mint": "5uzFzmpbd5op65SzwyM55C6Swf5qVizhCokskZ11xMVb",
-   "age_s": 100,
-   "sol_in": 0.06,
-   "buys": 18,
-   "sells": 9,
+   "age_s": 132,
+   "sol_in": 0.07,
+   "buys": 22,
+   "sells": 12,
    "rise_pct": 0.4,
    "mcap_sol": 28.1,
    "dev_pct": 0.0,
@@ -4823,7 +4859,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "BmZNGNDQQHFzffcFMjQmcnxoJmMrkBh9zg8yhMnmpump",
-   "age_s": 118,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4836,42 +4872,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "satoshi",
-   "name": "satoshi",
-   "mint": "61yYEwmbrwcZPkCx5pHF28DLXF6sn6vVNzrjxQtEpump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Orion",
-   "name": "Flying Whale Dick",
-   "mint": "69QANSFSjFD6bdczYuym8rSrPb8AXVEpcuzawR7tpump",
-   "age_s": 174,
-   "sol_in": -9.13,
-   "buys": 44,
-   "sells": 45,
-   "rise_pct": -41.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 25.6,
-   "big_sell": 24.77,
-   "x": "https://x.com/PetaIS0L/status/2129575013690839375",
-   "tg": false,
-   "web": "https://www.reddit.com/r/AbsoluteUnits/comments/1ydi1kp/of_a_whale/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
