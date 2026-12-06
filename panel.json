@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T01:34:19Z",
+ "updated": "2026-12-06T01:34:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 276,
+  "flagged": 277,
   "checked": 0,
   "filtered": 0,
-  "lines": 555,
+  "lines": 557,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "2LABS",
-   "why": "snipe",
-   "t": "2026-12-06T01:27:16Z"
-  },
   {
    "coin": "Packing",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "yarl",
    "why": "snipe",
    "t": "2026-12-06T01:31:58Z"
+  },
+  {
+   "coin": "PONTON",
+   "why": "snipe",
+   "t": "2026-12-06T01:34:32Z"
   }
  ],
  "curve": [
@@ -697,24 +697,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T00:33:13Z",
-   "time": "01:33:13",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 19 rejected (mayhem mode 13, snipe not bought: only to size 4, no bonding curve key 1)",
-   "n": 356
-  },
-  {
-   "t": "2026-12-06T00:33:44Z",
-   "time": "01:33:44",
-   "agent": "SCANNER",
-   "coin": "BITCORN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 804 odd readings from 70 coins tonight",
-   "n": 357
-  },
   {
    "t": "2026-12-06T00:34:13Z",
    "time": "01:34:13",
@@ -2496,6 +2478,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, mayhem mode 4, serial launcher 1)",
    "n": 555
+  },
+  {
+   "t": "2026-12-06T01:34:32Z",
+   "time": "02:34:32",
+   "agent": "SCANNER",
+   "coin": "PONTON",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 2.9 SOL in · +20% since the create · mcap 35 SOL",
+   "n": 556
+  },
+  {
+   "t": "2026-12-06T01:34:45Z",
+   "time": "02:34:45",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 2, serial launcher 2, mayhem mode 2)",
+   "n": 557
   }
  ],
  "nights": [
@@ -2712,15 +2712,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 532,
-    "last_event_age_s": 45.2,
+    "events": 534,
+    "last_event_age_s": 17.2,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4891,
+    "events": 4921,
     "last_event_age_s": 2.4,
     "errors": 0,
     "last_error": null
@@ -2728,8 +2728,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 178,
-    "last_event_age_s": 85.0,
+    "events": 180,
+    "last_event_age_s": 17.2,
     "errors": 8,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -2742,9 +2742,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 2,
+  "followed": 4,
   "odd_readings": 871,
   "odd_coins": 89
  },
@@ -2793,23 +2793,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4104,
+   "sent": 4135,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4104,
+   "sent": 4135,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PONTON",
+   "name": "ponton",
+   "mint": "CaeS5t68FYH8UumVBhcFrnTcgBHxKvcBwvvVAb6Spump",
+   "age_s": 17,
+   "sol_in": 2.57,
+   "buys": 4,
+   "sells": 3,
+   "rise_pct": 17.5,
+   "mcap_sol": 34.2,
+   "dev_pct": 2.1,
+   "big_sell": 1.39,
+   "x": "https://x.com/Itspontoon/status/2129388741290762620?a=lGeh8Jd0ucY4XnBlOxM&s=20",
+   "tg": false,
+   "web": "https://pontoon.ink/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "AFRICA",
+   "name": "AFRICA",
+   "mint": "82qNqSnckv63wUBQ4rzDGbgQxHjHSSxtgcf4Sunwpump",
+   "age_s": 25,
+   "sol_in": 0.11,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 0.7,
+   "mcap_sol": 32.3,
+   "dev_pct": 7.1,
+   "big_sell": 0.02,
+   "x": "https://x.com/solanajef",
+   "tg": false,
+   "web": "https://discord.gg/YU3MptJ4P",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "TENDIES",
    "name": "tendies today",
    "mint": "8LoGAcwSmGj8MgWSbULDCpKr7jpjw9uttp9oPANspump",
-   "age_s": 45,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2827,7 +2863,7 @@
    "symbol": "SANTAX",
    "name": "Santa X",
    "mint": "7EdUGGmHkhVQVfYxAxp1zrUGgf6rqJeRHWSqxtf4pump",
-   "age_s": 85,
+   "age_s": 114,
    "sol_in": -0.97,
    "buys": 2,
    "sells": 4,
@@ -2845,7 +2881,7 @@
    "symbol": "HALH",
    "name": "Haaland Hair",
    "mint": "4d7ZrbXvinx4nRfouMibExM7VnBuzur1H7VNeeZUpump",
-   "age_s": 108,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2863,12 +2899,12 @@
    "symbol": "yarl",
    "name": "yarl",
    "mint": "1466gK8aRuJZNji6fWb1oW5eapWdNVjqzFkLiY4Tpump",
-   "age_s": 142,
-   "sol_in": -1.38,
+   "age_s": 171,
+   "sol_in": -1.67,
    "buys": 11,
-   "sells": 22,
-   "rise_pct": -8.2,
-   "mcap_sol": 31.2,
+   "sells": 23,
+   "rise_pct": -9.8,
+   "mcap_sol": 30.7,
    "dev_pct": 10.0,
    "big_sell": 6.58,
    "x": "https://x.com/fundev666999/status/2129388253057003658?a=YNR8WJVW7v0TAGWrW44&s=20",
