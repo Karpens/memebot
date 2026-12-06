@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:05:46Z",
+ "updated": "2026-12-06T07:06:16Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 815,
+  "flagged": 816,
   "checked": 0,
   "filtered": 0,
-  "lines": 1605,
+  "lines": 1608,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "berd",
-   "why": "snipe",
-   "t": "2026-12-06T07:01:50Z"
-  },
   {
    "coin": "ASH",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "NORA",
    "why": "snipe",
    "t": "2026-12-06T07:05:18Z"
+  },
+  {
+   "coin": "SCUMBAG",
+   "why": "snipe",
+   "t": "2026-12-06T07:06:01Z"
   }
  ],
  "curve": [
@@ -2022,33 +2022,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T06:01:02Z",
-   "time": "07:01:02",
-   "agent": "SCANNER",
-   "coin": "BRETT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.595e+04 is not 30 + real SOL 0 (off +4.592e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1176 odd readings from 181 coins tonight",
-   "n": 1406
-  },
-  {
-   "t": "2026-12-06T06:01:11Z",
-   "time": "07:01:11",
-   "agent": "SCANNER",
-   "coin": "NHH",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1407
-  },
-  {
-   "t": "2026-12-06T06:01:11Z",
-   "time": "07:01:11",
-   "agent": "SIZER",
-   "coin": "NHH",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1408
-  },
-  {
    "t": "2026-12-06T06:01:16Z",
    "time": "07:01:16",
    "agent": "SCANNER",
@@ -3820,6 +3793,33 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1239 odd readings from 195 coins tonight",
    "n": 1605
+  },
+  {
+   "t": "2026-12-06T07:06:01Z",
+   "time": "08:06:01",
+   "agent": "SCANNER",
+   "coin": "SCUMBAG",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1606
+  },
+  {
+   "t": "2026-12-06T07:06:01Z",
+   "time": "08:06:01",
+   "agent": "SIZER",
+   "coin": "SCUMBAG",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1607
+  },
+  {
+   "t": "2026-12-06T07:06:09Z",
+   "time": "08:06:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, serial launcher 2, mayhem mode 2)",
+   "n": 1608
   }
  ],
  "nights": [
@@ -4038,15 +4038,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 400,
-    "last_event_age_s": 5.9,
+    "events": 402,
+    "last_event_age_s": 0.8,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4656,
+    "events": 4716,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4054,10 +4054,10 @@
    {
     "name": "metadata",
     "connected": false,
-    "events": 147,
-    "last_event_age_s": 7.6,
-    "errors": 10,
-    "last_error": "ipfs.io: HTTP 403"
+    "events": 148,
+    "last_event_age_s": 11.6,
+    "errors": 11,
+    "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
   ],
   "strategies": [
@@ -4068,7 +4068,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.4,
   "watching": 0,
   "followed": 8,
   "odd_readings": 1239,
@@ -4119,23 +4119,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3519,
+   "sent": 3551,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3526,
+   "sent": 3558,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TOAD",
+   "name": "The Toad Cat",
+   "mint": "CjHyEEYaHGKbZsU21r1xHmVKBfnRby9Ugq6g6tUrpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SCUMBAG",
+   "name": "Scumbag",
+   "mint": "B3i5xSsYef5Aqg9TQPHfs4h4Yx6KhNfc5w7gPrEVpump",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "kMLcbs8u5JDt3Up7KoacQMUw1jNTzHNR4Ydbrh6RKn4",
-   "age_s": 5,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4153,7 +4189,7 @@
    "symbol": "GATES",
    "name": "Bill Gates",
    "mint": "EoyGqeno9MjqxuyrirQYiTtQcJAMDQiXRAtwBGaLHPcR",
-   "age_s": 11,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4171,7 +4207,7 @@
    "symbol": "NORA",
    "name": "The Sentient AI",
    "mint": "GRhion9fCHvSGYoboXKiPK85gM1mQAvG1r838uNiLiCx",
-   "age_s": 28,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4189,7 +4225,7 @@
    "symbol": "MIKUD",
    "name": "Mikudoll",
    "mint": "8WyqXuu15zVyzkfM7ByhepQWWQtBGyhnunypVjhwpump",
-   "age_s": 33,
+   "age_s": 63,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4207,7 +4243,7 @@
    "symbol": "TTT",
    "name": "RIPTTT",
    "mint": "2ELEbjgWSLPBi8Ma2Dv1YP6bi2PhdG8caQ3BhU5apump",
-   "age_s": 73,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4225,7 +4261,7 @@
    "symbol": "DUSTZ",
    "name": "DUSTY RPC Z",
    "mint": "AMK9rRRxE5fkX4ojgzix9pXnZqJ92dJ3yh6i3aqXEsLt",
-   "age_s": 76,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4243,7 +4279,7 @@
    "symbol": "PORN",
    "name": "Pornyxa",
    "mint": "6yok65cVWcHN13qmzYhA7qTCK8GPYMmkhduhgmNrnbky",
-   "age_s": 104,
+   "age_s": 134,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4261,7 +4297,7 @@
    "symbol": "qGlow",
    "name": "Quantumglow",
    "mint": "Cx8uk5D1yGLP8ttvAR2yhwRZFuMJ6HqNrPRFVgoMiK1u",
-   "age_s": 129,
+   "age_s": 159,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 6,
@@ -4279,35 +4315,17 @@
    "symbol": "LOCKFILE",
    "name": "Lockfile",
    "mint": "tZ5YgSpL15MQhAeXUYWAJcXBrLhptsK1Mze4Wm1pump",
-   "age_s": 133,
-   "sol_in": 0.1,
+   "age_s": 163,
+   "sol_in": -0.0,
    "buys": 4,
-   "sells": 1,
-   "rise_pct": 0.7,
-   "mcap_sol": 28.1,
+   "sells": 3,
+   "rise_pct": -0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 1.08,
    "x": "https://x.com/lockfile",
    "tg": "https://t.me/lockfile",
    "web": "https://lockfile.xyz",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "qGlow",
-   "name": "Quantum Glow",
-   "mint": "BbS95oSnJzigwbDY4AMdEQ6NEURJxS1SJJGUWsdfpump",
-   "age_s": 160,
-   "sol_in": 2.96,
-   "buys": 2,
-   "sells": 7,
-   "rise_pct": 20.7,
-   "mcap_sol": 33.8,
-   "dev_pct": 0.0,
-   "big_sell": 2.55,
-   "x": "https://x.com/EvyyQuant/status/2129470656332878106",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/8bixB36wNTVityA6PELcq4GM1cjhD64mGpGbcFrrBmjo",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
