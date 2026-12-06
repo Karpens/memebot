@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:09:35Z",
+ "updated": "2026-12-06T08:10:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 923,
+  "flagged": 924,
   "checked": 0,
   "filtered": 0,
-  "lines": 1805,
+  "lines": 1807,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CAMC",
-   "why": "snipe",
-   "t": "2026-12-06T08:02:36Z"
-  },
   {
    "coin": "CHECKMATE",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "HAMSTER",
    "why": "snipe",
    "t": "2026-12-06T08:08:48Z"
+  },
+  {
+   "coin": "QPAD",
+   "why": "snipe",
+   "t": "2026-12-06T08:09:59Z"
   }
  ],
  "curve": [
@@ -2278,24 +2278,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T07:06:01Z",
-   "time": "08:06:01",
-   "agent": "SCANNER",
-   "coin": "SCUMBAG",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1606
-  },
-  {
-   "t": "2026-12-06T07:06:01Z",
-   "time": "08:06:01",
-   "agent": "SIZER",
-   "coin": "SCUMBAG",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1607
-  },
-  {
    "t": "2026-12-06T07:06:09Z",
    "time": "08:06:09",
    "agent": "SCANNER",
@@ -4076,6 +4058,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 1805
+  },
+  {
+   "t": "2026-12-06T08:09:41Z",
+   "time": "09:09:41",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.2 a minute · 0 watched · 7 rejected (mayhem mode 4, snipe not bought: only to size 2, serial launcher 1)",
+   "n": 1806
+  },
+  {
+   "t": "2026-12-06T08:09:59Z",
+   "time": "09:09:59",
+   "agent": "SCANNER",
+   "coin": "QPAD",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 23.5 SOL in · +206% since the create · mcap 94 SOL",
+   "n": 1807
   }
  ],
  "nights": [
@@ -4286,7 +4286,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 15 watched · ws off · odd curve readings 1350 (209 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 1350 (209 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4294,24 +4294,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 698,
-    "last_event_age_s": 9.2,
+    "events": 700,
+    "last_event_age_s": 5.4,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9864,
-    "last_event_age_s": 1.6,
+    "events": 9878,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 356,
-    "last_event_age_s": 47.1,
+    "events": 357,
+    "last_event_age_s": 5.3,
     "errors": 25,
     "last_error": "ardrive.net: timeout after 2 s"
    }
@@ -4326,7 +4326,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 1350,
   "odd_coins": 209
  },
@@ -4375,23 +4375,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7593,
+   "sent": 7624,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7600,
+   "sent": 7631,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QPAD",
+   "name": "QPAD",
+   "mint": "vNGCKwZ4DJiHBTR1V6uHgAdFVntzYuB95ESrgHQpump",
+   "age_s": 5,
+   "sol_in": 23.96,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 210.3,
+   "mcap_sol": 95.4,
+   "dev_pct": 5.0,
+   "big_sell": 1.11,
+   "x": "https://x.com/qpadsfun/status/2129488407672058102?a=Y0ELd2a_YfZJtVohsek&s=20",
+   "tg": false,
+   "web": "https://qpads.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "C7YT4RcwCyNtmRxEBu9LuJ2H5yZ3ywL5sg6XozNmpump",
-   "age_s": 9,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4409,9 +4427,9 @@
    "symbol": "HAMSTER",
    "name": "HAMSTER",
    "mint": "GRoqDDcZ9vh6oyJ5SKE28tRB7PfqSdcuVgu9qyyhcBto",
-   "age_s": 47,
+   "age_s": 76,
    "sol_in": 0.05,
-   "buys": 2,
+   "buys": 3,
    "sells": 1,
    "rise_pct": 0.3,
    "mcap_sol": 28.1,
@@ -4427,7 +4445,7 @@
    "symbol": "CyberRat",
    "name": "Cyber Rat",
    "mint": "9naRkxaQ4vNgU9naDBtfcXSP7nJNwmcM24zztvGwpump",
-   "age_s": 96,
+   "age_s": 125,
    "sol_in": -7.75,
    "buys": 10,
    "sells": 24,
@@ -4445,7 +4463,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "3RdufkVTDWjG5e5DJv8ng6NXa6GqwoWi7x9t7nJDpump",
-   "age_s": 118,
+   "age_s": 147,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4463,7 +4481,7 @@
    "symbol": "Pinu",
    "name": "Pinu",
    "mint": "4hVjkRNFznJeKumb5jcees2HtCqS4cpNzMWNrmv2pump",
-   "age_s": 130,
+   "age_s": 159,
    "sol_in": 0.45,
    "buys": 10,
    "sells": 6,
@@ -4481,31 +4499,13 @@
    "symbol": "BumGates",
    "name": "BumGatesDebunked",
    "mint": "5jCSmcWKxwhmSiSkWwBSKnz6S7tqrPQkoWFsepsTpump",
-   "age_s": 131,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SUITCAT",
-   "name": "Suit Cat",
-   "mint": "GoYLsUUEVverSjMfLGA33kEySbahhFzFJL3CWvidKePw",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
