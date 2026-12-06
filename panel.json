@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T03:10:57Z",
+ "updated": "2026-12-06T03:11:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 438,
+  "flagged": 439,
   "checked": 0,
   "filtered": 0,
-  "lines": 861,
+  "lines": 863,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SOLSCAN",
-   "why": "snipe",
-   "t": "2026-12-06T02:59:42Z"
-  },
   {
    "coin": "WIRED",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "slopaganda",
    "why": "snipe",
    "t": "2026-12-06T03:10:23Z"
+  },
+  {
+   "coin": "GreenPill",
+   "why": "snipe",
+   "t": "2026-12-06T03:11:06Z"
   }
  ],
  "curve": [
@@ -1073,6 +1073,10 @@
   [
    1796526604,
    48.9
+  ],
+  [
+   1796526664,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1081,24 +1085,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T02:03:54Z",
-   "time": "03:03:54",
-   "agent": "SCANNER",
-   "coin": "FLION",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.8 SOL in · +6% since the create · mcap 30 SOL",
-   "n": 662
-  },
-  {
-   "t": "2026-12-06T02:03:54Z",
-   "time": "03:03:54",
-   "agent": "SIZER",
-   "coin": "FLION",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 663
-  },
   {
    "t": "2026-12-06T02:04:02Z",
    "time": "03:04:02",
@@ -2880,6 +2866,24 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 13 rejected (mayhem mode 5, snipe not bought: only to size 4, serial launcher 2)",
    "n": 861
+  },
+  {
+   "t": "2026-12-06T03:11:04Z",
+   "time": "04:11:04",
+   "agent": "SCANNER",
+   "coin": "test",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 9.489e+04 is not 30 + real SOL 87.53 (off +9.477e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 997 odd readings from 113 coins tonight",
+   "n": 862
+  },
+  {
+   "t": "2026-12-06T03:11:06Z",
+   "time": "04:11:06",
+   "agent": "SCANNER",
+   "coin": "GreenPill",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 863
   }
  ],
  "nights": [
@@ -3088,7 +3092,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 996 (112 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1000 (113 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3096,24 +3100,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1045,
-    "last_event_age_s": 11.2,
+    "events": 1049,
+    "last_event_age_s": 16.5,
     "errors": 6,
     "last_error": "TimeoutError: timed out while waiting for handshake response"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15276,
-    "last_event_age_s": 0.6,
+    "events": 15303,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 434,
-    "last_event_age_s": 35.2,
+    "events": 436,
+    "last_event_age_s": 24.9,
     "errors": 19,
     "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -3126,11 +3130,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 3,
-  "odd_readings": 996,
-  "odd_coins": 112
+  "followed": 4,
+  "odd_readings": 1000,
+  "odd_coins": 113
  },
  "learner": {
   "samples": 182,
@@ -3177,23 +3181,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10275,
+   "sent": 10310,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10275,
+   "sent": 10310,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "medicine",
+   "name": "medicine",
+   "mint": "7E2dFxdE1XWQKTFV12cjUZpYt2sHBvXbiMGWq2Z9pump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "GreenPill",
+   "name": "GreenPill",
+   "mint": "3fkebFoERrtWVwXsVLR81Pz48hRr4G7dN7vKmjHSpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/greenpillclips",
+   "tg": false,
+   "web": "https://greenpill.network/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "test",
+   "name": "test",
+   "mint": "71ziZBcN6gxPAxZAAZGrSdYanafs2zroEhMpvVYfx5EC",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 9.489e+04 is not 30 + real SOL 87.53 (off +9.477e+04 SOL)",
+   "why": "odd curve reading: virtual SOL 9.489e+04 is not 30 + real SOL 87.53 (off +9.477e+04 SOL)"
+  },
+  {
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "6vmasgvmPbkAipYLzAU7E83JJsDcabGCaXT4m3iYpump",
-   "age_s": 11,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3211,12 +3269,12 @@
    "symbol": "slopaganda",
    "name": "slopaganda",
    "mint": "U7BNqn6MCZBSsEiSh2zYszUmpt79qEki3kU4c7epump",
-   "age_s": 35,
-   "sol_in": 7.03,
+   "age_s": 68,
+   "sol_in": -1.18,
    "buys": 13,
-   "sells": 19,
-   "rise_pct": 47.2,
-   "mcap_sol": 49.7,
+   "sells": 36,
+   "rise_pct": -7.0,
+   "mcap_sol": 31.4,
    "dev_pct": 9.6,
    "big_sell": 2.82,
    "x": "https://x.com/AxTrades32/status/2129413066613727673?a=adubjM1EoSRyUJfadj0&s=20",
@@ -3229,7 +3287,7 @@
    "symbol": "TEST",
    "name": "Testicular",
    "mint": "4k6sAXQEfeefP7w8Uva7ALkobHi94PbSP2VNbYbHpump",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3247,7 +3305,7 @@
    "symbol": "$TITTY",
    "name": "pump lover",
    "mint": "7bYQRapKLNMJ8NATNEd42DH63QiT29ZRsNCyPa3cpump",
-   "age_s": 95,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3265,7 +3323,7 @@
    "symbol": "?",
    "name": "",
    "mint": "HdCkLfw45UpMQL9gpfEkRJvtBR9ZL7dtEcqXaNCCpump",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3283,12 +3341,12 @@
    "symbol": "EXCA",
    "name": "Excavia",
    "mint": "FmAAhBHxva6oXb2twFaUcioRJM7RbhLSAmaVdVEGpump",
-   "age_s": 126,
-   "sol_in": 8.06,
+   "age_s": 159,
+   "sol_in": 5.77,
    "buys": 10,
-   "sells": 23,
-   "rise_pct": 58.8,
-   "mcap_sol": 47.4,
+   "sells": 27,
+   "rise_pct": 40.7,
+   "mcap_sol": 42.0,
    "dev_pct": 3.4,
    "big_sell": 2.11,
    "x": "https://x.com/ExcaviaCoin",
@@ -3301,7 +3359,7 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "B4TmmJuzJe45VgnfXBAN1n6iwucJfCuYLy834hhxpump",
-   "age_s": 135,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3319,7 +3377,7 @@
    "symbol": "pitbull",
    "name": "pitbull",
    "mint": "FECkAjVrsNgqmY68Wit3QDvLdYy7aiEfDBr7pTfDpump",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3332,24 +3390,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "BLAST",
-   "name": "KremlinBoom",
-   "mint": "APG4ggZTQRgs9AXkDx9pQajQhjxBSu3zZDzknfbZpump",
-   "age_s": 175,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
