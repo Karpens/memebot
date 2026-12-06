@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:59:14Z",
+ "updated": "2026-12-06T00:59:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 228,
+  "flagged": 229,
   "checked": 0,
   "filtered": 0,
-  "lines": 461,
+  "lines": 463,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GTC",
-   "why": "snipe",
-   "t": "2026-12-06T00:52:26Z"
-  },
   {
    "coin": "VICTIM",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "X0X",
    "why": "snipe",
    "t": "2026-12-06T00:58:18Z"
+  },
+  {
+   "coin": "QMM",
+   "why": "snipe",
+   "t": "2026-12-06T00:59:18Z"
   }
  ],
  "curve": [
@@ -557,24 +557,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T00:06:53Z",
-   "time": "01:06:53",
-   "agent": "SCANNER",
-   "coin": "bul",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 23.0 SOL in · +204% since the create · mcap 91 SOL",
-   "n": 262
-  },
-  {
-   "t": "2026-12-06T00:07:07Z",
-   "time": "01:07:07",
-   "agent": "SCANNER",
-   "coin": "sats",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 263
-  },
   {
    "t": "2026-12-06T00:07:35Z",
    "time": "01:07:35",
@@ -2356,6 +2338,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 9.48e+04 is not 30 + real SOL 0 (off +9.477e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 856 odd readings from 85 coins tonight",
    "n": 461
+  },
+  {
+   "t": "2026-12-06T00:59:18Z",
+   "time": "01:59:18",
+   "agent": "SCANNER",
+   "coin": "QMM",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 2.1 SOL in · +14% since the create · mcap 34 SOL",
+   "n": 462
+  },
+  {
+   "t": "2026-12-06T00:59:24Z",
+   "time": "01:59:24",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.8 a minute · 0 watched · 12 rejected (mayhem mode 8, serial launcher 2, snipe not bought: only to size 2)",
+   "n": 463
   }
  ],
  "nights": [
@@ -2564,7 +2564,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 856 (85 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 856 (85 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2572,15 +2572,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 375,
-    "last_event_age_s": 22.6,
+    "events": 376,
+    "last_event_age_s": 23.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1964,
+    "events": 2014,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -2588,8 +2588,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 98,
-    "last_event_age_s": 39.8,
+    "events": 99,
+    "last_event_age_s": 23.7,
     "errors": 3,
     "last_error": "no uri"
    }
@@ -2602,9 +2602,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 856,
   "odd_coins": 85
  },
@@ -2653,23 +2653,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1863,
+   "sent": 1893,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1863,
+   "sent": 1893,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QMM",
+   "name": "Quantum Market Makers",
+   "mint": "7xY3b2JHSbj7rmgXe45gcZg9FendsZQFQtgcZPaqpump",
+   "age_s": 23,
+   "sol_in": 1.54,
+   "buys": 5,
+   "sells": 2,
+   "rise_pct": 10.2,
+   "mcap_sol": 32.7,
+   "dev_pct": 3.1,
+   "big_sell": 0.98,
+   "x": "https://x.com/sandydevsol/status/2129380077704040876?a=7x6yVuRXReMwFklT7sk&s=20",
+   "tg": false,
+   "web": "https://qmm-engine.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SXSN",
    "name": "67%",
    "mint": "Bu89AXDVqUQpazRGoqM7p7PkqMmiK1kJVqvujo9jpump",
-   "age_s": 22,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2687,7 +2705,7 @@
    "symbol": "CIES",
    "name": "CI",
    "mint": "7S3JzLKxLmjGecEqPNrN5Eku6RKNKNRvCzjUA1D9pump",
-   "age_s": 25,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2705,7 +2723,7 @@
    "symbol": "SI",
    "name": "STARKNET INU",
    "mint": "6UzqaUDy22AVaAh6ChG7WXZ8cekdsFzVrF6xCGAFj7Zp",
-   "age_s": 40,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2723,12 +2741,12 @@
    "symbol": "X0X",
    "name": "X0X",
    "mint": "8uUCixkDVuo8cFy1FtcZwEmpUmr3GQH7gqHXScVpump",
-   "age_s": 56,
-   "sol_in": 17.87,
-   "buys": 22,
-   "sells": 25,
-   "rise_pct": 153.8,
-   "mcap_sol": 71.6,
+   "age_s": 84,
+   "sol_in": 25.43,
+   "buys": 36,
+   "sells": 34,
+   "rise_pct": 240.0,
+   "mcap_sol": 95.9,
    "dev_pct": 0.5,
    "big_sell": 3.08,
    "x": "https://x.com/x0xlive",
@@ -2741,7 +2759,7 @@
    "symbol": "SAVPIR",
    "name": "Savage Piranha",
    "mint": "7QmD6YswbTjDcbkHnGKVWTeBFchB5vRfHw5hyZmNpump",
-   "age_s": 97,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2759,7 +2777,7 @@
    "symbol": "T",
    "name": "Trenching",
    "mint": "9fvwunUbp2STevtan2oKDTFHRK9xi8Y1ArongGPpump",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2777,7 +2795,7 @@
    "symbol": "AI",
    "name": "Animal Influencers",
    "mint": "DVW5GsWzJqaYccKvVHMyEbKRMppCCfPL8deNRhenpump",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2795,7 +2813,7 @@
    "symbol": "Tesla",
    "name": "Tesla official",
    "mint": "3jAiQ3k7HNv79L3fjRQYkm8Gwk7nPhzVcxqGDYefpump",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": 9.9,
    "buys": 7,
    "sells": 1,
@@ -2813,49 +2831,13 @@
    "symbol": "att",
    "name": "attention",
    "mint": "FS5iGKDqcRcTZs2RRkf4hxwuPQ9Qpeb6nQFnKsCPpump",
-   "age_s": 133,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "CHICKEN",
-   "name": "Chicken",
-   "mint": "8BLQsCw1wE1xbCQFpofTRFzxxiPZ9yBSLP7WPQfupump",
-   "age_s": 155,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SXSN",
-   "name": "67%",
-   "mint": "CwWNwJkmh7aZN6Mv2qcBzDNpv2wiU6uiN6hzjEZVpump",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
