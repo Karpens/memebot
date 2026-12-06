@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T23:49:45Z",
+ "updated": "2026-12-06T23:50:13Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 125,
+  "flagged": 126,
   "checked": 0,
   "filtered": 0,
-  "lines": 229,
+  "lines": 230,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MIKE",
-   "why": "snipe",
-   "t": "2026-12-06T23:46:29Z"
-  },
   {
    "coin": "IVE",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "FULLSEND",
    "why": "snipe",
    "t": "2026-12-06T23:49:22Z"
+  },
+  {
+   "coin": "SSHIFT",
+   "why": "snipe",
+   "t": "2026-12-06T23:50:06Z"
   }
  ],
  "curve": [
@@ -269,6 +269,10 @@
   [
    1796600940,
    48.9
+  ],
+  [
+   1796601000,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -277,15 +281,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T23:06:05Z",
-   "time": "00:06:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.0 a minute · 0 watched · 19 rejected (snipe not bought: only to size 9, mayhem mode 7, serial launcher 2)",
-   "n": 30
-  },
   {
    "t": "2026-12-06T23:06:17Z",
    "time": "00:06:17",
@@ -2076,6 +2071,15 @@
    "action": "scan",
    "text": "new pairs · 19.2 a minute · 0 watched · 31 rejected (mayhem mode 20, snipe not bought: only to size 8, serial launcher 3)",
    "n": 229
+  },
+  {
+   "t": "2026-12-06T23:50:06Z",
+   "time": "00:50:06",
+   "agent": "SCANNER",
+   "coin": "SSHIFT",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · -0.5 SOL in · -3% since the create · mcap 30 SOL",
+   "n": 230
   }
  ],
  "nights": [
@@ -2296,7 +2300,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 105 (35 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 105 (35 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2304,24 +2308,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 412,
-    "last_event_age_s": 1.2,
+    "events": 413,
+    "last_event_age_s": 8.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3813,
-    "last_event_age_s": 0.5,
+    "events": 3850,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 150,
-    "last_event_age_s": 15.1,
+    "events": 151,
+    "last_event_age_s": 7.9,
     "errors": 6,
     "last_error": "pf.jake-98f.workers.dev: HTTP 404"
    }
@@ -2385,23 +2389,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2431,
+   "sent": 2461,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2433,
+   "sent": 2463,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SSHIFT",
+   "name": "Silver Shift",
+   "mint": "sSHibMMct1r4FqoVpdjkSoVcBGVnSKveQRbGsw4W4k6",
+   "age_s": 7,
+   "sol_in": -1.29,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": -7.9,
+   "mcap_sol": 28.8,
+   "dev_pct": 5.8,
+   "big_sell": 0.77,
+   "x": "https://x.com/silvershifonsol/status/2129709336367020115",
+   "tg": "https://t.me/silvershiftonsol",
+   "web": "https://github.com/silvershift-xyz/silvershift",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PEAWHI",
    "name": "PeaWhisk",
    "mint": "61268v6ETsMoCLDA7sYXttvQ8vDKvpBKJEtSDR7o7oN1",
-   "age_s": 1,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2419,7 +2441,7 @@
    "symbol": "NIMTIG",
    "name": "NimbleTiger",
    "mint": "BkoPZEypq6dkSoYtkn9knPKBoV582YajhfXHd8GPDGjr",
-   "age_s": 1,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2437,7 +2459,7 @@
    "symbol": "PELHED",
    "name": "PelicanHedgehog",
    "mint": "55EmEuFB4w8MV22hjq7MSHGWQwsxXzffF2NFK7f8Rugu",
-   "age_s": 1,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2455,7 +2477,7 @@
    "symbol": "CHECAS",
    "name": "CheetahCascade",
    "mint": "73nZpTXzrhGZPjhXEgVg7AuSfoPPEcLcuhDqoihNoZ7j",
-   "age_s": 1,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2473,7 +2495,7 @@
    "symbol": "QUIEEL",
    "name": "QuirkyEel",
    "mint": "GkDbYHrKFcwBPtyjDVXSujtM9JQYRpyYtfcDaR3JTzxd",
-   "age_s": 2,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2491,7 +2513,7 @@
    "symbol": "PIGCHI",
    "name": "PigletChinchilla",
    "mint": "GTFhz2Lt8qGjPNktctiitK1P8vp4iWS7VLZk4MVuKuBU",
-   "age_s": 2,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2509,7 +2531,7 @@
    "symbol": "CRIPOD",
    "name": "CrimsonPod",
    "mint": "9hPXHPnjJ98CY6s4gXrXYcy74zmD6Udzw7jumUSa5s23",
-   "age_s": 2,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2527,7 +2549,7 @@
    "symbol": "SHETOW",
    "name": "ShelfTower",
    "mint": "6ggboWoFik4Jzo3nqnR6QdDxMY8oujhWzhU3chEJauDn",
-   "age_s": 2,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2545,7 +2567,7 @@
    "symbol": "VALCON",
    "name": "ValleyCone",
    "mint": "BvJ51gYmeij1rZ6VRLpjCeAgkQu9BgpJZooyfC8auu4C",
-   "age_s": 2,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2563,7 +2585,7 @@
    "symbol": "LARBAR",
    "name": "LarchBarley",
    "mint": "8jvf2errnEHSkZ2nkwQ7J8gzJ7mzgtH3jKUUbYBhvESx",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2581,7 +2603,7 @@
    "symbol": "FANSUN",
    "name": "FancySunflower",
    "mint": "8iucqShCRK1VKRNzi7N3V3pEVK7K1uvuPFH8PLTwhdoP",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2599,7 +2621,7 @@
    "symbol": "LONPLI",
    "name": "LonePliers",
    "mint": "5bJ4RDxDHHgBkbZxb8ABmtRFZzAMsLp4PRv5Tyur3aaR",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2617,7 +2639,7 @@
    "symbol": "LUTYEW",
    "name": "LuteYew",
    "mint": "6gKcxmzkxt1m4LLMzJ335K3cQoerZAArDJ4TpTv9Henq",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2635,7 +2657,7 @@
    "symbol": "BUNGIR",
    "name": "BuntingGiraffe",
    "mint": "8qfYwCN46JJvEaXMn5s4oHaGWsaxtiQrLiwYBapbmkpi",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2653,7 +2675,7 @@
    "symbol": "RUSSET",
    "name": "RussetNotch",
    "mint": "2uLFjva9Z7bnpjUEi4iKHQQRAzpuWgaEHNoYZf4HbHfW",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2671,7 +2693,7 @@
    "symbol": "YELSTO",
    "name": "YellowStork",
    "mint": "8npm3V5yCkzYy7HjfFV6BkUVCxmDv1YhQt5DgVbUrPLN",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2689,7 +2711,7 @@
    "symbol": "CORSPA",
    "name": "Coral Sparrow",
    "mint": "C2jZTpC8dVwpFv2WGAuihRdAXKzdXQkCHTkAC4b4pump",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2707,7 +2729,7 @@
    "symbol": "WINSTO",
    "name": "WindyStork",
    "mint": "3PwFLurEbF1PhgGuVYWYkWREUiAmX5GE4CuACbxddx3W",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2725,31 +2747,13 @@
    "symbol": "BATZIN",
    "name": "BatZinc",
    "mint": "F7XTxFDRBCUK7zScuvyvDcUUEPad8hAaDb1CvqiuaPkg",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 36.9,
    "dev_pct": 13.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "LADBOB",
-   "name": "LadleBobcat",
-   "mint": "AeXbDaWkVYjyAtXQuijzi5WcJJuCawzmKpEq8pjB9eGK",
-   "age_s": 5,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 35.7,
-   "dev_pct": 12.4,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
