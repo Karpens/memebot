@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:02:07Z",
+ "updated": "2026-12-06T02:02:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 338,
+  "flagged": 339,
   "checked": 0,
   "filtered": 0,
-  "lines": 656,
+  "lines": 657,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Silk",
-   "why": "snipe",
-   "t": "2026-12-06T01:56:00Z"
-  },
   {
    "coin": "MEMIUM",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "STEWQUID",
    "why": "snipe",
    "t": "2026-12-06T02:01:26Z"
+  },
+  {
+   "coin": "$RHINO",
+   "why": "snipe",
+   "t": "2026-12-06T02:02:21Z"
   }
  ],
  "curve": [
@@ -809,15 +809,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T00:57:23Z",
-   "time": "01:57:23",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.0 a minute · 0 watched · 18 rejected (mayhem mode 12, snipe not bought: only to size 3, serial launcher 2)",
-   "n": 457
-  },
   {
    "t": "2026-12-06T00:58:18Z",
    "time": "01:58:18",
@@ -2608,6 +2599,15 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 9 rejected (mayhem mode 4, snipe not bought: only to size 3, serial launcher 2)",
    "n": 656
+  },
+  {
+   "t": "2026-12-06T02:02:21Z",
+   "time": "03:02:21",
+   "agent": "SCANNER",
+   "coin": "$RHINO",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 657
   }
  ],
  "nights": [
@@ -2816,7 +2816,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 895 (93 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 895 (93 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2824,15 +2824,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 668,
-    "last_event_age_s": 2.0,
+    "events": 670,
+    "last_event_age_s": 0.8,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8862,
+    "events": 8916,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -2840,8 +2840,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 254,
-    "last_event_age_s": 1.9,
+    "events": 255,
+    "last_event_age_s": 19.9,
     "errors": 12,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2854,7 +2854,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.4,
   "watching": 0,
   "followed": 6,
   "odd_readings": 895,
@@ -2905,25 +2905,61 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5879,
+   "sent": 5914,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5879,
+   "sent": 5914,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "NUG",
+   "name": "NUGGET",
+   "mint": "DcrCzYVndawPXc5F2CDnZz8wKzaDLeQFZYy2sZP3pump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "$RHINO",
+   "name": "Rhino in the Trenches",
+   "mint": "B8KxE9KKGSo12KiZ1TsQ8hKBnjD5sNJ61mU7Ymhkpump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://x.com/azswrld22/status/2129394529187082461?a=gBRsFt0SjaGNW8mb6WI&s=20",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "HOTDOG",
    "name": "DOG",
    "mint": "Asf1KewKfebPy1dALsQkDFLy3VR5oQvmUes7inz3pump",
-   "age_s": 1,
+   "age_s": 34,
    "sol_in": 0.0,
-   "buys": 0,
+   "buys": 1,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.5,
@@ -2939,12 +2975,12 @@
    "symbol": "STEWQUID",
    "name": "STEWQUID",
    "mint": "D8ez1VpSpDoc4zZ9QDv88SScWPRhwb1JTL8oU2HHpump",
-   "age_s": 41,
-   "sol_in": -0.66,
-   "buys": 7,
-   "sells": 5,
-   "rise_pct": -4.2,
-   "mcap_sol": 28.6,
+   "age_s": 74,
+   "sol_in": 1.86,
+   "buys": 8,
+   "sells": 6,
+   "rise_pct": 12.4,
+   "mcap_sol": 33.6,
    "dev_pct": 3.5,
    "big_sell": 2.0,
    "x": "https://x.com/testerlabor_/status/2129395675859464359?a=cfbgABHsvtw9JnGKCms&s=20",
@@ -2957,7 +2993,7 @@
    "symbol": "SAYLORMONK",
    "name": "SAYLOR A GREAT?",
    "mint": "6JpyzEbmh5TqsvZmUDGj2QkvWzzwLoTpDbHdyy8epump",
-   "age_s": 56,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2975,7 +3011,7 @@
    "symbol": "PUMPER",
    "name": "The Pumper",
    "mint": "3374DMtVkhku7Pd2S7cGrdM8Je2Tq1Xm1fAzoYJ8W8N4",
-   "age_s": 70,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2993,7 +3029,7 @@
    "symbol": "ADPME",
    "name": "Adopt Me",
    "mint": "F3eRDZZAPyRG8dpdNB4uPVx1E92QBnPJJsVw9Sxfpump",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3011,7 +3047,7 @@
    "symbol": "COLLINS",
    "name": "Gemma Collins",
    "mint": "GAaek929Yi634KCgej43zYuo5ueSHFwLdUir3MuMpump",
-   "age_s": 78,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -3029,7 +3065,7 @@
    "symbol": "ponzi",
    "name": "legalized ponzi",
    "mint": "H4ugJA26gZPUQmipK95anf1wMgyqQUdBsrp5uSDipump",
-   "age_s": 83,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3047,7 +3083,7 @@
    "symbol": "ponzi",
    "name": "legalized ponzi",
    "mint": "6PYLfeaDyWVnoJ2mp3o2EWso8pHXXwdzZTdxmnfYpump",
-   "age_s": 85,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3060,42 +3096,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "ponzi",
-   "name": "legalized ponzi",
-   "mint": "EuGZyFzHxYsPfxdtPrgienJtu5zg1VLfU6uFGSNApump",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "PROOFY",
-   "name": "Proofy",
-   "mint": "addV3hkzuffx9NFPQAXThjpp27GDMUTay4ZrKbWpump",
-   "age_s": 165,
-   "sol_in": 2.6,
-   "buys": 3,
-   "sells": 14,
-   "rise_pct": 17.7,
-   "mcap_sol": 34.4,
-   "dev_pct": 2.4,
-   "big_sell": 2.13,
-   "x": "https://x.com/proofyproject",
-   "tg": "https://t.me/proofyracoon",
-   "web": "https://proofyracoon.app/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
