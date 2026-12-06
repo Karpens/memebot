@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T04:32:57Z",
+ "updated": "2026-12-06T04:33:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 572,
+  "flagged": 573,
   "checked": 0,
   "filtered": 0,
-  "lines": 1137,
+  "lines": 1139,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FEAR",
-   "why": "snipe",
-   "t": "2026-12-06T04:27:40Z"
-  },
   {
    "coin": "QAT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Qubit",
    "why": "snipe",
    "t": "2026-12-06T04:31:42Z"
+  },
+  {
+   "coin": "BEERCOIN",
+   "why": "snipe",
+   "t": "2026-12-06T04:33:13Z"
   }
  ],
  "curve": [
@@ -1401,6 +1401,10 @@
   [
    1796531524,
    48.9
+  ],
+  [
+   1796531584,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1409,24 +1413,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T03:35:56Z",
-   "time": "04:35:56",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 10 rejected (mayhem mode 5, serial launcher 2, snipe not bought: only to size 2)",
-   "n": 938
-  },
-  {
-   "t": "2026-12-06T03:36:29Z",
-   "time": "04:36:29",
-   "agent": "SCANNER",
-   "coin": "CSVC",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.104e+05 is not 30 + real SOL 1.148e+04 (off +1.989e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1010 odd readings from 120 coins tonight",
-   "n": 939
-  },
   {
    "t": "2026-12-06T03:36:45Z",
    "time": "04:36:45",
@@ -3208,6 +3194,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1125 odd readings from 155 coins tonight",
    "n": 1137
+  },
+  {
+   "t": "2026-12-06T04:33:13Z",
+   "time": "05:33:13",
+   "agent": "SCANNER",
+   "coin": "BEERCOIN",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.9 SOL in · +6% since the create · mcap 33 SOL",
+   "n": 1138
+  },
+  {
+   "t": "2026-12-06T04:33:23Z",
+   "time": "05:33:23",
+   "agent": "SCANNER",
+   "coin": "up",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1309 is not 30 + real SOL 58.94 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1126 odd readings from 156 coins tonight",
+   "n": 1139
   }
  ],
  "nights": [
@@ -3416,7 +3420,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1125 (155 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1127 (156 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3424,15 +3428,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1595,
-    "last_event_age_s": 8.4,
+    "events": 1598,
+    "last_event_age_s": 3.0,
     "errors": 8,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20342,
+    "events": 20389,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -3440,8 +3444,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 637,
-    "last_event_age_s": 8.2,
+    "events": 639,
+    "last_event_age_s": 2.9,
     "errors": 38,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3454,11 +3458,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 5,
-  "odd_readings": 1125,
-  "odd_coins": 155
+  "followed": 6,
+  "odd_readings": 1127,
+  "odd_coins": 156
  },
  "learner": {
   "samples": 182,
@@ -3505,23 +3509,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15511,
+   "sent": 15542,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15511,
+   "sent": 15542,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "up",
+   "name": "up together",
+   "mint": "BZJWFyKnWVdQ5TGXZLCUbGc3HAyFXPMV1QWNaig1pump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.4,
+   "dev_pct": 4.3,
+   "big_sell": 0.0,
+   "x": "https://x.com/realasschigga/status/2129433965622874447",
+   "tg": false,
+   "web": "https://www.uptogether.org/",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "BEERCOIN",
+   "name": "BEERCOIN",
+   "mint": "GZ6as5cjNc8idt2ygFv9mjcWgEo5UCbE5CbsDnpXpump",
+   "age_s": 13,
+   "sol_in": 0.34,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 2.1,
+   "mcap_sol": 31.4,
+   "dev_pct": 5.0,
+   "big_sell": 0.49,
+   "x": "https://x.com/KPurcell92/status/510269852494200832",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "ALM",
+   "name": "Asian Lives Matter",
+   "mint": "EsfvKig6Lpk4xxMY88Jad3sSuH5YEfj8jbn5krpJpump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "IPM",
    "name": "Infinite Pump Glitch",
    "mint": "HvNoeRgB7RVegTm97QnuSfXgd15GgdSWSSoBf8qRCW93",
-   "age_s": 8,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3539,12 +3597,12 @@
    "symbol": "QPBS",
    "name": "QA Pump Blks",
    "mint": "4baoB5W8RiM5obLZ1cSGp9P6Xn9tpkiag3KCvXrYctYr",
-   "age_s": 17,
-   "sol_in": -0.0,
-   "buys": 3,
+   "age_s": 46,
+   "sol_in": 0.05,
+   "buys": 4,
    "sells": 4,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.1,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -3557,10 +3615,10 @@
    "symbol": "Qubit",
    "name": "Qubit the Quantum Dog",
    "mint": "3has5e8fa3smd5VWr6xSVUeNcNCZJiiTRy5PXoJipump",
-   "age_s": 75,
+   "age_s": 104,
    "sol_in": -0.99,
    "buys": 3,
-   "sells": 5,
+   "sells": 6,
    "rise_pct": -6.3,
    "mcap_sol": 28.0,
    "dev_pct": 3.4,
@@ -3575,7 +3633,7 @@
    "symbol": "UP",
    "name": "up",
    "mint": "FFhoA4bQrpqiCMANLYfnTsNGdiw8ypc1ZsBdVuZQpump",
-   "age_s": 105,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3593,35 +3651,17 @@
    "symbol": "QRB",
    "name": "Quantum Resistant BTC",
    "mint": "FW4FCEogZGbqAv898pA3XzH83ZbY1rTEhUV4gsKRpump",
-   "age_s": 123,
-   "sol_in": 0.35,
+   "age_s": 152,
+   "sol_in": 0.06,
    "buys": 5,
-   "sells": 7,
-   "rise_pct": 1.2,
-   "mcap_sol": 111.8,
+   "sells": 10,
+   "rise_pct": 0.2,
+   "mcap_sol": 110.7,
    "dev_pct": 53.3,
    "big_sell": 0.51,
    "x": false,
    "tg": false,
    "web": "https://blazingnodes.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "WEASEL",
-   "name": "Salty Weasel",
-   "mint": "915nx7q7dDMKyFDMvDZVWfYSsxRNbB8TWQeJe7JSpump",
-   "age_s": 168,
-   "sol_in": -0.8,
-   "buys": 1,
-   "sells": 4,
-   "rise_pct": -5.1,
-   "mcap_sol": 28.1,
-   "dev_pct": 3.0,
-   "big_sell": 1.2,
-   "x": false,
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
