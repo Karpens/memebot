@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T23:11:55Z",
+ "updated": "2026-12-06T23:12:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 19,
+  "flagged": 21,
   "checked": 0,
   "filtered": 0,
-  "lines": 47,
+  "lines": 51,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LILPUMP",
-   "why": "snipe",
-   "t": "2026-12-06T23:04:03Z"
-  },
-  {
-   "coin": "VOTE A",
-   "why": "snipe",
-   "t": "2026-12-06T23:04:40Z"
-  },
   {
    "coin": "$PSYOP",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "QPAD",
    "why": "snipe",
    "t": "2026-12-06T23:11:43Z"
+  },
+  {
+   "coin": "OSCAR",
+   "why": "snipe",
+   "t": "2026-12-06T23:12:16Z"
+  },
+  {
+   "coin": "BREOXNEX",
+   "why": "snipe",
+   "t": "2026-12-06T23:12:25Z"
   }
  ],
  "curve": [
@@ -116,6 +116,10 @@
   ],
   [
    1796598660,
+   48.9
+  ],
+  [
+   1796598720,
    48.9
   ]
  ],
@@ -547,6 +551,42 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 47
+  },
+  {
+   "t": "2026-12-06T23:11:59Z",
+   "time": "00:11:59",
+   "agent": "SCANNER",
+   "coin": "FIX6900",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 10 odd readings from 8 coins tonight",
+   "n": 48
+  },
+  {
+   "t": "2026-12-06T23:12:08Z",
+   "time": "00:12:08",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.6 a minute · 0 watched · 3 rejected (snipe not bought: only to size 1, odd curve reading: virtual SOL i 1, mayhem mode 1)",
+   "n": 49
+  },
+  {
+   "t": "2026-12-06T23:12:16Z",
+   "time": "00:12:16",
+   "agent": "SCANNER",
+   "coin": "OSCAR",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 50
+  },
+  {
+   "t": "2026-12-06T23:12:25Z",
+   "time": "00:12:25",
+   "agent": "SCANNER",
+   "coin": "BREOXNEX",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 3.6 SOL in · +24% since the create · mcap 39 SOL",
+   "n": 51
   }
  ],
  "nights": [
@@ -767,7 +807,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 9 (7 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 4 watched · ws off · odd curve readings 10 (8 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -775,15 +815,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2,
-    "last_event_age_s": 9.6,
+    "events": 7,
+    "last_event_age_s": 3.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4,
+    "events": 11,
     "last_event_age_s": 1.9,
     "errors": 0,
     "last_error": null
@@ -791,8 +831,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1,
-    "last_event_age_s": 11.9,
+    "events": 4,
+    "last_event_age_s": 3.4,
     "errors": 0,
     "last_error": null
    }
@@ -805,11 +845,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 0.4,
+  "creates_per_min": 1.2,
   "watching": 0,
-  "followed": 1,
-  "odd_readings": 9,
-  "odd_coins": 7
+  "followed": 4,
+  "odd_readings": 10,
+  "odd_coins": 8
  },
  "learner": {
   "samples": 182,
@@ -856,23 +896,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14,
+   "sent": 50,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16,
+   "sent": 52,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BREOXNEX",
+   "name": "Breoxnex",
+   "mint": "BReoh8neWtpQgFaSFccPRV7sYksCXmyWrKQ3vxVxTThn",
+   "age_s": 3,
+   "sol_in": 2.82,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 18.5,
+   "mcap_sol": 37.2,
+   "dev_pct": 6.0,
+   "big_sell": 0.75,
+   "x": "https://x.com/breoxnexonsol/status/2129694131265542319",
+   "tg": "https://t.me/breoxnexonsol",
+   "web": "https://github.com/breoxnex-labs/breoxnex",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "IroCoin",
+   "name": "IroCoin",
+   "mint": "6ePK4yYUhqMLEkiBgPecDzkp2vDBodGVFfDVyukxpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 1.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "OSCAR",
+   "name": "Official Oscar Coin",
+   "mint": "2MZCABzq8B3ky6UNLLWxRGhs4yX63CVs5Gh67Pkhpump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://official-oscar-coin.dapperhull128.chatgpt.site",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "FIX6900",
+   "name": "Fantasy Index 6900",
+   "mint": "W187NPQ95fbZ1SL7d4fBquMMWQ6VFyT36uzt5pz3Xzq",
+   "age_s": 29,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/genyrational/status/2129715493258895644",
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL)",
+   "why": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL)"
+  },
+  {
    "symbol": "IroCoin",
    "name": "IroCoin",
    "mint": "AxEXL9x9Hrf1sWhP3AxGfQvncyM4MAQwKNaeMmyEpump",
-   "age_s": 9,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -890,11 +1002,11 @@
    "symbol": "QPAD",
    "name": "QPAD",
    "mint": "C9PLUCvB5Ek5GuM66m3wqTWbXRPDPiX53fJudK4Jpump",
-   "age_s": 12,
-   "sol_in": 0.04,
-   "buys": 3,
+   "age_s": 45,
+   "sol_in": 0.07,
+   "buys": 6,
    "sells": 0,
-   "rise_pct": 0.2,
+   "rise_pct": 0.4,
    "mcap_sol": 28.4,
    "dev_pct": 0.7,
    "big_sell": 0.0,
