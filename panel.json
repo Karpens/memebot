@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T22:55:09Z",
+ "updated": "2026-12-06T22:55:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 2916,
+  "flagged": 2917,
   "checked": 0,
   "filtered": 0,
-  "lines": 5275,
+  "lines": 5277,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "JKC",
-   "why": "snipe",
-   "t": "2026-12-06T22:50:06Z"
-  },
   {
    "coin": "COLONY",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "cooked",
    "why": "snipe",
    "t": "2026-12-06T22:55:06Z"
+  },
+  {
+   "coin": "QDASH",
+   "why": "snipe",
+   "t": "2026-12-06T22:55:30Z"
   }
  ],
  "curve": [
-  [
-   1796561696,
-   48.9
-  ],
   [
    1796561756,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796597660,
    48.9
+  ],
+  [
+   1796597720,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T22:08:09Z",
-   "time": "23:08:09",
-   "agent": "SIZER",
-   "coin": "Hidden",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 5076
-  },
-  {
-   "t": "2026-12-06T22:08:15Z",
-   "time": "23:08:15",
-   "agent": "SCANNER",
-   "coin": "EVERYONE",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 22.9 SOL in · +202% since the create · mcap 90 SOL",
-   "n": 5077
-  },
   {
    "t": "2026-12-06T22:08:58Z",
    "time": "23:08:58",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 23.6 SOL in · +210% since the create · mcap 92 SOL",
    "n": 5275
+  },
+  {
+   "t": "2026-12-06T22:55:22Z",
+   "time": "23:55:22",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.8 a minute · 0 watched · 15 rejected (mayhem mode 6, serial launcher 5, snipe not bought: only to size 3)",
+   "n": 5276
+  },
+  {
+   "t": "2026-12-06T22:55:30Z",
+   "time": "23:55:30",
+   "agent": "SCANNER",
+   "coin": "QDASH",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 5277
   }
  ],
  "nights": [
@@ -4490,7 +4490,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 3328 (599 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 3328 (599 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4498,24 +4498,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2889,
-    "last_event_age_s": 1.8,
+    "events": 2891,
+    "last_event_age_s": 11.7,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 31371,
-    "last_event_age_s": 0.2,
+    "events": 31461,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1663,
-    "last_event_age_s": 2.2,
+    "events": 1665,
+    "last_event_age_s": 11.6,
     "errors": 157,
     "last_error": "singularitypad-production-7dde9abd.up.railway.app: timeout after 2 s"
    }
@@ -4528,9 +4528,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.2,
+  "creates_per_min": 5.2,
   "watching": 0,
-  "followed": 8,
+  "followed": 10,
   "odd_readings": 3328,
   "odd_coins": 599
  },
@@ -4579,23 +4579,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20677,
+   "sent": 20712,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20677,
+   "sent": 20712,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QDASH",
+   "name": "Quantum Dash",
+   "mint": "ArGCngVJbSf3PqAk5nfETqcoZqMC4SGFx6eGivZfpump",
+   "age_s": 11,
+   "sol_in": 0.04,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": "https://x.com/QuantumBoard/status/2129504086747689375?a=VavMjwNBi-A2p0Fv9AM&s=20",
+   "tg": false,
+   "web": "https://www.qdash.info/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "CNN",
+   "name": "BREAKING",
+   "mint": "AHn75KvDMDdfohfzPZBfqRff5RUCkREbDXprUw1drNvy",
+   "age_s": 32,
+   "sol_in": -1.91,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": -11.5,
+   "mcap_sol": 28.6,
+   "dev_pct": 7.5,
+   "big_sell": 2.3,
+   "x": "https://x.com/CNN",
+   "tg": false,
+   "web": "https://www.instagram.com/cnn/",
+   "status": "rejected: serial launcher: 16 more coins in 60 min",
+   "why": "serial launcher: 16 more coins in 60 min"
+  },
+  {
    "symbol": "Cockroach2",
    "name": "Multi Cycle Cockroach V2",
    "mint": "CjgmmPnxWMnNJggdLcSXYM1LUwigQfPNQ6AW5oY7pump",
-   "age_s": 1,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4613,14 +4649,14 @@
    "symbol": "cooked",
    "name": "cooked",
    "mint": "4PkeoFL3y53dqpFzn9Cc4zP6rctUJiQVkKShL4Uzpump",
-   "age_s": 2,
-   "sol_in": 26.29,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 241.6,
-   "mcap_sol": 101.9,
+   "age_s": 35,
+   "sol_in": 4.36,
+   "buys": 21,
+   "sells": 15,
+   "rise_pct": 30.1,
+   "mcap_sol": 38.8,
    "dev_pct": 3.4,
-   "big_sell": 0.0,
+   "big_sell": 39.15,
    "x": "https://x.com/a1lon9/status/2129711181049040961",
    "tg": false,
    "web": false,
@@ -4631,7 +4667,7 @@
    "symbol": "huh",
    "name": "huh",
    "mint": "HZDSQwkutoTzQk1udMT8t9776sT5oLsq91EN9TRPSQdA",
-   "age_s": 5,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "COOKED",
    "name": "IM COOKED",
    "mint": "DHmUxghLKLRcAQVNvJnBytYsL8aUrC98a4ByFFNSFGHh",
-   "age_s": 9,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "cooked",
    "name": "cooked",
    "mint": "CTXjZAvbDUw7C6yL7aqviFKpWMjus7hwyNrzQE8eu6GY",
-   "age_s": 16,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "DDVJkerYW4qbkK34xJHTkJYYFyLEPjNr4JmnVTEgpump",
-   "age_s": 33,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4739,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "J6vFKUCvHEBmrc4ArcgBwAU3RXeVCLtVYJMiPyoQXrGv",
-   "age_s": 38,
+   "age_s": 71,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "DTG",
    "name": "dog the god",
    "mint": "6vCBT91B47qqNxP4Nh7vhpX6KfZV8fYPTeEa9v9fpump",
-   "age_s": 51,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4775,7 @@
    "symbol": "ECSTASY",
    "name": "Ecstasy Pill",
    "mint": "BiPLxmEWumW5Sg9WqedeFchBZXcg2YcUKs5UKEdPpump",
-   "age_s": 54,
+   "age_s": 87,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 2,
@@ -4757,7 +4793,7 @@
    "symbol": "ACT",
    "name": "Act II : The Big Awakening",
    "mint": "EJQs8u16sy18P44neEfGZqSSF9Y2erqDQpewLwnYpump",
-   "age_s": 60,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4811,7 @@
    "symbol": "CBI",
    "name": "Cool boi",
    "mint": "hpUnYwa79vnf2Nkc4wSC23CQaQ16ihVJ2MSLddGpump",
-   "age_s": 87,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,14 +4829,14 @@
    "symbol": "Statement",
    "name": "B1D",
    "mint": "GaVzYuR8Mmtsj3gKnSAcwbqvhoZuAidfpCoowZ3opump",
-   "age_s": 114,
-   "sol_in": 3.01,
+   "age_s": 147,
+   "sol_in": 0.04,
    "buys": 4,
-   "sells": 2,
-   "rise_pct": 21.0,
-   "mcap_sol": 34.2,
+   "sells": 3,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.3,
    "dev_pct": 0.5,
-   "big_sell": 0.08,
+   "big_sell": 2.97,
    "x": false,
    "tg": false,
    "web": false,
@@ -4811,7 +4847,7 @@
    "symbol": "Fear 8",
    "name": "Fear 8",
    "mint": "5bRGT55HyYFNQQirMtpKv9yuLaXCqWn5z9SAcX41pump",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4829,7 +4865,7 @@
    "symbol": "QGECKO",
    "name": "Hadamard Gecko",
    "mint": "AvuMqxKw5gv5HdGuRnbQExdtyKp1S5U2uHWgLC1oLMdY",
-   "age_s": 143,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 3,
@@ -4842,42 +4878,6 @@
    "web": "https://pqc.market/coin/q/AvuMqxKw5gv5HdGuRnbQExdtyKp1S5U2uHWgLC1oLMdY",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Singularit",
-   "name": "The Singularity",
-   "mint": "EAQyjUVHKVckNMB5N6TdUdj6F4ZsHjgXWzgHBxoJpump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Fear 8",
-   "name": "Fear 8",
-   "mint": "4atwwx9mkuzPKVXv2r1mF2n5Sz97yw4M1mLjMZoMpump",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.2,
-   "dev_pct": 2.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
