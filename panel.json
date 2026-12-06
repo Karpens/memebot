@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:37:31Z",
+ "updated": "2026-12-06T11:37:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1235,
+  "flagged": 1236,
   "checked": 0,
   "filtered": 0,
-  "lines": 2380,
+  "lines": 2382,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "COMB",
-   "why": "snipe",
-   "t": "2026-12-06T11:32:09Z"
-  },
   {
    "coin": "PRIVPAD",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "QPANIC",
    "why": "snipe",
    "t": "2026-12-06T11:36:40Z"
+  },
+  {
+   "coin": "PINEAPPLE",
+   "why": "snipe",
+   "t": "2026-12-06T11:37:39Z"
   }
  ],
  "curve": [
-  [
-   1796521024,
-   48.9
-  ],
   [
    1796521084,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796556993,
    48.9
+  ],
+  [
+   1796557053,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T10:23:42Z",
-   "time": "11:23:42",
-   "agent": "SCANNER",
-   "coin": "MIKEY",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 1.7 SOL in · +12% since the create · mcap 31 SOL",
-   "n": 2181
-  },
-  {
-   "t": "2026-12-06T10:23:55Z",
-   "time": "11:23:55",
-   "agent": "SCANNER",
-   "coin": "Quantum",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2182
-  },
   {
    "t": "2026-12-06T10:23:57Z",
    "time": "11:23:57",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 0.2 SOL in · +1% since the create · mcap 34 SOL",
    "n": 2380
+  },
+  {
+   "t": "2026-12-06T11:37:39Z",
+   "time": "12:37:39",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, serial launcher 1, mayhem mode 1)",
+   "n": 2381
+  },
+  {
+   "t": "2026-12-06T11:37:39Z",
+   "time": "12:37:39",
+   "agent": "SCANNER",
+   "coin": "PINEAPPLE",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2382
   }
  ],
  "nights": [
@@ -4486,7 +4486,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 1497 (222 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1497 (222 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4494,25 +4494,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1778,
-    "last_event_age_s": 51.2,
+    "events": 1780,
+    "last_event_age_s": 12.1,
     "errors": 14,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 28903,
-    "last_event_age_s": 0.3,
+    "events": 28920,
+    "last_event_age_s": 2.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 830,
-    "last_event_age_s": 51.2,
-    "errors": 54,
+    "connected": false,
+    "events": 831,
+    "last_event_age_s": 19.5,
+    "errors": 55,
     "last_error": "arweave.net: HTTP 302"
    }
   ],
@@ -4526,7 +4526,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1497,
   "odd_coins": 222
  },
@@ -4575,23 +4575,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20862,
+   "sent": 20891,
    "errors": 1,
    "last_error": "TimeoutError: The write operation timed out"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20879,
+   "sent": 20908,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PINEAPPLE",
+   "name": "Pineapple",
+   "mint": "F3maqJadzqScP9GRhXbojAsVkLkLmUfYJyF15zZwNBiG",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QPANIC",
    "name": "Quantum Panic",
    "mint": "puBThowVq1a7poCi4SzvufrXuiBPWaqhfLKVLDpA4Ut",
-   "age_s": 51,
+   "age_s": 79,
    "sol_in": -2.51,
    "buys": 6,
    "sells": 2,
@@ -4609,7 +4627,7 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "7RAnAGYaarZbQsKedhzCfEZyb5AbDA7dWfe2PpYupump",
-   "age_s": 74,
+   "age_s": 102,
    "sol_in": 0.34,
    "buys": 6,
    "sells": 3,
@@ -4627,12 +4645,12 @@
    "symbol": "연필",
    "name": "The Anti-Al Pеncil",
    "mint": "F2KRKXNwXTAgzJCZcwguAg7i2Lvqgio9u7qH2GMyrBK8",
-   "age_s": 83,
-   "sol_in": 14.75,
-   "buys": 23,
-   "sells": 21,
-   "rise_pct": 109.5,
-   "mcap_sol": 70.7,
+   "age_s": 111,
+   "sol_in": 17.56,
+   "buys": 28,
+   "sells": 26,
+   "rise_pct": 134.9,
+   "mcap_sol": 79.3,
    "dev_pct": 9.6,
    "big_sell": 1.87,
    "x": "https://x.com/deving4R/status/2129540304394928595?a=elz6NJGZ3nD3Pnkqa60&s=20",
@@ -4645,7 +4663,7 @@
    "symbol": "QPANIC",
    "name": "Quantum Panic",
    "mint": "8NmP96HztiwaNTQtyiuZAUpTryEbsRreAVmFxFJGnkx8",
-   "age_s": 99,
+   "age_s": 127,
    "sol_in": -2.3,
    "buys": 5,
    "sells": 2,
@@ -4663,7 +4681,7 @@
    "symbol": "WILBUR",
    "name": "WILBUR",
    "mint": "C2y3t3v3teL7jbLUuKKPDNRMfrgRBRbeAxNkrAhyhhcq",
-   "age_s": 119,
+   "age_s": 147,
    "sol_in": -0.45,
    "buys": 1,
    "sells": 3,
@@ -4681,7 +4699,7 @@
    "symbol": "Nyazsche",
    "name": "Nyazsche",
    "mint": "9pE5XM8qX2HEBRvuzXAbTPdBgAzajB8bDhaDhFqt8viq",
-   "age_s": 149,
+   "age_s": 177,
    "sol_in": 0.1,
    "buys": 1,
    "sells": 0,
@@ -4694,24 +4712,6 @@
    "web": "https://payday.direct/l/OwDyxKR_",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TRUST",
-   "name": "Mayhem Farmer",
-   "mint": "8Kd7qLU77MuofpVCNymGN11MFsLzaBpbwg3FpZW7pump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
