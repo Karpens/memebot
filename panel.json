@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:49:59Z",
+ "updated": "2026-12-06T17:50:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 2060,
+  "flagged": 2061,
   "checked": 0,
   "filtered": 0,
-  "lines": 3887,
+  "lines": 3888,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Gates",
-   "why": "snipe",
-   "t": "2026-12-06T17:47:31Z"
-  },
   {
    "coin": "SAYLESS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "fomo",
    "why": "snipe",
    "t": "2026-12-06T17:49:52Z"
+  },
+  {
+   "coin": "FINALE",
+   "why": "snipe",
+   "t": "2026-12-06T17:50:19Z"
   }
  ],
  "curve": [
-  [
-   1796543373,
-   48.9
-  ],
   [
    1796543433,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796579360,
    48.9
+  ],
+  [
+   1796579420,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T17:10:41Z",
-   "time": "18:10:41",
-   "agent": "SCANNER",
-   "coin": "Starman",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2813 odd readings from 402 coins tonight",
-   "n": 3688
-  },
   {
    "t": "2026-12-06T17:11:03Z",
    "time": "18:11:03",
@@ -4276,6 +4267,15 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 3887
+  },
+  {
+   "t": "2026-12-06T17:50:19Z",
+   "time": "18:50:19",
+   "agent": "SCANNER",
+   "coin": "FINALE",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 10.4 SOL in · +80% since the create · mcap 52 SOL",
+   "n": 3888
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 65 watched · ws off · odd curve readings 2880 (446 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 60 watched · ws off · odd curve readings 2880 (446 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,15 +4492,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 219,
-    "last_event_age_s": 7.8,
+    "events": 220,
+    "last_event_age_s": 12.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1375,
+    "events": 1440,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4508,8 +4508,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 110,
-    "last_event_age_s": 7.7,
+    "events": 111,
+    "last_event_age_s": 12.1,
     "errors": 11,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 8.6,
+  "creates_per_min": 8.8,
   "watching": 0,
-  "followed": 30,
+  "followed": 29,
   "odd_readings": 2880,
   "odd_coins": 446
  },
@@ -4573,30 +4573,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1191,
+   "sent": 1225,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1191,
+   "sent": 1225,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FINALE",
+   "name": "Finale",
+   "mint": "DKX51FmC796RGhWKpYfyJro5niJM6Tv8bumruTimpump",
+   "age_s": 12,
+   "sol_in": 11.12,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 85.9,
+   "mcap_sol": 54.0,
+   "dev_pct": 2.1,
+   "big_sell": 1.98,
+   "x": "https://x.com/FinaleSOL/status/2129633683602915546?a=b6tT6VVySfyqgXOEjfI&s=20",
+   "tg": false,
+   "web": "https://finale.cash/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "fomo",
    "name": "fomo",
    "mint": "AzBFghZsGRfN4naLVWmG7fNqRqvzttxVZjWPtCjLpump",
-   "age_s": 7,
-   "sol_in": 10.32,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 80.7,
-   "mcap_sol": 50.5,
+   "age_s": 39,
+   "sol_in": 10.17,
+   "buys": 8,
+   "sells": 5,
+   "rise_pct": 79.3,
+   "mcap_sol": 50.1,
    "dev_pct": 0.0,
-   "big_sell": 0.06,
+   "big_sell": 0.22,
    "x": "https://x.com/fomo",
    "tg": false,
    "web": "https://fomo.family/",
@@ -4607,7 +4625,7 @@
    "symbol": "TWEET",
    "name": "TWEET APP FOUNDER REPLIED",
    "mint": "8ZJqdUqgsYf8hcLJxFzJQSxnnJkigERbB6xQsnFvHZXh",
-   "age_s": 35,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4643,7 @@
    "symbol": "TWEET",
    "name": "TWEET APP FOUNDER REPLIED",
    "mint": "HG6aXHFBEmG3N9o8AsRfsQkSD1F9Bqp6qZyjUChfPDAd",
-   "age_s": 35,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4661,7 @@
    "symbol": "TWEET",
    "name": "TWEET APP FOUNDER REPLIED",
    "mint": "22WhPh9eQiYo45Y3AxsitMma3J7vGjryqeMq78TfSGpv",
-   "age_s": 35,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4679,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "9ZkpSNnQUh5g338FKGmzsj5ae2QwqeMDuuaw45m2hgfE",
-   "age_s": 46,
+   "age_s": 78,
    "sol_in": 2.44,
    "buys": 7,
    "sells": 3,
@@ -4679,7 +4697,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "4Uf5g8u2k3EW2bW966dSh1hQ8eRTM5VDvvghaXCerhZb",
-   "age_s": 52,
+   "age_s": 84,
    "sol_in": 2.4,
    "buys": 3,
    "sells": 0,
@@ -4697,7 +4715,7 @@
    "symbol": "TWEET",
    "name": "HE REPLIED",
    "mint": "Ch9WHWJqHjyVxDKWFNNdhxYp7UP3i5v42EMw7FGdp3NZ",
-   "age_s": 52,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,7 +4733,7 @@
    "symbol": "TWEET",
    "name": "HE REPLIED",
    "mint": "41Ca5km9MMpDU8MpCDcqAxmQN8X4xatsJGmDyVD54EEC",
-   "age_s": 52,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4751,7 @@
    "symbol": "TWEET",
    "name": "HE REPLIED",
    "mint": "BxXmkf59bQfzNpsP4o3XrTYVYejjrxHpJ6f9Tsc2nGZV",
-   "age_s": 53,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4751,7 +4769,7 @@
    "symbol": "TWEET",
    "name": "HE REPLIED",
    "mint": "BjaTp5QUBXKk5um9UmGdd4FDeNbE3n1V69rPqDS2TEFR",
-   "age_s": 53,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4769,7 +4787,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "HnAk3PUHsTYVMZx4Ymdti8Nbg1mbDR4R9qPwo5JZYp26",
-   "age_s": 57,
+   "age_s": 89,
    "sol_in": 2.41,
    "buys": 5,
    "sells": 0,
@@ -4787,7 +4805,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "Bqv76VupMQLV6MW3EQYvruBjq9dL7tWtSQBu66VNjWsC",
-   "age_s": 63,
+   "age_s": 95,
    "sol_in": 2.4,
    "buys": 4,
    "sells": 1,
@@ -4805,7 +4823,7 @@
    "symbol": "$DILL",
    "name": "Big Dill",
    "mint": "G4VhGdCiF2Q8WoZAYE3UWXsQVBpXRANxvj4vyQunpump",
-   "age_s": 65,
+   "age_s": 97,
    "sol_in": 0.09,
    "buys": 2,
    "sells": 0,
@@ -4823,7 +4841,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "F2LeWNSuWLAVAsxiYbwMCUViDLP9AcTrf83VAM2c21Tx",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": 2.41,
    "buys": 4,
    "sells": 0,
@@ -4841,7 +4859,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "2KYgDxEjiPhP6u5HnB6BSXqqxCjCacrSid2sCcwwCzmZ",
-   "age_s": 75,
+   "age_s": 107,
    "sol_in": 2.41,
    "buys": 4,
    "sells": 1,
@@ -4859,7 +4877,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "GDDyjGV8RVMWT4gYBQFczUup537JVTan9YjmYgoHaqi1",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": 2.41,
    "buys": 4,
    "sells": 1,
@@ -4877,7 +4895,7 @@
    "symbol": "GAYTES",
    "name": "Bill Gaytes",
    "mint": "7w1osXRqAu6tdtXFQBcbXXrb7nEyVyfVDf4GCJuKpump",
-   "age_s": 82,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4895,7 +4913,7 @@
    "symbol": "TikTok US",
    "name": "TikTok | Official Team",
    "mint": "6DzebcfTvJd4TwPdbk1xhXqaQukEBXxp5KTUEjSTeXgj",
-   "age_s": 86,
+   "age_s": 118,
    "sol_in": 2.4,
    "buys": 4,
    "sells": 1,
@@ -4913,7 +4931,7 @@
    "symbol": "vrl",
    "name": "VRL",
    "mint": "25u1qaiy1sYmfqAXez9QqZWeJD4faFcQBiP5T8q2pump",
-   "age_s": 89,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4926,24 +4944,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "MrBeast",
-   "name": "MrBeast",
-   "mint": "24LEgicBp8Zt7SneAQLeXz1nH2QPYfUGmUC6K1mqpump",
-   "age_s": 90,
-   "sol_in": 10.13,
-   "buys": 8,
-   "sells": 2,
-   "rise_pct": 78.9,
-   "mcap_sol": 50.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.19,
-   "x": "https://x.com/MrBeast",
-   "tg": false,
-   "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
