@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:50:42Z",
+ "updated": "2026-12-06T20:51:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 2598,
+  "flagged": 2599,
   "checked": 0,
   "filtered": 0,
-  "lines": 4735,
+  "lines": 4737,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QD",
-   "why": "snipe",
-   "t": "2026-12-06T20:46:27Z"
-  },
   {
    "coin": "Super64",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "CANDYBOOK",
    "why": "snipe",
    "t": "2026-12-06T20:49:12Z"
+  },
+  {
+   "coin": "super64",
+   "why": "snipe",
+   "t": "2026-12-06T20:51:03Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T20:03:50Z",
-   "time": "21:03:50",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 11.2 a minute · 0 watched · 27 rejected (mayhem mode 15, snipe not bought: only to size 8, serial launcher 4)",
-   "n": 4536
-  },
-  {
-   "t": "2026-12-06T20:03:55Z",
-   "time": "21:03:55",
-   "agent": "SCANNER",
-   "coin": "GARY",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 1.1 SOL in · +6% since the create · mcap 38 SOL",
-   "n": 4537
-  },
-  {
    "t": "2026-12-06T20:04:42Z",
    "time": "21:04:42",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 18 rejected (mayhem mode 8, snipe not bought: only to size 6, serial launcher 3)",
    "n": 4735
+  },
+  {
+   "t": "2026-12-06T20:51:03Z",
+   "time": "21:51:03",
+   "agent": "SCANNER",
+   "coin": "super64",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.3 SOL in · +2% since the create · mcap 31 SOL",
+   "n": 4736
+  },
+  {
+   "t": "2026-12-06T20:51:03Z",
+   "time": "21:51:03",
+   "agent": "SIZER",
+   "coin": "super64",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 4737
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 52 watched · ws off · odd curve readings 3119 (535 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 51 watched · ws off · odd curve readings 3119 (535 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,24 +4492,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1872,
-    "last_event_age_s": 31.3,
+    "events": 1874,
+    "last_event_age_s": 10.9,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20636,
-    "last_event_age_s": 2.3,
+    "events": 20669,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1039,
-    "last_event_age_s": 89.8,
+    "events": 1040,
+    "last_event_age_s": 10.3,
     "errors": 86,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 3119,
   "odd_coins": 535
  },
@@ -4573,23 +4573,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12731,
+   "sent": 12765,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12731,
+   "sent": 12765,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "super64",
+   "name": "super64app",
+   "mint": "7SGfgCaK2UQnEcQLY8NtB2bDhq2qftEmR99rzH7Xpump",
+   "age_s": 10,
+   "sol_in": 0.33,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 2.1,
+   "mcap_sol": 31.4,
+   "dev_pct": 5.0,
+   "big_sell": 0.03,
+   "x": "https://x.com/super64app",
+   "tg": false,
+   "web": "https://super64.app/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Marcel Coi",
+   "name": "Marvel Coin",
+   "mint": "B3DuRAoRmxtVAvztuCDHj4jSzbcbPCKb2D97i6Dypump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 2.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "OALGO",
    "name": "O algo",
    "mint": "BNgocPU52f3FTgiQT6W9wYMxj5mc2J31BZzz4MyKpump",
-   "age_s": 42,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4607,7 +4643,7 @@
    "symbol": "TOAD",
    "name": "The Toad Cat",
    "mint": "F4UiL4VMdtVRtXckhxDDjAyTSJrCcwvDwDG5M734pump",
-   "age_s": 54,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4661,7 @@
    "symbol": "Marcel Coi",
    "name": "Marvel Coin",
    "mint": "5U9VhJ2avf4zdsGVtpNNkQdizyUyzpTZuwwcCeuQpump",
-   "age_s": 54,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4679,7 @@
    "symbol": "DOOMSDAY",
    "name": "AvengersDoomsDay",
    "mint": "8FpVToeFaRwJ5oSSaZhdes5o4BrJRef5BEPKfoSApump",
-   "age_s": 55,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4697,7 @@
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "HZkDXAk87f9souCec8uohFQwbDV2wLgosBJPxBQmpump",
-   "age_s": 63,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4715,7 @@
    "symbol": "BOURSE",
    "name": "Bourse Quantum",
    "mint": "MwN1Q2FMjaMUoUnYx22HEu8N7gpeXn4WknsNCWiWq1s",
-   "age_s": 67,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4697,14 +4733,14 @@
    "symbol": "CANDYBOOK",
    "name": "Candy Book",
    "mint": "GeFA2BqcgZ1oMnN3CQdyEXgdeMaTKTRe6VXajX8Qpump",
-   "age_s": 89,
-   "sol_in": 4.46,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": 30.4,
-   "mcap_sol": 40.1,
+   "age_s": 121,
+   "sol_in": 6.2,
+   "buys": 9,
+   "sells": 8,
+   "rise_pct": 43.2,
+   "mcap_sol": 44.1,
    "dev_pct": 5.0,
-   "big_sell": 1.57,
+   "big_sell": 2.83,
    "x": "https://x.com/candybookfun",
    "tg": "https://t.me/candy_book",
    "web": "https://www.candybook.fun",
@@ -4715,7 +4751,7 @@
    "symbol": "Sloptimist",
    "name": "Sloptimist",
    "mint": "DLuLF76ogvAzu3EZfgXGVwkndi266MbCiMEhNZu3tF5A",
-   "age_s": 99,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4769,7 @@
    "symbol": "QBTC",
    "name": "QUANTUM SAFE BITCOIN",
    "mint": "5QQeibXNhtTYKAnss8DQzBLdrP46gDLDZgcP87fPhP6j",
-   "age_s": 100,
+   "age_s": 132,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4751,7 +4787,7 @@
    "symbol": "SLOPTIMIST",
    "name": "SLOPTIMIST",
    "mint": "3hXJ7CgTm61vvzKJPUBMzZxJRi7cYX8m8xwLhDuBn4KU",
-   "age_s": 101,
+   "age_s": 133,
    "sol_in": -4.66,
    "buys": 2,
    "sells": 4,
@@ -4769,7 +4805,7 @@
    "symbol": "DOOM",
    "name": "AvengersDoomsDay",
    "mint": "8Ev5ez7T3EtEUeJBexLdnDMJb3HsKNFYSig1hMPCpump",
-   "age_s": 127,
+   "age_s": 159,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4782,42 +4818,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "QYAK",
-   "name": "Dilithium Yak",
-   "mint": "6ky6TtVmnd3dRxFNopgKVufbcMx3N2mGLrgGZ7a96F7B",
-   "age_s": 153,
-   "sol_in": 0.05,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": "https://pqc.market/coin/q/6ky6TtVmnd3dRxFNopgKVufbcMx3N2mGLrgGZ7a96F7B",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TESS",
-   "name": "Test",
-   "mint": "384pwRL9X8UpDgSH82iw5BKiY8AvXQwBhtcBLqUpoMTu",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
