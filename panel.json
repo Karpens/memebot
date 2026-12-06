@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T09:04:04Z",
+ "updated": "2026-12-06T09:04:32Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 985,
+  "flagged": 986,
   "checked": 0,
   "filtered": 0,
-  "lines": 1941,
+  "lines": 1943,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "addadad",
-   "why": "snipe",
-   "t": "2026-12-06T08:56:57Z"
-  },
   {
    "coin": "Barron",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "GTA",
    "why": "snipe",
    "t": "2026-12-06T09:02:52Z"
+  },
+  {
+   "coin": "LSDog",
+   "why": "snipe",
+   "t": "2026-12-06T09:04:24Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T07:43:59Z",
-   "time": "08:43:59",
-   "agent": "SIZER",
-   "coin": "meowzer",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1742
-  },
-  {
-   "t": "2026-12-06T07:44:21Z",
-   "time": "08:44:21",
-   "agent": "SCANNER",
-   "coin": "GATES",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.6964 is not 30 + real SOL 0 (off -29.3 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1347 odd readings from 206 coins tonight",
-   "n": 1743
-  },
-  {
    "t": "2026-12-06T07:44:31Z",
    "time": "08:44:31",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (mayhem mode 5, snipe not bought: only to size 3, serial launcher 1)",
    "n": 1941
+  },
+  {
+   "t": "2026-12-06T09:04:11Z",
+   "time": "10:04:11",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (mayhem mode 7, snipe not bought: only to size 2, serial launcher 1)",
+   "n": 1942
+  },
+  {
+   "t": "2026-12-06T09:04:24Z",
+   "time": "10:04:24",
+   "agent": "SCANNER",
+   "coin": "LSDog",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1943
   }
  ],
  "nights": [
@@ -4486,7 +4486,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1442 (215 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1442 (215 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4494,15 +4494,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 876,
-    "last_event_age_s": 1.0,
+    "events": 877,
+    "last_event_age_s": 8.7,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14894,
+    "events": 14960,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4510,8 +4510,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 455,
-    "last_event_age_s": 0.2,
+    "events": 456,
+    "last_event_age_s": 8.6,
     "errors": 34,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4524,9 +4524,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 1442,
   "odd_coins": 215
  },
@@ -4575,30 +4575,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11072,
+   "sent": 11102,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11079,
+   "sent": 11109,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "LSDog",
+   "name": "Long Snoot Dog",
+   "mint": "21LvdjETBBHQsxH3obwBXFzzometEnPbHpCdXU1Dpump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/LongSnootDog",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Baxter",
    "name": "Baxter",
    "mint": "4PV1jWCL3oeh4SZCeRZCd5fsV1SQHhcjQZBgeQY4pump",
-   "age_s": 0,
-   "sol_in": 3.56,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 19.7,
-   "mcap_sol": 53.4,
+   "age_s": 28,
+   "sol_in": 14.6,
+   "buys": 17,
+   "sells": 10,
+   "rise_pct": 91.8,
+   "mcap_sol": 85.6,
    "dev_pct": 22.4,
-   "big_sell": 0.0,
+   "big_sell": 2.55,
    "x": "https://x.com/ZzzzzSol/status/2129502115215147039",
    "tg": false,
    "web": "https://www.tiktok.com/@exoticanimaladventure/video/7714728933186473229",
@@ -4609,7 +4627,7 @@
    "symbol": "G20SNUB",
    "name": "G20SNUB",
    "mint": "579TYGUytMAa6hR77YhA1aSv4ZSZ8Mjbw8tsBuhQpump",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,7 +4645,7 @@
    "symbol": "PEPESWJ",
    "name": "PepeStandsWithJenson",
    "mint": "BsZkc2bYpT62sKafnC4j6uwX6FpTS6yfEFc6UNgjpump",
-   "age_s": 21,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4645,7 +4663,7 @@
    "symbol": "SLOPSTER",
    "name": "Slopster",
    "mint": "7Mr2Gmp45keVf9HqzyLWPY3w4QwQuSN3avphogVk9jEf",
-   "age_s": 50,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4663,7 +4681,7 @@
    "symbol": "G20SNUB",
    "name": "G20SNUB",
    "mint": "DX1zgjWDmF941TREHVREYKQMJoGsStwi2Pb43XtTpump",
-   "age_s": 67,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4681,7 +4699,7 @@
    "symbol": "GTA",
    "name": "GTA 6 COIN",
    "mint": "3rDNeUwhLEVACNiQCTy9jBnxtst39Tq8W58hwMhgpump",
-   "age_s": 72,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4699,12 +4717,12 @@
    "symbol": "CLOAK",
    "name": "Cloak",
    "mint": "5Y77GBcpLE9V9xGCqppwAy5XyxTe4rpDFf2tv6zApump",
-   "age_s": 92,
-   "sol_in": -1.01,
-   "buys": 14,
-   "sells": 22,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.8,
+   "age_s": 120,
+   "sol_in": -1.38,
+   "buys": 15,
+   "sells": 24,
+   "rise_pct": -8.6,
+   "mcap_sol": 28.1,
    "dev_pct": 5.0,
    "big_sell": 10.33,
    "x": "https://x.com/cloaktransfers/status/2129501638885032394?a=XpAQEIvppwnxYI5xwmI&s=20",
@@ -4717,7 +4735,7 @@
    "symbol": "G20SNUB",
    "name": "G20SNUB",
    "mint": "8Tg3gsFEVrvLd7rr2F3uYArwgp5YoXboh398CJJSpump",
-   "age_s": 117,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4735,25 +4753,7 @@
    "symbol": "PEPEJ",
    "name": "PepeJenson",
    "mint": "BmT5ty7pp8R7TkTcNq86fuTJg1j4jxKtS3ryH6DUpump",
-   "age_s": 137,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "G20SNUB",
-   "name": "G20SNUB",
-   "mint": "A8Y654QYafyXQWKmTZ495Uh7dgUSrUTqGSW7om1Rpump",
-   "age_s": 172,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
