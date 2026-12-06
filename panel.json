@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T19:35:03Z",
+ "updated": "2026-12-06T19:35:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 2422,
   "checked": 0,
   "filtered": 0,
-  "lines": 4444,
+  "lines": 4445,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796549673,
-   48.9
-  ],
   [
    1796549733,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796585660,
    48.9
+  ],
+  [
+   1796585720,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T18:55:34Z",
-   "time": "19:55:34",
-   "agent": "SCANNER",
-   "coin": "TikTok US",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 2.3 SOL in · +16% since the create · mcap 32 SOL",
-   "n": 4245
-  },
   {
    "t": "2026-12-06T18:55:43Z",
    "time": "19:55:43",
@@ -4276,6 +4267,15 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 9.495e+04 is not 30 + real SOL 147.7 (off +9.477e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3014 odd readings from 510 coins tonight",
    "n": 4444
+  },
+  {
+   "t": "2026-12-06T19:35:36Z",
+   "time": "20:35:36",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 6.6 a minute · 0 watched · 10 rejected (serial launcher 4, snipe not bought: only to size 3, mayhem mode 3)",
+   "n": 4445
   }
  ],
  "nights": [
@@ -4484,23 +4484,23 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll 1 s · 53 watched · ws off · odd curve readings 3018 (510 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 51 watched · ws off · odd curve readings 3020 (510 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 1164,
-    "last_event_age_s": 1.9,
-    "errors": 6,
-    "last_error": "closed: no close frame received or sent"
+    "connected": true,
+    "events": 1165,
+    "last_event_age_s": 20.0,
+    "errors": 7,
+    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12841,
+    "events": 12943,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4508,8 +4508,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 714,
-    "last_event_age_s": 1.9,
+    "events": 715,
+    "last_event_age_s": 19.5,
     "errors": 49,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -4522,10 +4522,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.6,
+  "creates_per_min": 6.6,
   "watching": 0,
-  "followed": 10,
-  "odd_readings": 3018,
+  "followed": 7,
+  "odd_readings": 3020,
   "odd_coins": 510
  },
  "learner": {
@@ -4573,30 +4573,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7901,
+   "sent": 7937,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7901,
+   "sent": 7937,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GAMBINO",
+   "name": "Gambino",
+   "mint": "9pjeHvfQiFr6D4bZ2EZDmGje2gY5HsdTjXHs7D1zGx2z",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/tisgambino/status/2129660052944384213",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 11 more coins in 60 min",
+   "why": "serial launcher: 11 more coins in 60 min"
+  },
+  {
    "symbol": "GTA 6",
    "name": "GTA 6",
    "mint": "2fManNWPGFu29a32F93kZwSLzVvReDvr5HekwC6rpump",
-   "age_s": 1,
-   "sol_in": 5.17,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 37.4,
-   "mcap_sol": 38.4,
+   "age_s": 35,
+   "sol_in": 5.26,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 38.2,
+   "mcap_sol": 38.6,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/GTA",
    "tg": false,
    "web": false,
@@ -4607,12 +4625,12 @@
    "symbol": "Percy",
    "name": "Elon's Dog",
    "mint": "Hvo6CaSRwUmMj3xUP6PQaV3tiDBABAXu48s3WBXpump",
-   "age_s": 14,
-   "sol_in": 0.15,
-   "buys": 1,
+   "age_s": 48,
+   "sol_in": 1.22,
+   "buys": 6,
    "sells": 0,
-   "rise_pct": 0.8,
-   "mcap_sol": 47.3,
+   "rise_pct": 6.4,
+   "mcap_sol": 50.0,
    "dev_pct": 24.5,
    "big_sell": 0.0,
    "x": "https://x.com/i/communities/2027919293938339849",
@@ -4625,7 +4643,7 @@
    "symbol": "PQC",
    "name": "Post Quantum Clarity",
    "mint": "BKArQ8jBkyoT1wyKQg2aMVZQgcvzGV8jmKSjGYG4uUuc",
-   "age_s": 21,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4661,7 @@
    "symbol": "Blip",
    "name": "Blip",
    "mint": "GYcp6BWGANPtmsYfZuhVCtzoYQ99EkKyV2W99AU4pump",
-   "age_s": 35,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4679,7 @@
    "symbol": "CALL",
    "name": "CallCoin 2.0",
    "mint": "7EVML71ny1RdB2shXrBTWPr8qfS5MARfvq97oBY7AFUe",
-   "age_s": 37,
+   "age_s": 71,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4697,7 @@
    "symbol": "Oggy",
    "name": "MoGGY Coin",
    "mint": "32XwzEYQFXpFeBhXWCta3tXYLZFAwzZxxM9WCU1dpump",
-   "age_s": 101,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4697,7 +4715,7 @@
    "symbol": "LOWBATT",
    "name": "Low Battery",
    "mint": "Ckvsy52x9XjSrXhXKL2Rfbd5xDZcHKKUp9tk6e3ppump",
-   "age_s": 118,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,12 +4733,12 @@
    "symbol": "CALL",
    "name": "CallCoin",
    "mint": "At62pQuy77dmy7NDatW5DzZdMc5WkcJX7GVezfghpump",
-   "age_s": 123,
-   "sol_in": 50.43,
-   "buys": 60,
-   "sells": 56,
-   "rise_pct": 540.1,
-   "mcap_sol": 216.0,
+   "age_s": 157,
+   "sol_in": 47.88,
+   "buys": 78,
+   "sells": 72,
+   "rise_pct": 501.5,
+   "mcap_sol": 203.0,
    "dev_pct": 9.6,
    "big_sell": 5.74,
    "x": "https://x.com/briann1312/status/2129660315574972892",
@@ -4733,7 +4751,7 @@
    "symbol": "BTC",
    "name": "Bitcoin",
    "mint": "9s5dzkhm7mSmkj9jgZiBcpi4QyUC4ksDdqhaeGoLpump",
-   "age_s": 140,
+   "age_s": 174,
    "sol_in": -1.48,
    "buys": 9,
    "sells": 26,
@@ -4746,78 +4764,6 @@
    "web": "https://x.com/clavicular/status/2129590414810218774",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MSFT",
-   "name": "Microsoft",
-   "mint": "HieRSYFK5txFbtBVzzJSNAiBfzNfpf4FXjd1uXV9pump",
-   "age_s": 150,
-   "sol_in": -3.77,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": -19.8,
-   "mcap_sol": 32.4,
-   "dev_pct": 18.0,
-   "big_sell": 1.39,
-   "x": "https://x.com/ellengu18/status/2129660265251975292?a=kUUhL88VsLKR_e4ReKU&s=20",
-   "tg": false,
-   "web": "https://coincommunities.org/communities/5eHqKfTXCpVYvXMkDKFbQv87GeNN4SGhpknDwr2ief3k",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SUFLAE",
-   "name": "Suflae",
-   "mint": "SUfL5Xwmtf2JUhCVpKxiz1sfvC3SeG4BQoe8aLcCo5X",
-   "age_s": 151,
-   "sol_in": -1.85,
-   "buys": 9,
-   "sells": 10,
-   "rise_pct": -11.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.3,
-   "big_sell": 29.18,
-   "x": "https://x.com/suflaeonsol/status/2129646584773082171",
-   "tg": "https://t.me/suflaecoin",
-   "web": "https://github.com/suflae-labs/suflae",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ROOCHEN",
-   "name": "EINROOCHEN",
-   "mint": "HLS2eG6RRNatgCpBGT1g1y6oNjWMiLiYrKdbnA5Dpump",
-   "age_s": 163,
-   "sol_in": -1.96,
-   "buys": 4,
-   "sells": 3,
-   "rise_pct": -11.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.6,
-   "big_sell": 1.98,
-   "x": "https://x.com/elonmusk",
-   "tg": false,
-   "web": "https://www.instagram.com/eene_roochen/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MOAT",
-   "name": "Quantum Moat",
-   "mint": "2m6dicfMNtHbRyZQTTH9h5jzVmUUfjDHZwEzNWfTffvo",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/moatquantum_/status/2129658976811860368?a=Xku7S0L2m0noxuX0F3o&s=20",
-   "tg": false,
-   "web": "https://moatquantum.xyz/",
-   "status": "rejected: serial launcher: 15 more coins in 60 min",
-   "why": "serial launcher: 15 more coins in 60 min"
   }
  ],
  "strategies": [
