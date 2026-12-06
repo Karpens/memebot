@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:39:24Z",
+ "updated": "2026-12-06T10:39:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1140,
+  "flagged": 1141,
   "checked": 0,
   "filtered": 0,
-  "lines": 2215,
+  "lines": 2216,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PLZ",
-   "why": "snipe",
-   "t": "2026-12-06T10:29:17Z"
-  },
   {
    "coin": "Piu",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SADCAT",
    "why": "snipe",
    "t": "2026-12-06T10:38:40Z"
+  },
+  {
+   "coin": "DLY",
+   "why": "snipe",
+   "t": "2026-12-06T10:39:41Z"
   }
  ],
  "curve": [
-  [
-   1796517544,
-   48.9
-  ],
   [
    1796517604,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796553513,
    48.9
+  ],
+  [
+   1796553573,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T09:34:05Z",
-   "time": "10:34:05",
-   "agent": "SCANNER",
-   "coin": "SI",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 2016
-  },
   {
    "t": "2026-12-06T09:34:08Z",
    "time": "10:34:08",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 1.6 a minute · 0 watched · 4 rejected (snipe not bought: only to size 3, mayhem mode 1)",
    "n": 2215
+  },
+  {
+   "t": "2026-12-06T10:39:41Z",
+   "time": "11:39:41",
+   "agent": "SCANNER",
+   "coin": "DLY",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 2216
   }
  ],
  "nights": [
@@ -4486,7 +4486,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 16 watched · ws off · odd curve readings 1451 (220 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 17 watched · ws off · odd curve readings 1451 (220 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4494,15 +4494,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1530,
-    "last_event_age_s": 8.1,
+    "events": 1532,
+    "last_event_age_s": 10.0,
     "errors": 11,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24450,
+    "events": 24475,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4510,8 +4510,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 665,
-    "last_event_age_s": 13.3,
+    "events": 667,
+    "last_event_age_s": 9.9,
     "errors": 45,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4526,7 +4526,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 1.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 6,
   "odd_readings": 1451,
   "odd_coins": 220
  },
@@ -4575,28 +4575,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17160,
+   "sent": 17195,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17167,
+   "sent": 17202,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "PIXIE",
-   "name": "Turbo Pixie",
-   "mint": "EnJsNksBsgk9mzMvGB87BUUn6MHESFnsZhezSedCpump",
-   "age_s": 13,
+   "symbol": "Buddy",
+   "name": "Justice For Buddy",
+   "mint": "6og26WLwDVKjK3atv5d58WjEPyxYKkhbtTvjWbokCs4h",
+   "age_s": 10,
+   "sol_in": 4.09,
+   "buys": 5,
+   "sells": 4,
+   "rise_pct": 26.3,
+   "mcap_sol": 42.9,
+   "dev_pct": 9.9,
+   "big_sell": 0.53,
+   "x": "https://x.com/StepCoinsol8/status/2129526181280026959",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 9 more coins in 60 min",
+   "why": "serial launcher: 9 more coins in 60 min"
+  },
+  {
+   "symbol": "DLY",
+   "name": "One Day Little",
+   "mint": "52Qn4K6uPk3ZCxtPzQjM15pP9vpFhuQdAxMiiXRsZA5L",
+   "age_s": 16,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.0,
+   "mcap_sol": 28.7,
+   "dev_pct": 1.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://knowyourmeme.com/memes/one-day-little-viking",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PIXIE",
+   "name": "Turbo Pixie",
+   "mint": "EnJsNksBsgk9mzMvGB87BUUn6MHESFnsZhezSedCpump",
+   "age_s": 46,
+   "sol_in": 0.18,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 1.2,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4609,11 +4645,11 @@
    "symbol": "SADCAT",
    "name": "SADCAT",
    "mint": "3pnDmKUWf7pXinXK38AXUaX6QzD9XPV4J6R5pcDqpump",
-   "age_s": 44,
-   "sol_in": 0.0,
-   "buys": 1,
+   "age_s": 77,
+   "sol_in": 0.02,
+   "buys": 2,
    "sells": 0,
-   "rise_pct": 0.0,
+   "rise_pct": 0.1,
    "mcap_sol": 28.3,
    "dev_pct": 0.6,
    "big_sell": 0.0,
@@ -4627,14 +4663,14 @@
    "symbol": "LIFTED",
    "name": "LIFTED",
    "mint": "6wpEF88p8RUkmptMrCqEWbkgSNTua8yfJ7fBb2qEpump",
-   "age_s": 58,
-   "sol_in": 13.64,
-   "buys": 11,
-   "sells": 17,
-   "rise_pct": 109.1,
-   "mcap_sol": 60.8,
+   "age_s": 91,
+   "sol_in": 2.82,
+   "buys": 13,
+   "sells": 23,
+   "rise_pct": 19.3,
+   "mcap_sol": 34.7,
    "dev_pct": 2.1,
-   "big_sell": 0.98,
+   "big_sell": 5.83,
    "x": "https://x.com/Liftedxyz/status/2129525716702339448?a=EXMv9FzStAPWQE4oQ6s&s=20",
    "tg": false,
    "web": "https://liftedsol.xyz",
@@ -4645,7 +4681,7 @@
    "symbol": "QJTB5",
    "name": "QA Jito Burst5",
    "mint": "EUvmJ9f4CV5h4ftmfy1CnerTzjHxxfV6zHjEPHrdYrHa",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": -0.0,
    "buys": 4,
    "sells": 6,
@@ -4663,7 +4699,7 @@
    "symbol": "krypto",
    "name": "krypto",
    "mint": "CJd2uWYcaSxAEqF1649F3wSLEnnsUdVVTMxFaGZepump",
-   "age_s": 110,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
