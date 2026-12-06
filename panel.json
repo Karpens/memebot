@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:31:36Z",
+ "updated": "2026-12-06T17:32:09Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1985,
+  "flagged": 1987,
   "checked": 0,
   "filtered": 0,
-  "lines": 3773,
+  "lines": 3777,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MOGGER",
-   "why": "snipe",
-   "t": "2026-12-06T17:23:26Z"
-  },
-  {
-   "coin": "DIKA",
-   "why": "snipe",
-   "t": "2026-12-06T17:23:33Z"
-  },
   {
    "coin": "unfazed",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "Bull",
    "why": "snipe",
    "t": "2026-12-06T17:25:50Z"
+  },
+  {
+   "coin": "$LUCI",
+   "why": "snipe",
+   "t": "2026-12-06T17:31:45Z"
+  },
+  {
+   "coin": "GJOY",
+   "why": "snipe",
+   "t": "2026-12-06T17:31:52Z"
   }
  ],
  "curve": [
@@ -2478,42 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T16:44:09Z",
-   "time": "17:44:09",
-   "agent": "SCANNER",
-   "coin": "elephants",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.4905 is not 30 + real SOL 0 (off -29.51 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2761 odd readings from 370 coins tonight",
-   "n": 3574
-  },
-  {
-   "t": "2026-12-06T16:44:20Z",
-   "time": "17:44:20",
-   "agent": "SCANNER",
-   "coin": "Nasdanq",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.4905 is not 30 + real SOL 0 (off -29.51 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2762 odd readings from 371 coins tonight",
-   "n": 3575
-  },
-  {
-   "t": "2026-12-06T16:44:51Z",
-   "time": "17:44:51",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, serial launcher 3, mayhem mode 1)",
-   "n": 3576
-  },
-  {
-   "t": "2026-12-06T16:44:53Z",
-   "time": "17:44:53",
-   "agent": "SCANNER",
-   "coin": "elephants",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 8.9 SOL in · +65% since the create · mcap 49 SOL",
-   "n": 3577
-  },
-  {
    "t": "2026-12-06T16:45:13Z",
    "time": "17:45:13",
    "agent": "SCANNER",
@@ -4276,6 +4240,42 @@
    "action": "scan",
    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
    "n": 3773
+  },
+  {
+   "t": "2026-12-06T17:31:45Z",
+   "time": "18:31:45",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 3774
+  },
+  {
+   "t": "2026-12-06T17:31:45Z",
+   "time": "18:31:45",
+   "agent": "SCANNER",
+   "coin": "$LUCI",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+   "n": 3775
+  },
+  {
+   "t": "2026-12-06T17:31:45Z",
+   "time": "18:31:45",
+   "agent": "SIZER",
+   "coin": "$LUCI",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 3776
+  },
+  {
+   "t": "2026-12-06T17:31:52Z",
+   "time": "18:31:52",
+   "agent": "SCANNER",
+   "coin": "GJOY",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3777
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 2864 (430 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 2 watched · ws off · odd curve readings 2864 (430 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,24 +4492,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1,
-    "last_event_age_s": 5.6,
+    "events": 4,
+    "last_event_age_s": 17.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 0,
-    "last_event_age_s": null,
+    "connected": true,
+    "events": 4,
+    "last_event_age_s": 16.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 0,
-    "last_event_age_s": null,
+    "connected": true,
+    "events": 2,
+    "last_event_age_s": 17.2,
     "errors": 0,
     "last_error": null
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 0.2,
+  "creates_per_min": 0.8,
   "watching": 0,
-  "followed": 0,
+  "followed": 2,
   "odd_readings": 2864,
   "odd_coins": 430
  },
@@ -4573,23 +4573,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18,
+   "sent": 53,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18,
+   "sent": 53,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GJOY",
+   "name": "GingerJoy",
+   "mint": "32CFvXpkKSz14gXeMJgkMPFyMcaoQY7NGhFHYnXkpump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "$TITTY",
+   "name": "pump lover",
+   "mint": "JANTjiZCSPJCqfE535TgSmtqC3ctwiH2bZ63y43Upump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "$LUCI",
+   "name": "LUCIAPEPE",
+   "mint": "EVjwoTpkQg48yrHT7BaEBQSsNrw6fLpcLwkkx5gApump",
+   "age_s": 24,
+   "sol_in": 0.28,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 1.7,
+   "mcap_sol": 32.7,
+   "dev_pct": 7.2,
+   "big_sell": 0.03,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QNTC",
    "name": "QUANTISTIC COMPUTER",
    "mint": "GhsgcyspmeMt8t3qC7ojwqMY31N79mBYE8NiHDEspump",
-   "age_s": 5,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
