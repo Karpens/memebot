@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:57:38Z",
+ "updated": "2026-12-06T07:58:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 912,
+  "flagged": 913,
   "checked": 0,
   "filtered": 0,
-  "lines": 1780,
+  "lines": 1781,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GINGERBREAD",
-   "why": "snipe",
-   "t": "2026-12-06T07:52:10Z"
-  },
   {
    "coin": "PMOB",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "STONKERAGE",
    "why": "snipe",
    "t": "2026-12-06T07:55:33Z"
+  },
+  {
+   "coin": "GREED",
+   "why": "snipe",
+   "t": "2026-12-06T07:57:41Z"
   }
  ],
  "curve": [
@@ -2230,15 +2230,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T06:59:17Z",
-   "time": "07:59:17",
-   "agent": "SCANNER",
-   "coin": "AsmonGold",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1.054 is not 30 + real SOL 0.09963 (off -29.05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1224 odd readings from 193 coins tonight",
-   "n": 1581
-  },
-  {
    "t": "2026-12-06T06:59:22Z",
    "time": "07:59:22",
    "agent": "SCANNER",
@@ -4028,6 +4019,15 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 8 rejected (serial launcher 4, snipe not bought: only to size 2, mayhem mode 2)",
    "n": 1780
+  },
+  {
+   "t": "2026-12-06T07:57:41Z",
+   "time": "08:57:41",
+   "agent": "SCANNER",
+   "coin": "GREED",
+   "action": "flag",
+   "text": "snipe · first reading 1.2 s after the create · -1.9 SOL in · -12% since the create · mcap 28 SOL",
+   "n": 1781
   }
  ],
  "nights": [
@@ -4246,15 +4246,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 664,
-    "last_event_age_s": 23.5,
+    "events": 666,
+    "last_event_age_s": 23.9,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8866,
+    "events": 8898,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4262,8 +4262,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 338,
-    "last_event_age_s": 69.6,
+    "events": 340,
+    "last_event_age_s": 23.7,
     "errors": 21,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4276,9 +4276,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1350,
   "odd_coins": 209
  },
@@ -4327,23 +4327,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6830,
+   "sent": 6860,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6837,
+   "sent": 6867,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "wifmas",
+   "name": "wifmas",
+   "mint": "rSgsUA6UapqgxABThwLp64GxfU5RmvD7pMXtqR3pump",
+   "age_s": 23,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/wellitsover4me/status/2129482571780329627?a=V04hcgXpzZ5skzwKN6o&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 18 more coins in 60 min",
+   "why": "serial launcher: 18 more coins in 60 min"
+  },
+  {
+   "symbol": "GREED",
+   "name": "Need Greed",
+   "mint": "4TcsEJaLiGNcT2sW8ooKk49LrQiJcdbkLYg5bEtzpump",
+   "age_s": 26,
+   "sol_in": -1.98,
+   "buys": 0,
+   "sells": 2,
+   "rise_pct": -12.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 6.6,
+   "big_sell": 1.95,
+   "x": "https://x.com/ashthebonder/status/2129484902261272707",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "WO2020060606",
    "name": "Patent 060606",
    "mint": "9jY33sM6iFPEwH1iBXDuroH29Z3hPpkQq9AdAXCNM5K2",
-   "age_s": 69,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4361,7 +4397,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "8cWtefYtBqyH4BENzZvFpaDcW7M4Q2hocrjvt3ENpump",
-   "age_s": 97,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4379,7 +4415,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "5rYCzUhsgNiYgiHBk1Zxwfzo18Q4JoVt7kVVjiiWk9sL",
-   "age_s": 97,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4397,7 +4433,7 @@
    "symbol": "SI",
    "name": "OG 3 DAYS AGO WITH RIGHT PICTURE",
    "mint": "ESesTVtRiYHR9Qstme9fLAtyZpjZ4z9Kdt34mNwszW6p",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4415,7 +4451,7 @@
    "symbol": "SI",
    "name": "OG 3 DAYS AGO WITH RIGHT PICTURE",
    "mint": "ER5XAuLFR212xM8u4kxQ1Ky8LsAtnet8EyQjSZa7v2tM",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4433,7 +4469,7 @@
    "symbol": "STONKERAGE",
    "name": "stonkerage.fun",
    "mint": "2gNC5yVZbFLR3hCNPjAB92etrMQNiQpr9fHJvEdKp84e",
-   "age_s": 125,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4451,7 +4487,7 @@
    "symbol": "FEAR",
    "name": "Buy The Fear",
    "mint": "4LfU8iNoZySashu4r3diuw42aiQZrpLKTvVm5a3fpump",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": -3.05,
    "buys": 22,
    "sells": 36,
@@ -4464,24 +4500,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "wifmas",
-   "name": "wifmas",
-   "mint": "Eim2jNEH3XFgxgbRgGXgEBEhQqXoaJP61N37xP8epump",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.1,
-   "x": "https://x.com/wellitsover4me/status/2129482571780329627?a=V04hcgXpzZ5skzwKN6o&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
   }
  ],
  "strategies": [
