@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:42:15Z",
+ "updated": "2026-12-06T08:42:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 964,
   "checked": 0,
   "filtered": 0,
-  "lines": 1891,
+  "lines": 1892,
   "last_rug": null
  },
  "flags": [
@@ -2397,6 +2397,10 @@
   [
    1796546493,
    48.9
+  ],
+  [
+   1796546553,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2405,15 +2409,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T07:28:06Z",
-   "time": "08:28:06",
-   "agent": "SIZER",
-   "coin": "QRL",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1692
-  },
   {
    "t": "2026-12-06T07:28:17Z",
    "time": "08:28:17",
@@ -4204,6 +4199,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 7 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 1)",
    "n": 1891
+  },
+  {
+   "t": "2026-12-06T08:42:34Z",
+   "time": "09:42:34",
+   "agent": "SCANNER",
+   "coin": "SI",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 6796 is not 30 + real SOL 1054 (off +5711 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1397 odd readings from 214 coins tonight",
+   "n": 1892
   }
  ],
  "nights": [
@@ -4414,7 +4418,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1389 (213 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 1405 (214 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4422,15 +4426,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 809,
-    "last_event_age_s": 13.9,
+    "events": 811,
+    "last_event_age_s": 13.3,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12472,
+    "events": 12540,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -4438,8 +4442,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 424,
-    "last_event_age_s": 31.0,
+    "events": 425,
+    "last_event_age_s": 13.1,
     "errors": 26,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -4454,9 +4458,9 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 1389,
-  "odd_coins": 213
+  "followed": 4,
+  "odd_readings": 1405,
+  "odd_coins": 214
  },
  "learner": {
   "samples": 182,
@@ -4503,28 +4507,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9679,
+   "sent": 9713,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9686,
+   "sent": 9720,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SI",
+   "name": "Safe Inu",
+   "mint": "D7xPkMsy1wVsen4Sv2GNdLPbTxDsvkHT59owFb8mpump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 35.0,
+   "dev_pct": 11.3,
+   "big_sell": 0.0,
+   "x": "https://x.com/kkaivenn/status/2129496331962171671",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 8 more coins in 60 min",
+   "why": "serial launcher: 8 more coins in 60 min"
+  },
+  {
+   "symbol": "beer",
+   "name": "beer",
+   "mint": "C4j5bUaqKdFwZUDgR9w34kfswDgWPLTcHyeaVG9Jpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Barron",
    "name": "Official Barron Trump",
    "mint": "EkeVBkz91XxWH9kffWgmxwHwGBP69uRYRKEHqDxbpump",
-   "age_s": 31,
-   "sol_in": 1.17,
-   "buys": 4,
+   "age_s": 63,
+   "sol_in": 1.3,
+   "buys": 5,
    "sells": 4,
-   "rise_pct": 5.9,
-   "mcap_sol": 52.3,
+   "rise_pct": 6.6,
+   "mcap_sol": 52.7,
    "dev_pct": 26.6,
    "big_sell": 0.05,
    "x": "https://x.com/BARRONTRUMP",
@@ -4537,7 +4577,7 @@
    "symbol": "SI",
    "name": "Safe Inu",
    "mint": "CWXN1CWqDUHsfBsffNbzZcDyJg5q8Fx19YF6qbXJpump",
-   "age_s": 66,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4555,7 +4595,7 @@
    "symbol": "Roburt",
    "name": "The Poor Dad",
    "mint": "HUTt9JXvnS7zg2iw9qrPmAnGGjvzyeNwEJ4zWr4Vpump",
-   "age_s": 72,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4573,7 +4613,7 @@
    "symbol": "$DEMP",
    "name": "Dark Empire",
    "mint": "3FUeA45RXrxQ5ap4AEangTaUaddQnwQ3zRGipHXNpump",
-   "age_s": 103,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4586,60 +4626,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "TEST",
-   "name": "Testicular",
-   "mint": "8qU6DKsK75VkDQg1A2WvhH5DBKKZQPwi5AAWrvgepump",
-   "age_s": 149,
-   "sol_in": 6.45,
-   "buys": 24,
-   "sells": 32,
-   "rise_pct": 44.4,
-   "mcap_sol": 45.9,
-   "dev_pct": 6.6,
-   "big_sell": 5.59,
-   "x": "https://x.com/BigManJimmi/status/2129495945582915653?a=7NqZLf1t-iyLp_ROMDY&s=20",
-   "tg": false,
-   "web": "https://x.com/mikethree/status/2129376790137196891",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Roburt",
-   "name": "The Poor Dad",
-   "mint": "AnRjvx9HVehukkDAWUaHa9DdPPfeoiPehuSQze3spump",
-   "age_s": 151,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/Zeeko__Dev/status/2129494329034944997",
-   "tg": false,
-   "web": "https://x.com/i/trending/2129401138533277778",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "AlphaWire",
-   "name": "AlphaWire",
-   "mint": "7fV7e4b9AGAUVHwHZEkwEGW1b4wXzMV95q2tvG2tpump",
-   "age_s": 157,
-   "sol_in": 0.05,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": "https://x.com/AlphaWireHQ",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
