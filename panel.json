@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:31:10Z",
+ "updated": "2026-12-06T10:31:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1133,
+  "flagged": 1134,
   "checked": 0,
   "filtered": 0,
-  "lines": 2197,
+  "lines": 2199,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Olivier",
-   "why": "snipe",
-   "t": "2026-12-06T10:22:59Z"
-  },
   {
    "coin": "MIKEY",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "PLZ",
    "why": "snipe",
    "t": "2026-12-06T10:29:17Z"
+  },
+  {
+   "coin": "Piu",
+   "why": "snipe",
+   "t": "2026-12-06T10:31:14Z"
   }
  ],
  "curve": [
-  [
-   1796517064,
-   48.9
-  ],
   [
    1796517124,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796553033,
    48.9
+  ],
+  [
+   1796553093,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T09:27:47Z",
-   "time": "10:27:47",
-   "agent": "SCANNER",
-   "coin": "PQXM",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1444 odd readings from 216 coins tonight",
-   "n": 1998
-  },
-  {
-   "t": "2026-12-06T09:27:56Z",
-   "time": "10:27:56",
-   "agent": "SCANNER",
-   "coin": "WENLAMBO",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
-   "n": 1999
-  },
   {
    "t": "2026-12-06T09:28:25Z",
    "time": "10:28:25",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 2.2 a minute · 0 watched · 8 rejected (no bonding curve key 3, snipe not bought: only to size 2, serial launcher 2)",
    "n": 2197
+  },
+  {
+   "t": "2026-12-06T10:31:14Z",
+   "time": "11:31:14",
+   "agent": "SCANNER",
+   "coin": "Piu",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2198
+  },
+  {
+   "t": "2026-12-06T10:31:14Z",
+   "time": "11:31:14",
+   "agent": "SIZER",
+   "coin": "Piu",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2199
   }
  ],
  "nights": [
@@ -4494,24 +4494,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1507,
-    "last_event_age_s": 16.0,
+    "events": 1509,
+    "last_event_age_s": 17.6,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23724,
-    "last_event_age_s": 2.0,
+    "events": 23750,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 652,
-    "last_event_age_s": 105.0,
+    "events": 653,
+    "last_event_age_s": 23.9,
     "errors": 42,
     "last_error": "no uri"
    }
@@ -4524,9 +4524,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 1450,
   "odd_coins": 219
  },
@@ -4575,23 +4575,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16634,
+   "sent": 16663,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16641,
+   "sent": 16670,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Piu",
+   "name": "Pom iu",
+   "mint": "F8eAxXR93B5EsK7vQoPq3fxqtW4ZL7oTuZdVLTuipump",
+   "age_s": 23,
+   "sol_in": 0.07,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.4,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "FACET",
    "name": "Stark Facet",
    "mint": "HYehTLrxKUGafDfFKu9FbUb3awm8QMo2dPxQA8E6auqY",
-   "age_s": 15,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,7 +4627,7 @@
    "symbol": "PLZbuythis",
    "name": "PLZ buy this",
    "mint": "DV6YjLMqf6Xgj2yX5r18hUoWK7mAYDWjgKqyYEdbpump",
-   "age_s": 26,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,7 +4645,7 @@
    "symbol": "BTC",
    "name": "BTC Cumback",
    "mint": "EkWt8fuarSt99JEEUsfssWb7m3dPPFxT1np6FJf4pump",
-   "age_s": 105,
+   "age_s": 132,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 1,
@@ -4645,7 +4663,7 @@
    "symbol": "PLZ",
    "name": "Plz buy this",
    "mint": "6BN3bPLjhSx7iQpDFZwyKnoUV4ZSxwzGKuSDd9qRpump",
-   "age_s": 113,
+   "age_s": 140,
    "sol_in": -0.99,
    "buys": 6,
    "sells": 5,
@@ -4663,7 +4681,7 @@
    "symbol": "SOLARH",
    "name": "Solar Hamster",
    "mint": "2DDnxTm4poz5SLwAPs4kjPC9Ti36z41Up89BB8grkWBj",
-   "age_s": 117,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 3,
@@ -4681,7 +4699,7 @@
    "symbol": "GERALD",
    "name": "Gerald",
    "mint": "9LMjXM2jJt9qmi5tsaFq7YWV7oEoC96kSxETHr2rpump",
-   "age_s": 126,
+   "age_s": 153,
    "sol_in": 0.66,
    "buys": 4,
    "sells": 2,
@@ -4694,42 +4712,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "DCTY",
-   "name": "DacityCoin",
-   "mint": "5uLd7sv6M1gRyo1oryUvKrRCXgky5jAUNuW4QxG7k6k9",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 40.6,
-   "dev_pct": 18.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "$MEOW",
-   "name": "CATMOON",
-   "mint": "3LJiHJmz5y7rtTo4qC1cJdJNeV3dkCPHA9rryeKNcds6",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 43.0,
-   "dev_pct": 20.8,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
