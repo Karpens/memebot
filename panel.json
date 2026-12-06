@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T01:02:54Z",
+ "updated": "2026-12-06T01:03:22Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 234,
+  "flagged": 235,
   "checked": 0,
   "filtered": 0,
-  "lines": 473,
+  "lines": 474,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "traders",
-   "why": "snipe",
-   "t": "2026-12-06T00:55:52Z"
-  },
   {
    "coin": "X0X",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "test",
    "why": "snipe",
    "t": "2026-12-06T01:02:06Z"
+  },
+  {
+   "coin": "MEMESTONK",
+   "why": "snipe",
+   "t": "2026-12-06T01:03:17Z"
   }
  ],
  "curve": [
@@ -561,6 +561,10 @@
   [
    1796518924,
    48.9
+  ],
+  [
+   1796518984,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -569,15 +573,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T00:10:36Z",
-   "time": "01:10:36",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, mayhem mode 5, serial launcher 1)",
-   "n": 274
-  },
   {
    "t": "2026-12-06T00:11:14Z",
    "time": "01:11:14",
@@ -2368,6 +2363,15 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, mayhem mode 5, odd curve reading: virtual SOL i 1)",
    "n": 473
+  },
+  {
+   "t": "2026-12-06T01:03:17Z",
+   "time": "02:03:17",
+   "agent": "SCANNER",
+   "coin": "MEMESTONK",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.2 SOL in · +1% since the create · mcap 30 SOL",
+   "n": 474
   }
  ],
  "nights": [
@@ -2576,7 +2580,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 864 (86 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 864 (86 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2584,25 +2588,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 391,
-    "last_event_age_s": 19.5,
+    "events": 394,
+    "last_event_age_s": 5.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2321,
-    "last_event_age_s": 0.7,
+    "events": 2377,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 106,
-    "last_event_age_s": 46.5,
-    "errors": 3,
+    "connected": false,
+    "events": 108,
+    "last_event_age_s": 5.8,
+    "errors": 4,
     "last_error": "no uri"
    }
   ],
@@ -2614,7 +2618,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 7,
   "odd_readings": 864,
@@ -2665,23 +2669,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2097,
+   "sent": 2127,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2097,
+   "sent": 2127,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MEMESTONK",
+   "name": "Memestonk",
+   "mint": "9RSewUHPjcDhXtSJk97XsTMGbmNbeLQnfY7Y3az219t5",
+   "age_s": 5,
+   "sol_in": 0.2,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 1.3,
+   "mcap_sol": 29.7,
+   "dev_pct": 2.4,
+   "big_sell": 0.02,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Tesla",
+   "name": "Tesla official",
+   "mint": "HVCthb9Yj9sT5VysScAtRowwECrcizHkcQLxNyV2pump",
+   "age_s": 12,
+   "sol_in": 9.92,
+   "buys": 6,
+   "sells": 1,
+   "rise_pct": 77.1,
+   "mcap_sol": 49.5,
+   "dev_pct": 0.0,
+   "big_sell": 0.06,
+   "x": "https://x.com/Tesla",
+   "tg": false,
+   "web": "https://www.tesla.com/",
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  },
+  {
+   "symbol": "CHAROC",
+   "name": "Chaotic Rocket",
+   "mint": "35Fku8qFgpsXsohFaNANLQcJWERKPNrZa8HRhKQspump",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "DOOROC",
    "name": "Doomed Rocket",
    "mint": "Famv8ZhkZytEDTizF16LEvn9W6ynD9Br6BJR6jDipump",
-   "age_s": 19,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2699,7 +2757,7 @@
    "symbol": "Tesla",
    "name": "Tesla official",
    "mint": "2L95Wcn54tZUtU2RtwaGtiKcdozBRWqYUVBjec7upump",
-   "age_s": 46,
+   "age_s": 74,
    "sol_in": 0.28,
    "buys": 6,
    "sells": 3,
@@ -2717,7 +2775,7 @@
    "symbol": "test",
    "name": "test",
    "mint": "8nidBi3gr2rLuNaMqb9EeMcowKCrZKJgP11WfTaopump",
-   "age_s": 47,
+   "age_s": 75,
    "sol_in": -0.94,
    "buys": 3,
    "sells": 3,
@@ -2735,7 +2793,7 @@
    "symbol": "att",
    "name": "attention",
    "mint": "Bjm2yEDsJCNNroMphjM4woN3XtYYBPhx12G16deepump",
-   "age_s": 65,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2753,7 +2811,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "DHRZjvhFkG2FwTJJb4XB1xyPLeR69sGaty7sK695pump",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2771,7 +2829,7 @@
    "symbol": "CIND",
    "name": "Cinder Pond",
    "mint": "3hXtR5TGSZyWkGLH4LTEFTLYY4rYpdZiECUfeSGgqz27",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -2789,7 +2847,7 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "CgY1v6fNzPZYatpXVrsF7Fh75dFeXwo2w5p4go8dpump",
-   "age_s": 96,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2807,7 +2865,7 @@
    "symbol": "QS",
    "name": "Quantum Soots",
    "mint": "EWBaKcSqNBZW5QoZtJQPHqnSPd8otu6ynNeJ5LrujPqq",
-   "age_s": 103,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -2825,7 +2883,7 @@
    "symbol": "QI",
    "name": "Quantum Inu",
    "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
-   "age_s": 136,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2843,7 +2901,7 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "FJo9Uua3KcuZ5B8TfUohuqFFABpMqDq5ZnShRdC8pump",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2856,60 +2914,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "DAWG",
-   "name": "Got that DAWG in me",
-   "mint": "z4n5v6Z4oFKqsw9Xvf1j2VARjLv6D4uLUomLy2Bpump",
-   "age_s": 168,
-   "sol_in": 8.66,
-   "buys": 11,
-   "sells": 10,
-   "rise_pct": 57.5,
-   "mcap_sol": 56.4,
-   "dev_pct": 12.5,
-   "big_sell": 1.33,
-   "x": "https://x.com/CoachPatNFT/status/2129380324899463224",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CHICKEN",
-   "name": "Chicken",
-   "mint": "HRryCfVe6Rsh4V9LqVyPiP2BDvG3izznNu7uKx5bpump",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "ABTC",
-   "name": "Abtc",
-   "mint": "5VeqByPqs86Lq3h1EM3L8f4MnWGH1PXX5wNCUgXJLArb",
-   "age_s": 177,
-   "sol_in": -0.5,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": -3.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.7,
-   "big_sell": 1.3,
-   "x": "https://x.com/DrPlaceboSOL",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
