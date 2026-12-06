@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:05:24Z",
+ "updated": "2026-12-06T11:05:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1186,
+  "flagged": 1187,
   "checked": 0,
   "filtered": 0,
-  "lines": 2293,
+  "lines": 2295,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ALRA",
-   "why": "snipe",
-   "t": "2026-12-06T10:57:27Z"
-  },
   {
    "coin": "Jackal",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "ROGE",
    "why": "snipe",
    "t": "2026-12-06T11:04:20Z"
+  },
+  {
+   "coin": "SHILLO",
+   "why": "snipe",
+   "t": "2026-12-06T11:05:45Z"
   }
  ],
  "curve": [
-  [
-   1796519104,
-   48.9
-  ],
   [
    1796519164,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796555073,
    48.9
+  ],
+  [
+   1796555133,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T09:56:50Z",
-   "time": "10:56:50",
-   "agent": "SCANNER",
-   "coin": "QSHIFT",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 4.1 SOL in · +27% since the create · mcap 43 SOL",
-   "n": 2094
-  },
-  {
-   "t": "2026-12-06T09:57:00Z",
-   "time": "10:57:00",
-   "agent": "SCANNER",
-   "coin": "ControlAI",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.1 SOL in · +1% since the create · mcap 29 SOL",
-   "n": 2095
-  },
   {
    "t": "2026-12-06T09:57:00Z",
    "time": "10:57:00",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 11 rejected (serial launcher 6, snipe not bought: only to size 4, mayhem mode 1)",
    "n": 2293
+  },
+  {
+   "t": "2026-12-06T11:05:45Z",
+   "time": "12:05:45",
+   "agent": "SCANNER",
+   "coin": "SHILLO",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 12.4 SOL in · +97% since the create · mcap 57 SOL",
+   "n": 2294
+  },
+  {
+   "t": "2026-12-06T11:05:45Z",
+   "time": "12:05:45",
+   "agent": "SIZER",
+   "coin": "SHILLO",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2295
   }
  ],
  "nights": [
@@ -4486,7 +4486,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1452 (221 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1452 (221 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4494,15 +4494,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1659,
-    "last_event_age_s": 0.8,
+    "events": 1662,
+    "last_event_age_s": 6.5,
     "errors": 11,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26292,
+    "events": 26330,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -4510,8 +4510,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 746,
-    "last_event_age_s": 0.8,
+    "events": 748,
+    "last_event_age_s": 6.3,
     "errors": 49,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4524,9 +4524,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 11,
+  "followed": 13,
   "odd_readings": 1452,
   "odd_coins": 221
  },
@@ -4575,23 +4575,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18821,
+   "sent": 18849,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18828,
+   "sent": 18856,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SHILLO",
+   "name": "SHILLO",
+   "mint": "HEXUvhTWPazibGW1VJf4Snc4ZVpACh8y5hE8jY6fpump",
+   "age_s": 6,
+   "sol_in": 12.29,
+   "buys": 3,
+   "sells": 3,
+   "rise_pct": 96.5,
+   "mcap_sol": 57.1,
+   "dev_pct": 2.1,
+   "big_sell": 0.57,
+   "x": "https://x.com/Shilloxyz/status/2129532147153408139?a=ljcWE0H_W4zPjwEObsY&s=20",
+   "tg": false,
+   "web": "https://shillo.xyz",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "S-ROYALE",
+   "name": "Solana Royale",
+   "mint": "HwTyJ3wFgwbWgAZxSxeDKfTv8x48C2wCffigv7JAEJsH",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/SolRoyale_pf/status/2129531226876674422?a=bGiYsmMN3mLAFqXAyDU&s=20",
+   "tg": false,
+   "web": "https://solroyalepf.xyz/",
+   "status": "rejected: serial launcher: 9 more coins in 60 min",
+   "why": "serial launcher: 9 more coins in 60 min"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "D5QiqEnKm2hydXx9J8yE9fJQkYR3bg9U5HjCQYorist3",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 33.8,
+   "dev_pct": 9.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "BCEK4aTHDBhqW8y6Z5xGYcyrkYhBKi9Yw3hdNnHifiLg",
-   "age_s": 0,
+   "age_s": 27,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,7 +4663,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "FJakA7kXrCkXrQqZVAfHV2SXmN1u3BFHZdjM3CD87nWF",
-   "age_s": 7,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,7 +4681,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "FCr42r4UCDuED4iGfBybvBestLU9x8kyPua2MGKk6BX",
-   "age_s": 14,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4645,14 +4699,14 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "7Fr4MUYYGiNS8YU321ZaxuqWNHK8pbWYiKjzGonBnWo6",
-   "age_s": 21,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "age_s": 48,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/SolRoyale_pf/status/2129531226876674422?a=bGiYsmMN3mLAFqXAyDU&s=20",
    "tg": false,
    "web": "https://solroyalepf.xyz/",
@@ -4663,12 +4717,12 @@
    "symbol": "ROGE",
    "name": "Rogecoin",
    "mint": "FAEZQAvwRS3GPyHc7rSdMVY12id3jNmBNYpX3RJWYcJz",
-   "age_s": 64,
-   "sol_in": -0.79,
+   "age_s": 91,
+   "sol_in": -0.89,
    "buys": 5,
-   "sells": 7,
-   "rise_pct": -4.7,
-   "mcap_sol": 32.4,
+   "sells": 8,
+   "rise_pct": -5.3,
+   "mcap_sol": 32.2,
    "dev_pct": 9.9,
    "big_sell": 1.73,
    "x": "https://x.com/StepCoinsol8/status/2129532352413978987",
@@ -4681,12 +4735,12 @@
    "symbol": "SINGULARITY",
    "name": "Singularity Desk",
    "mint": "BMvFKiTviQ1QgTMYX2xRKxsC78KkcnDe2hAcRMJopump",
-   "age_s": 80,
-   "sol_in": 14.38,
-   "buys": 39,
-   "sells": 33,
-   "rise_pct": 95.8,
-   "mcap_sol": 78.8,
+   "age_s": 107,
+   "sol_in": 24.17,
+   "buys": 55,
+   "sells": 44,
+   "rise_pct": 179.3,
+   "mcap_sol": 112.5,
    "dev_pct": 17.9,
    "big_sell": 5.41,
    "x": "https://x.com/devilsiopf/status/2129532273124921656",
@@ -4699,7 +4753,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "GuuykjEvF8eQLxd9P4RhYMJpfFkyURrDiSw9a2jUr31Y",
-   "age_s": 83,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4717,7 +4771,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "5QmHRd9FdNxPkqx2KqehCTSVmRp2sAVEhYgFDzfMAnBp",
-   "age_s": 87,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4735,7 +4789,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "fd4yb5agJbpNZJHZguncqgVuupM6s7MvAidp95wq1zu",
-   "age_s": 91,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 3,
@@ -4753,7 +4807,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "EsjZ1CaJ8B2GLjBXQdB1kTEPzJYP9yGpJNqCSXV4VMVv",
-   "age_s": 96,
+   "age_s": 123,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4771,7 +4825,7 @@
    "symbol": "S-ROYALE",
    "name": "Solana Royale",
    "mint": "BeT4fBeqtjSy4EzVzX3wcgSExugmE8kQ2Jn8LHw1y8bG",
-   "age_s": 100,
+   "age_s": 127,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4784,24 +4838,6 @@
    "web": "https://solroyalepf.xyz/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SAH",
-   "name": "StopAsianHate",
-   "mint": "3gSh7vanthBCLU8sUoGWuHraNymEqdevFAKVMAVtpump",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
