@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T04:25:05Z",
+ "updated": "2026-12-06T04:25:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 561,
+  "flagged": 562,
   "checked": 0,
   "filtered": 0,
-  "lines": 1108,
+  "lines": 1110,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "$NPC",
-   "why": "snipe",
-   "t": "2026-12-06T04:22:02Z"
-  },
   {
    "coin": "WIC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "huh",
    "why": "snipe",
    "t": "2026-12-06T04:25:01Z"
+  },
+  {
+   "coin": "Cooking Ca",
+   "why": "snipe",
+   "t": "2026-12-06T04:25:28Z"
   }
  ],
  "curve": [
@@ -1381,24 +1381,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T03:27:46Z",
-   "time": "04:27:46",
-   "agent": "SCANNER",
-   "coin": "BANANA",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 9.48e+04 is not 30 + real SOL 0 (off +9.477e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1002 odd readings from 114 coins tonight",
-   "n": 909
-  },
-  {
-   "t": "2026-12-06T03:27:52Z",
-   "time": "04:27:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 8, mayhem mode 2, serial launcher 1)",
-   "n": 910
-  },
   {
    "t": "2026-12-06T03:27:53Z",
    "time": "04:27:53",
@@ -3180,6 +3162,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 13.1 SOL in · +105% since the create · mcap 58 SOL",
    "n": 1108
+  },
+  {
+   "t": "2026-12-06T04:25:24Z",
+   "time": "05:25:24",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 7, serial launcher 2)",
+   "n": 1109
+  },
+  {
+   "t": "2026-12-06T04:25:28Z",
+   "time": "05:25:28",
+   "agent": "SCANNER",
+   "coin": "Cooking Ca",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 1110
   }
  ],
  "nights": [
@@ -3396,24 +3396,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1557,
-    "last_event_age_s": 5.0,
+    "events": 1558,
+    "last_event_age_s": 8.2,
     "errors": 8,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19373,
-    "last_event_age_s": 0.0,
+    "events": 19422,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 615,
-    "last_event_age_s": 4.9,
+    "events": 616,
+    "last_event_age_s": 7.7,
     "errors": 33,
     "last_error": "z.sudo.trade: timeout after 2 s"
    }
@@ -3426,9 +3426,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 9,
+  "followed": 10,
   "odd_readings": 1111,
   "odd_coins": 147
  },
@@ -3477,30 +3477,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15008,
+   "sent": 15041,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15008,
+   "sent": 15041,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Cooking Ca",
+   "name": "CookingCat",
+   "mint": "8HRc2vftZfnrwbQ9SZjwGPmkykbbyLGLUwZ98ehgpump",
+   "age_s": 8,
+   "sol_in": 0.02,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.8,
+   "dev_pct": 1.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/base/status/2127750386807406649?a=55GNHzz60BLrTGSswvk&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "huh",
    "name": "huh cat",
    "mint": "CNWWtcX3qAPnrV4dXcQ3R6UfNzwWojKy8RY2ikUNpump",
-   "age_s": 4,
-   "sol_in": 9.84,
-   "buys": 1,
-   "sells": 4,
-   "rise_pct": 75.5,
-   "mcap_sol": 50.0,
+   "age_s": 35,
+   "sol_in": 12.25,
+   "buys": 11,
+   "sells": 19,
+   "rise_pct": 97.3,
+   "mcap_sol": 56.2,
    "dev_pct": 1.0,
-   "big_sell": 1.24,
+   "big_sell": 1.93,
    "x": "https://x.com/huhcatpf/status/2129431593135612328",
    "tg": false,
    "web": "https://x.com/huhcatpf",
@@ -3511,7 +3529,7 @@
    "symbol": "fug",
    "name": "fug",
    "mint": "Fwb6GLnu8A6f66GzL9sNSwf9hxapgAVZY2zkUgNGpump",
-   "age_s": 62,
+   "age_s": 93,
    "sol_in": -1.96,
    "buys": 8,
    "sells": 11,
@@ -3529,10 +3547,10 @@
    "symbol": "$PRJCT",
    "name": "PROJECT",
    "mint": "hjHr5tkTh32PpgjBNqbzJY3EMT4eV1ikM9ncdkupump",
-   "age_s": 92,
+   "age_s": 123,
    "sol_in": 0.02,
    "buys": 3,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": 0.1,
    "mcap_sol": 28.2,
    "dev_pct": 0.4,
@@ -3547,7 +3565,7 @@
    "symbol": "NIA",
    "name": "Nianna",
    "mint": "5Vbq2kYuHmwRHMA63T5N945swX28bRRaaWaX4Md7pump",
-   "age_s": 95,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3565,7 +3583,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "AsWdjkmgaYnrmJSwmy11RxVcg7jRjdRQ4yideEuBpump",
-   "age_s": 102,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3583,12 +3601,12 @@
    "symbol": "TAILED",
    "name": "Tailed",
    "mint": "AgUispGs4X7Njwix1GzJYG1aBV84WUbMwjwM1vTspump",
-   "age_s": 103,
-   "sol_in": 0.51,
-   "buys": 8,
-   "sells": 10,
-   "rise_pct": 3.3,
-   "mcap_sol": 30.8,
+   "age_s": 134,
+   "sol_in": -0.88,
+   "buys": 10,
+   "sells": 11,
+   "rise_pct": -5.6,
+   "mcap_sol": 28.2,
    "dev_pct": 3.4,
    "big_sell": 2.59,
    "x": "https://x.com/QuantTwins/status/2129431391305654547?a=swGoKrAxCni9SlEavlA&s=20",
@@ -3601,7 +3619,7 @@
    "symbol": "pla",
    "name": "pls",
    "mint": "2bFTAyCMxhY1ShaESaBvPxv9NSby8n9xYitVjfLqpump",
-   "age_s": 119,
+   "age_s": 150,
    "sol_in": -0.1,
    "buys": 1,
    "sells": 1,
@@ -3619,7 +3637,7 @@
    "symbol": "TCAT",
    "name": "Testicular copycat",
    "mint": "BzEyYeDtJYXy77z8fVVw3Th9wdGb6K5MEHaN8bqqpump",
-   "age_s": 137,
+   "age_s": 168,
    "sol_in": -0.04,
    "buys": 0,
    "sells": 1,
@@ -3637,7 +3655,7 @@
    "symbol": "WIC",
    "name": "Worthless Internet Coin",
    "mint": "61iTiJm1DDy2Pgk7W5vrnRosFXgFx8AtAN7QiZ1spump",
-   "age_s": 138,
+   "age_s": 169,
    "sol_in": -0.0,
    "buys": 3,
    "sells": 25,
