@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T08:49:59Z",
+ "updated": "2026-12-06T08:50:32Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 973,
   "checked": 0,
   "filtered": 0,
-  "lines": 1911,
+  "lines": 1913,
   "last_rug": null
  },
  "flags": [
@@ -2438,24 +2438,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T07:33:10Z",
-   "time": "08:33:10",
-   "agent": "SIZER",
-   "coin": "bell",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1712
-  },
-  {
-   "t": "2026-12-06T07:33:26Z",
-   "time": "08:33:26",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, serial launcher 2, odd curve reading: virtual SOL i 1)",
-   "n": 1713
-  },
-  {
    "t": "2026-12-06T07:33:44Z",
    "time": "08:33:44",
    "agent": "SCANNER",
@@ -4236,6 +4218,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 3.9 SOL in · +25% since the create · mcap 42 SOL",
    "n": 1911
+  },
+  {
+   "t": "2026-12-06T08:50:04Z",
+   "time": "09:50:04",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 9 rejected (mayhem mode 4, snipe not bought: only to size 3, serial launcher 1)",
+   "n": 1912
+  },
+  {
+   "t": "2026-12-06T08:50:30Z",
+   "time": "09:50:30",
+   "agent": "SCANNER",
+   "coin": "クマ",
+   "action": "migrate",
+   "text": "migrated: the curve is complete (pump-amm)",
+   "n": 1913
   }
  ],
  "nights": [
@@ -4446,7 +4446,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1442 (215 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 1442 (215 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4454,15 +4454,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 833,
-    "last_event_age_s": 13.2,
+    "events": 838,
+    "last_event_age_s": 1.5,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13390,
+    "events": 13465,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4471,7 +4471,7 @@
     "name": "metadata",
     "connected": true,
     "events": 436,
-    "last_event_age_s": 12.1,
+    "last_event_age_s": 45.1,
     "errors": 29,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4484,9 +4484,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 4,
+  "followed": 2,
   "odd_readings": 1442,
   "odd_coins": 215
  },
@@ -4535,30 +4535,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10173,
+   "sent": 10208,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10180,
+   "sent": 10215,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BUTTON",
+   "name": "The Buy Button",
+   "mint": "8v4HyYXMeDCZ6heWYUko51jw2jM8mJUKeGN1Aaj5e596",
+   "age_s": 29,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.9,
+   "dev_pct": 5.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "SolAURA",
+   "name": "SolAURA",
+   "mint": "9ovQKEKRxgEcWVAU1vxq9EFTwDn9BH6AKeCEmsbDdxjY",
+   "age_s": 32,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "クマ",
    "name": "The Utsunomiya Bear",
    "mint": "3ZhbDZwYGhdZQ4zfdZ6cNzzmmFVRaELpNdZRaTZEokpG",
-   "age_s": 13,
-   "sol_in": 9.28,
-   "buys": 8,
-   "sells": 5,
-   "rise_pct": 64.3,
-   "mcap_sol": 55.4,
+   "age_s": 46,
+   "sol_in": 23.02,
+   "buys": 23,
+   "sells": 15,
+   "rise_pct": 188.4,
+   "mcap_sol": 97.4,
    "dev_pct": 9.6,
-   "big_sell": 1.55,
+   "big_sell": 4.02,
    "x": "https://x.com/arlenellaban/status/2129498511188402600",
    "tg": false,
    "web": false,
@@ -4569,7 +4605,7 @@
    "symbol": "OA",
    "name": "xOxAx",
    "mint": "3jVcSwyttdATEiVoSMaK7gWPFkV7pJGLzc31YrC5pump",
-   "age_s": 13,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4587,7 +4623,7 @@
    "symbol": "PLEASEINU",
    "name": "Please Bro Inu",
    "mint": "2L29Qde7u73vzn5kjcU33cnrbvMTtQUpRuVhQD3Jpump",
-   "age_s": 20,
+   "age_s": 53,
    "sol_in": 0.14,
    "buys": 1,
    "sells": 1,
@@ -4605,7 +4641,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "FZRYif2yeeabyMfg2PmQv6xxgrCynxM1bBe4F8y1pump",
-   "age_s": 27,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4623,7 +4659,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "7GPZDJX8LKfcPuJ7C5qkpjiXQzyU8eq7SZJndkJVpump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4636,42 +4672,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "クマ",
-   "name": "The Odyssean Bear",
-   "mint": "21Xeb6AaeknrBuQxL72QtK6foWxAmxtiB9Bjagonpump",
-   "age_s": 147,
-   "sol_in": 66.75,
-   "buys": 66,
-   "sells": 79,
-   "rise_pct": 779.7,
-   "mcap_sol": 315.0,
-   "dev_pct": 12.5,
-   "big_sell": 5.34,
-   "x": "https://x.com/Zeeko__Dev/status/2129497938426495357",
-   "tg": false,
-   "web": "https://x.com/search?q=%E3%82%AF%E3%83%9E&src=typed_query",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Bitmass Tree",
-   "name": "Bitmas Tree",
-   "mint": "CgrPGvgc2g37bj8uUMCxDryvXjzRmqzd2sQ7FES7pump",
-   "age_s": 150,
-   "sol_in": -1.44,
-   "buys": 4,
-   "sells": 8,
-   "rise_pct": -9.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 5.0,
-   "big_sell": 3.63,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
