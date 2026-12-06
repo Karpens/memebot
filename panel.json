@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:19:30Z",
+ "updated": "2026-12-06T13:20:03Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1476,
+  "flagged": 1477,
   "checked": 0,
   "filtered": 0,
-  "lines": 2766,
+  "lines": 2768,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QGUY",
-   "why": "snipe",
-   "t": "2026-12-06T13:12:01Z"
-  },
   {
    "coin": "Santa",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Flayer",
    "why": "snipe",
    "t": "2026-12-06T13:19:07Z"
+  },
+  {
+   "coin": "KRAMPUS",
+   "why": "snipe",
+   "t": "2026-12-06T13:19:36Z"
   }
  ],
  "curve": [
-  [
-   1796527144,
-   48.9
-  ],
   [
    1796527204,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796563136,
    48.9
+  ],
+  [
+   1796563196,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T12:18:52Z",
-   "time": "13:18:52",
-   "agent": "SCANNER",
-   "coin": "QPANIC",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.1 SOL in · +0% since the create · mcap 32 SOL",
-   "n": 2567
-  },
-  {
-   "t": "2026-12-06T12:19:09Z",
-   "time": "13:19:09",
-   "agent": "SCANNER",
-   "coin": "NOLEA",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
-   "n": 2568
-  },
   {
    "t": "2026-12-06T12:19:13Z",
    "time": "13:19:13",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 1.5 SOL in · +9% since the create · mcap 41 SOL",
    "n": 2766
+  },
+  {
+   "t": "2026-12-06T13:19:36Z",
+   "time": "14:19:36",
+   "agent": "SCANNER",
+   "coin": "KRAMPUS",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2767
+  },
+  {
+   "t": "2026-12-06T13:20:03Z",
+   "time": "14:20:03",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 2, serial launcher 1)",
+   "n": 2768
   }
  ],
  "nights": [
@@ -4492,26 +4492,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 440,
-    "last_event_age_s": 23.7,
+    "events": 441,
+    "last_event_age_s": 27.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7388,
+    "events": 7431,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 316,
-    "last_event_age_s": 23.6,
-    "errors": 6,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 317,
+    "last_event_age_s": 27.6,
+    "errors": 7,
+    "last_error": "arweave.net: HTTP 302"
    }
   ],
   "strategies": [
@@ -4522,7 +4522,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.4,
   "watching": 0,
   "followed": 4,
   "odd_readings": 1599,
@@ -4573,30 +4573,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5652,
+   "sent": 5687,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5613,
+   "sent": 5648,
    "errors": 6,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "KRAMPUS",
+   "name": "Krampus",
+   "mint": "CRhtqFrGxngMKQRMNRiY2JAvGGaFNdcTrbsUvmHABask",
+   "age_s": 27,
+   "sol_in": 0.02,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Flayer",
    "name": "Quantum Cracker Fly",
    "mint": "B6rsReg98RZopNQmDbmchmoyTxWL2TDK4vApBnfgpump",
-   "age_s": 23,
-   "sol_in": 11.66,
-   "buys": 5,
-   "sells": 8,
-   "rise_pct": 78.0,
-   "mcap_sol": 67.3,
+   "age_s": 56,
+   "sol_in": 9.31,
+   "buys": 12,
+   "sells": 20,
+   "rise_pct": 60.5,
+   "mcap_sol": 60.7,
    "dev_pct": 15.0,
-   "big_sell": 2.1,
+   "big_sell": 3.39,
    "x": "https://x.com/Jamesbonderr67/status/2129566193472164070",
    "tg": false,
    "web": "https://quantumcracker.xyz/",
@@ -4607,7 +4625,7 @@
    "symbol": "SCAT",
    "name": "StuffyCat",
    "mint": "2Z32Hq3wDB4p7tiWArX5jQ7CURzv8yymF5QJDakspump",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,12 +4643,12 @@
    "symbol": "Tony",
    "name": "QRCAT",
    "mint": "Jh2vW4CZmq8JBcFSBHSHCTecUBNLFncsq24FXhipump",
-   "age_s": 115,
-   "sol_in": -7.1,
+   "age_s": 148,
+   "sol_in": -7.15,
    "buys": 6,
-   "sells": 11,
-   "rise_pct": -32.8,
-   "mcap_sol": 32.2,
+   "sells": 12,
+   "rise_pct": -33.1,
+   "mcap_sol": 32.1,
    "dev_pct": 25.4,
    "big_sell": 1.76,
    "x": "https://x.com/trackmeasJULY/status/2129565918422331414",
@@ -4643,12 +4661,12 @@
    "symbol": "GLOOP",
    "name": "gloop",
    "mint": "DQgUXpSMaBRUFYR68HQT2v1dhALrevDerPq8W18Qpump",
-   "age_s": 129,
-   "sol_in": 3.55,
-   "buys": 47,
-   "sells": 56,
-   "rise_pct": 19.6,
-   "mcap_sol": 53.4,
+   "age_s": 162,
+   "sol_in": 0.93,
+   "buys": 50,
+   "sells": 68,
+   "rise_pct": 4.9,
+   "mcap_sol": 46.8,
    "dev_pct": 22.4,
    "big_sell": 3.23,
    "x": "https://x.com/milerozu/status/2129565838126858529",
@@ -4661,7 +4679,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "BFY7tkgLreVHWEx3fgri6Hwanr34P1poEx4v1uBDDKfi",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4674,24 +4692,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "DECEMBULL",
-   "name": "Decembull",
-   "mint": "7VztP3rSt99ie4zjF7njE7DWARbR4sqeWBwJKgZ5pump",
-   "age_s": 160,
-   "sol_in": -1.58,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": -9.7,
-   "mcap_sol": 28.4,
-   "dev_pct": 6.1,
-   "big_sell": 4.28,
-   "x": "https://x.com/fadoorr/status/2129564977929334969",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
