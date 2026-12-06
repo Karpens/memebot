@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:12:05Z",
+ "updated": "2026-12-06T11:12:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1193,
+  "flagged": 1194,
   "checked": 0,
   "filtered": 0,
-  "lines": 2307,
+  "lines": 2310,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ROGE",
-   "why": "snipe",
-   "t": "2026-12-06T11:04:20Z"
-  },
   {
    "coin": "SHILLO",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "IFTTT",
    "why": "snipe",
    "t": "2026-12-06T11:08:39Z"
+  },
+  {
+   "coin": "fomo",
+   "why": "snipe",
+   "t": "2026-12-06T11:12:25Z"
   }
  ],
  "curve": [
-  [
-   1796519524,
-   48.9
-  ],
   [
    1796519584,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796555493,
    48.9
+  ],
+  [
+   1796555553,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T09:59:56Z",
-   "time": "10:59:56",
-   "agent": "SCANNER",
-   "coin": "sol",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2108
-  },
-  {
-   "t": "2026-12-06T10:00:00Z",
-   "time": "11:00:00",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape 2026-12-06T09 · 8476 lines (7010 curve readings) · 1.4 MB · 226 coins",
-   "n": 2109
-  },
-  {
-   "t": "2026-12-06T10:00:11Z",
-   "time": "11:00:11",
-   "agent": "SCANNER",
-   "coin": "Open AI",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 2.7 SOL in · +19% since the create · mcap 33 SOL",
-   "n": 2110
-  },
   {
    "t": "2026-12-06T10:00:35Z",
    "time": "11:00:35",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 8 rejected (serial launcher 3, snipe not bought: only to size 2, mayhem mode 2)",
    "n": 2307
+  },
+  {
+   "t": "2026-12-06T11:12:25Z",
+   "time": "12:12:25",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 1 watched · 3 rejected (serial launcher 1, mayhem mode 1, no bonding curve key 1) · closest fomo: no curve reading yet",
+   "n": 2308
+  },
+  {
+   "t": "2026-12-06T11:12:25Z",
+   "time": "12:12:25",
+   "agent": "SCANNER",
+   "coin": "fomo",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 4.7 SOL in · +34% since the create · mcap 37 SOL",
+   "n": 2309
+  },
+  {
+   "t": "2026-12-06T11:12:25Z",
+   "time": "12:12:25",
+   "agent": "SIZER",
+   "coin": "fomo",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2310
   }
  ],
  "nights": [
@@ -4494,24 +4494,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1686,
-    "last_event_age_s": 61.9,
+    "events": 1687,
+    "last_event_age_s": 15.1,
     "errors": 11,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26817,
-    "last_event_age_s": 0.5,
+    "events": 26850,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 764,
-    "last_event_age_s": 132.5,
+    "events": 765,
+    "last_event_age_s": 15.0,
     "errors": 49,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4524,9 +4524,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 1,
+  "followed": 2,
   "odd_readings": 1452,
   "odd_coins": 221
  },
@@ -4575,23 +4575,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19248,
+   "sent": 19285,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19255,
+   "sent": 19292,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "7EdC9rkbssEYKaWqJTrPGep7efnVDjD6qBeHLvhZpump",
+   "age_s": 15,
+   "sol_in": 5.15,
+   "buys": 6,
+   "sells": 0,
+   "rise_pct": 37.3,
+   "mcap_sol": 38.4,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Christmax",
    "name": "Christmax",
    "mint": "GMHm1NvEcWetL2SozBEZS7q1Dh21fASrey434T41oU97",
-   "age_s": 62,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4609,7 +4627,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "BBDYwWQDwxJpWRaZHSH9sGnjRhELEyPJMDqbU2Trpump",
-   "age_s": 88,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4627,7 +4645,7 @@
    "symbol": "penis",
    "name": "penis coin",
    "mint": "2Aqks9xHEKtg93kraT5biRgC7Dk3ikGT7q3kSsUApump",
-   "age_s": 133,
+   "age_s": 168,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -4640,24 +4658,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "HOLDER",
-   "name": "Last Holder Standing",
-   "mint": "vwAR8KAVtaffMTpZiRj8RzYsZswaQLnpWn6wjrFpump",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
