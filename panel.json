@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T12:37:45Z",
+ "updated": "2026-12-06T12:38:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1395,
+  "flagged": 1396,
   "checked": 0,
   "filtered": 0,
-  "lines": 2626,
+  "lines": 2627,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "bottom",
-   "why": "snipe",
-   "t": "2026-12-06T12:31:22Z"
-  },
   {
    "coin": "boobies",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "COO",
    "why": "snipe",
    "t": "2026-12-06T12:35:25Z"
+  },
+  {
+   "coin": "hexumlite",
+   "why": "snipe",
+   "t": "2026-12-06T12:38:07Z"
   }
  ],
  "curve": [
-  [
-   1796524624,
-   48.9
-  ],
   [
    1796524684,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796560616,
    48.9
+  ],
+  [
+   1796560676,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T11:48:43Z",
-   "time": "12:48:43",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 13 rejected (serial launcher 6, snipe not bought: last min of th 5, mayhem mode 2)",
-   "n": 2427
-  },
   {
    "t": "2026-12-06T11:49:43Z",
    "time": "12:49:43",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 8 rejected (mayhem mode 3, snipe not bought: only to size 2, serial launcher 2)",
    "n": 2626
+  },
+  {
+   "t": "2026-12-06T12:38:07Z",
+   "time": "13:38:07",
+   "agent": "SCANNER",
+   "coin": "hexumlite",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2627
   }
  ],
  "nights": [
@@ -4484,7 +4484,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 1587 (231 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1587 (231 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4492,24 +4492,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 249,
-    "last_event_age_s": 41.0,
+    "events": 250,
+    "last_event_age_s": 12.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3723,
-    "last_event_age_s": 0.5,
+    "events": 3739,
+    "last_event_age_s": 2.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 173,
-    "last_event_age_s": 141.1,
+    "events": 174,
+    "last_event_age_s": 11.7,
     "errors": 3,
     "last_error": "arweave.net: HTTP 302"
    }
@@ -4522,9 +4522,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 4,
+  "followed": 3,
   "odd_readings": 1587,
   "odd_coins": 231
  },
@@ -4573,23 +4573,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2986,
+   "sent": 3021,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2948,
+   "sent": 2983,
    "errors": 5,
    "last_error": "MemeError: no PINGRESP in 30 s: the broker stopped answering"
   }
  },
  "watch": [
   {
+   "symbol": "hexumlite",
+   "name": "hexumlite",
+   "mint": "9J9Jk5mrLYGCQqqLXeAF2N8LnGVEvZN8SoVFjFqVpump",
+   "age_s": 11,
+   "sol_in": 0.15,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 1.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "4o67TPg1zZJ9m71ZUJUE7URfYhUpC7JeEumeBwvtgiEd",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4607,7 +4625,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-   "age_s": 84,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4625,7 +4643,7 @@
    "symbol": "ALM",
    "name": "AsianLivesMatter",
    "mint": "2agKSkKsuE5nHMeLCSDXtHPE9DvQJ5Gx1VwvwBJJpump",
-   "age_s": 105,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4661,7 @@
    "symbol": "MARS",
    "name": "Mars Money",
    "mint": "BzZVSoBzKzzKkibLebU5BthJyKhPD2o8oLGWcN59pump",
-   "age_s": 116,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4679,7 @@
    "symbol": "COO",
    "name": "Coo",
    "mint": "GhnF2brmvpWEMgKaotEWciBAUjjxAJzRzeV9VSLTpump",
-   "age_s": 141,
+   "age_s": 174,
    "sol_in": -0.0,
    "buys": 4,
    "sells": 5,
@@ -4679,7 +4697,7 @@
    "symbol": "MSTR",
    "name": "bonded isnt paired to SPCX",
    "mint": "676A8YAAi3XsoKChp9JHEf8As8kHTfx2D4HrXvZapump",
-   "age_s": 141,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4692,42 +4710,6 @@
    "web": "https://launchblitz.ai",
    "status": "rejected: serial launcher: 6 more coins in 60 min",
    "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "MSTR",
-   "name": "bonded isnt paired to SPCX",
-   "mint": "ANcskLeYD9JpH7JdBtrtVgUutGGACUZqVsZm134cpump",
-   "age_s": 149,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/captain__crunch/status/2129554582275863007",
-   "tg": false,
-   "web": "https://launchblitz.ai",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "MONKEY",
-   "name": "Escaping Monkey",
-   "mint": "9mgsmyu1CfvByhaCW3y2fjU6T6mmTd6Sw3meeiNhkgZr",
-   "age_s": 157,
-   "sol_in": -0.05,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -0.4,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.2,
-   "big_sell": 0.06,
-   "x": false,
-   "tg": false,
-   "web": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTGRlM2V2N0g2dDM1eTNiWGJrM1ZQVDR0d3BVMkVxWENOQjhNWUJ0TUd1Ym5yY3E5WVZaSXUwenFHWTRPcTNDMjByZE5ZWEtsTk9PcTN6SzRyQkxmOHZmTTZPVHg5NUJVQnlCRHF6MTREbUd5Rms",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
