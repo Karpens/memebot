@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T10:33:43Z",
+ "updated": "2026-12-06T10:34:15Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 1136,
+  "flagged": 1137,
   "checked": 0,
   "filtered": 0,
-  "lines": 2203,
+  "lines": 2205,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HIGHER",
-   "why": "snipe",
-   "t": "2026-12-06T10:25:21Z"
-  },
   {
    "coin": "Samsung",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "LTFI",
    "why": "snipe",
    "t": "2026-12-06T10:33:41Z"
+  },
+  {
+   "coin": "PONTOON",
+   "why": "snipe",
+   "t": "2026-12-06T10:33:56Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-06T09:30:07Z",
-   "time": "10:30:07",
-   "agent": "SCANNER",
-   "coin": "GROKU",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
-   "n": 2004
-  },
-  {
-   "t": "2026-12-06T09:30:22Z",
-   "time": "10:30:22",
-   "agent": "SCANNER",
-   "coin": "NUMNUT",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.5 SOL in · +3% since the create · mcap 29 SOL",
-   "n": 2005
-  },
-  {
    "t": "2026-12-06T09:30:26Z",
    "time": "10:30:26",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 3.8 SOL in · +26% since the create · mcap 36 SOL",
    "n": 2203
+  },
+  {
+   "t": "2026-12-06T10:33:56Z",
+   "time": "11:33:56",
+   "agent": "SCANNER",
+   "coin": "PONTOON",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 2.2 SOL in · +15% since the create · mcap 34 SOL",
+   "n": 2204
+  },
+  {
+   "t": "2026-12-06T10:34:03Z",
+   "time": "11:34:03",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, serial launcher 3, no bonding curve key 2)",
+   "n": 2205
   }
  ],
  "nights": [
@@ -4494,15 +4494,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1517,
-    "last_event_age_s": 2.3,
+    "events": 1518,
+    "last_event_age_s": 19.3,
     "errors": 10,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23958,
+    "events": 24036,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4510,8 +4510,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 658,
-    "last_event_age_s": 2.2,
+    "events": 659,
+    "last_event_age_s": 19.1,
     "errors": 43,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4524,7 +4524,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 2.6,
   "watching": 0,
   "followed": 6,
   "odd_readings": 1450,
@@ -4575,30 +4575,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16797,
+   "sent": 16831,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16804,
+   "sent": 16838,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PONTOON",
+   "name": "pontoon",
+   "mint": "9QPtwukFqYFonNRQk9MQ3e1uF8Nx4m6AcKjX38Egpump",
+   "age_s": 19,
+   "sol_in": 3.2,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 22.0,
+   "mcap_sol": 35.5,
+   "dev_pct": 2.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/pontoonn/status/2129524464832721181?a=75J-DWLUszJ2VUvWnhs&s=20",
+   "tg": false,
+   "web": "https://pontoon.ink/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "LTFI",
    "name": "LibertyFi",
    "mint": "9uWyeVmd9qpGUevkEgsQrmFgzrJaTvHNQXot8wXupump",
-   "age_s": 2,
-   "sol_in": 3.81,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 26.6,
-   "mcap_sol": 36.5,
+   "age_s": 34,
+   "sol_in": 1.31,
+   "buys": 4,
+   "sells": 5,
+   "rise_pct": 8.8,
+   "mcap_sol": 31.4,
    "dev_pct": 1.6,
-   "big_sell": 0.0,
+   "big_sell": 1.34,
    "x": false,
    "tg": false,
    "web": "https://libertyfi.live/",
@@ -4609,7 +4627,7 @@
    "symbol": "wif",
    "name": "john wif hat",
    "mint": "FhoiSnWXcMuu1bo383e9nNG7rWCoaCT3LuHUVMAxXbg1",
-   "age_s": 27,
+   "age_s": 59,
    "sol_in": -0.04,
    "buys": 0,
    "sells": 1,
@@ -4627,7 +4645,7 @@
    "symbol": "FERSPE",
    "name": "Feral Specter",
    "mint": "6VZ67p9PRQj63hBXuqKagthK76Aek56Mh6rZbLHX6LVZ",
-   "age_s": 38,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4645,12 +4663,12 @@
    "symbol": "STARKTRA",
    "name": "Starktra",
    "mint": "EWTz7vqUtTp3ci6yZdp7YZgrtGPhSRszUoaPk37Rpump",
-   "age_s": 71,
-   "sol_in": 0.47,
-   "buys": 35,
-   "sells": 29,
-   "rise_pct": 1.6,
-   "mcap_sol": 112.2,
+   "age_s": 103,
+   "sol_in": -7.25,
+   "buys": 50,
+   "sells": 45,
+   "rise_pct": -22.8,
+   "mcap_sol": 85.2,
    "dev_pct": 53.3,
    "big_sell": 9.19,
    "x": "https://x.com/Starktrafun/status/2129524180974530828?a=Rvs6NraHCUGRyi4TIZA&s=20",
@@ -4663,11 +4681,11 @@
    "symbol": "RARRI",
    "name": "no risk no rarri",
    "mint": "4RFRCu2GeXZE2vhjKhNGzFRhWMorcVr4DhfXZSSWpump",
-   "age_s": 88,
-   "sol_in": -0.93,
-   "buys": 9,
-   "sells": 4,
-   "rise_pct": -5.9,
+   "age_s": 120,
+   "sol_in": -0.92,
+   "buys": 10,
+   "sells": 5,
+   "rise_pct": -5.8,
    "mcap_sol": 28.1,
    "dev_pct": 3.4,
    "big_sell": 1.01,
@@ -4681,7 +4699,7 @@
    "symbol": "Singularit",
    "name": "Singularity",
    "mint": "5iLKtrBynzvFUSbEUvUFk5emjU88ZMi6HTj1MjkYf7j1",
-   "age_s": 89,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4699,12 +4717,12 @@
    "symbol": "OTTER",
    "name": "Chef Otter",
    "mint": "6oEmUHrdmVuQNc7bhZpsS8jHk2DwFfSBKd8a9Ew3pump",
-   "age_s": 103,
-   "sol_in": 0.14,
-   "buys": 10,
+   "age_s": 135,
+   "sol_in": 0.19,
+   "buys": 15,
    "sells": 0,
-   "rise_pct": 0.9,
-   "mcap_sol": 28.2,
+   "rise_pct": 1.3,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4712,60 +4730,6 @@
    "web": false,
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Piu",
-   "name": "Pom iu",
-   "mint": "F8eAxXR93B5EsK7vQoPq3fxqtW4ZL7oTuZdVLTuipump",
-   "age_s": 149,
-   "sol_in": 0.07,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.1,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FACET",
-   "name": "Stark Facet",
-   "mint": "HYehTLrxKUGafDfFKu9FbUb3awm8QMo2dPxQA8E6auqY",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.6,
-   "dev_pct": 2.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "PLZbuythis",
-   "name": "PLZ buy this",
-   "mint": "DV6YjLMqf6Xgj2yX5r18hUoWK7mAYDWjgKqyYEdbpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
