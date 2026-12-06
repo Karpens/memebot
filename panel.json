@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T02:26:16Z",
+ "updated": "2026-12-06T02:26:49Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 376,
+  "flagged": 377,
   "checked": 0,
   "filtered": 0,
-  "lines": 725,
+  "lines": 727,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "OVERCLOCK",
-   "why": "snipe",
-   "t": "2026-12-06T02:16:33Z"
-  },
   {
    "coin": "Hookslab",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DMOZ",
    "why": "snipe",
    "t": "2026-12-06T02:23:18Z"
+  },
+  {
+   "coin": "BTC",
+   "why": "snipe",
+   "t": "2026-12-06T02:26:29Z"
   }
  ],
  "curve": [
@@ -905,24 +905,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T01:22:39Z",
-   "time": "02:22:39",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, serial launcher 2, mayhem mode 2)",
-   "n": 526
-  },
-  {
-   "t": "2026-12-06T01:23:40Z",
-   "time": "02:23:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, dump 1, serial launcher 1)",
-   "n": 527
-  },
   {
    "t": "2026-12-06T01:24:21Z",
    "time": "02:24:21",
@@ -2704,6 +2686,24 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 4 rejected (mayhem mode 3, snipe not bought: only to size 1)",
    "n": 725
+  },
+  {
+   "t": "2026-12-06T02:26:29Z",
+   "time": "03:26:29",
+   "agent": "SCANNER",
+   "coin": "BTC",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 3.1 SOL in · +21% since the create · mcap 34 SOL",
+   "n": 726
+  },
+  {
+   "t": "2026-12-06T02:26:29Z",
+   "time": "03:26:29",
+   "agent": "SIZER",
+   "coin": "BTC",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 727
   }
  ],
  "nights": [
@@ -2912,7 +2912,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 896 (94 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 896 (94 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2920,24 +2920,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 795,
-    "last_event_age_s": 4.3,
+    "events": 797,
+    "last_event_age_s": 20.8,
     "errors": 6,
     "last_error": "TimeoutError: timed out while waiting for handshake response"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11197,
-    "last_event_age_s": 15.0,
+    "events": 11205,
+    "last_event_age_s": 4.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 307,
-    "last_event_age_s": 178.8,
+    "events": 308,
+    "last_event_age_s": 20.7,
     "errors": 15,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2950,7 +2950,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.6,
   "watching": 0,
   "followed": 1,
   "odd_readings": 896,
@@ -3001,23 +3001,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7421,
+   "sent": 7457,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7421,
+   "sent": 7457,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BTC",
+   "name": "BootyCoal",
+   "mint": "HvC1skEA56F2nzLTPidE1zdWh81Qid964ka96Quipump",
+   "age_s": 20,
+   "sol_in": 1.04,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 7.1,
+   "mcap_sol": 30.1,
+   "dev_pct": 0.4,
+   "big_sell": 2.03,
+   "x": "https://x.com/Wodenshot/status/2121730344445780381",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "HOTDOG",
+   "name": "sexy hotdog",
+   "mint": "9nManzNgrrPLEUzXJB36Kcf9cRafFeXyemqEDjJppump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "BUFFVAULT",
    "name": "Buffett Vault",
    "mint": "BUGP2CbZfFRSyRbuudxr8P7RHMij4VA6hDHQfYwKpump",
-   "age_s": 4,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3035,43 +3071,7 @@
    "symbol": "CHAROC",
    "name": "Chaotic Rocket",
    "mint": "Gu5TJTreWM5q7u7s5z7XB1e7bFHoYzy4Z2Tg8H5spump",
-   "age_s": 13,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "DMOZ",
-   "name": "Bitcoin will save your life 2004",
-   "mint": "6Q1jcZuFC9eX6vXTQ9ZBjCx1AVx9BmhBLLCLSZNQpump",
-   "age_s": 178,
-   "sol_in": -0.99,
-   "buys": 2,
-   "sells": 4,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 1.18,
-   "x": "https://x.com/desvandev/status/2129401183924101304?a=r-9wVWaPT4rK4-Ia9jM&s=20",
-   "tg": false,
-   "web": "https://www.reddit.com/r/Bitcoin/comments/vhvk6s/half_life_2_2004_had_a_btc_graffiti_with_orange/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "GBO",
-   "name": "GAMBOL",
-   "mint": "BqiT6iBF7PP1swCHHcY4uTau69GQMQxmApKvxU33pump",
-   "age_s": 179,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
