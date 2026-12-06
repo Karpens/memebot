@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T06:21:13Z",
+ "updated": "2026-12-06T06:21:41Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-05T23:00:00Z",
   "scans": 0,
-  "flagged": 738,
+  "flagged": 739,
   "checked": 0,
   "filtered": 0,
-  "lines": 1463,
+  "lines": 1465,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TREV",
-   "why": "snipe",
-   "t": "2026-12-06T06:15:19Z"
-  },
   {
    "coin": "TOPBLAST",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Tesla",
    "why": "snipe",
    "t": "2026-12-06T06:21:05Z"
+  },
+  {
+   "coin": "LPQC",
+   "why": "snipe",
+   "t": "2026-12-06T06:21:37Z"
   }
  ],
  "curve": [
@@ -1833,6 +1833,10 @@
   [
    1796538033,
    48.9
+  ],
+  [
+   1796538093,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1841,24 +1845,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T05:12:49Z",
-   "time": "06:12:49",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.8 a minute · 0 watched · 7 rejected (snipe not bought: only to size 4, mayhem mode 2, odd curve reading: virtual SOL i 1)",
-   "n": 1264
-  },
-  {
-   "t": "2026-12-06T05:13:49Z",
-   "time": "06:13:49",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 2, odd curve reading: virtual SOL i 1)",
-   "n": 1265
-  },
   {
    "t": "2026-12-06T05:13:57Z",
    "time": "06:13:57",
@@ -3640,6 +3626,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 9.7 SOL in · +75% since the create · mcap 49 SOL",
    "n": 1463
+  },
+  {
+   "t": "2026-12-06T06:21:28Z",
+   "time": "07:21:28",
+   "agent": "SCANNER",
+   "coin": "ATTENTION",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1208 odd readings from 184 coins tonight",
+   "n": 1464
+  },
+  {
+   "t": "2026-12-06T06:21:37Z",
+   "time": "07:21:37",
+   "agent": "SCANNER",
+   "coin": "LPQC",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1465
   }
  ],
  "nights": [
@@ -3850,7 +3854,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 1207 (183 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 1208 (184 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3858,15 +3862,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 54,
-    "last_event_age_s": 8.5,
+    "events": 56,
+    "last_event_age_s": 4.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 875,
+    "events": 916,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -3874,9 +3878,9 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 20,
-    "last_event_age_s": 8.5,
-    "errors": 1,
+    "events": 22,
+    "last_event_age_s": 4.1,
+    "errors": 2,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -3888,11 +3892,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 1207,
-  "odd_coins": 183
+  "followed": 6,
+  "odd_readings": 1208,
+  "odd_coins": 184
  },
  "learner": {
   "samples": 182,
@@ -3939,30 +3943,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 674,
+   "sent": 704,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 681,
+   "sent": 711,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "LPQC",
+   "name": "Lean PQC",
+   "mint": "2c8DBdm3cLmjmitdWUF66ry5zKvt8zcWkThMzDS5inG8",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/Lean_PQC",
+   "tg": false,
+   "web": "https://github.com/oryxonchain/lean-pqc",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "ATTENTION",
+   "name": "Attention Markets",
+   "mint": "C4mJppmxy3eNEyrvW1aJyugHwJDnBVNRsF6Dyhbna8nm",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL)",
+   "why": "odd curve reading: virtual SOL 1250 is not 30 + real SOL 0 (off +1220 SOL)"
+  },
+  {
    "symbol": "Tesla",
    "name": "Tesla official",
    "mint": "3rK9P6bxbCMV4UrYPJi1L4Azkt3hD87FBdtGV4Zjpump",
-   "age_s": 8,
-   "sol_in": 9.86,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 76.5,
-   "mcap_sol": 49.4,
+   "age_s": 36,
+   "sol_in": 0.15,
+   "buys": 5,
+   "sells": 2,
+   "rise_pct": 1.0,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 9.83,
    "x": "https://x.com/Tesla",
    "tg": false,
    "web": "https://www.tesla.com/",
@@ -3973,7 +4013,7 @@
    "symbol": "CHINA",
    "name": "china chip",
    "mint": "G5BrdKTVyvpiY1U5ssHjpXEVfs3MmtuSMihUDSuapump",
-   "age_s": 11,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3991,7 +4031,7 @@
    "symbol": "SPLASH",
    "name": "Splash Captain",
    "mint": "GABcmaiAzh9cZjJsFg8XYGFot5c8d4RhMyfNjUNsUcYS",
-   "age_s": 17,
+   "age_s": 45,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4009,7 +4049,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "Ezrb9qTtgSVbnYwHLo6wus54EJmT4ALMTu5K8fvgpm55",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4027,14 +4067,14 @@
    "symbol": "PEEPEE",
    "name": "Peepee",
    "mint": "CyNufhYCKV7TCrYxVKQibVHXtUC51U6VPX92pPeEpump",
-   "age_s": 43,
-   "sol_in": -0.1,
+   "age_s": 71,
+   "sol_in": -1.98,
    "buys": 2,
-   "sells": 3,
-   "rise_pct": -0.7,
-   "mcap_sol": 31.6,
+   "sells": 4,
+   "rise_pct": -12.0,
+   "mcap_sol": 28.0,
    "dev_pct": 6.6,
-   "big_sell": 0.35,
+   "big_sell": 1.87,
    "x": "https://x.com/realasschigga/status/2129460926793531750",
    "tg": false,
    "web": false,
@@ -4045,7 +4085,7 @@
    "symbol": "asdf",
    "name": "asdf",
    "mint": "GPXgvYKXQRErQHGPt9misGEyaKz2HNPz82r5JPgdpump",
-   "age_s": 61,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4063,7 +4103,7 @@
    "symbol": "Tesla",
    "name": "Tesla official",
    "mint": "C9sVLmufRFSTfy7WTznMD4A2RdJjqFHx8SZwU6shpump",
-   "age_s": 69,
+   "age_s": 97,
    "sol_in": 0.24,
    "buys": 6,
    "sells": 2,
@@ -4081,7 +4121,7 @@
    "symbol": "PINU",
    "name": "Pinu",
    "mint": "4a9JzkicVNeLT51iq97Yk9tTgoozpPc7GxFqU9yXgCaD",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": -6.93,
    "buys": 1,
    "sells": 4,
@@ -4099,7 +4139,7 @@
    "symbol": "asdf",
    "name": "asdf",
    "mint": "CP7nxmFdrp2QhHyQQ8YodHBdD1PaTBAvKej1ujtvpump",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4117,7 +4157,7 @@
    "symbol": "asdf",
    "name": "asdf",
    "mint": "Hvf2EEgqNFL5pEy6JTzSHyJqtzUvvanhiK7f8rjgpump",
-   "age_s": 122,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4135,7 +4175,7 @@
    "symbol": "asdf",
    "name": "asdf",
    "mint": "Q2dJ4hXXXhbtGHXV1pZbXQpX3mWLwEPriqVNkkUpump",
-   "age_s": 139,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
