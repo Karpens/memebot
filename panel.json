@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T04:51:40Z",
+ "updated": "2026-12-07T04:52:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 645,
   "checked": 0,
   "filtered": 0,
-  "lines": 1227,
+  "lines": 1229,
   "last_rug": null
  },
  "flags": [
@@ -1477,6 +1477,10 @@
   [
    1796619060,
    48.9
+  ],
+  [
+   1796619122,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1485,24 +1489,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T03:50:48Z",
-   "time": "04:50:48",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, mayhem mode 3, serial launcher 1)",
-   "n": 1028
-  },
-  {
-   "t": "2026-12-07T03:51:27Z",
-   "time": "04:51:27",
-   "agent": "SCANNER",
-   "coin": "LOCT",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1029
-  },
   {
    "t": "2026-12-07T03:51:34Z",
    "time": "04:51:34",
@@ -3284,6 +3270,24 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (serial launcher 7, snipe not bought: last min of th 2, mayhem mode 2)",
    "n": 1227
+  },
+  {
+   "t": "2026-12-07T04:52:02Z",
+   "time": "05:52:02",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 1228
+  },
+  {
+   "t": "2026-12-07T04:52:03Z",
+   "time": "05:52:03",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 1229
   }
  ],
  "nights": [
@@ -3490,9 +3494,7 @@
    "scans": 0
   }
  ],
- "errors": [
-  "https://api.rugcheck.xyz/v1/tokens/C2TciJJPjSdxSNqC1zrrqSMhwxuPXibFeEssUXB67zuq/report: The read operation timed out"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -3506,34 +3508,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 32 watched · ws off · odd curve readings 400 (145 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 400 (145 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 2214,
-    "last_event_age_s": 35.0,
-    "errors": 5,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "connected": true,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": false,
-    "events": 29245,
-    "last_event_age_s": 0.7,
+    "events": 0,
+    "last_event_age_s": null,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 981,
-    "last_event_age_s": 86.0,
-    "errors": 44,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -3544,9 +3546,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 0.0,
   "watching": 0,
-  "followed": 7,
+  "followed": 0,
   "odd_readings": 400,
   "odd_coins": 145
  },
@@ -3595,181 +3597,18 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21709,
+   "sent": 13,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21711,
+   "sent": 18,
    "errors": 0,
    "last_error": null
   }
  },
- "watch": [
-  {
-   "symbol": "SATINU",
-   "name": "Satoshi Inu",
-   "mint": "8A5z7Vtu7sxWb3pJzg5jp2HS1RZmRRE3xBWbohunpump",
-   "age_s": 34,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BEDTIME",
-   "name": "BEDTIME",
-   "mint": "LY9ZJrNCU8tbiXH1ddncmD7FXaRSX5D9CrkAnEepump",
-   "age_s": 86,
-   "sol_in": -3.33,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -19.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 10.8,
-   "big_sell": 3.36,
-   "x": "https://x.com/genzdev2011/status/2129800399381295186",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "TRUST",
-   "name": "Mayhem Farmer",
-   "mint": "FCjSH4Z9p2TTJtpAjrqy8tamYGHzVkZVDSpedFgppump",
-   "age_s": 86,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "AMC",
-   "name": "A Massive Cock",
-   "mint": "HEMBUcHZ9ADTDa9ERp9dn7QwddiyRUTPmnrLx7Aozdvt",
-   "age_s": 92,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/amassivecockamc",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 11 more coins in 60 min",
-   "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "QCOOKED",
-   "name": "Quantum Cooked",
-   "mint": "EXRu8yZCr5jrUtcamdgezt2wjKFp5VR4WgwK47SW3TyY",
-   "age_s": 98,
-   "sol_in": 0.05,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.0,
-   "big_sell": 1.56,
-   "x": false,
-   "tg": false,
-   "web": "https://quantumcooked.netlify.app/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "SQL",
-   "name": "Sqlana",
-   "mint": "F9RpcWoyhbCVywZpo1wim2a8zyzmtBwtgAjpmYNLNsug",
-   "age_s": 140,
-   "sol_in": -5.78,
-   "buys": 13,
-   "sells": 14,
-   "rise_pct": -28.9,
-   "mcap_sol": 30.1,
-   "dev_pct": 20.1,
-   "big_sell": 3.91,
-   "x": "https://x.com/intelligentdog9/status/2129800398483398913",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "qSOL",
-   "name": "Quantum Resistant Solana",
-   "mint": "6QBESvTGmF4okQKoBbRSspRotY4eMiR3AYzV1J5ihrNS",
-   "age_s": 142,
-   "sol_in": -0.99,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 2.3,
-   "x": "https://x.com/solana/status/2129800232364023920",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 11 more coins in 60 min",
-   "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "SQL",
-   "name": "Sqlana",
-   "mint": "2gv6dQohhF1fmCtwQZLqb1Z19E3iXF35rXrrRShSp2yA",
-   "age_s": 175,
-   "sol_in": -8.54,
-   "buys": 6,
-   "sells": 14,
-   "rise_pct": -38.2,
-   "mcap_sol": 30.6,
-   "dev_pct": 26.6,
-   "big_sell": 4.12,
-   "x": "https://x.com/solana/status/2129800232364023920",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "QUANTUM",
-   "name": "QUANTUM RESISTANCE",
-   "mint": "4RuCqWTdRp2ysZJj9Yz2RLvdMnq49QKvaRh8owc2ufE3",
-   "age_s": 178,
-   "sol_in": -4.94,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": -26.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 15.2,
-   "big_sell": 4.19,
-   "x": "https://x.com/solana/status/2129800232364023920",
-   "tg": false,
-   "web": "https://x.com/solana/status/2129800232364023920",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  }
- ],
+ "watch": [],
  "strategies": [
   "new_pairs"
  ],
