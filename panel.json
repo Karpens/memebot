@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:02:57Z",
+ "updated": "2026-12-07T13:03:29Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1511,
+  "flagged": 1512,
   "checked": 0,
   "filtered": 0,
-  "lines": 2876,
+  "lines": 2878,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Kimchi",
-   "why": "snipe",
-   "t": "2026-12-07T12:59:10Z"
-  },
   {
    "coin": "PCAT",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "BTC",
    "why": "snipe",
    "t": "2026-12-07T13:02:28Z"
+  },
+  {
+   "coin": "SOLANA",
+   "why": "snipe",
+   "t": "2026-12-07T13:03:16Z"
   }
  ],
  "curve": [
-  [
-   1796612580,
-   48.9
-  ],
   [
    1796612640,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796648547,
    48.9
+  ],
+  [
+   1796648607,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T12:02:34Z",
-   "time": "13:02:34",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 2)",
-   "n": 2677
-  },
-  {
-   "t": "2026-12-07T12:02:58Z",
-   "time": "13:02:58",
-   "agent": "SCANNER",
-   "coin": "MoonCrest",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 2678
-  },
   {
    "t": "2026-12-07T12:02:59Z",
    "time": "13:02:59",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 36 SOL",
    "n": 2876
+  },
+  {
+   "t": "2026-12-07T13:03:05Z",
+   "time": "14:03:05",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.8 a minute · 0 watched · 14 rejected (mayhem mode 6, snipe not bought: only to size 5, serial launcher 3)",
+   "n": 2877
+  },
+  {
+   "t": "2026-12-07T13:03:16Z",
+   "time": "14:03:16",
+   "agent": "SCANNER",
+   "coin": "SOLANA",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 1.7 SOL in · +12% since the create · mcap 31 SOL",
+   "n": 2878
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1558 (331 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1558 (331 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,24 +4504,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1487,
-    "last_event_age_s": 23.1,
+    "events": 1490,
+    "last_event_age_s": 13.5,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11654,
-    "last_event_age_s": 1.7,
+    "events": 11715,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 595,
-    "last_event_age_s": 28.7,
+    "events": 597,
+    "last_event_age_s": 13.1,
     "errors": 27,
     "last_error": "drill.family: timeout after 2 s"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 4.8,
   "watching": 0,
-  "followed": 8,
+  "followed": 10,
   "odd_readings": 1558,
   "odd_coins": 331
  },
@@ -4585,23 +4585,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9610,
+   "sent": 9644,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9609,
+   "sent": 9643,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SOLANA",
+   "name": "Solana",
+   "mint": "FwHSAEHeUFRJCBXykP7petw6iGzQZmJ6a4rDaYGWpump",
+   "age_s": 13,
+   "sol_in": 1.69,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 11.6,
+   "mcap_sol": 31.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.05,
+   "x": "https://x.com/solana/status/2129924297053593699",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SpaceX",
+   "name": "SpaceX",
+   "mint": "HmYCssKYYFNLcCg6ewFvZF7K2tByUkdKAkEfAq3mpump",
+   "age_s": 15,
+   "sol_in": 10.13,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 78.9,
+   "mcap_sol": 50.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/SpaceX",
+   "tg": false,
+   "web": "https://www.spacex.com/",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "fsip",
+   "name": "fat stoner in profit",
+   "mint": "A5dmXTBmHgLnEQaoLTuLLUebq9diCJE6Lp5uveiEpump",
+   "age_s": 31,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "FORTNITE",
    "name": "Pirate Shop access",
    "mint": "F4enU8UsNTVj7qRGoJKm8BTtUhE4vFtETEshSaGapump",
-   "age_s": 23,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,11 +4673,11 @@
    "symbol": "BTC",
    "name": "Bitcoin",
    "mint": "HGwYQ4YNVunAxiJ5iUtrtNvQUiSFGpBY4gwoajM5tb2J",
-   "age_s": 29,
-   "sol_in": -3.21,
+   "age_s": 61,
+   "sol_in": -3.26,
    "buys": 3,
-   "sells": 7,
-   "rise_pct": -18.0,
+   "sells": 8,
+   "rise_pct": -18.2,
    "mcap_sol": 29.4,
    "dev_pct": 12.6,
    "big_sell": 1.27,
@@ -4637,7 +4691,7 @@
    "symbol": "STRATEGY",
    "name": "Strategy",
    "mint": "ANHfzsyUSkCDzNihA7HCkF41pUigkssGLc1E81EGZZuR",
-   "age_s": 32,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4709,7 @@
    "symbol": "fsip",
    "name": "fat stoner in profit",
    "mint": "JBAg5VKsHkQSSYqXWLJLq148kvSk9qrvy6qQCietpump",
-   "age_s": 33,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,14 +4727,14 @@
    "symbol": "守拙",
    "name": "zenyield agent",
    "mint": "5PLNo4DrJrL3wrz9DFbC8Fqpe3aiVMKAMvb2PW6dpump",
-   "age_s": 58,
-   "sol_in": 11.33,
-   "buys": 14,
-   "sells": 2,
-   "rise_pct": 52.5,
-   "mcap_sol": 110.4,
+   "age_s": 90,
+   "sol_in": 13.4,
+   "buys": 20,
+   "sells": 8,
+   "rise_pct": 63.3,
+   "mcap_sol": 118.2,
    "dev_pct": 40.6,
-   "big_sell": 0.42,
+   "big_sell": 1.89,
    "x": "https://x.com/zenyield",
    "tg": false,
    "web": false,
@@ -4691,7 +4745,7 @@
    "symbol": "stare",
    "name": "stare",
    "mint": "2S3Lc6NjeExasbvc2SDq6m1aqYv2mdQ7DpbmT8NNpump",
-   "age_s": 67,
+   "age_s": 99,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 3,
@@ -4709,7 +4763,7 @@
    "symbol": "BBEAR",
    "name": "Based bear",
    "mint": "J21H7tkCWeny3RfWRYDML1Zs9fKKSA4BW2GA8AhRpump",
-   "age_s": 71,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4727,7 +4781,7 @@
    "symbol": "fsip",
    "name": "fat stoner in profit",
    "mint": "8LxMghTS7tTwLyH9JUazaban7k2HY1YDUnGKsgvTpump",
-   "age_s": 89,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4799,7 @@
    "symbol": "Ziani",
    "name": "Ziani",
    "mint": "ENiqaE3KZmbkMmmr7bZgVp681yQ3wWHjeftRDhhfpump",
-   "age_s": 90,
+   "age_s": 122,
    "sol_in": -2.17,
    "buys": 1,
    "sells": 3,
@@ -4763,7 +4817,7 @@
    "symbol": "DUMBPHONES",
    "name": "Dumbphones",
    "mint": "HZTvLqgH72ZYcYQmfSS4dquLdnCFjSdS8ggMwR2jU7t4",
-   "age_s": 94,
+   "age_s": 126,
    "sol_in": -0.35,
    "buys": 0,
    "sells": 1,
@@ -4781,7 +4835,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "7L9W9AGymvZMW5Gn5CGNdqUvch8qDi2ha1NtVxoPLtXa",
-   "age_s": 108,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4853,7 @@
    "symbol": "$ELONPRIME",
    "name": "ELON PRIME",
    "mint": "8ypDcWvUVrJWSbweW9FQ5cnWv5wP3ueo3Ranzxvipump",
-   "age_s": 145,
+   "age_s": 177,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4812,24 +4866,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "BOOBS",
-   "name": "BOOBS",
-   "mint": "GdvbMLgLYdYYYtpq37jnpkAGPvPmDKmLCS7wbxMXpump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
