@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:43:24Z",
+ "updated": "2026-12-07T12:43:52Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1475,
+  "flagged": 1476,
   "checked": 0,
   "filtered": 0,
-  "lines": 2814,
+  "lines": 2816,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PawsAI",
-   "why": "snipe",
-   "t": "2026-12-07T12:39:53Z"
-  },
   {
    "coin": "Humelton",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "KRVN",
    "why": "snipe",
    "t": "2026-12-07T12:43:04Z"
+  },
+  {
+   "coin": "QSHIELD",
+   "why": "snipe",
+   "t": "2026-12-07T12:43:30Z"
   }
  ],
  "curve": [
-  [
-   1796611380,
-   48.9
-  ],
   [
    1796611440,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796647347,
    48.9
+  ],
+  [
+   1796647407,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:43:46Z",
-   "time": "12:43:46",
-   "agent": "SCANNER",
-   "coin": "HODLCAT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1391 is not 30 + real SOL 162.6 (off +1198 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1419 odd readings from 307 coins tonight",
-   "n": 2615
-  },
-  {
-   "t": "2026-12-07T11:44:06Z",
-   "time": "12:44:06",
-   "agent": "SCANNER",
-   "coin": "GYAT",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 1.4 SOL in · +8% since the create · mcap 51 SOL",
-   "n": 2616
-  },
   {
    "t": "2026-12-07T11:44:24Z",
    "time": "12:44:24",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 3.3 SOL in · +21% since the create · mcap 43 SOL",
    "n": 2814
+  },
+  {
+   "t": "2026-12-07T12:43:30Z",
+   "time": "13:43:30",
+   "agent": "SCANNER",
+   "coin": "QSHIELD",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 1.0 SOL in · +6% since the create · mcap 32 SOL",
+   "n": 2815
+  },
+  {
+   "t": "2026-12-07T12:43:30Z",
+   "time": "13:43:30",
+   "agent": "SIZER",
+   "coin": "QSHIELD",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2816
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1552 (329 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 1556 (329 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1398,
-    "last_event_age_s": 5.3,
+    "events": 1400,
+    "last_event_age_s": 9.3,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 9900,
+    "events": 9938,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 534,
-    "last_event_age_s": 5.0,
+    "events": 536,
+    "last_event_age_s": 8.9,
     "errors": 25,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4534,10 +4534,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.8,
+  "creates_per_min": 6.4,
   "watching": 0,
-  "followed": 18,
-  "odd_readings": 1552,
+  "followed": 16,
+  "odd_readings": 1556,
   "odd_coins": 329
  },
  "learner": {
@@ -4585,13 +4585,13 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8362,
+   "sent": 8392,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8361,
+   "sent": 8391,
    "errors": 0,
    "last_error": null
   }
@@ -4600,8 +4600,44 @@
   {
    "symbol": "Najha",
    "name": "NEXT RUNNER",
+   "mint": "5LrSqgwuEx2RkBewTFGxQo431WioKMR3jXmVqZeipump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/DarwinXbt/status/2129913695333482751",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 15 more coins in 60 min",
+   "why": "serial launcher: 15 more coins in 60 min"
+  },
+  {
+   "symbol": "QSHIELD",
+   "name": "QSHIELD",
+   "mint": "9dJpc4zTpE6QruHqM9SbSFj3LcwGPYvreLsDeqSopump",
+   "age_s": 22,
+   "sol_in": 0.37,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 2.4,
+   "mcap_sol": 30.8,
+   "dev_pct": 3.9,
+   "big_sell": 0.61,
+   "x": "https://x.com/QSHIELDx",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Najha",
+   "name": "NEXT RUNNER",
    "mint": "9cCs3TLdzMaFT9sVV2gHN2V7pbZvG65EE3sb8wZypump",
-   "age_s": 5,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,14 +4655,14 @@
    "symbol": "KRVN",
    "name": "KORVYN",
    "mint": "7nTrTRfbiSPdywqB7yVFRkP5iw6zd9gFajuFW1mypump",
-   "age_s": 20,
-   "sol_in": 13.54,
-   "buys": 9,
-   "sells": 5,
-   "rise_pct": 96.2,
-   "mcap_sol": 69.6,
+   "age_s": 48,
+   "sol_in": 12.0,
+   "buys": 12,
+   "sells": 10,
+   "rise_pct": 83.7,
+   "mcap_sol": 65.1,
    "dev_pct": 12.0,
-   "big_sell": 1.53,
+   "big_sell": 2.41,
    "x": "https://x.com/KORVYNLabs/status/2129919578398658845",
    "tg": false,
    "web": "https://korvyn.fun",
@@ -4637,7 +4673,7 @@
    "symbol": "Najha",
    "name": "50M VIEWS CRAZY",
    "mint": "3Qg9F7iKbK6xQZEEgPtwXhJxHLgdgZ8AeMi6D4Qhpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,11 +4691,11 @@
    "symbol": "DRPUMP",
    "name": "Dr. Cypher Pump",
    "mint": "CoCb56WRhpgKVAEJsYam7Q24qpQTHnRdVJUVofBPpump",
-   "age_s": 50,
-   "sol_in": 1.6,
+   "age_s": 78,
+   "sol_in": 1.58,
    "buys": 2,
-   "sells": 9,
-   "rise_pct": 10.8,
+   "sells": 10,
+   "rise_pct": 10.6,
    "mcap_sol": 31.9,
    "dev_pct": 1.6,
    "big_sell": 0.61,
@@ -4673,7 +4709,7 @@
    "symbol": "QVRA",
    "name": "QUANTIVORA",
    "mint": "C1QWTVnXH1hfCzRoAGqezQxAYUR1SgtGBbj1B9vQpump",
-   "age_s": 64,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4727,7 @@
    "symbol": "FLYCAT",
    "name": "Flying Cat",
    "mint": "6VdgieeuGzSwf9yVZ9gZLT5FpgbCom6Qo29bzjhepump",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4745,7 @@
    "symbol": "Arс",
    "name": "Winter Arc CHECK SITE",
    "mint": "GBov6y2BVPbYCUx1yYwpRvZ278urQQ4zxEquj9brYN84",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4763,7 @@
    "symbol": "Arс",
    "name": "Winter Arc CHECK SITE",
    "mint": "FSoEe3gWeckyYJiP4gA2RbEGJz8hi2xaBuL9aEAGNutu",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4781,7 @@
    "symbol": "Arс",
    "name": "Winter Arc CHECK SITE",
    "mint": "9AP5Ca9NoF2TNFeJEYvtBUEF5FLqoBypKgT7VpRVnWqv",
-   "age_s": 93,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4799,7 @@
    "symbol": "tailed",
    "name": "tailed",
    "mint": "Dtysa7ch2kr98itgMY7yNQXVJxNqsRZyzVJNUmzECAqu",
-   "age_s": 112,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4817,7 @@
    "symbol": "WOJAK",
    "name": "Wojak",
    "mint": "Gana16RoBA7hha57BAhVyd2nzDqsxdAnV2Wvnhkspump",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": -1.98,
    "buys": 3,
    "sells": 9,
@@ -4799,7 +4835,7 @@
    "symbol": "Arс",
    "name": "Winter Arc CHECK SITE",
    "mint": "23V5QyiDNXcbj8RiwtrNQ6XeuQjNxJkvja18o2Y2djCj",
-   "age_s": 137,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,7 +4853,7 @@
    "symbol": "Arс",
    "name": "Winter Arc CHECK SITE",
    "mint": "DgK9vvFZtf4ybLn9gBzzsNSqTk11E4GbsjB6wLp1Mjvf",
-   "age_s": 137,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4835,7 +4871,7 @@
    "symbol": "QRcard",
    "name": "QRcard Money",
    "mint": "5ypn1LFoXArLSwkSWFwJge2ma6tciQ2DCG6DHLJQDDeZ",
-   "age_s": 144,
+   "age_s": 172,
    "sol_in": -0.42,
    "buys": 4,
    "sells": 6,
@@ -4846,78 +4882,6 @@
    "x": "https://x.com/QRcardMoney",
    "tg": false,
    "web": "https://pqc.market/coin/5ypn1LFoXArLSwkSWFwJge2ma6tciQ2DCG6DHLJQDDeZ",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Arс",
-   "name": "Winter Arc CHECK SITE",
-   "mint": "9ckALzhGsaCpMaHvEF2avetWK8PJre6kdLsc1ECszkZu",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/winterarcpf_",
-   "tg": false,
-   "web": "https://winterarc.quest/",
-   "status": "rejected: serial launcher: 11 more coins in 60 min",
-   "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "Arс",
-   "name": "Winter Arc CHECK SITE",
-   "mint": "59hfaoBapNTrV6Yg9XksB6haKWcaAQPXfnLyLbkxfH9J",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/winterarcpf_",
-   "tg": false,
-   "web": "https://winterarc.quest/",
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "Najha",
-   "name": "NEXT RUNNER",
-   "mint": "5qQPRteAPTBpA55cyux4NhCYTGrh8HSx4uKJEweZpump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/DarwinXbt/status/2129913695333482751",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "Humelton",
-   "name": "The Hypocrite",
-   "mint": "3hRenf1RD3SHdQbeU2H8orStBreWucLF9Gqcirv8pump",
-   "age_s": 176,
-   "sol_in": 12.09,
-   "buys": 69,
-   "sells": 63,
-   "rise_pct": 61.2,
-   "mcap_sol": 100.6,
-   "dev_pct": 35.5,
-   "big_sell": 3.2,
-   "x": "https://x.com/xWugi_wara/status/2129918964205510682",
-   "tg": false,
-   "web": "https://x.com/i/trending/2129517528267276410",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
