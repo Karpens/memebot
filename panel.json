@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T04:19:42Z",
+ "updated": "2026-12-07T04:20:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 590,
+  "flagged": 591,
   "checked": 0,
   "filtered": 0,
-  "lines": 1123,
+  "lines": 1125,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QuagBob",
-   "why": "snipe",
-   "t": "2026-12-07T04:15:27Z"
-  },
   {
    "coin": "COZBROW",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DOUGBOT",
    "why": "snipe",
    "t": "2026-12-07T04:19:37Z"
+  },
+  {
+   "coin": "FAUCET",
+   "why": "snipe",
+   "t": "2026-12-07T04:20:11Z"
   }
  ],
  "curve": [
@@ -1349,6 +1349,10 @@
   [
    1796617140,
    48.9
+  ],
+  [
+   1796617200,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1357,24 +1361,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T03:14:17Z",
-   "time": "04:14:17",
-   "agent": "SCANNER",
-   "coin": "Up",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 924
-  },
-  {
-   "t": "2026-12-07T03:14:17Z",
-   "time": "04:14:17",
-   "agent": "SIZER",
-   "coin": "Up",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 925
-  },
   {
    "t": "2026-12-07T03:14:27Z",
    "time": "04:14:27",
@@ -3156,6 +3142,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 3.1 SOL in · +22% since the create · mcap 34 SOL",
    "n": 1123
+  },
+  {
+   "t": "2026-12-07T04:20:01Z",
+   "time": "05:20:01",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, serial launcher 2, mayhem mode 2)",
+   "n": 1124
+  },
+  {
+   "t": "2026-12-07T04:20:11Z",
+   "time": "05:20:11",
+   "agent": "SCANNER",
+   "coin": "FAUCET",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 31 SOL",
+   "n": 1125
   }
  ],
  "nights": [
@@ -3378,7 +3382,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 375 (135 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 375 (135 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3386,24 +3390,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2032,
-    "last_event_age_s": 6.0,
+    "events": 2033,
+    "last_event_age_s": 3.7,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26854,
-    "last_event_age_s": 0.1,
+    "events": 26864,
+    "last_event_age_s": 3.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 892,
-    "last_event_age_s": 3.1,
+    "events": 893,
+    "last_event_age_s": 3.4,
     "errors": 39,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3416,7 +3420,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 2.8,
   "watching": 0,
   "followed": 8,
   "odd_readings": 375,
@@ -3467,23 +3471,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19668,
+   "sent": 19702,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19670,
+   "sent": 19704,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FAUCET",
+   "name": "Faucet",
+   "mint": "8vP7noxyU8pqaYPLsquDmkBJFUbzSJDnzXQZUAYcpump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.8,
+   "dev_pct": 5.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/freebitcoinsSOL",
+   "tg": false,
+   "web": "https://freebitcoins2.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DOUGBOT",
    "name": "DougBot.app",
    "mint": "9Gmfbt4TaEgjb23xb78xseLWjVWUgRU9raxaxxpJb4ji",
-   "age_s": 5,
+   "age_s": 37,
    "sol_in": 3.15,
    "buys": 2,
    "sells": 0,
@@ -3501,14 +3523,14 @@
    "symbol": "TEST3",
    "name": "TEST3",
    "mint": "ynu87eHvWqCwg5fBbn7wiaUAQyMENEETAKtqTrPR3zQ",
-   "age_s": 8,
-   "sol_in": 0.02,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
+   "age_s": 40,
+   "sol_in": 0.04,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 0.3,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": false,
    "tg": false,
    "web": false,
@@ -3519,12 +3541,12 @@
    "symbol": "blip",
    "name": "blip",
    "mint": "7Q2GRjhb3uPYZjFPsmtLSkkQg7S63HAHgexjGLuMwyHp",
-   "age_s": 9,
-   "sol_in": -6.42,
+   "age_s": 41,
+   "sol_in": -6.91,
    "buys": 0,
-   "sells": 1,
-   "rise_pct": -31.8,
-   "mcap_sol": 28.9,
+   "sells": 2,
+   "rise_pct": -34.0,
+   "mcap_sol": 28.0,
    "dev_pct": 20.1,
    "big_sell": 6.42,
    "x": false,
@@ -3537,14 +3559,14 @@
    "symbol": "Arc",
    "name": "Arc Beacon",
    "mint": "HZ111oria7uWJ65MLTvSxtdsoQ6kbmRdZuQcNkGfpump",
-   "age_s": 19,
-   "sol_in": 3.06,
+   "age_s": 51,
+   "sol_in": -2.17,
    "buys": 2,
-   "sells": 0,
-   "rise_pct": 19.9,
-   "mcap_sol": 38.6,
+   "sells": 1,
+   "rise_pct": -13.0,
+   "mcap_sol": 28.0,
    "dev_pct": 7.3,
-   "big_sell": 0.0,
+   "big_sell": 5.23,
    "x": "https://x.com/arcbeaconsol/status/2129786166243959329",
    "tg": "https://t.me/arcbeacon_official",
    "web": "https://github.com/arcbeacon-labs/arcbeacon",
@@ -3555,7 +3577,7 @@
    "symbol": "NANRADI",
    "name": "Nano Radish",
    "mint": "63cse5qckvGN3dRbKgWf7TohCXdv7Vh2mreahWVZpump",
-   "age_s": 20,
+   "age_s": 52,
    "sol_in": -2.86,
    "buys": 2,
    "sells": 3,
@@ -3573,7 +3595,7 @@
    "symbol": "Fobrei",
    "name": "Fobrei",
    "mint": "FoBrN7wyYmJBtBm7s6DTenmHXuAQfVukhrZvzLL3MDPM",
-   "age_s": 75,
+   "age_s": 107,
    "sol_in": -1.56,
    "buys": 7,
    "sells": 3,
@@ -3591,7 +3613,7 @@
    "symbol": "AMC",
    "name": "A Meme Clip",
    "mint": "F2sdqBzDfTV6vBVANiH6ZFSxcufbthyyRPaQuLwYFX2n",
-   "age_s": 93,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3609,7 +3631,7 @@
    "symbol": "fsip",
    "name": "fat stoner in profit",
    "mint": "BKSY7rk7LGPAbzcov3Wcx2ZB6eBr2xTZQNNQz7mopump",
-   "age_s": 100,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3627,43 +3649,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "DjsZupo2QAs7ur5fY7NHKuxmZ7xJ7VhDcYLmTgyxpump",
-   "age_s": 118,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "KIMCHI",
-   "name": "OFFICIAL KIMCHI",
-   "mint": "H8x6sjvBTpGJMSjnzndD72MUDa4qCWWP3EPXCmW1pump",
-   "age_s": 176,
-   "sol_in": 2.77,
-   "buys": 7,
-   "sells": 2,
-   "rise_pct": 14.4,
-   "mcap_sol": 56.5,
-   "dev_pct": 26.6,
-   "big_sell": 0.06,
-   "x": "https://x.com/kimchi1x/status/1951054718224179301",
-   "tg": false,
-   "web": "https://x.com/kimchi1x/status/1951054718224179301",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "fsip",
-   "name": "fat stoner in profit",
-   "mint": "37Mz55QMMC8YVE2qFYLeAQfAhFZ3VMzp66n4uZHipump",
-   "age_s": 179,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
