@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:45:42Z",
+ "updated": "2026-12-07T05:46:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 745,
+  "flagged": 747,
   "checked": 0,
   "filtered": 0,
-  "lines": 1426,
+  "lines": 1428,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TOAYOYO",
-   "why": "snipe",
-   "t": "2026-12-07T05:38:36Z"
-  },
-  {
-   "coin": "BANANA",
-   "why": "snipe",
-   "t": "2026-12-07T05:39:42Z"
-  },
   {
    "coin": "EXTREMELY",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "PARI",
    "why": "snipe",
    "t": "2026-12-07T05:45:41Z"
+  },
+  {
+   "coin": "CA",
+   "why": "snipe",
+   "t": "2026-12-07T05:45:46Z"
+  },
+  {
+   "coin": "CMC",
+   "why": "snipe",
+   "t": "2026-12-07T05:45:51Z"
   }
  ],
  "curve": [
@@ -1693,6 +1693,10 @@
   [
    1796622302,
    48.9
+  ],
+  [
+   1796622362,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1701,24 +1705,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T04:51:21Z",
-   "time": "05:51:21",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (serial launcher 7, snipe not bought: last min of th 2, mayhem mode 2)",
-   "n": 1227
-  },
-  {
-   "t": "2026-12-07T04:52:02Z",
-   "time": "05:52:02",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 1228
-  },
   {
    "t": "2026-12-07T04:52:03Z",
    "time": "05:52:03",
@@ -3500,6 +3486,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.7 s after the create · 14.5 SOL in · +112% since the create · mcap 66 SOL",
    "n": 1426
+  },
+  {
+   "t": "2026-12-07T05:45:46Z",
+   "time": "06:45:46",
+   "agent": "SCANNER",
+   "coin": "CA",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1427
+  },
+  {
+   "t": "2026-12-07T05:45:51Z",
+   "time": "06:45:51",
+   "agent": "SCANNER",
+   "coin": "CMC",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.4 SOL in · +3% since the create · mcap 35 SOL",
+   "n": 1428
   }
  ],
  "nights": [
@@ -3720,7 +3724,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 686 (175 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 686 (175 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3728,15 +3732,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 233,
-    "last_event_age_s": 2.3,
+    "events": 235,
+    "last_event_age_s": 20.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5633,
+    "events": 5672,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3744,8 +3748,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 151,
-    "last_event_age_s": 2.1,
+    "events": 153,
+    "last_event_age_s": 20.3,
     "errors": 6,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3758,9 +3762,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 7,
+  "followed": 8,
   "odd_readings": 686,
   "odd_coins": 175
  },
@@ -3809,30 +3813,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3422,
+   "sent": 3452,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3427,
+   "sent": 3457,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CMC",
+   "name": "ChristmasMarketCat",
+   "mint": "3cBco1V3rpmTEBNYFhrPfDWJywVidGB3TaCsgdGQpump",
+   "age_s": 20,
+   "sol_in": -0.98,
+   "buys": 5,
+   "sells": 9,
+   "rise_pct": -5.9,
+   "mcap_sol": 31.8,
+   "dev_pct": 9.6,
+   "big_sell": 3.48,
+   "x": "https://x.com/CoinMarketCap",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "CA",
+   "name": "Crypto Apocalypse",
+   "mint": "9amzfghzXar7TEu6SnatePbZ5izCLNYEHibgwJ3Upump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.7,
+   "dev_pct": 3.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/VitalikButerin/status/2129807379802018193?s=46",
+   "tg": false,
+   "web": "https://x.com/VitalikButerin/status/2129807379802018193?s=46",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PARI",
    "name": "Pari",
    "mint": "3K2jNESazvCyqV6DmnE29X3MinzsgesSMjEZpqJEpump",
-   "age_s": 2,
-   "sol_in": 10.37,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 75.9,
-   "mcap_sol": 55.2,
+   "age_s": 30,
+   "sol_in": 5.27,
+   "buys": 12,
+   "sells": 9,
+   "rise_pct": 36.0,
+   "mcap_sol": 42.6,
    "dev_pct": 6.0,
-   "big_sell": 4.08,
+   "big_sell": 20.0,
    "x": "https://x.com/pari_solana",
    "tg": false,
    "web": "https://x.com/pari_solana",
@@ -3843,7 +3883,7 @@
    "symbol": "CMC",
    "name": "ChristmasMarketCat",
    "mint": "BRRJpRcoSfRSNXCjvRvG2aH1jY2QGUXJ4QBfBcnRnRea",
-   "age_s": 21,
+   "age_s": 49,
    "sol_in": -18.47,
    "buys": 2,
    "sells": 7,
@@ -3861,7 +3901,7 @@
    "symbol": "NIGGERCOIN",
    "name": "NIGGERCOIN",
    "mint": "2AuE6Z2nUeNewzx7XtdE2H84JT1NDr1ebdVDBAYHpump",
-   "age_s": 27,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3879,7 +3919,7 @@
    "symbol": "SLELADL",
    "name": "Sleepy Ladle",
    "mint": "B93GCapjo1H8q8m442oSoj9aFpFHJSLUozrmJwj5pump",
-   "age_s": 65,
+   "age_s": 93,
    "sol_in": -3.44,
    "buys": 2,
    "sells": 1,
@@ -3897,7 +3937,7 @@
    "symbol": "LOFIMAS",
    "name": "Lofimas",
    "mint": "5DF4crqhx4HkonnP59M2wvFsKxzXJWQBJvLDsotfrDZr",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3915,7 +3955,7 @@
    "symbol": "NIGGER",
    "name": "THE MOST NIGGEST CHILDREN IN THE",
    "mint": "9uysBdVnj5qwjbZnkx4JWbFyrcmhFoPqUJLtHpJdpump",
-   "age_s": 88,
+   "age_s": 116,
    "sol_in": -0.07,
    "buys": 1,
    "sells": 1,
@@ -3933,7 +3973,7 @@
    "symbol": "SIC",
    "name": "SUPERINTELLIGENCE CYBERPSYCHOSIS",
    "mint": "GzJAWptMuWisFtSvzCzyBpwZea5cYd83iYt2ca2TfcPX",
-   "age_s": 93,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3951,7 +3991,7 @@
    "symbol": "one",
    "name": "one trade away",
    "mint": "FBi3HhtRRVZ9VgC23c6VkaVAV345p7jxTAFzg4FCpump",
-   "age_s": 104,
+   "age_s": 132,
    "sol_in": 1.82,
    "buys": 2,
    "sells": 0,
@@ -3969,7 +4009,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "9SyWXLboepCBEgPt5uX3ngV6zS9E4yyn3FpJtGr1pump",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3982,24 +4022,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "SB1047",
-   "name": "SB 1047",
-   "mint": "HTwkdQE8Zv8jwSBttPebCzfLjhNdUrTF92LNoXKs6Kao",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/DarioAmodei/status/2129813875638100084",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
