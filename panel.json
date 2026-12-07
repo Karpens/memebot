@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T07:58:41Z",
+ "updated": "2026-12-07T07:59:15Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 962,
+  "flagged": 963,
   "checked": 0,
   "filtered": 0,
-  "lines": 1845,
+  "lines": 1846,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "🖕",
-   "why": "snipe",
-   "t": "2026-12-07T07:51:29Z"
-  },
   {
    "coin": "money",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "LIVE",
    "why": "snipe",
    "t": "2026-12-07T07:57:24Z"
+  },
+  {
+   "coin": "AEGIS",
+   "why": "snipe",
+   "t": "2026-12-07T07:58:49Z"
   }
  ],
  "curve": [
@@ -2225,6 +2225,10 @@
   [
    1796630282,
    48.9
+  ],
+  [
+   1796630342,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2233,15 +2237,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T06:56:31Z",
-   "time": "07:56:31",
-   "agent": "SCANNER",
-   "coin": "QUEEN",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 5741 is not 30 + real SOL 0 (off +5711 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 813 odd readings from 196 coins tonight",
-   "n": 1646
-  },
   {
    "t": "2026-12-07T06:56:57Z",
    "time": "07:56:57",
@@ -4032,6 +4027,15 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (snipe not bought: only to size 3, mayhem mode 3, serial launcher 1)",
    "n": 1845
+  },
+  {
+   "t": "2026-12-07T07:58:49Z",
+   "time": "08:58:49",
+   "agent": "SCANNER",
+   "coin": "AEGIS",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1846
   }
  ],
  "nights": [
@@ -4252,7 +4256,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 1014 (218 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1014 (218 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4260,15 +4264,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 893,
-    "last_event_age_s": 10.7,
+    "events": 895,
+    "last_event_age_s": 18.9,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20426,
+    "events": 20463,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -4276,8 +4280,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 481,
-    "last_event_age_s": 77.6,
+    "events": 482,
+    "last_event_age_s": 27.2,
     "errors": 12,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4290,9 +4294,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 1014,
   "odd_coins": 218
  },
@@ -4341,23 +4345,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11914,
+   "sent": 11950,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11919,
+   "sent": 11955,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "AEGIS",
+   "name": "AEGIS",
+   "mint": "BUDu1AvaKzwsKYYXoLqVCMYecKg1ViwfYRcxbAipump",
+   "age_s": 27,
+   "sol_in": 0.03,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.2,
+   "mcap_sol": 29.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/aztuax/status/2129847623649747167",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "NOCOINER",
    "name": "NoCoiner",
    "mint": "7K9Eu6SquaYdTLrwvExi9tnCHDfeFedFUtkAZhjnpump",
-   "age_s": 10,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4375,7 +4397,7 @@
    "symbol": "TRENCH",
    "name": "Quantum Trenchbox",
    "mint": "G2CXZdka7zhukvDQAwTvXprBv6vUTXd3EjULLrMoKBUq",
-   "age_s": 70,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4393,10 +4415,10 @@
    "symbol": "LIVE",
    "name": "PAST MY BEDTIME",
    "mint": "FxE9cQM33N1FG4Ju6DZgeNTKDmiz6DTpbv8Cx8btpump",
-   "age_s": 77,
+   "age_s": 111,
    "sol_in": 0.0,
-   "buys": 2,
-   "sells": 2,
+   "buys": 3,
+   "sells": 3,
    "rise_pct": 0.0,
    "mcap_sol": 33.8,
    "dev_pct": 9.6,
@@ -4411,14 +4433,14 @@
    "symbol": "Nutti",
    "name": "Nutti",
    "mint": "8Ry87iuhDAndCWtMizo2onhz6T1qanbrw2FXUk5Xpump",
-   "age_s": 85,
-   "sol_in": 1.27,
+   "age_s": 119,
+   "sol_in": 0.29,
    "buys": 24,
-   "sells": 2,
-   "rise_pct": 8.4,
-   "mcap_sol": 32.2,
+   "sells": 4,
+   "rise_pct": 1.9,
+   "mcap_sol": 30.2,
    "dev_pct": 3.1,
-   "big_sell": 0.21,
+   "big_sell": 0.97,
    "x": "https://x.com/rorymoon_2/status/2129847632432697427",
    "tg": false,
    "web": "https://www.instagram.com/nuttimeister_/",
@@ -4429,7 +4451,7 @@
    "symbol": "Moonscope",
    "name": "Moonscope",
    "mint": "FP2kfEgdP8GnY1Yd9vUaknkZ2sjk5ymqNexb9ccpUyM1",
-   "age_s": 87,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4447,7 +4469,7 @@
    "symbol": "Nocoiner",
    "name": "NoCoiner",
    "mint": "2LuVoQ9STcEgruMfqg2SqAkZJdPiSqgzj3RPNg6wpump",
-   "age_s": 103,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4465,7 +4487,7 @@
    "symbol": "ENTITY",
    "name": "Shadow Entity",
    "mint": "4jZNV5WzKSssrQwXY5TdeAAvFjDpXrerUEf4gNicpump",
-   "age_s": 131,
+   "age_s": 165,
    "sol_in": 0.25,
    "buys": 2,
    "sells": 1,
@@ -4478,24 +4500,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SolAURA",
-   "name": "SolAURA",
-   "mint": "885EWxHo3cUSLVfVFVHs1NczkQyRyL3eRt3iXLLfug8J",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
