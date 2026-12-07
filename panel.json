@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:32:50Z",
+ "updated": "2026-12-07T00:33:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 209,
+  "flagged": 210,
   "checked": 0,
   "filtered": 0,
-  "lines": 386,
+  "lines": 389,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ELON",
-   "why": "snipe",
-   "t": "2026-12-07T00:28:05Z"
-  },
   {
    "coin": "Kiwi",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Enalzuza",
    "why": "snipe",
    "t": "2026-12-07T00:32:41Z"
+  },
+  {
+   "coin": "MIRACLE",
+   "why": "snipe",
+   "t": "2026-12-07T00:33:06Z"
   }
  ],
  "curve": [
@@ -441,6 +441,10 @@
   [
    1796603520,
    48.9
+  ],
+  [
+   1796603580,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -449,33 +453,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-06T23:39:36Z",
-   "time": "00:39:36",
-   "agent": "SCANNER",
-   "coin": "YOZO",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 5.141e+04 is not 30 + real SOL 0 (off +5.138e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 96 odd readings from 32 coins tonight",
-   "n": 187
-  },
-  {
-   "t": "2026-12-06T23:39:38Z",
-   "time": "00:39:38",
-   "agent": "SCANNER",
-   "coin": "SOSDJ",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 188
-  },
-  {
-   "t": "2026-12-06T23:39:55Z",
-   "time": "00:39:55",
-   "agent": "SCANNER",
-   "coin": "COIN",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 23.5 SOL in · +209% since the create · mcap 92 SOL",
-   "n": 189
-  },
   {
    "t": "2026-12-06T23:40:13Z",
    "time": "00:40:13",
@@ -2248,6 +2225,33 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 3.2 SOL in · +21% since the create · mcap 38 SOL",
    "n": 386
+  },
+  {
+   "t": "2026-12-07T00:32:53Z",
+   "time": "01:32:53",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.4 a minute · 0 watched · 14 rejected (mayhem mode 7, serial launcher 4, snipe not bought: only to size 3)",
+   "n": 387
+  },
+  {
+   "t": "2026-12-07T00:32:56Z",
+   "time": "01:32:56",
+   "agent": "SCANNER",
+   "coin": "ACR",
+   "action": "migrate",
+   "text": "migrated: the curve is complete (pump-amm)",
+   "n": 388
+  },
+  {
+   "t": "2026-12-07T00:33:06Z",
+   "time": "01:33:06",
+   "agent": "SCANNER",
+   "coin": "MIRACLE",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 31 SOL",
+   "n": 389
   }
  ],
  "nights": [
@@ -2470,7 +2474,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 130 (55 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 130 (55 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2478,24 +2482,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 709,
-    "last_event_age_s": 10.3,
+    "events": 713,
+    "last_event_age_s": 12.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8049,
-    "last_event_age_s": 1.2,
+    "events": 8090,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 281,
-    "last_event_age_s": 7.9,
+    "events": 283,
+    "last_event_age_s": 12.7,
     "errors": 11,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2559,28 +2563,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5182,
+   "sent": 5212,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5184,
+   "sent": 5214,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MIRACLE",
+   "name": "Miracle Pad",
+   "mint": "3dp2t2LxQaJzEzfnuPc2Jwt7a8kAWSMC1Xya19gkpump",
+   "age_s": 12,
+   "sol_in": 0.04,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 31.4,
+   "dev_pct": 6.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/miraclepadfun",
+   "tg": false,
+   "web": "https://miraclepad.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "TOAD",
+   "name": "The Toad Cat",
+   "mint": "GopGVCbVV92QxUhUFezaQNEEz5Sb6Zm5E42p1kvspump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Enalzuza",
    "name": "Enalzuza",
    "mint": "ENALVDdendBmftxzY2TTATb2cRffcXRA8iUE5Bkitxq1",
-   "age_s": 10,
-   "sol_in": -1.92,
-   "buys": 1,
+   "age_s": 38,
+   "sol_in": -1.86,
+   "buys": 3,
    "sells": 3,
-   "rise_pct": -11.7,
-   "mcap_sol": 28.0,
+   "rise_pct": -11.3,
+   "mcap_sol": 28.1,
    "dev_pct": 6.5,
    "big_sell": 3.34,
    "x": "https://x.com/enalzuzacoin/status/2129719390899011329",
@@ -2593,7 +2633,7 @@
    "symbol": "USD",
    "name": "United States Dog",
    "mint": "H9U68Tr8W6NtWPjYEd61KCdNQ48KVLs7jWJ8j9oU5c81",
-   "age_s": 13,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2611,7 +2651,7 @@
    "symbol": "SAH",
    "name": "StopAsianHate",
    "mint": "7TJFpM7yT2wcS3gjryC2NU1UevA2LGG4L56MYCHBAPzx",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": -11.89,
    "buys": 4,
    "sells": 10,
@@ -2629,7 +2669,7 @@
    "symbol": "USDC",
    "name": "United States Dog Coin",
    "mint": "EKFBy4qUe4HJ1tYJDV2oCWZEGkiHi5nqF2DCQiNVpxiL",
-   "age_s": 46,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2647,7 +2687,7 @@
    "symbol": "Quokka",
    "name": "Quokka",
    "mint": "4p5xc8qEo9GzDFQ8aMb7eLjiL9prjjjd334vRu2wpump",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 1.47,
    "buys": 1,
    "sells": 0,
@@ -2665,7 +2705,7 @@
    "symbol": "$KENDUZ",
    "name": "KENDU BRANDCOIN",
    "mint": "EdFwKGVj1wdpgphTjawzFDH1zfigoYU7jkUf17rGpump",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": 0.29,
    "buys": 3,
    "sells": 0,
@@ -2683,7 +2723,7 @@
    "symbol": "Stelhold",
    "name": "Stelhold",
    "mint": "DzLY2kVxuebTY7gseimRuBiM9M2U8jcm9G85gjHRpump",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2701,7 +2741,7 @@
    "symbol": "DWUD",
    "name": "DogWifUnitedDollar",
    "mint": "3q3k8mZ5x25LKyZuF7TWcUt4GGRTgHNmzgMwM76GKXww",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2719,7 +2759,7 @@
    "symbol": "ass",
    "name": ".ass",
    "mint": "6QLpFfppTAxEUbAxYsQaubuB8ZmDy7NB43cycm8jFRWF",
-   "age_s": 91,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2737,7 +2777,7 @@
    "symbol": "Axolotl",
    "name": "Axolotl",
    "mint": "J9h77obeTdpV2P9fAu6TqQAAXuoMHtYG2V3RRL7aFR91",
-   "age_s": 124,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2755,7 +2795,7 @@
    "symbol": "HAS",
    "name": "Hail After Storm",
    "mint": "3c7qwcxj7Vx5iYEGUz9e1sFYn6k6eCoVQQVMsd3Zpump",
-   "age_s": 141,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2773,7 +2813,7 @@
    "symbol": "Boomer",
    "name": "The Boomer",
    "mint": "EbojAfYuzfFheDtGQENLY7XbZNrL2MxJRVLvW4brtGZv",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2786,42 +2826,6 @@
    "web": false,
    "status": "rejected: serial launcher: 24 more coins in 60 min",
    "why": "serial launcher: 24 more coins in 60 min"
-  },
-  {
-   "symbol": "QRL",
-   "name": "Quantum Resistant Ledger",
-   "mint": "93M9feSXwGaw67knigiDg4Nrt9DH92wifbzBWPE2yAH",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/NextDropFun",
-   "tg": "https://t.me/NextDropFun",
-   "web": "https://nextdrop.fun/drop/qrl/",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "Suki Coin",
-   "name": "Suki Coin",
-   "mint": "914X3LjAr1BmKwUqSSVpHuYsEsXvG6zZ7z6Mm7Z9pump",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.1,
-   "dev_pct": 2.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
