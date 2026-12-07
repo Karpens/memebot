@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T22:36:14Z",
+ "updated": "2026-12-07T22:36:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 3106,
+  "flagged": 3107,
   "checked": 0,
   "filtered": 0,
-  "lines": 5617,
+  "lines": 5619,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "AMC",
-   "why": "snipe",
-   "t": "2026-12-07T22:34:22Z"
-  },
   {
    "coin": "GJKT",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "TWITCH",
    "why": "snipe",
    "t": "2026-12-07T22:35:41Z"
+  },
+  {
+   "coin": "BlindPump",
+   "why": "snipe",
+   "t": "2026-12-07T22:36:39Z"
   }
  ],
  "curve": [
-  [
-   1796646927,
-   48.9
-  ],
   [
    1796646987,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796682917,
    48.9
+  ],
+  [
+   1796682977,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T21:58:36Z",
-   "time": "22:58:36",
-   "agent": "SIZER",
-   "coin": "MOTY",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 5418
-  },
-  {
-   "t": "2026-12-07T21:58:41Z",
-   "time": "22:58:41",
-   "agent": "SCANNER",
-   "coin": "UNEDITED",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 7.7 SOL in · +58% since the create · mcap 44 SOL",
-   "n": 5419
-  },
   {
    "t": "2026-12-07T21:59:27Z",
    "time": "22:59:27",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 15.6 a minute · 0 watched · 38 rejected (serial launcher 19, snipe not bought: only to size 12, mayhem mode 5)",
    "n": 5617
+  },
+  {
+   "t": "2026-12-07T22:36:25Z",
+   "time": "23:36:25",
+   "agent": "SCANNER",
+   "coin": "QUACK",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 7928 is not 30 + real SOL 1199 (off +6700 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3533 odd readings from 755 coins tonight",
+   "n": 5618
+  },
+  {
+   "t": "2026-12-07T22:36:39Z",
+   "time": "23:36:39",
+   "agent": "SCANNER",
+   "coin": "BlindPump",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 1.9 SOL in · +12% since the create · mcap 34 SOL",
+   "n": 5619
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 75 watched · ws off · odd curve readings 3532 (754 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 73 watched · ws off · odd curve readings 3540 (755 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,26 +4504,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 534,
-    "last_event_age_s": 0.6,
+    "events": 539,
+    "last_event_age_s": 3.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5509,
-    "last_event_age_s": 0.5,
+    "events": 5585,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 408,
-    "last_event_age_s": 0.4,
-    "errors": 15,
-    "last_error": "tmpfiles.org: timeout after 2 s"
+    "events": 412,
+    "last_event_age_s": 3.4,
+    "errors": 16,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4534,11 +4534,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 16.4,
+  "creates_per_min": 13.6,
   "watching": 0,
   "followed": 40,
-  "odd_readings": 3532,
-  "odd_coins": 754
+  "odd_readings": 3540,
+  "odd_coins": 755
  },
  "learner": {
   "samples": 182,
@@ -4585,23 +4585,113 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2744,
+   "sent": 2774,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2744,
+   "sent": 2774,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BlindPump",
+   "name": "BlindPump",
+   "mint": "36UvjK37QY5m8LUd61JQR6RzpFeDpLWGmA9F6z4BuMnj",
+   "age_s": 3,
+   "sol_in": 12.13,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 93.6,
+   "mcap_sol": 57.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.52,
+   "x": "https://x.com/nu11pump",
+   "tg": "https://t.me/BlindPump_bot",
+   "web": "https://www.blindpump.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PJ.2.1",
+   "name": "PERIJOVE",
+   "mint": "H3GiNrGkdndKHBnvi25USiSTy71bCycbJG4W5UrRpump",
+   "age_s": 11,
+   "sol_in": 1.55,
+   "buys": 5,
+   "sells": 0,
+   "rise_pct": 3.3,
+   "mcap_sol": 290.7,
+   "dev_pct": 73.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/Kalshi/status/2130015486326854082",
+   "tg": false,
+   "web": false,
+   "status": "rejected: dev bought 73.5% (max 70%)",
+   "why": "dev bought 73.5% (max 70%)"
+  },
+  {
+   "symbol": "QUACK",
+   "name": "Quackcoin",
+   "mint": "2ymAxtprkTqESFLeAKg32oqr3Q3J6Zn7A4Cumdq1yCAz",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "8xZjNhyc54qsR7YUZP2PTFknWjqHbstEzrpqzNn2tb1t",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "HELLO?",
+   "name": "INSANE QUANTUM TEK CHECK TWEET",
+   "mint": "7F8tMBHs9FZzhY5zabywNAxRCDCTS2QrnjjePUMhMoo7",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/idevvedinu/status/2130061614145831190",
+   "tg": false,
+   "web": "https://www.qracked.fun/",
+   "status": "rejected: serial launcher: 66 more coins in 60 min",
+   "why": "serial launcher: 66 more coins in 60 min"
+  },
+  {
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "8fMcBqajXt47A9SDBCNWp82YAJiFqYMTrpS4aXk3QdKw",
-   "age_s": 0,
+   "age_s": 28,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,7 +4709,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "A7tSnCpS62SjLH6jtJeh8EiVpKrrRrLPirv9G6FmAVxV",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,7 +4727,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "Amhg4ELW9vwXwao1FudwiyiSrFxtg8T4Mzcq7yPifhUd",
-   "age_s": 4,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4745,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "3dnKhS2VC67pdV2dsXcCB8yN6Xmjkr1eaovDqPHeqc23",
-   "age_s": 5,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4763,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "8adq8yuwA8p7nRRLBRtKgjqQnef65qXCuUngnPFt6mvn",
-   "age_s": 6,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4781,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "6ffwLaCKQ4Uw3dL1McNRuUY1VRWanJyUxnLitPdMyZbn",
-   "age_s": 7,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4799,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "Aib1xvAj85yMPFC2xUoJtBKx1D8ViiCda7nkrJxjJtTN",
-   "age_s": 8,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4817,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "4iiDSVvBeehQXaufi7TfoUMYSwfGN2UkmCJVb2KNTMEF",
-   "age_s": 10,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4835,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "DHzKGXzanABkM2WGoUbdhgPESq5gWjkQPWGPbrwvMQ9o",
-   "age_s": 11,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4853,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "5D3noJ4HjApTdgxS6BQM3q6DLVhZ7R5SqsKiRDAW7HAe",
-   "age_s": 12,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4871,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "7RNNnabUSfFGQrqb9hjNWV4unaTbLrcm8Ntr7AGGj8zS",
-   "age_s": 15,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4889,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "2L5yphVXLBcn5Wjs71WYZgpF3ENPow45rNqebkP1WY6a",
-   "age_s": 17,
+   "age_s": 45,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,7 +4907,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "2q42pWkEzqoKBj2KAuEHF9r91aoGmnkFTAjVJ4sC1s56",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4835,7 +4925,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "FoUBo2Fvx9YwaasBsK6LBJBojQxB99GEgoMkwMFgb2jW",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4853,7 +4943,7 @@
    "symbol": "HELLO?",
    "name": "INSANE QUANTUM TEK CHECK TWEET",
    "mint": "BNCzry4b4KpkgALju6dPNAaw2tuzpT6SfcbFzjvY1YVv",
-   "age_s": 22,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4866,96 +4956,6 @@
    "web": "https://www.qracked.fun/",
    "status": "rejected: serial launcher: 51 more coins in 60 min",
    "why": "serial launcher: 51 more coins in 60 min"
-  },
-  {
-   "symbol": "HELLO?",
-   "name": "INSANE QUANTUM TEK CHECK TWEET",
-   "mint": "6KbaRPWrroh2FscwYcUmdnjjbY8UQLF67NtA5Ssbz7yo",
-   "age_s": 22,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/idevvedinu/status/2130061614145831190",
-   "tg": false,
-   "web": "https://www.qracked.fun/",
-   "status": "rejected: serial launcher: 50 more coins in 60 min",
-   "why": "serial launcher: 50 more coins in 60 min"
-  },
-  {
-   "symbol": "HELLO?",
-   "name": "INSANE QUANTUM TEK CHECK TWEET",
-   "mint": "4Nzpx8tR5Gr127EWaKe7qDRtnAmY7yMVbtm24dKWwz9r",
-   "age_s": 22,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/idevvedinu/status/2130061614145831190",
-   "tg": false,
-   "web": "https://www.qracked.fun/",
-   "status": "rejected: serial launcher: 49 more coins in 60 min",
-   "why": "serial launcher: 49 more coins in 60 min"
-  },
-  {
-   "symbol": "HELLO?",
-   "name": "INSANE QUANTUM TEK CHECK TWEET",
-   "mint": "HyxNjiP2ze5SuQMKfgLHqL6QkzQ3jknsdpLaDCtCCTPU",
-   "age_s": 23,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/idevvedinu/status/2130061614145831190",
-   "tg": false,
-   "web": "https://www.qracked.fun/",
-   "status": "rejected: serial launcher: 48 more coins in 60 min",
-   "why": "serial launcher: 48 more coins in 60 min"
-  },
-  {
-   "symbol": "AETH",
-   "name": "Aetheris",
-   "mint": "FfD2AhxC8P79BxNZnTZoZ5UpYZuBtjpFeStPjM6Mpump",
-   "age_s": 27,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "TWITCH",
-   "name": "New Twitch Update",
-   "mint": "HZBxjsGJ6Ue2baNwxFXzse4NHAg3wEyxapbkNLBjpump",
-   "age_s": 33,
-   "sol_in": 24.63,
-   "buys": 19,
-   "sells": 6,
-   "rise_pct": 221.1,
-   "mcap_sol": 96.5,
-   "dev_pct": 3.8,
-   "big_sell": 0.36,
-   "x": "https://x.com/essencepnl/status/2130068501511422362",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
