@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:09:02Z",
+ "updated": "2026-12-07T12:09:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1406,
+  "flagged": 1408,
   "checked": 0,
   "filtered": 0,
-  "lines": 2698,
+  "lines": 2700,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QUUBITS",
-   "why": "snipe",
-   "t": "2026-12-07T12:02:59Z"
-  },
-  {
-   "coin": "PQ",
-   "why": "snipe",
-   "t": "2026-12-07T12:04:05Z"
-  },
   {
    "coin": "Munkey",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "Elymas",
    "why": "snipe",
    "t": "2026-12-07T12:09:01Z"
+  },
+  {
+   "coin": "MUNKEY",
+   "why": "snipe",
+   "t": "2026-12-07T12:09:07Z"
+  },
+  {
+   "coin": "Qrypt",
+   "why": "snipe",
+   "t": "2026-12-07T12:09:24Z"
   }
  ],
  "curve": [
-  [
-   1796609340,
-   48.9
-  ],
   [
    1796609400,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796645307,
    48.9
+  ],
+  [
+   1796645367,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:08:02Z",
-   "time": "12:08:02",
-   "agent": "SCANNER",
-   "coin": "UNIVERSITY",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1380 odd readings from 288 coins tonight",
-   "n": 2499
-  },
-  {
-   "t": "2026-12-07T11:08:03Z",
-   "time": "12:08:03",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 15 rejected (snipe not bought: only to size 8, mayhem mode 4, serial launcher 3)",
-   "n": 2500
-  },
   {
    "t": "2026-12-07T11:08:26Z",
    "time": "12:08:26",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
    "n": 2698
+  },
+  {
+   "t": "2026-12-07T12:09:07Z",
+   "time": "13:09:07",
+   "agent": "SCANNER",
+   "coin": "MUNKEY",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 36 SOL",
+   "n": 2699
+  },
+  {
+   "t": "2026-12-07T12:09:24Z",
+   "time": "13:09:24",
+   "agent": "SCANNER",
+   "coin": "Qrypt",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 8.2 SOL in · +62% since the create · mcap 46 SOL",
+   "n": 2700
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1465 (322 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1465 (322 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,24 +4504,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1225,
-    "last_event_age_s": 2.0,
+    "events": 1228,
+    "last_event_age_s": 7.0,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7205,
-    "last_event_age_s": 1.1,
+    "events": 7218,
+    "last_event_age_s": 2.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 406,
-    "last_event_age_s": 1.8,
+    "events": 408,
+    "last_event_age_s": 6.7,
     "errors": 23,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.2,
+  "creates_per_min": 5.6,
   "watching": 0,
-  "followed": 12,
+  "followed": 14,
   "odd_readings": 1465,
   "odd_coins": 322
  },
@@ -4585,30 +4585,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6168,
+   "sent": 6198,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6167,
+   "sent": 6197,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Qrypt",
+   "name": "Qrypt",
+   "mint": "BcSDwtq8hGFA5ysrb8deamD1Mkqx9XYnSS3xN4hPpump",
+   "age_s": 7,
+   "sol_in": 6.99,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 51.7,
+   "mcap_sol": 42.8,
+   "dev_pct": 0.5,
+   "big_sell": 1.36,
+   "x": "https://x.com/qryptbtc/status/2129870141114679621",
+   "tg": false,
+   "web": "https://qyrpt.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "$SILLY",
+   "name": "SILLY FROG",
+   "mint": "9BTLazNJAYPe5EWyce41xEk7Yn1tFJbqNvtEnk6kpump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "MUNKEY",
+   "name": "Munkey",
+   "mint": "DRqjXH6QqocCZHbjoByt85y7uRfN5bW8Bg6G9bcqpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 36.4,
+   "dev_pct": 13.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/sardooms/status/2129910064152518823",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Elymas",
    "name": "Santa Elymas",
    "mint": "9ztbtqAiJyopfJrZkUJ9XbAPgdjZxqDZcvzwFeENpump",
-   "age_s": 1,
-   "sol_in": 0.03,
+   "age_s": 29,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.2,
+   "sells": 1,
+   "rise_pct": 0.0,
    "mcap_sol": 29.5,
    "dev_pct": 2.8,
-   "big_sell": 0.0,
+   "big_sell": 0.03,
    "x": "https://x.com/Merry_Elymas",
    "tg": false,
    "web": "https://Elymas.fun/",
@@ -4619,7 +4673,7 @@
    "symbol": "Marcello",
    "name": "REAL NAME HE SAIDDD",
    "mint": "2ccwj6utbPbbCNGVdoLj45HhSHv5edRfrS9KtX6jpump",
-   "age_s": 25,
+   "age_s": 53,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4637,7 +4691,7 @@
    "symbol": "Marcello",
    "name": "REAL NAME HE SAIDDD",
    "mint": "3pxzHnVpjurAQoYk5SGAdRqU8kmDrn6JtUHwXyCdpump",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4655,7 +4709,7 @@
    "symbol": "SOUL",
    "name": "Dont Lose Your Soul Chasing Sol",
    "mint": "7suAjqovubhQ2wt3ZLRXXdLczbSmt2bUH4YjtMkDM4Ex",
-   "age_s": 42,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4727,7 @@
    "symbol": "$SILLY",
    "name": "SILLY FROG",
    "mint": "478Misyh5USt9Qwtqc9zK1jHBuTEc2aTtfPq4Keopump",
-   "age_s": 61,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4745,7 @@
    "symbol": "QUILL",
    "name": "QUANTAQUILL",
    "mint": "2xT3KtoVKJndpjBtn3qetfSi6iraZhvBriB2yQ5Qpump",
-   "age_s": 72,
+   "age_s": 100,
    "sol_in": 6.8,
    "buys": 4,
    "sells": 18,
@@ -4709,7 +4763,7 @@
    "symbol": "PQC",
    "name": "PQCrypto",
    "mint": "6bBkfk9jsDaqSByv1q9SVemr485T4kNuYz11oDtCpump",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": -0.94,
    "buys": 2,
    "sells": 8,
@@ -4727,12 +4781,12 @@
    "symbol": "UNIVERSITY",
    "name": "Grok University",
    "mint": "EVtCZqq4v5tdUFxAZZoJ2smkeySrLxKAfMZHEZNTpump",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 1.33,
-   "buys": 8,
+   "buys": 9,
    "sells": 5,
    "rise_pct": 2.7,
-   "mcap_sol": 312.7,
+   "mcap_sol": 312.8,
    "dev_pct": 74.8,
    "big_sell": 0.09,
    "x": "https://x.com/cb_doge/status/2129895530964869426",
@@ -4745,7 +4799,7 @@
    "symbol": "Marcello",
    "name": "HE WILL NOT SUPPORT VAMPS, OG",
    "mint": "28taCCB9JtzjbH7PQoCja5UDJ2YdLfKFaCtfQ97Gpump",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4763,7 +4817,7 @@
    "symbol": "Marcello",
    "name": "HE WILL NOT SUPPORT VAMPS, OG",
    "mint": "EAfBqpGFN5rBqWhK6TK3mrFgnQLwtfAszHaGQYQJpump",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 2,
@@ -4781,10 +4835,10 @@
    "symbol": "TikBoard",
    "name": "TikBoard",
    "mint": "Fb46Jgx95AjqbwngoLMoZGxVozd6trDSBeZkAivspump",
-   "age_s": 130,
+   "age_s": 158,
    "sol_in": -0.28,
    "buys": 1,
-   "sells": 4,
+   "sells": 5,
    "rise_pct": -1.8,
    "mcap_sol": 28.0,
    "dev_pct": 1.0,
@@ -4799,7 +4853,7 @@
    "symbol": "UNIVERSITY",
    "name": "Grok University",
    "mint": "9KcwFzokHRAvpVmCobuac9X9h84XWGLHMp1EFjW8LoEM",
-   "age_s": 138,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,7 +4871,7 @@
    "symbol": "STC",
    "name": "SHITCOIN",
    "mint": "BBBNggi2dJDxHekXgWTRatWjycQ55N9MfAKivVfbfrMN",
-   "age_s": 145,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4835,7 +4889,7 @@
    "symbol": "starknut",
    "name": "starknut",
    "mint": "3oJi7cZPDXidmdRajdAGbNBjR4VAmgcGZKoyRY9CGkrr",
-   "age_s": 151,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4848,24 +4902,6 @@
    "web": false,
    "status": "rejected: serial launcher: 23 more coins in 60 min",
    "why": "serial launcher: 23 more coins in 60 min"
-  },
-  {
-   "symbol": "dead tesla",
-   "name": "deadla",
-   "mint": "DkKvN3R6WUC7K1tyDLE4buWkuNqr5vKJBqux4roCpump",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
