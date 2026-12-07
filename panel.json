@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:59:18Z",
+ "updated": "2026-12-07T12:59:46Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1504,
+  "flagged": 1505,
   "checked": 0,
   "filtered": 0,
-  "lines": 2864,
+  "lines": 2865,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Twin",
-   "why": "snipe",
-   "t": "2026-12-07T12:55:16Z"
-  },
   {
    "coin": "PAYDAY",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Kimchi",
    "why": "snipe",
    "t": "2026-12-07T12:59:10Z"
+  },
+  {
+   "coin": "PCAT",
+   "why": "snipe",
+   "t": "2026-12-07T12:59:40Z"
   }
  ],
  "curve": [
-  [
-   1796612340,
-   48.9
-  ],
   [
    1796612400,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796648307,
    48.9
+  ],
+  [
+   1796648367,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:59:25Z",
-   "time": "12:59:25",
-   "agent": "SCANNER",
-   "coin": "DEGREE",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 3.0 SOL in · +21% since the create · mcap 35 SOL",
-   "n": 2665
-  },
   {
    "t": "2026-12-07T11:59:32Z",
    "time": "12:59:32",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 49 SOL",
    "n": 2864
+  },
+  {
+   "t": "2026-12-07T12:59:40Z",
+   "time": "13:59:40",
+   "agent": "SCANNER",
+   "coin": "PCAT",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 2865
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 1557 (330 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1557 (330 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1471,
-    "last_event_age_s": 8.8,
+    "events": 1472,
+    "last_event_age_s": 6.6,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11233,
+    "events": 11283,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 585,
-    "last_event_age_s": 8.1,
+    "events": 586,
+    "last_event_age_s": 6.5,
     "errors": 27,
     "last_error": "drill.family: timeout after 2 s"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 10,
+  "followed": 9,
   "odd_readings": 1557,
   "odd_coins": 330
  },
@@ -4585,30 +4585,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9377,
+   "sent": 9407,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9376,
+   "sent": 9406,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PCAT",
+   "name": "pokos cat",
+   "mint": "HaMb65A9ebRzgGgc3hsmr1fHWTJ6XbWMBQCw6ZTnpGZh",
+   "age_s": 6,
+   "sol_in": 0.18,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 1.2,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Kimchi",
    "name": "Kimchi Launch",
    "mint": "2E13GbDZ8ZBiULrJViqiuRaentXxKWUYKmjomUmKpump",
-   "age_s": 8,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 49.4,
+   "age_s": 36,
+   "sol_in": 2.81,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 14.6,
+   "mcap_sol": 56.6,
    "dev_pct": 26.6,
-   "big_sell": 0.0,
+   "big_sell": 0.02,
    "x": "https://x.com/kimchi1x/status/1951054718224179301",
    "tg": false,
    "web": false,
@@ -4619,7 +4637,7 @@
    "symbol": "KIAMERVO",
    "name": "Kiamervo",
    "mint": "DB1jLLyvzBTRTN1GGpvsvEMKRMvVzRsfgJ2QNK1Cpump",
-   "age_s": 10,
+   "age_s": 38,
    "sol_in": -1.52,
    "buys": 2,
    "sells": 1,
@@ -4637,7 +4655,7 @@
    "symbol": "money",
    "name": "money",
    "mint": "HHvXevszRyQAK9hhum5k23z9hXjbS3gEPiAwTUoypump",
-   "age_s": 13,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,12 +4673,12 @@
    "symbol": "nokia",
    "name": "NOKIA 3310",
    "mint": "3GR1jrb3tQqZJZQNy1EXL99hu9ZxbKzmphsY8Rgapump",
-   "age_s": 15,
-   "sol_in": -2.52,
-   "buys": 5,
-   "sells": 9,
-   "rise_pct": -13.5,
-   "mcap_sol": 34.7,
+   "age_s": 43,
+   "sol_in": -4.73,
+   "buys": 6,
+   "sells": 13,
+   "rise_pct": -24.6,
+   "mcap_sol": 30.2,
    "dev_pct": 17.7,
    "big_sell": 3.53,
    "x": "https://x.com/AFP/status/2129922698725724348",
@@ -4673,7 +4691,7 @@
    "symbol": "ZERAT",
    "name": "Zerat Studio",
    "mint": "zEraZD6kRvgpfCEZbNMrtCttCLwx4sXQoRwND9mfciA",
-   "age_s": 29,
+   "age_s": 57,
    "sol_in": -1.58,
    "buys": 2,
    "sells": 3,
@@ -4691,7 +4709,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "7Zfr9Ao6pVVsU51bNuGfni5ExJqAqPoxNDAoyu63pump",
-   "age_s": 40,
+   "age_s": 68,
    "sol_in": 0.88,
    "buys": 4,
    "sells": 1,
@@ -4709,7 +4727,7 @@
    "symbol": "SATOSHI",
    "name": "SATOSHI",
    "mint": "EE4uG5pNE1efoJommqa4j4gCt4PB1mr2w4MJBp8Z9ft4",
-   "age_s": 57,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4745,7 @@
    "symbol": "34%",
    "name": "34percent",
    "mint": "AeVeRqVAzxyB9BynB9rwq6EcErdC52qf9rEv6wgmpump",
-   "age_s": 68,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4763,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-   "age_s": 112,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4781,7 @@
    "symbol": "ZYRON",
    "name": "ZYRON",
    "mint": "E1akWsyaKen4RYB1pYWd5RgzhzxiX5Atd9EsuLUcpump",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.78,
    "buys": 6,
    "sells": 2,
@@ -4781,14 +4799,14 @@
    "symbol": "POQOS",
    "name": "PoQoS",
    "mint": "695biw1kUSSkKA8R6cznPbEevHGqDx7aVHnj6i9fbHzB",
-   "age_s": 117,
-   "sol_in": 2.54,
+   "age_s": 145,
+   "sol_in": 1.99,
    "buys": 5,
-   "sells": 0,
-   "rise_pct": 17.7,
-   "mcap_sol": 32.9,
+   "sells": 2,
+   "rise_pct": 13.7,
+   "mcap_sol": 31.8,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.53,
    "x": false,
    "tg": false,
    "web": false,
@@ -4799,7 +4817,7 @@
    "symbol": "fsip",
    "name": "fat stoner in profit",
    "mint": "3WKa8nHMkEQEcWhnuufwtSPfyLjVJyCnD5ZmUVxepump",
-   "age_s": 139,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4812,60 +4830,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "BRILIANT",
-   "name": "BRILIANT",
-   "mint": "DEaFp8BwJyoHdNCBMrG7z6G3SL9qDf7kbgikn5xZpump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.3,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Mom",
-   "name": "ESK YOU ARE GOYIM",
-   "mint": "7p7Lds3S8XanDA3SeQ1ZNN3AFs1mhaugknHw83CerFWJ",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Jamesbonderr67/status/2129922773854146922",
-   "tg": false,
-   "web": "https://x.com/search?q=taylor%20swift%20pregnant&src=typeahead_click&f=live",
-   "status": "rejected: serial launcher: 18 more coins in 60 min",
-   "why": "serial launcher: 18 more coins in 60 min"
-  },
-  {
-   "symbol": "Mom",
-   "name": "ESK YOU ARE GOYIM",
-   "mint": "BG8Gf6XWP1m3DZ5Ez2Eha3AdkCujiZK7CYkf2Kgz5v5F",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Jamesbonderr67/status/2129922773854146922",
-   "tg": false,
-   "web": "https://x.com/search?q=taylor%20swift%20pregnant&src=typeahead_click&f=live",
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
   }
  ],
  "strategies": [
