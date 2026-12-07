@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:14:51Z",
+ "updated": "2026-12-07T01:15:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 285,
+  "flagged": 286,
   "checked": 0,
   "filtered": 0,
-  "lines": 532,
+  "lines": 535,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "VICE",
-   "why": "snipe",
-   "t": "2026-12-07T01:10:46Z"
-  },
   {
    "coin": "ImFake",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "HODLYEAR",
    "why": "snipe",
    "t": "2026-12-07T01:14:41Z"
+  },
+  {
+   "coin": "Fraud",
+   "why": "snipe",
+   "t": "2026-12-07T01:15:18Z"
   }
  ],
  "curve": [
@@ -609,6 +609,10 @@
   [
    1796606040,
    48.9
+  ],
+  [
+   1796606100,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -617,33 +621,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T00:17:32Z",
-   "time": "01:17:32",
-   "agent": "SCANNER",
-   "coin": "TEMPURA",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 0.1 SOL in · +1% since the create · mcap 29 SOL",
-   "n": 333
-  },
-  {
-   "t": "2026-12-07T00:17:44Z",
-   "time": "01:17:44",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.2 a minute · 0 watched · 15 rejected (snipe not bought: only to size 9, mayhem mode 4, serial launcher 2)",
-   "n": 334
-  },
-  {
-   "t": "2026-12-07T00:17:47Z",
-   "time": "01:17:47",
-   "agent": "SCANNER",
-   "coin": "BOD",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
-   "n": 335
-  },
   {
    "t": "2026-12-07T00:18:04Z",
    "time": "01:18:04",
@@ -2416,6 +2393,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 29.2 SOL in · +290% since the create · mcap 109 SOL",
    "n": 532
+  },
+  {
+   "t": "2026-12-07T01:15:18Z",
+   "time": "02:15:18",
+   "agent": "SCANNER",
+   "coin": "Fraud",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 533
+  },
+  {
+   "t": "2026-12-07T01:15:18Z",
+   "time": "02:15:18",
+   "agent": "SIZER",
+   "coin": "Fraud",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 534
+  },
+  {
+   "t": "2026-12-07T01:15:21Z",
+   "time": "02:15:21",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, mayhem mode 4)",
+   "n": 535
   }
  ],
  "nights": [
@@ -2638,7 +2642,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 155 (73 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 155 (73 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2646,24 +2650,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1051,
-    "last_event_age_s": 1.1,
+    "events": 1052,
+    "last_event_age_s": 6.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10442,
-    "last_event_age_s": 0.8,
+    "events": 10464,
+    "last_event_age_s": 1.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 391,
-    "last_event_age_s": 10.1,
+    "events": 392,
+    "last_event_age_s": 5.4,
     "errors": 21,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -2676,9 +2680,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 4,
+  "followed": 3,
   "odd_readings": 155,
   "odd_coins": 73
  },
@@ -2727,23 +2731,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7865,
+   "sent": 7900,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7867,
+   "sent": 7902,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Fraud",
+   "name": "The #1 Fraud",
+   "mint": "BqDmDQA58khetjDbCfZunV4Soqf5tedrehzWjrfxpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "29FKY69nLmanrZ5NR23vMKN2ftF9GUkvrApNqADApump",
-   "age_s": 1,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2761,14 +2783,14 @@
    "symbol": "HODLYEAR",
    "name": "Hodlyear",
    "mint": "883Rh7zQXkh8sH73xTfDtdGG7iyPD7WVsPm4idBDpump",
-   "age_s": 10,
-   "sol_in": 27.71,
-   "buys": 4,
-   "sells": 6,
-   "rise_pct": 270.0,
-   "mcap_sol": 103.5,
+   "age_s": 43,
+   "sol_in": 31.46,
+   "buys": 16,
+   "sells": 14,
+   "rise_pct": 319.6,
+   "mcap_sol": 117.3,
    "dev_pct": 0.0,
-   "big_sell": 0.79,
+   "big_sell": 1.91,
    "x": "https://x.com/i/communities/1974363031044808900",
    "tg": false,
    "web": "https://www.tiktok.com/@liquiditygone/live?enter_from_merge=share&enter_method=share_copy_link",
@@ -2779,7 +2801,7 @@
    "symbol": "ZZZ",
    "name": "Sleep Through the Dip",
    "mint": "7zHmcEuYWcom8erowkUgKYiBVuUBPpAXRtb3mBpfpump",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2797,7 +2819,7 @@
    "symbol": "SOLAINER",
    "name": "Solainer",
    "mint": "AcnCoe3VdcBTkafm9Lisa181ti5A1vCTigb6HH9FJpR7",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": -7.88,
    "buys": 1,
    "sells": 4,
@@ -2815,7 +2837,7 @@
    "symbol": "BITCOINER",
    "name": "Bitcoiner",
    "mint": "8jsQK75uzy2UaxuW1ZKnqE5T5JT6ttQDhnsXtWFVqAJr",
-   "age_s": 65,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2833,67 +2855,13 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "9N2ZSNjxWTNaZVXfxPxF6gn2UyNNnUazMqUbaSsjpump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.2,
    "dev_pct": 0.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "RECEIPTS",
-   "name": "Receipts",
-   "mint": "9GuYZtomiwb63mnZaS1D8GqvPYAkFbacaGstpgcopump",
-   "age_s": 147,
-   "sol_in": 0.15,
-   "buys": 2,
-   "sells": 10,
-   "rise_pct": 1.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 11.3,
-   "x": "https://x.com/witness_pf/status/2129745135282139603",
-   "tg": false,
-   "web": "https://witnessed.fun",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BUBBLE",
-   "name": "Lil Bubble",
-   "mint": "2K43tCtGtxXQdd7kE2zodthSLZhMGHysdGiSQETisysn",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/adam3us/status/2129745606243479601",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 27 more coins in 60 min",
-   "why": "serial launcher: 27 more coins in 60 min"
-  },
-  {
-   "symbol": "ZZZ",
-   "name": "Sleep Through the Dip",
-   "mint": "C2xSSpuzdRaF8kj5Y4ch5QBz8HEuQy5CkmbWpWGEpump",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
