@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:20:07Z",
+ "updated": "2026-12-07T12:20:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1429,
+  "flagged": 1430,
   "checked": 0,
   "filtered": 0,
-  "lines": 2736,
+  "lines": 2737,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "POSTR",
-   "why": "snipe",
-   "t": "2026-12-07T12:17:39Z"
-  },
   {
    "coin": "SATCAP",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "KERF",
    "why": "snipe",
    "t": "2026-12-07T12:19:50Z"
+  },
+  {
+   "coin": "WARREN!",
+   "why": "snipe",
+   "t": "2026-12-07T12:20:13Z"
   }
  ],
  "curve": [
-  [
-   1796610000,
-   48.9
-  ],
   [
    1796610060,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796645967,
    48.9
+  ],
+  [
+   1796646027,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:18:30Z",
-   "time": "12:18:30",
-   "agent": "SCANNER",
-   "coin": "X",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1407 odd readings from 298 coins tonight",
-   "n": 2537
-  },
   {
    "t": "2026-12-07T11:18:32Z",
    "time": "12:18:32",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2736
+  },
+  {
+   "t": "2026-12-07T12:20:13Z",
+   "time": "13:20:13",
+   "agent": "SCANNER",
+   "coin": "WARREN!",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.9 SOL in · +6% since the create · mcap 32 SOL",
+   "n": 2737
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1467 (324 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1469 (324 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1271,
-    "last_event_age_s": 18.1,
+    "events": 1273,
+    "last_event_age_s": 18.7,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8209,
+    "events": 8291,
     "last_event_age_s": 0.0,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 439,
-    "last_event_age_s": 17.9,
+    "events": 440,
+    "last_event_age_s": 27.5,
     "errors": 24,
     "last_error": "no uri"
    }
@@ -4536,8 +4536,8 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 11,
-  "odd_readings": 1467,
+  "followed": 10,
+  "odd_readings": 1469,
   "odd_coins": 324
  },
  "learner": {
@@ -4585,23 +4585,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6875,
+   "sent": 6911,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6874,
+   "sent": 6910,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$SILLY",
+   "name": "SILLY FROG",
+   "mint": "8SQpb23WQYwe74eFrngnZN37pdREKzmaM3xfTBd4pump",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "WARREN!",
+   "name": "Warren Currency!",
+   "mint": "B89f8obx6MLQbSxggB5cZtUcFohbfUtyTYLRcQDWpump",
+   "age_s": 27,
+   "sol_in": 0.94,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 6.2,
+   "mcap_sol": 31.6,
+   "dev_pct": 3.2,
+   "big_sell": 0.02,
+   "x": "https://x.com/palunians/status/2127903430593183904?a=FibobgwI_47x-QwWqXI&s=46",
+   "tg": false,
+   "web": "https://warrencurrency.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "KERF",
    "name": "Kerf",
    "mint": "21s3mWmUyV9BJaHfTJREuJPnqjz4zkANQAsdEtgVpump",
-   "age_s": 18,
+   "age_s": 51,
    "sol_in": 0.15,
    "buys": 5,
    "sells": 0,
@@ -4619,14 +4655,14 @@
    "symbol": "PQC",
    "name": "PQCrypto",
    "mint": "6CgugjzaZoBn7t9zBL4jr9aV5gf1gPa82JLK3aAppump",
-   "age_s": 18,
-   "sol_in": 11.91,
-   "buys": 12,
-   "sells": 6,
-   "rise_pct": 91.7,
-   "mcap_sol": 57.2,
+   "age_s": 51,
+   "sol_in": -0.86,
+   "buys": 18,
+   "sells": 16,
+   "rise_pct": -5.5,
+   "mcap_sol": 28.2,
    "dev_pct": 3.4,
-   "big_sell": 1.12,
+   "big_sell": 17.48,
    "x": "https://x.com/PQCryptoFun",
    "tg": false,
    "web": "https://PQCrypto.fun",
@@ -4637,7 +4673,7 @@
    "symbol": "Najha",
    "name": "Najha Hop",
    "mint": "21womjNCU5ZthmAkfgVxspFuSQh9fRDgua6hHBiTfeLs",
-   "age_s": 28,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,12 +4691,12 @@
    "symbol": "SHYCAT",
    "name": "Introverted Cat",
    "mint": "J3CCjpCS1jerko2RRhhYe34mHCbezLRd4kYTRVWpump",
-   "age_s": 51,
-   "sol_in": 4.37,
-   "buys": 7,
-   "sells": 5,
-   "rise_pct": 30.5,
-   "mcap_sol": 38.2,
+   "age_s": 84,
+   "sol_in": 7.72,
+   "buys": 8,
+   "sells": 7,
+   "rise_pct": 56.6,
+   "mcap_sol": 45.9,
    "dev_pct": 2.5,
    "big_sell": 1.48,
    "x": "https://x.com/MemeHunter1919/status/2129913485374927056?a=sNe7kdR9sUyNSei27PU&s=20",
@@ -4673,7 +4709,7 @@
    "symbol": "Uo8n",
    "name": "Only Ai wil understand",
    "mint": "AnvTowMht72WVK7PCuKZwy7YzGxpzQ4Hs63oDpJbpump",
-   "age_s": 71,
+   "age_s": 104,
    "sol_in": -5.02,
    "buys": 5,
    "sells": 10,
@@ -4691,12 +4727,12 @@
    "symbol": "Cloak",
    "name": "Pump Cloak",
    "mint": "HbCdv7T7tXXGygXry9fyzaCF8k7eqmnrvXmdsrxfpump",
-   "age_s": 78,
-   "sol_in": 4.8,
-   "buys": 11,
-   "sells": 11,
-   "rise_pct": 29.4,
-   "mcap_sol": 49.1,
+   "age_s": 111,
+   "sol_in": 4.35,
+   "buys": 13,
+   "sells": 13,
+   "rise_pct": 26.5,
+   "mcap_sol": 48.0,
    "dev_pct": 15.2,
    "big_sell": 2.25,
    "x": "https://x.com/Nostalgicgareth/status/2129913433235628103?a=PBJrYnZkR09VxswMwME&s=20",
@@ -4709,10 +4745,10 @@
    "symbol": "PUMPCLOAK",
    "name": "PumpCloak",
    "mint": "fNuM6xtXuZyUmmqozesoeCSr6Xzg3yafE2fYjiqpump",
-   "age_s": 81,
+   "age_s": 114,
    "sol_in": -1.77,
    "buys": 2,
-   "sells": 2,
+   "sells": 3,
    "rise_pct": -10.8,
    "mcap_sol": 28.0,
    "dev_pct": 6.0,
@@ -4727,12 +4763,12 @@
    "symbol": "nice",
    "name": "nice",
    "mint": "2iGHn6Hbdj8JDPrd8PmwxNQSJceMrFcjqqRURoq9og7K",
-   "age_s": 101,
-   "sol_in": 26.76,
-   "buys": 36,
-   "sells": 40,
-   "rise_pct": 227.4,
-   "mcap_sol": 111.2,
+   "age_s": 134,
+   "sol_in": 39.69,
+   "buys": 58,
+   "sells": 47,
+   "rise_pct": 384.2,
+   "mcap_sol": 164.4,
    "dev_pct": 9.9,
    "big_sell": 2.71,
    "x": "https://x.com/memedreamlife/status/2129913392341385703",
@@ -4745,7 +4781,7 @@
    "symbol": "SATCAP",
    "name": "satcap",
    "mint": "4bKpjkyX7whZwypWijMdLDGgHPpnqCgMhkAvGMb7pump",
-   "age_s": 129,
+   "age_s": 162,
    "sol_in": -0.96,
    "buys": 1,
    "sells": 1,
@@ -4763,7 +4799,7 @@
    "symbol": "$SILLY",
    "name": "SILLY FROG",
    "mint": "75DW624kewmBLZartX5KvWYRGEsZeMG5d21fn1vCpump",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4776,42 +4812,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "POSTR",
-   "name": "Postr",
-   "mint": "5VwfDJ5dy5qLUaLCzgEw5LGuyP21G5r7Prnh68CXpump",
-   "age_s": 148,
-   "sol_in": 7.95,
-   "buys": 43,
-   "sells": 37,
-   "rise_pct": 58.5,
-   "mcap_sol": 46.4,
-   "dev_pct": 2.4,
-   "big_sell": 6.38,
-   "x": "https://x.com/PostrPump/status/2129912880514613269?s=20",
-   "tg": false,
-   "web": "https://postr.live/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "DOGWIFGIF",
-   "name": "Dogwifgif",
-   "mint": "Hh6PKinwsL9PJx328zCuzXtdRLvYsgYuTXmeFh2Jpump",
-   "age_s": 151,
-   "sol_in": -1.86,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": -11.2,
-   "mcap_sol": 28.8,
-   "dev_pct": 7.7,
-   "big_sell": 2.7,
-   "x": "https://x.com/Deployerrrrrrrr/status/2129913185201455324",
-   "tg": false,
-   "web": "https://x.com/Deployerrrrrrrr/status/2129913185201455324",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
