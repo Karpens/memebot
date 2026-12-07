@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:02:10Z",
+ "updated": "2026-12-07T12:02:37Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1396,
+  "flagged": 1397,
   "checked": 0,
   "filtered": 0,
-  "lines": 2675,
+  "lines": 2677,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GOAT",
-   "why": "snipe",
-   "t": "2026-12-07T11:56:25Z"
-  },
   {
    "coin": "Qrog",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "CC",
    "why": "snipe",
    "t": "2026-12-07T12:00:37Z"
+  },
+  {
+   "coin": "Deskly",
+   "why": "snipe",
+   "t": "2026-12-07T12:02:20Z"
   }
  ],
  "curve": [
-  [
-   1796608920,
-   48.9
-  ],
   [
    1796608980,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796644887,
    48.9
+  ],
+  [
+   1796644947,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:02:00Z",
-   "time": "12:02:00",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 22 rejected (snipe not bought: only to size 14, serial launcher 5, mayhem mode 3)",
-   "n": 2476
-  },
-  {
-   "t": "2026-12-07T11:02:14Z",
-   "time": "12:02:14",
-   "agent": "SCANNER",
-   "coin": "4CHAIN",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2477
-  },
   {
    "t": "2026-12-07T11:02:23Z",
    "time": "12:02:23",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.8727 is not 30 + real SOL 0.09903 (off -29.23 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1454 odd readings from 317 coins tonight",
    "n": 2675
+  },
+  {
+   "t": "2026-12-07T12:02:20Z",
+   "time": "13:02:20",
+   "agent": "SCANNER",
+   "coin": "Deskly",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 4.4 SOL in · +31% since the create · mcap 37 SOL",
+   "n": 2676
+  },
+  {
+   "t": "2026-12-07T12:02:34Z",
+   "time": "13:02:34",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 2)",
+   "n": 2677
   }
  ],
  "nights": [
@@ -4504,25 +4504,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1183,
-    "last_event_age_s": 11.2,
+    "events": 1185,
+    "last_event_age_s": 7.8,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6813,
-    "last_event_age_s": 0.2,
+    "events": 6837,
+    "last_event_age_s": 1.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 374,
-    "last_event_age_s": 30.2,
-    "errors": 22,
+    "connected": false,
+    "events": 375,
+    "last_event_age_s": 16.2,
+    "errors": 23,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
   ],
@@ -4534,7 +4534,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
   "followed": 7,
   "odd_readings": 1460,
@@ -4585,23 +4585,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5729,
+   "sent": 5758,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5728,
+   "sent": 5757,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Deskly",
+   "name": "Deskly",
+   "mint": "8BuHJMnWRhGxvWcUpYVYdL9eGJDSVkLuwpp3CFFKSZ4T",
+   "age_s": 18,
+   "sol_in": 6.98,
+   "buys": 4,
+   "sells": 3,
+   "rise_pct": 52.0,
+   "mcap_sol": 42.5,
+   "dev_pct": 0.0,
+   "big_sell": 1.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Leave Indi",
    "name": "Leave India",
    "mint": "97U2fETyJrxkCxDcfvLuiikcxcRTgBHP4ZhNQ152pump",
-   "age_s": 11,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,7 +4637,7 @@
    "symbol": "DIHSLA",
    "name": "dihsla",
    "mint": "5bCqNBvdJqKWzsum1GTe7g1b95M8jLt3Z7rHZeHP11Ak",
-   "age_s": 30,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,7 +4655,7 @@
    "symbol": "DICK",
    "name": "Dickcoin",
    "mint": "AmbioQEjopM6iBpXt8qqYp5LXAyvtCqxnjwgpYAAsHLz",
-   "age_s": 41,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4673,7 @@
    "symbol": "GREM",
    "name": "Mayhem Gremlin",
    "mint": "FSAb4DQ7Fs75A7ZM2SWcYTXJs9ouKc1dMzUqQsCLjZJA",
-   "age_s": 59,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4691,7 @@
    "symbol": "$SILLY",
    "name": "SILLY FROG",
    "mint": "3iLrQ7TzcgPrQhUPHUn9z7jdhit28PtzuNKSH2Hxpump",
-   "age_s": 77,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4709,7 @@
    "symbol": "CC",
    "name": "Credit Cat",
    "mint": "8NGJzSBsf3ag4hEgAKTykqQFh9wmu8b36G3QDukCpump",
-   "age_s": 93,
+   "age_s": 120,
    "sol_in": -2.32,
    "buys": 1,
    "sells": 2,
@@ -4709,7 +4727,7 @@
    "symbol": "MCQUEEN",
    "name": "Lightning McQueen Crash",
    "mint": "82Xcetv7pfZZAfqEQ9dKTKxXey1WB6KExcUsw14NPatH",
-   "age_s": 104,
+   "age_s": 131,
    "sol_in": 0.4,
    "buys": 2,
    "sells": 1,
@@ -4727,7 +4745,7 @@
    "symbol": "CARTHIEF",
    "name": "Lightning McQueen Car Thief",
    "mint": "GowHAd978fyrBjsuJ2H72nFLogkWVxmdB7JQMYoJazZu",
-   "age_s": 111,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4745,12 +4763,12 @@
    "symbol": "Elephants",
    "name": "The Odyssean Elephants",
    "mint": "FVwLz5Ppii9oUm53ziYyZyMLnVAu6g8r63iPG5Rh117K",
-   "age_s": 149,
-   "sol_in": 15.93,
-   "buys": 63,
-   "sells": 70,
-   "rise_pct": 119.5,
-   "mcap_sol": 74.5,
+   "age_s": 176,
+   "sol_in": 16.74,
+   "buys": 73,
+   "sells": 76,
+   "rise_pct": 126.9,
+   "mcap_sol": 77.0,
    "dev_pct": 9.9,
    "big_sell": 2.95,
    "x": "https://x.com/nonanon124/status/2129908679428173863",
@@ -4758,24 +4776,6 @@
    "web": "https://www.tiktok.com/@news.com.au/video/7714952258575731988",
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "DEGREE",
-   "name": "Degree Coin",
-   "mint": "3FZyY5ehLGdWfaqWNYsnwpo45GXw9h3ffgnTnribpump",
-   "age_s": 166,
-   "sol_in": 1.06,
-   "buys": 8,
-   "sells": 9,
-   "rise_pct": 7.1,
-   "mcap_sol": 30.8,
-   "dev_pct": 1.6,
-   "big_sell": 1.1,
-   "x": "https://x.com/DegreeGrading?s=20",
-   "tg": false,
-   "web": "https://degreegrading.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
