@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:43:47Z",
+ "updated": "2026-12-07T01:44:16Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 323,
+  "flagged": 324,
   "checked": 0,
   "filtered": 0,
-  "lines": 607,
+  "lines": 609,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DANCA",
-   "why": "snipe",
-   "t": "2026-12-07T01:32:36Z"
-  },
   {
    "coin": "DIAMOND",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QWOMBAT",
    "why": "snipe",
    "t": "2026-12-07T01:43:42Z"
+  },
+  {
+   "coin": "2APPLES",
+   "why": "snipe",
+   "t": "2026-12-07T01:43:53Z"
   }
  ],
  "curve": [
@@ -725,6 +725,10 @@
   [
    1796607780,
    48.9
+  ],
+  [
+   1796607840,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -733,24 +737,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T00:37:55Z",
-   "time": "01:37:55",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 15 rejected (snipe not bought: only to size 10, mayhem mode 4, serial launcher 1)",
-   "n": 408
-  },
-  {
-   "t": "2026-12-07T00:38:55Z",
-   "time": "01:38:55",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, mayhem mode 4, serial launcher 2)",
-   "n": 409
-  },
   {
    "t": "2026-12-07T00:39:05Z",
    "time": "01:39:05",
@@ -2532,6 +2518,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.0 s after the create · 2.2 SOL in · +15% since the create · mcap 32 SOL",
    "n": 607
+  },
+  {
+   "t": "2026-12-07T01:43:53Z",
+   "time": "02:43:53",
+   "agent": "SCANNER",
+   "coin": "2APPLES",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 608
+  },
+  {
+   "t": "2026-12-07T01:43:53Z",
+   "time": "02:43:53",
+   "agent": "SIZER",
+   "coin": "2APPLES",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 609
   }
  ],
  "nights": [
@@ -2754,7 +2758,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 160 (77 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 160 (77 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2762,24 +2766,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1294,
-    "last_event_age_s": 1.9,
+    "events": 1296,
+    "last_event_age_s": 6.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11545,
-    "last_event_age_s": 4.5,
+    "events": 11572,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 443,
-    "last_event_age_s": 6.4,
+    "events": 444,
+    "last_event_age_s": 23.2,
     "errors": 21,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -2843,23 +2847,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9712,
+   "sent": 9743,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9714,
+   "sent": 9745,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "2APPLES",
+   "name": "Two Apples",
+   "mint": "EU6QcvjgQdhwrxa5ZXUxR9RBkFms9jyMMXcqJv8Dpump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "CqNwtSrFf7yvFs3TVCJzCcGDjNdRMGG9FsAyitJcpump",
-   "age_s": 1,
+   "age_s": 30,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2877,12 +2899,12 @@
    "symbol": "QWOMBAT",
    "name": "Grover Wombat",
    "mint": "8sAdFu9Ph9oXbYEmehHaNyLLUvTZBpDmXF1GyqdaRpeE",
-   "age_s": 6,
-   "sol_in": 1.16,
+   "age_s": 35,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 7.9,
-   "mcap_sol": 30.2,
+   "sells": 3,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 1.07,
    "x": false,
@@ -2895,7 +2917,7 @@
    "symbol": "Nasdaq she",
    "name": "Nasdaq sheep",
    "mint": "F8MjbNJSo8en8b7iGdnMpYuYRQq9z5ig2t64yMCppump",
-   "age_s": 8,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2913,7 +2935,7 @@
    "symbol": "Nasdaq she",
    "name": "Nasdaq sheep",
    "mint": "6ZtiSN3fqoU4XH6GnM96DimJ2qUbvsg9yRiECPbdpump",
-   "age_s": 25,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2931,7 +2953,7 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "ACKDbwFTF7fAurRSxLFhn4mWGG3rdTspKS8R62CApump",
-   "age_s": 70,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2949,7 +2971,7 @@
    "symbol": "50/50",
    "name": "50/50",
    "mint": "7Ps4waQUWHiHqtg7NqXNu86tEp1GJ3gUi3FgZArmpump",
-   "age_s": 104,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2967,7 +2989,7 @@
    "symbol": "BitcoinCat",
    "name": "Bitcoin Cat",
    "mint": "GPdug4VrbcXSpNvcoMaEGM2zZKsrmhZrzx9xovhcpump",
-   "age_s": 118,
+   "age_s": 147,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2985,7 +3007,7 @@
    "symbol": "qwas",
    "name": "qwas",
    "mint": "7xCJ5rUjBSBwFB2oTR9L36ARzPcw9qPSBmwFkpS8pump",
-   "age_s": 118,
+   "age_s": 147,
    "sol_in": 1.42,
    "buys": 5,
    "sells": 3,
@@ -3003,7 +3025,7 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "81wJFTGHb7StVWcLA6KuZ5a3roBYwSPmQSruN1WLpump",
-   "age_s": 129,
+   "age_s": 158,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3021,7 +3043,7 @@
    "symbol": "Diamond",
    "name": "Diamond",
    "mint": "8K2Vz2vDTdzryckYcXhjxBjfBh7vyX6WhanKc1SXpump",
-   "age_s": 149,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -3034,60 +3056,6 @@
    "web": "https://diamondpad.fun",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "GROKTIMUS",
-   "name": "Groktimus",
-   "mint": "BTB5iEBXDCwKed2M3ejBUdWDva8UiAHUQZ92NJqfpump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "ELF",
-   "name": "ELF",
-   "mint": "5RpdQ1pZ3DvgaiubU5rdmYBPus3wnah3PstXx7jbpump",
-   "age_s": 162,
-   "sol_in": -0.99,
-   "buys": 7,
-   "sells": 19,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 3.12,
-   "x": "https://x.com/elftakeoverPF",
-   "tg": false,
-   "web": "https://elftakeover.lol/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Kpurr",
-   "name": "Kpurr",
-   "mint": "32ZWaXiWr6H1XmUcH4ngxyLR3tLSdA7esxMkfCfwpump",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.1,
-   "dev_pct": 2.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
