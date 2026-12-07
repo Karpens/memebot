@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:23:07Z",
+ "updated": "2026-12-07T02:23:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 415,
+  "flagged": 417,
   "checked": 0,
   "filtered": 0,
-  "lines": 769,
+  "lines": 771,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CARDTEST",
-   "why": "snipe",
-   "t": "2026-12-07T02:19:02Z"
-  },
-  {
-   "coin": "BTN",
-   "why": "snipe",
-   "t": "2026-12-07T02:19:30Z"
-  },
   {
    "coin": "Qmail",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "SHARKY",
    "why": "snipe",
    "t": "2026-12-07T02:21:49Z"
+  },
+  {
+   "coin": "CALLS",
+   "why": "snipe",
+   "t": "2026-12-07T02:23:26Z"
+  },
+  {
+   "coin": "QUANTUMQUR",
+   "why": "snipe",
+   "t": "2026-12-07T02:23:37Z"
   }
  ],
  "curve": [
@@ -893,24 +893,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T01:29:13Z",
-   "time": "02:29:13",
-   "agent": "SCANNER",
-   "coin": "Cap",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.1 SOL in · +1% since the create · mcap 32 SOL",
-   "n": 570
-  },
-  {
-   "t": "2026-12-07T01:29:13Z",
-   "time": "02:29:13",
-   "agent": "SCANNER",
-   "coin": "BITCOINERS",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 571
-  },
   {
    "t": "2026-12-07T01:29:25Z",
    "time": "02:29:25",
@@ -2692,6 +2674,24 @@
    "action": "scan",
    "text": "new pairs · 2.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, mayhem mode 2, serial launcher 1)",
    "n": 769
+  },
+  {
+   "t": "2026-12-07T02:23:26Z",
+   "time": "03:23:26",
+   "agent": "SCANNER",
+   "coin": "CALLS",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 770
+  },
+  {
+   "t": "2026-12-07T02:23:37Z",
+   "time": "03:23:37",
+   "agent": "SCANNER",
+   "coin": "QUANTUMQUR",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 5.9 SOL in · +43% since the create · mcap 40 SOL",
+   "n": 771
   }
  ],
  "nights": [
@@ -2914,7 +2914,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 187 (97 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 187 (97 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2922,15 +2922,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1550,
-    "last_event_age_s": 78.6,
-    "errors": 2,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "events": 1553,
+    "last_event_age_s": 3.6,
+    "errors": 3,
+    "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14902,
+    "events": 14961,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -2938,8 +2938,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 622,
-    "last_event_age_s": 78.6,
+    "events": 624,
+    "last_event_age_s": 3.6,
     "errors": 29,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2952,9 +2952,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 187,
   "odd_coins": 97
  },
@@ -3003,23 +3003,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12223,
+   "sent": 12258,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12225,
+   "sent": 12260,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QUANTUMQUR",
+   "name": "Qurve",
+   "mint": "987tZYMy7HSgexzBpQ2DG9tyNWZ5dohwivZPDCd7Ckvd",
+   "age_s": 3,
+   "sol_in": 5.66,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 41.3,
+   "mcap_sol": 39.5,
+   "dev_pct": 0.0,
+   "big_sell": 0.25,
+   "x": "https://x.com/QuantumQurve",
+   "tg": false,
+   "web": "https://qurve.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PATRICK",
+   "name": "just PATRICK",
+   "mint": "HbRYkEfxm1uKicdWRmnN9a8LZCS2C9ZeyNuHw1dSpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CALLS",
+   "name": "Live off Calls",
+   "mint": "HdbJwBgoM12zpTypNtKPDV9spyprBAfa87Shabibpump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/eveningxbt/status/2129721088049553490",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SHARKY",
    "name": "Sharky",
    "mint": "6roPrMUA84fKZUBQactxtvEfMT2th7pPtxAQMYMSpump",
-   "age_s": 78,
+   "age_s": 111,
    "sol_in": -3.09,
    "buys": 2,
    "sells": 2,
@@ -3037,12 +3091,12 @@
    "symbol": "Skip",
    "name": "Skip",
    "mint": "xNz4dwts9wsaC3StQ48FUhAPFgu5KTYpWerx3j4HG6Y",
-   "age_s": 79,
-   "sol_in": 1.93,
-   "buys": 4,
+   "age_s": 112,
+   "sol_in": 2.2,
+   "buys": 7,
    "sells": 3,
-   "rise_pct": 6.7,
-   "mcap_sol": 115.3,
+   "rise_pct": 7.6,
+   "mcap_sol": 116.3,
    "dev_pct": 52.7,
    "big_sell": 0.25,
    "x": "https://x.com/Skip_soll",
@@ -3055,7 +3109,7 @@
    "symbol": "RARRI",
    "name": "no risk no rarri",
    "mint": "F49UPg6Mvgo9YQW88VWvsKk2vRgZNjBBocDVz3SHpump",
-   "age_s": 114,
+   "age_s": 147,
    "sol_in": -0.99,
    "buys": 7,
    "sells": 7,
@@ -3068,60 +3122,6 @@
    "web": false,
    "status": "rejected: serial launcher: 6 more coins in 60 min",
    "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "BAITOU",
-   "name": "Baitou",
-   "mint": "CP4upBqwDZ2ppos7yZ7P646TH25ZuDHjb3MWdmdupump",
-   "age_s": 147,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.02,
-   "x": "https://x.com/ChinaDaily/status/2129762830576714088",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Rocket",
-   "name": "Luck",
-   "mint": "EpdGu2mRjciRvnpbe52E2FkeSivdYvyigSd7nacxpump",
-   "age_s": 148,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Rocket",
-   "name": "Luck",
-   "mint": "6bHaA6sfJ6EYuKAUoQ7e2xZx83EurpHN6rJ9hRQapump",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
