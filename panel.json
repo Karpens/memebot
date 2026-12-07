@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:43:49Z",
+ "updated": "2026-12-07T18:44:22Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 2400,
+  "flagged": 2402,
   "checked": 0,
   "filtered": 0,
-  "lines": 4396,
+  "lines": 4398,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SHWL",
-   "why": "snipe",
-   "t": "2026-12-07T18:41:23Z"
-  },
-  {
-   "coin": "QLYNX",
-   "why": "snipe",
-   "t": "2026-12-07T18:42:00Z"
-  },
   {
    "coin": "Blessed",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "CIL",
    "why": "snipe",
    "t": "2026-12-07T18:43:44Z"
+  },
+  {
+   "coin": "XMNIH",
+   "why": "snipe",
+   "t": "2026-12-07T18:43:53Z"
+  },
+  {
+   "coin": "Lag",
+   "why": "snipe",
+   "t": "2026-12-07T18:44:04Z"
   }
  ],
  "curve": [
-  [
-   1796632982,
-   48.9
-  ],
   [
    1796633042,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796668974,
    48.9
+  ],
+  [
+   1796669034,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T17:58:23Z",
-   "time": "18:58:23",
-   "agent": "SCANNER",
-   "coin": "MPAW",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 4197
-  },
-  {
-   "t": "2026-12-07T17:58:38Z",
-   "time": "18:58:38",
-   "agent": "SCANNER",
-   "coin": "SI",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 24.6 SOL in · +222% since the create · mcap 96 SOL",
-   "n": 4198
-  },
   {
    "t": "2026-12-07T17:59:00Z",
    "time": "18:59:00",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
    "n": 4396
+  },
+  {
+   "t": "2026-12-07T18:43:53Z",
+   "time": "19:43:53",
+   "agent": "SCANNER",
+   "coin": "XMNIH",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 4397
+  },
+  {
+   "t": "2026-12-07T18:44:04Z",
+   "time": "19:44:04",
+   "agent": "SCANNER",
+   "coin": "Lag",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 1.3 SOL in · +9% since the create · mcap 30 SOL",
+   "n": 4398
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 2751 (534 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 2751 (534 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1705,
-    "last_event_age_s": 5.9,
+    "events": 1708,
+    "last_event_age_s": 18.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15594,
+    "events": 15680,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 887,
-    "last_event_age_s": 5.3,
+    "events": 889,
+    "last_event_age_s": 18.3,
     "errors": 114,
     "last_error": "sajad.my: timeout after 2 s"
    }
@@ -4585,23 +4585,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9637,
+   "sent": 9672,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9637,
+   "sent": 9672,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Lag",
+   "name": "$LAG",
+   "mint": "ADXmQSE6z3zrTYH19VS2Ebp2ASsyaAx6bCnhZ5Ynpump",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 1.32,
+   "x": false,
+   "tg": false,
+   "web": "https://agent-6b16fde721f6ac73--lustrous-rolypoly-c416d9.netlify.app/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "fv9XiHAr8cM9WfFD4xdF9kFp12pPshJaZs8o6VFsnxz",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "XMNIH",
+   "name": "XMAS NIHAO",
+   "mint": "DAH8xK521KeMKpMzk4NCCWeBAkq3t2ptEgCSnsydpump",
+   "age_s": 29,
+   "sol_in": 0.08,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.5,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.3,
+   "big_sell": 0.03,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CIL",
    "name": "Christmas is loading",
    "mint": "HpSTvVkkx3TVnFir6oToecWCgnf3gTk9wjVxhLAbpump",
-   "age_s": 5,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4619,7 +4673,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "EUedqfDnNoX39zR5VBv2rQ5GpQbwb7MxVyS15Wftpump",
-   "age_s": 21,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,7 +4691,7 @@
    "symbol": "SPC",
    "name": "SantaPepeCoin",
    "mint": "CS1fuvwq9YF9SGjZdAMSGkZSkgpML7eKn1LTDPPkpump",
-   "age_s": 21,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4709,7 @@
    "symbol": "$XMAS",
    "name": "Christmas Empress",
    "mint": "7yjfFZDq2J9Ur9SFvzTQXiQt53AEh1yYQqQskxkvpump",
-   "age_s": 25,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4673,7 +4727,7 @@
    "symbol": "Singularity",
    "name": "Singularity",
    "mint": "CnMM5jMBsvDY45DTE1ufeWAUVZxzJMD8fVS289qhpump",
-   "age_s": 28,
+   "age_s": 61,
    "sol_in": 6.75,
    "buys": 8,
    "sells": 8,
@@ -4691,12 +4745,12 @@
    "symbol": "RUGPULL",
    "name": "rugpull.dev",
    "mint": "Ca2ifZEb8TKM85unDnLYanrr4XNZsVZoagmtA4xypump",
-   "age_s": 29,
-   "sol_in": 0.95,
+   "age_s": 62,
+   "sol_in": 0.8,
    "buys": 2,
-   "sells": 5,
-   "rise_pct": 6.2,
-   "mcap_sol": 31.7,
+   "sells": 7,
+   "rise_pct": 5.2,
+   "mcap_sol": 31.4,
    "dev_pct": 3.4,
    "big_sell": 0.5,
    "x": "https://x.com/rugpulldotdev",
@@ -4709,7 +4763,7 @@
    "symbol": "MeowDFlufy",
    "name": "Mdf",
    "mint": "56SYbYqbSnKBR5fpApGXLJxQ6S2YJMn5UxmZbaMPpump",
-   "age_s": 42,
+   "age_s": 75,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,10 +4781,10 @@
    "symbol": "SATS",
    "name": "SATS",
    "mint": "3E99VGeXWGpBxmC3NaY8tsqeEy71X36RQipViMKNpump",
-   "age_s": 59,
+   "age_s": 92,
    "sol_in": -0.43,
    "buys": 6,
-   "sells": 7,
+   "sells": 8,
    "rise_pct": -2.8,
    "mcap_sol": 29.0,
    "dev_pct": 3.4,
@@ -4745,7 +4799,7 @@
    "symbol": "PEPE",
    "name": "HOT PEPE",
    "mint": "5T8C2bhpQQ7QWpiz2Toyc2eMeeZXd1gjpp7WQEb7pump",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4817,7 @@
    "symbol": "tailed",
    "name": "tailed",
    "mint": "EjBj2T6nwKmW56CvnfgEsLchQ1Sh5W3418nutjTa9hR4",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4835,7 @@
    "symbol": "SHKE",
    "name": "SHAKE",
    "mint": "Bt4ZFjfksYHyFj9wY1w6hoGea3PWK6ibNMuRGFt1pump",
-   "age_s": 79,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4853,7 @@
    "symbol": "EVOLVE",
    "name": "Evolve",
    "mint": "2tUD7a5Jn1oC6cP8WmmLRe5dukTK7a47z1Sp5i3kTevo",
-   "age_s": 91,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,7 +4871,7 @@
    "symbol": "Blessed",
    "name": "Blessed",
    "mint": "DrNGdUdoJvaU6HYnx51StH8xMYMCygmyLGVrZJhtpump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -4835,7 +4889,7 @@
    "symbol": "QLYNX",
    "name": "Boson Lynx",
    "mint": "ETmcD9Zfvb6S8GebF8aM9qtrsKRUrFQaeNQXz3etXNoY",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 3,
@@ -4853,7 +4907,7 @@
    "symbol": "1KIMCHI",
    "name": "$1 KIMCHI",
    "mint": "ES1vwE8QJFhmmtmTEbst6yYdQjKnGRerqDLXndLQAAG1",
-   "age_s": 139,
+   "age_s": 172,
    "sol_in": 0.47,
    "buys": 3,
    "sells": 3,
@@ -4871,7 +4925,7 @@
    "symbol": "1KIMCHI",
    "name": "$1 KIMCHI",
    "mint": "BkYa5xVcusBZqVa26cVxCMEcqU3KniXPhjkWAKrqSoLY",
-   "age_s": 143,
+   "age_s": 176,
    "sol_in": 0.46,
    "buys": 3,
    "sells": 2,
@@ -4889,7 +4943,7 @@
    "symbol": "1KIMCHI",
    "name": "$1 KIMCHI",
    "mint": "3QBJNAm997QqMyELHXfSJtpUw4sHntxhHbAUkNhFzWL5",
-   "age_s": 145,
+   "age_s": 178,
    "sol_in": 0.47,
    "buys": 3,
    "sells": 2,
@@ -4902,60 +4956,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "SHWL",
-   "name": "SANTAHATWITHLASERS",
-   "mint": "45ah3n3Dwf4PiW3UVTWgeRg3Ldn1quZniYsfF7oUpump",
-   "age_s": 146,
-   "sol_in": 0.43,
-   "buys": 7,
-   "sells": 0,
-   "rise_pct": 2.9,
-   "mcap_sol": 29.0,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "3zJjMLw7zK2Pbgv7Kz1zy3beQv9qHzNC15C8p4uaE7HL",
-   "age_s": 146,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 43.7,
-   "dev_pct": 21.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "1KIMCHI",
-   "name": "$1 KIMCHI",
-   "mint": "NTLtMZHfz85MLT9JXiMJRiVgx2Xd9sjpAYHxzuU4GCg",
-   "age_s": 149,
-   "sol_in": 0.47,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 3.1,
-   "mcap_sol": 28.9,
-   "dev_pct": 0.1,
-   "big_sell": 0.03,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
