@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:11:08Z",
+ "updated": "2026-12-07T12:11:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1410,
+  "flagged": 1411,
   "checked": 0,
   "filtered": 0,
-  "lines": 2705,
+  "lines": 2707,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TikBoard",
-   "why": "snipe",
-   "t": "2026-12-07T12:06:52Z"
-  },
   {
    "coin": "PQC",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "sùdù",
    "why": "snipe",
    "t": "2026-12-07T12:10:41Z"
+  },
+  {
+   "coin": "HELWIT",
+   "why": "snipe",
+   "t": "2026-12-07T12:11:40Z"
   }
  ],
  "curve": [
-  [
-   1796609460,
-   48.9
-  ],
   [
    1796609520,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796645427,
    48.9
+  ],
+  [
+   1796645487,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:11:29Z",
-   "time": "12:11:29",
-   "agent": "SCANNER",
-   "coin": "QYAK",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 3.9 SOL in · +27% since the create · mcap 36 SOL",
-   "n": 2506
-  },
-  {
-   "t": "2026-12-07T11:11:29Z",
-   "time": "12:11:29",
-   "agent": "SIZER",
-   "coin": "QYAK",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2507
-  },
   {
    "t": "2026-12-07T11:11:40Z",
    "time": "12:11:40",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 10.3 SOL in · +75% since the create · mcap 56 SOL",
    "n": 2705
+  },
+  {
+   "t": "2026-12-07T12:11:38Z",
+   "time": "13:11:38",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, mayhem mode 4, serial launcher 2)",
+   "n": 2706
+  },
+  {
+   "t": "2026-12-07T12:11:40Z",
+   "time": "13:11:40",
+   "agent": "SCANNER",
+   "coin": "HELWIT",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 2707
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1466 (323 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1466 (323 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1236,
-    "last_event_age_s": 0.2,
+    "events": 1237,
+    "last_event_age_s": 2.5,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7371,
+    "events": 7442,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 412,
-    "last_event_age_s": 27.6,
+    "events": 413,
+    "last_event_age_s": 2.1,
     "errors": 23,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.0,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 10,
+  "followed": 8,
   "odd_readings": 1466,
   "odd_coins": 323
  },
@@ -4585,23 +4585,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6302,
+   "sent": 6338,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6301,
+   "sent": 6337,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "HELWIT",
+   "name": "Helwit Foundatuion",
+   "mint": "ASrRJsSL52cAajUtW3NJnu1x1FM2dZV7arVsfJtZpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/helwit",
+   "tg": false,
+   "web": "https://helwit.co.uk/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "$SILLY",
    "name": "SILLY FROG",
    "mint": "5Dxe4RWMv71WFPaaoPD8CjX5vNGMiaHwMjMvBruRpump",
-   "age_s": 0,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,14 +4637,14 @@
    "symbol": "sùdù",
    "name": "速度",
    "mint": "8EadbHtpyjwnqBU1Tk6ifFE5bBw42CZEhmAPTNGdpump",
-   "age_s": 27,
-   "sol_in": 26.79,
-   "buys": 16,
-   "sells": 11,
-   "rise_pct": 237.8,
-   "mcap_sol": 107.3,
+   "age_s": 61,
+   "sol_in": 4.72,
+   "buys": 26,
+   "sells": 35,
+   "rise_pct": 31.7,
+   "mcap_sol": 41.8,
    "dev_pct": 6.6,
-   "big_sell": 2.9,
+   "big_sell": 5.36,
    "x": "https://x.com/melsdevs/status/2129911444787384373?a=9aAhju6mDB9ImzeJWAA&s=20",
    "tg": false,
    "web": "https://x.com/search?q=chinese%20speed&src=typed_query",
@@ -4637,7 +4655,7 @@
    "symbol": "ペペ",
    "name": "PEPE",
    "mint": "Ancr2ZX8xotrkS363V7mUHgjWYJ1wg4Ar1cBVpeMUR9E",
-   "age_s": 36,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4673,7 @@
    "symbol": "CUMMM",
    "name": "CUMMM",
    "mint": "RCsTK5ELF2EzpoEQVmBVSagurxbgruvQGcm13yqpump",
-   "age_s": 53,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4691,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "AkUJYhFvv1duLX1g1S5aZRJeF1T4gCfcpWjuJo9cN3Ga",
-   "age_s": 54,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,12 +4709,12 @@
    "symbol": "UP",
    "name": "Upward",
    "mint": "EBgEzgHmeKSLRoDqkDNvGUbVXxX8Brqbvet11CSmpump",
-   "age_s": 63,
-   "sol_in": 11.99,
-   "buys": 6,
-   "sells": 27,
-   "rise_pct": 94.8,
-   "mcap_sol": 55.5,
+   "age_s": 97,
+   "sol_in": 14.34,
+   "buys": 11,
+   "sells": 32,
+   "rise_pct": 117.1,
+   "mcap_sol": 61.8,
    "dev_pct": 1.0,
    "big_sell": 1.97,
    "x": "https://x.com/GoUpwardSol",
@@ -4709,7 +4727,7 @@
    "symbol": "Big WeeK",
    "name": "big weeK",
    "mint": "6Aw7RN4EetZGtXtTevEbukoRGt51KsEWaXyFAikdpump",
-   "age_s": 87,
+   "age_s": 121,
    "sol_in": -0.06,
    "buys": 0,
    "sells": 1,
@@ -4727,14 +4745,14 @@
    "symbol": "Qrypt",
    "name": "Qrypt",
    "mint": "BcSDwtq8hGFA5ysrb8deamD1Mkqx9XYnSS3xN4hPpump",
-   "age_s": 105,
-   "sol_in": 15.61,
-   "buys": 33,
-   "sells": 32,
-   "rise_pct": 130.4,
-   "mcap_sol": 65.0,
+   "age_s": 139,
+   "sol_in": 14.98,
+   "buys": 42,
+   "sells": 41,
+   "rise_pct": 124.1,
+   "mcap_sol": 63.2,
    "dev_pct": 0.5,
-   "big_sell": 4.1,
+   "big_sell": 4.42,
    "x": "https://x.com/qryptbtc/status/2129870141114679621",
    "tg": false,
    "web": "https://qyrpt.com/",
@@ -4745,7 +4763,7 @@
    "symbol": "$SILLY",
    "name": "SILLY FROG",
    "mint": "9BTLazNJAYPe5EWyce41xEk7Yn1tFJbqNvtEnk6kpump",
-   "age_s": 117,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4781,7 @@
    "symbol": "MUNKEY",
    "name": "Munkey",
    "mint": "DRqjXH6QqocCZHbjoByt85y7uRfN5bW8Bg6G9bcqpump",
-   "age_s": 122,
+   "age_s": 156,
    "sol_in": -4.21,
    "buys": 0,
    "sells": 1,
@@ -4781,7 +4799,7 @@
    "symbol": "Elymas",
    "name": "Santa Elymas",
    "mint": "9ztbtqAiJyopfJrZkUJ9XbAPgdjZxqDZcvzwFeENpump",
-   "age_s": 127,
+   "age_s": 161,
    "sol_in": 0.03,
    "buys": 2,
    "sells": 1,
@@ -4794,60 +4812,6 @@
    "web": "https://Elymas.fun/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Marcello",
-   "name": "REAL NAME HE SAIDDD",
-   "mint": "2ccwj6utbPbbCNGVdoLj45HhSHv5edRfrS9KtX6jpump",
-   "age_s": 151,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Marcello_695/status/2122202202663989347",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 13 more coins in 60 min",
-   "why": "serial launcher: 13 more coins in 60 min"
-  },
-  {
-   "symbol": "Marcello",
-   "name": "REAL NAME HE SAIDDD",
-   "mint": "3pxzHnVpjurAQoYk5SGAdRqU8kmDrn6JtUHwXyCdpump",
-   "age_s": 152,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Marcello_695/status/2122202202663989347",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "SOUL",
-   "name": "Dont Lose Your Soul Chasing Sol",
-   "mint": "7suAjqovubhQ2wt3ZLRXXdLczbSmt2bUH4YjtMkDM4Ex",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/EvyyQuant/status/2129910868632572388",
-   "tg": false,
-   "web": "https://x.com/NobleLee_/status/2129525772947775765?a=wCqkMp-nq0Lo3CT_q2Q&s=20",
-   "status": "rejected: serial launcher: 24 more coins in 60 min",
-   "why": "serial launcher: 24 more coins in 60 min"
   }
  ],
  "strategies": [
