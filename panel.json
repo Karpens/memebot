@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T14:59:04Z",
+ "updated": "2026-12-07T14:59:33Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1774,
+  "flagged": 1775,
   "checked": 0,
   "filtered": 0,
-  "lines": 3335,
+  "lines": 3337,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QIBIS",
-   "why": "snipe",
-   "t": "2026-12-07T14:55:38Z"
-  },
   {
    "coin": "KOC",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "NYRA",
    "why": "snipe",
    "t": "2026-12-07T14:58:35Z"
+  },
+  {
+   "coin": "ASTEROID",
+   "why": "snipe",
+   "t": "2026-12-07T14:59:26Z"
   }
  ],
  "curve": [
-  [
-   1796619542,
-   48.9
-  ],
   [
    1796619602,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796655507,
    48.9
+  ],
+  [
+   1796655567,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T14:10:29Z",
-   "time": "15:10:29",
-   "agent": "SCANNER",
-   "coin": "Ansem",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1.972e+04 is not 30 + real SOL 2.138 (off +1.969e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1660 odd readings from 358 coins tonight",
-   "n": 3136
-  },
-  {
-   "t": "2026-12-07T14:10:33Z",
-   "time": "15:10:33",
-   "agent": "SCANNER",
-   "coin": "AYO",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 2.7 SOL in · +18% since the create · mcap 34 SOL",
-   "n": 3137
-  },
   {
    "t": "2026-12-07T14:10:41Z",
    "time": "15:10:41",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.007312 is not 30 + real SOL 0.0002588 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1795 odd readings from 385 coins tonight",
    "n": 3335
+  },
+  {
+   "t": "2026-12-07T14:59:11Z",
+   "time": "15:59:11",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.0 a minute · 0 watched · 18 rejected (snipe not bought: only to size 8, serial launcher 5, mayhem mode 5)",
+   "n": 3336
+  },
+  {
+   "t": "2026-12-07T14:59:26Z",
+   "time": "15:59:26",
+   "agent": "SCANNER",
+   "coin": "ASTEROID",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3337
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1797 (385 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1801 (385 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2375,
-    "last_event_age_s": 10.4,
+    "events": 2378,
+    "last_event_age_s": 7.3,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22404,
+    "events": 22447,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1100,
-    "last_event_age_s": 9.4,
+    "events": 1101,
+    "last_event_age_s": 6.4,
     "errors": 49,
     "last_error": "nyrafun.xyz: timeout after 2 s"
    }
@@ -4534,10 +4534,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 5.0,
   "watching": 0,
   "followed": 13,
-  "odd_readings": 1797,
+  "odd_readings": 1801,
   "odd_coins": 385
  },
  "learner": {
@@ -4585,23 +4585,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17025,
+   "sent": 17055,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17024,
+   "sent": 17054,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ASTEROID",
+   "name": "Asteroidcoin",
+   "mint": "6aUXxymNvCXDjsyNHsPaco641nZRYjA2qQsr898y2myw",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/MrMeowChu/status/2129953861053870182",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BCAT",
+   "name": "Bitcoin Cat",
+   "mint": "9gVFA3S51g1iyc5psvGUY8jHPzqJLTpzMspnibqVpump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Canary",
    "name": "Canary In A Coal Mine",
    "mint": "BLKxXjiCcY9oTdu7oYxay77wPqPrBzNhgyeFC6nt8iDB",
-   "age_s": 10,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,14 +4655,14 @@
    "symbol": "NYRA",
    "name": "Nyra",
    "mint": "2CQbrAjNh6E3mEbPXkqC8viWAyoVaMTpXuKmrvL812Rn",
-   "age_s": 29,
-   "sol_in": 34.89,
-   "buys": 17,
-   "sells": 12,
-   "rise_pct": 367.8,
-   "mcap_sol": 130.8,
+   "age_s": 58,
+   "sol_in": 32.81,
+   "buys": 32,
+   "sells": 25,
+   "rise_pct": 338.4,
+   "mcap_sol": 122.6,
    "dev_pct": 0.0,
-   "big_sell": 2.31,
+   "big_sell": 2.48,
    "x": false,
    "tg": false,
    "web": false,
@@ -4637,7 +4673,7 @@
    "symbol": "FED",
    "name": "Hed of FED",
    "mint": "4iHbuNWzWauzrpAp7b9sgBz2xHk5HjnFUoqb6ZxWpump",
-   "age_s": 30,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4691,7 @@
    "symbol": "GrenCAT",
    "name": "green cat",
    "mint": "EY1fQJQnMVhjhj9WiTAt5HsF6DHxfq26sCqgEfSipump",
-   "age_s": 38,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4709,7 @@
    "symbol": "925",
    "name": "925",
    "mint": "4HfzJJXa5ahnn2d315UTDUFgxQUoaE6Kr9bzM136pump",
-   "age_s": 81,
+   "age_s": 110,
    "sol_in": 0.2,
    "buys": 4,
    "sells": 0,
@@ -4691,7 +4727,7 @@
    "symbol": "LOU",
    "name": "Baby Lou",
    "mint": "eYcLBv5QeSRftDS9yCTBbdmkKNKHFqCTDgE431spump",
-   "age_s": 81,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4745,7 @@
    "symbol": "ETCHYCAT",
    "name": "Etchy Cat",
    "mint": "EASFpmg6kX1XyKGqx8XLTUYScTpx6CfD9t11gghJVB3y",
-   "age_s": 82,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4763,7 @@
    "symbol": "BLIMP",
    "name": "Vice City Blimp",
    "mint": "7fy3NeXt7g9ahRozaD1cXCcyVaz9qZAXbFrexZxDpump",
-   "age_s": 94,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4781,7 @@
    "symbol": "BLIMP",
    "name": "Vice City Blimp",
    "mint": "GeoH6y8PdvMkwciJP5VVkkpi9BJ5Gas9r2Nkw36mpump",
-   "age_s": 98,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4799,7 @@
    "symbol": "SIRLICKS",
    "name": "Sir Licksalot",
    "mint": "61dPitJJDMJixW439ckefq4wewhdRpdsuWSL1mzNgwN2",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4817,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "AZJa6AvzvuJR8gRGZ7B2BX1pMY1qVVScibh4CQX3gTW9",
-   "age_s": 104,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4835,7 @@
    "symbol": "KOC",
    "name": "The Key Opinion Celebrity",
    "mint": "FnU7b6iGyYKC52REJ1UvaNUB6m91t79xfKneXktXRLFi",
-   "age_s": 105,
+   "age_s": 134,
    "sol_in": -0.35,
    "buys": 0,
    "sells": 1,
@@ -4817,7 +4853,7 @@
    "symbol": "BURO",
    "name": "The Bureau",
    "mint": "FLiXHwuZC5r7fVGZgpKzR7Zh15E7bXU4iRHKdKScpump",
-   "age_s": 119,
+   "age_s": 148,
    "sol_in": -2.11,
    "buys": 23,
    "sells": 36,
@@ -4835,7 +4871,7 @@
    "symbol": "KOC",
    "name": "Key Opinion Celebrity",
    "mint": "GLEJPs1bmfFzkfmz7C8ypEbSJUGA999J6vDsdjE1pump",
-   "age_s": 135,
+   "age_s": 164,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -4853,55 +4889,19 @@
    "symbol": "BeastMr",
    "name": "BeastMr",
    "mint": "D3Ky1KhWBuHqjxFr1mZn3FJstaC7icjs8LxyMFRBpump",
-   "age_s": 142,
-   "sol_in": 5.51,
+   "age_s": 171,
+   "sol_in": 5.5,
    "buys": 8,
-   "sells": 1,
-   "rise_pct": 40.1,
-   "mcap_sol": 39.2,
+   "sells": 2,
+   "rise_pct": 40.0,
+   "mcap_sol": 39.1,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": "https://x.com/mrbeast",
    "tg": false,
    "web": "https://linktr.ee/beastgames",
    "status": "rejected: serial launcher: 8 more coins in 60 min",
    "why": "serial launcher: 8 more coins in 60 min"
-  },
-  {
-   "symbol": "YEAAABUD",
-   "name": "asdasdasdasd",
-   "mint": "8ghUnVZZoEspuvzyPEKH8yCL35AGszHgzKNz13HPqqEY",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 14 more coins in 60 min",
-   "why": "serial launcher: 14 more coins in 60 min"
-  },
-  {
-   "symbol": "HALH",
-   "name": "Haaland Hair",
-   "mint": "HkUEmFDaEJ9GUtvMkrxJLpR3dKmCc6ZpYEDM8ZyKpump",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
