@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:39:27Z",
+ "updated": "2026-12-07T02:39:59Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 451,
+  "flagged": 452,
   "checked": 0,
   "filtered": 0,
-  "lines": 828,
+  "lines": 829,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "X",
-   "why": "snipe",
-   "t": "2026-12-07T02:34:48Z"
-  },
   {
    "coin": "BTC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "TEEMO",
    "why": "snipe",
    "t": "2026-12-07T02:38:54Z"
+  },
+  {
+   "coin": "POKOS",
+   "why": "snipe",
+   "t": "2026-12-07T02:39:45Z"
   }
  ],
  "curve": [
@@ -957,15 +957,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T01:48:41Z",
-   "time": "02:48:41",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.0 a minute · 0 watched · 35 rejected (serial launcher 17, snipe not bought: only to size 9, mayhem mode 6)",
-   "n": 629
-  },
   {
    "t": "2026-12-07T01:48:47Z",
    "time": "02:48:47",
@@ -2756,6 +2747,15 @@
    "action": "scan",
    "text": "new pairs · 5.6 a minute · 0 watched · 14 rejected (mayhem mode 7, snipe not bought: only to size 3, serial launcher 3)",
    "n": 828
+  },
+  {
+   "t": "2026-12-07T02:39:45Z",
+   "time": "03:39:45",
+   "agent": "SCANNER",
+   "coin": "POKOS",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 5.4 SOL in · +34% since the create · mcap 51 SOL",
+   "n": 829
   }
  ],
  "nights": [
@@ -2986,24 +2986,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1642,
-    "last_event_age_s": 32.5,
+    "events": 1645,
+    "last_event_age_s": 3.2,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16176,
-    "last_event_age_s": 0.1,
+    "events": 16252,
+    "last_event_age_s": 0.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 675,
-    "last_event_age_s": 32.4,
+    "events": 677,
+    "last_event_age_s": 3.1,
     "errors": 32,
     "last_error": "pf.jake-98f.workers.dev: HTTP 404"
    }
@@ -3016,9 +3016,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 200,
   "odd_coins": 101
  },
@@ -3067,13 +3067,13 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13266,
+   "sent": 13300,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13268,
+   "sent": 13302,
    "errors": 0,
    "last_error": null
   }
@@ -3082,8 +3082,44 @@
   {
    "symbol": "CLAUDIA",
    "name": "Claudia",
+   "mint": "J87ygQ4w9afEUgB8zeLdhvZ1M2sWWbpKTSBBh3XPSt6N",
+   "age_s": 3,
+   "sol_in": 0.15,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 0.9,
+   "mcap_sol": 32.6,
+   "dev_pct": 7.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/i/status/2107646349873463492",
+   "tg": false,
+   "web": "https://github.com/anabologyco-maker",
+   "status": "rejected: serial launcher: 8 more coins in 60 min",
+   "why": "serial launcher: 8 more coins in 60 min"
+  },
+  {
+   "symbol": "POKOS",
+   "name": "POKOS LABS",
+   "mint": "kipADZXt55NDxtev7Uj1RHZALyNemt9SDqB6Ao9pump",
+   "age_s": 14,
+   "sol_in": 1.47,
+   "buys": 5,
+   "sells": 8,
+   "rise_pct": 8.6,
+   "mcap_sol": 41.2,
+   "dev_pct": 15.2,
+   "big_sell": 1.83,
+   "x": "https://x.com/Nostalgicgareth/status/2129767684044640768?a=SbWWZfigC9yi8SGnqYA&s=20",
+   "tg": false,
+   "web": "https://pokoslabs.pro/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
    "mint": "51oUvEGzDUrNTemVkoZ7qKCVA8puiFvNauqPnSmLFu96",
-   "age_s": 32,
+   "age_s": 64,
    "sol_in": -2.05,
    "buys": 4,
    "sells": 1,
@@ -3101,11 +3137,11 @@
    "symbol": "TEEMO",
    "name": "Teemo",
    "mint": "8stEQ4jAJRSiiiByXK6Rr3fnkJ7WWh74yZAccN1upump",
-   "age_s": 33,
-   "sol_in": 0.05,
-   "buys": 1,
+   "age_s": 65,
+   "sol_in": 0.07,
+   "buys": 2,
    "sells": 0,
-   "rise_pct": 0.3,
+   "rise_pct": 0.4,
    "mcap_sol": 29.0,
    "dev_pct": 1.7,
    "big_sell": 0.0,
@@ -3119,7 +3155,7 @@
    "symbol": "ch",
    "name": "chair",
    "mint": "HSiyQZvaLUu7HCCS9fxWKVT99V95ES9Ds6KRAKCNpump",
-   "age_s": 33,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3137,7 +3173,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "5ZK2zCSwkXRECB9yeG3L14mkjBwroK2GNeVo82UFpump",
-   "age_s": 58,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3155,7 +3191,7 @@
    "symbol": "Jesus",
    "name": "So Did Jesus",
    "mint": "AdwrR8mdUDsQDjNgpw6eWx4yonmkFCeskBMsrLkCpump",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3173,7 +3209,7 @@
    "symbol": "sponge",
    "name": "Spongebob Squarepants",
    "mint": "6BHk3GBg6S7S74WzWKzbx8gUXcRt1a4hFmhHPT43pump",
-   "age_s": 72,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3191,10 +3227,10 @@
    "symbol": "CLAUDIA",
    "name": "Claudia",
    "mint": "31HodaEhLxpzQh2gDpNdrCrWZpSUXDv6eG8GE4zXa6UB",
-   "age_s": 96,
-   "sol_in": -2.04,
+   "age_s": 128,
+   "sol_in": -2.05,
    "buys": 4,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": -12.3,
    "mcap_sol": 28.4,
    "dev_pct": 7.5,
@@ -3209,7 +3245,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "Fo2WwEZp8wrke9WUrm1vqXvDDBEgMB8bLQXxZNaLpump",
-   "age_s": 123,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3227,7 +3263,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "3TcVuudVVw1Z6ALLuitheL35fdABBjReDinoHgvBpump",
-   "age_s": 131,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3240,78 +3276,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Jesus",
-   "name": "So Did Jesus",
-   "mint": "XNhcXKZDrTnavjLjtF7D4ZqhAmY1ghVGoF9XRN5pump",
-   "age_s": 155,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.8,
-   "dev_pct": 6.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BTC2",
-   "name": "Bitcoin 2",
-   "mint": "8RPeu1LZvbrTHT7nJmtG6M2YbFxZ3Mn6fx4CEsMGgksx",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/trimnfa/status/2129766541000687624",
-   "tg": false,
-   "web": "https://whitepaper2.netlify.app/",
-   "status": "rejected: odd curve reading: virtual SOL 6.801e+04 is not 30 + real SOL 0 (off +6.798e+04 SOL)",
-   "why": "odd curve reading: virtual SOL 6.801e+04 is not 30 + real SOL 0 (off +6.798e+04 SOL)"
-  },
-  {
-   "symbol": "PROMENADE",
-   "name": "The Promenade",
-   "mint": "85cL4sYQCPsSZby7zmuHkGcpxncDn57BJ4PTjgwBpump",
-   "age_s": 160,
-   "sol_in": 0.08,
-   "buys": 3,
-   "sells": 3,
-   "rise_pct": 0.5,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.0,
-   "big_sell": 0.02,
-   "x": "https://x.com/WhiteHouse/status/2129766921989923033",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CLAUDIA",
-   "name": "Claudia",
-   "mint": "J5vmYCo2pjDHP3mNV5ZgVy9QMF83NGDRA5iMgV6e6D9o",
-   "age_s": 175,
-   "sol_in": -2.02,
-   "buys": 9,
-   "sells": 4,
-   "rise_pct": -12.2,
-   "mcap_sol": 28.4,
-   "dev_pct": 7.5,
-   "big_sell": 2.37,
-   "x": "https://x.com/i/status/2107646349873463492",
-   "tg": false,
-   "web": "https://github.com/anabologyco-maker",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
   }
  ],
  "strategies": [
