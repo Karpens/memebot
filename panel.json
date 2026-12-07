@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T23:18:42Z",
+ "updated": "2026-12-07T23:19:12Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,28 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 42,
+  "flagged": 45,
   "checked": 0,
   "filtered": 0,
-  "lines": 77,
+  "lines": 81,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "VEBRUTO",
-   "why": "snipe",
-   "t": "2026-12-07T23:14:41Z"
-  },
-  {
-   "coin": "PUMP",
-   "why": "snipe",
-   "t": "2026-12-07T23:14:43Z"
-  },
-  {
-   "coin": "QPAD",
-   "why": "snipe",
-   "t": "2026-12-07T23:15:42Z"
-  },
   {
    "coin": "BitJesus",
    "why": "snipe",
@@ -67,6 +52,21 @@
    "coin": "QIBIS",
    "why": "snipe",
    "t": "2026-12-07T23:18:11Z"
+  },
+  {
+   "coin": "SPCGDZLLA",
+   "why": "snipe",
+   "t": "2026-12-07T23:18:52Z"
+  },
+  {
+   "coin": "Crashout",
+   "why": "snipe",
+   "t": "2026-12-07T23:18:54Z"
+  },
+  {
+   "coin": "WAS",
+   "why": "snipe",
+   "t": "2026-12-07T23:19:03Z"
   }
  ],
  "curve": [
@@ -144,6 +144,10 @@
   ],
   [
    1796685480,
+   48.9
+  ],
+  [
+   1796685540,
    48.9
   ]
  ],
@@ -845,6 +849,42 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.006914 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 15 odd readings from 10 coins tonight",
    "n": 77
+  },
+  {
+   "t": "2026-12-07T23:18:52Z",
+   "time": "00:18:52",
+   "agent": "SCANNER",
+   "coin": "SPCGDZLLA",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 78
+  },
+  {
+   "t": "2026-12-07T23:18:54Z",
+   "time": "00:18:54",
+   "agent": "SCANNER",
+   "coin": "Crashout",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 1.6 SOL in · +11% since the create · mcap 32 SOL",
+   "n": 79
+  },
+  {
+   "t": "2026-12-07T23:19:03Z",
+   "time": "00:19:03",
+   "agent": "SCANNER",
+   "coin": "WAS",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.4 SOL in · +3% since the create · mcap 31 SOL",
+   "n": 80
+  },
+  {
+   "t": "2026-12-07T23:19:09Z",
+   "time": "00:19:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.6 a minute · 0 watched · 14 rejected (snipe not bought: only to size 7, mayhem mode 5, serial launcher 2)",
+   "n": 81
   }
  ],
  "nights": [
@@ -1077,7 +1117,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 15 (10 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 16 (10 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -1085,15 +1125,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 850,
-    "last_event_age_s": 11.5,
+    "events": 857,
+    "last_event_age_s": 10.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11013,
+    "events": 11075,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -1101,10 +1141,10 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 619,
-    "last_event_age_s": 19.6,
-    "errors": 22,
-    "last_error": "launch.launchops.xyz: too slow (over 2 s)"
+    "events": 623,
+    "last_event_age_s": 9.3,
+    "errors": 23,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -1115,10 +1155,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 15,
+  "followed": 9,
+  "odd_readings": 16,
   "odd_coins": 10
  },
  "learner": {
@@ -1166,23 +1206,149 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5456,
+   "sent": 5488,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5456,
+   "sent": 5488,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WAS",
+   "name": "Washington",
+   "mint": "EbTzKu6fSSuvUH27Mi4YSs1Q36n6iNM6fK8uoMLopump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.39,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BetOnBlak",
+   "name": "BetOnBlack",
+   "mint": "Eg5UpKL6h9FWr7ETnHyKgvfqPqkZbFvqUmdbSzrkpump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Shimbun",
+   "name": "Robot Inu",
+   "mint": "35dVrJueSP9qt2L3imWhffvqjwUegSa8x55xJM6AzSoS",
+   "age_s": 14,
+   "sol_in": -3.72,
+   "buys": 1,
+   "sells": 4,
+   "rise_pct": -20.1,
+   "mcap_sol": 30.3,
+   "dev_pct": 15.2,
+   "big_sell": 3.65,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "LaMisery",
+   "name": "La Misery",
+   "mint": "4y23tQLc2ATpKXn1f76HotKeKaAeGq55R74nvJBCpump",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Crashout",
+   "name": "Fuck the trenches. Cooked.",
+   "mint": "8QeGmZ6VfCP2pmpMRdaYLNLeJCtku4n4T2u8niuCpump",
+   "age_s": 18,
+   "sol_in": 0.26,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 1.7,
+   "mcap_sol": 29.7,
+   "dev_pct": 2.2,
+   "big_sell": 1.33,
+   "x": "https://x.com/PepBoyBrett",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SPCGDZLLA",
+   "name": "Space Godzilla",
+   "mint": "57m91FLSVrdiPwu1arQos7vJT6iy2iUnP7gBSDfXpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "1",
+   "name": "1",
+   "mint": "8HNs63CNBx35Sp3FGSe5ZyuFwwmfoCCSdpCHA39Lpump",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "AETH",
    "name": "Aetheris",
    "mint": "4FL7SDevBLYBa715cfHqgisTiVkcGpmbcdPAotk8pump",
-   "age_s": 11,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1200,7 +1366,7 @@
    "symbol": "DATACENTER",
    "name": "Data Center",
    "mint": "EghfkbAnVyji7i3HQkDMB8znzRcMGzVh9CX7pyu72WFz",
-   "age_s": 19,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1218,7 +1384,7 @@
    "symbol": "QIBIS",
    "name": "Planck Ibis",
    "mint": "DiHPQ8zw3cfC1NrRtF3JHov1LPKav6XuuCAUZSmF7X8D",
-   "age_s": 31,
+   "age_s": 61,
    "sol_in": 0.05,
    "buys": 4,
    "sells": 4,
@@ -1236,12 +1402,12 @@
    "symbol": "test",
    "name": "test",
    "mint": "FB1QpdUzeZEdFqfXKmqTibRnEA7nVTXhH86Re6wkpump",
-   "age_s": 62,
-   "sol_in": 0.03,
-   "buys": 4,
+   "age_s": 92,
+   "sol_in": 0.11,
+   "buys": 5,
    "sells": 17,
-   "rise_pct": 0.2,
-   "mcap_sol": 28.5,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.7,
    "dev_pct": 1.0,
    "big_sell": 3.38,
    "x": false,
@@ -1254,7 +1420,7 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "2ZwzZVDgj3ou4Ny9VJ8dUSJvHLvmsYajh4pa1GDEpump",
-   "age_s": 87,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -1272,7 +1438,7 @@
    "symbol": "KLAUSE",
    "name": "Satna Klause",
    "mint": "6VqBbV5n9BSXAskz92Lwqfc3nH11a2orU6poVfkjW1cs",
-   "age_s": 108,
+   "age_s": 138,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 1,
@@ -1290,53 +1456,17 @@
    "symbol": "DIPBUCKET",
    "name": "Dipbucket",
    "mint": "5fe44RFhCwCWf95QzbDMrw3ttS6tskR6shD32NW7pump",
-   "age_s": 123,
-   "sol_in": -0.51,
+   "age_s": 153,
+   "sol_in": -0.81,
    "buys": 3,
-   "sells": 5,
-   "rise_pct": -3.3,
-   "mcap_sol": 28.6,
+   "sells": 6,
+   "rise_pct": -5.2,
+   "mcap_sol": 28.0,
    "dev_pct": 3.0,
    "big_sell": 0.72,
    "x": "https://x.com/dip_bucket/status/2130078887719637383",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "AETH",
-   "name": "Aetheris",
-   "mint": "GECfer5Vfs2nMR7fvkryyXef7Fhj9GogqbBTCQjxpump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BitJesus",
-   "name": "BitJesus",
-   "mint": "23KPUdYzD3pTARSqdeCfrHhxuhGLiWfx9UUXALGk1kZp",
-   "age_s": 165,
-   "sol_in": -4.94,
-   "buys": 3,
-   "sells": 5,
-   "rise_pct": -26.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 15.2,
-   "big_sell": 6.49,
-   "x": "https://x.com/skupeal1973/status/2130078883214995874",
-   "tg": false,
-   "web": "https://x.com/skupeal1973/status/2130078883214995874",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
