@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:08:32Z",
+ "updated": "2026-12-07T01:09:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 274,
+  "flagged": 275,
   "checked": 0,
   "filtered": 0,
-  "lines": 513,
+  "lines": 514,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PURDYBB",
-   "why": "snipe",
-   "t": "2026-12-07T01:01:52Z"
-  },
   {
    "coin": "PUMPMAS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "BS",
    "why": "snipe",
    "t": "2026-12-07T01:08:28Z"
+  },
+  {
+   "coin": "KNOCKOFF",
+   "why": "snipe",
+   "t": "2026-12-07T01:08:57Z"
   }
  ],
  "curve": [
@@ -585,6 +585,10 @@
   [
    1796605680,
    48.9
+  ],
+  [
+   1796605740,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -593,15 +597,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T00:12:19Z",
-   "time": "01:12:19",
-   "agent": "SCANNER",
-   "coin": "BTC",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 19.9 SOL in · +177% since the create · mcap 77 SOL",
-   "n": 314
-  },
   {
    "t": "2026-12-07T00:12:41Z",
    "time": "01:12:41",
@@ -2392,6 +2387,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 513
+  },
+  {
+   "t": "2026-12-07T01:08:57Z",
+   "time": "02:08:57",
+   "agent": "SCANNER",
+   "coin": "KNOCKOFF",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 6.1 SOL in · +43% since the create · mcap 43 SOL",
+   "n": 514
   }
  ],
  "nights": [
@@ -2614,7 +2618,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 154 (72 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 154 (72 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2622,24 +2626,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1024,
-    "last_event_age_s": 0.2,
+    "events": 1025,
+    "last_event_age_s": 9.5,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10103,
-    "last_event_age_s": 0.8,
+    "events": 10141,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 379,
-    "last_event_age_s": 2.4,
+    "connected": true,
+    "events": 380,
+    "last_event_age_s": 9.2,
     "errors": 21,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -2652,9 +2656,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.2,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 154,
   "odd_coins": 72
  },
@@ -2703,23 +2707,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7461,
+   "sent": 7497,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7463,
+   "sent": 7499,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "KNOCKOFF",
+   "name": "Knockoff Cup",
+   "mint": "Wsw18qqNkkGY3xYqxLveV25iM6g4hcyGe1BwfHRpump",
+   "age_s": 9,
+   "sol_in": 4.1,
+   "buys": 1,
+   "sells": 4,
+   "rise_pct": 28.2,
+   "mcap_sol": 38.3,
+   "dev_pct": 3.4,
+   "big_sell": 1.26,
+   "x": "https://x.com/KnockoffCup",
+   "tg": false,
+   "web": "https://knockoffcup.space/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "Thte3yzsHhHYwttJwkmZCDaXGXby2tAegTvJAXRpump",
-   "age_s": 0,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2737,12 +2759,12 @@
    "symbol": "BS",
    "name": "Bills",
    "mint": "6HcEADj5oCWwjJ7yqvphdtfQ3no9nsQpEcsm9YZQHZdS",
-   "age_s": 4,
-   "sol_in": 0.1,
-   "buys": 1,
+   "age_s": 38,
+   "sol_in": 0.11,
+   "buys": 4,
    "sells": 0,
    "rise_pct": 0.7,
-   "mcap_sol": 28.1,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -2755,14 +2777,14 @@
    "symbol": "FOMO",
    "name": "fomo",
    "mint": "3sXoyh8LgbuxxAWMbEP4nDqao67MzbiB2iAv6B5epump",
-   "age_s": 16,
-   "sol_in": 10.02,
-   "buys": 5,
-   "sells": 0,
-   "rise_pct": 77.9,
-   "mcap_sol": 49.7,
+   "age_s": 50,
+   "sol_in": 10.13,
+   "buys": 8,
+   "sells": 3,
+   "rise_pct": 78.9,
+   "mcap_sol": 50.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.03,
    "x": "https://x.com/fomo",
    "tg": false,
    "web": "https://fomo.family/",
@@ -2773,7 +2795,7 @@
    "symbol": "asdf",
    "name": "asdf",
    "mint": "F8SWURuoe84W53FgrPadbkkKQRWAu1HhcE6N4sQEpump",
-   "age_s": 58,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2791,7 +2813,7 @@
    "symbol": "FUCK",
    "name": "OFFICIAL FUCK CRYPTO",
    "mint": "NyP5uHvWaHJi7M2DCafK5a85188umKBCFLah7g3pump",
-   "age_s": 65,
+   "age_s": 99,
    "sol_in": 0.09,
    "buys": 3,
    "sells": 2,
@@ -2809,7 +2831,7 @@
    "symbol": "BEET",
    "name": "Beetle Field",
    "mint": "Ag3p3mvfvETsAV7wCtmn83Yyqkj15XGM3FxcSLrdd6e4",
-   "age_s": 65,
+   "age_s": 99,
    "sol_in": 0.05,
    "buys": 2,
    "sells": 1,
@@ -2827,49 +2849,13 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "BfRtUNLcNSCuZiwE98mcN8r59BuiqbQUS4GVJJXJpump",
-   "age_s": 86,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "asdf",
-   "name": "asdf",
-   "mint": "6CQsMG2xRnMU8Wwd2ouHkKTKfmtmQhPrtpnfk4szpump",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "vrl",
-   "name": "VRL",
-   "mint": "FZofTUteKeEr22DBuBLPRUGB7osBzGQjWfMuui7DmQ2X",
-   "age_s": 176,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
