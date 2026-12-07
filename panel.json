@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:59:48Z",
+ "updated": "2026-12-07T19:00:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 2452,
+  "flagged": 2453,
   "checked": 0,
   "filtered": 0,
-  "lines": 4471,
+  "lines": 4473,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MIM",
-   "why": "snipe",
-   "t": "2026-12-07T18:57:18Z"
-  },
   {
    "coin": "ETOX",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "ADWD",
    "why": "snipe",
    "t": "2026-12-07T18:58:55Z"
+  },
+  {
+   "coin": "Altair",
+   "why": "snipe",
+   "t": "2026-12-07T19:00:10Z"
   }
  ],
  "curve": [
-  [
-   1796633942,
-   48.9
-  ],
   [
    1796634002,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796669934,
    48.9
+  ],
+  [
+   1796669994,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T18:13:09Z",
-   "time": "19:13:09",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 43.6 a minute · 0 watched · 39 rejected (mayhem mode 19, snipe not bought: only to size 14, serial launcher 5)",
-   "n": 4272
-  },
-  {
-   "t": "2026-12-07T18:13:11Z",
-   "time": "19:13:11",
-   "agent": "SCANNER",
-   "coin": "Aura",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 4273
-  },
   {
    "t": "2026-12-07T18:13:30Z",
    "time": "19:13:30",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 14 rejected (snipe not bought: only to size 9, serial launcher 2, mayhem mode 2)",
    "n": 4471
+  },
+  {
+   "t": "2026-12-07T19:00:00Z",
+   "time": "20:00:00",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape 2026-12-07T18 · 11856 lines (8824 curve readings) · 2.0 MB · 633 coins",
+   "n": 4472
+  },
+  {
+   "t": "2026-12-07T19:00:10Z",
+   "time": "20:00:10",
+   "agent": "SCANNER",
+   "coin": "Altair",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 7.2 SOL in · +53% since the create · mcap 44 SOL",
+   "n": 4473
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 54 watched · ws off · odd curve readings 2755 (538 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 55 watched · ws off · odd curve readings 2755 (538 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1818,
-    "last_event_age_s": 26.5,
+    "events": 1821,
+    "last_event_age_s": 0.8,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19299,
+    "events": 19424,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 967,
-    "last_event_age_s": 34.2,
+    "events": 970,
+    "last_event_age_s": 0.1,
     "errors": 115,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
-  "watching": 0,
-  "followed": 9,
+  "creates_per_min": 5.0,
+  "watching": 1,
+  "followed": 10,
   "odd_readings": 2755,
   "odd_coins": 538
  },
@@ -4585,30 +4585,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10657,
+   "sent": 10693,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10657,
+   "sent": 10693,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "EXIT",
+   "name": "Exit Liquidity",
+   "mint": "DgQosZdw2fyFhQfYTdQ2V9TAUayMNDu31qzc8fyVco8M",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": "https://x.com/pumpdotfun",
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "mcat",
+   "name": "meta cat",
+   "mint": "3RDVaNxKNeHUJ8P622eXrheo5JfPJd3ZvPWRuiDTGmvL",
+   "age_s": 10,
+   "sol_in": -6.76,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -32.5,
+   "mcap_sol": 30.1,
+   "dev_pct": 22.4,
+   "big_sell": 6.76,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "Altair",
+   "name": "Altair Intellect",
+   "mint": "ESEP2PnpdXB9QjSXLeVB61YVT3P4KsNph2CtGkzBpump",
+   "age_s": 12,
+   "sol_in": 7.05,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 52.0,
+   "mcap_sol": 43.3,
+   "dev_pct": 1.0,
+   "big_sell": 0.27,
+   "x": "https://x.com/AltairIntellect",
+   "tg": false,
+   "web": "https://altairintellect.ai/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "LL",
    "name": "LOSER",
    "mint": "HH4bnMGEG6chu7r88hAi4AcfBWLpeiW6PeZHeeqmpump",
-   "age_s": 34,
-   "sol_in": 0.01,
+   "age_s": 67,
+   "sol_in": -1.47,
    "buys": 2,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 30.8,
+   "sells": 1,
+   "rise_pct": -9.1,
+   "mcap_sol": 28.0,
    "dev_pct": 5.0,
-   "big_sell": 0.0,
+   "big_sell": 1.48,
    "x": false,
    "tg": false,
    "web": false,
@@ -4619,7 +4673,7 @@
    "symbol": "ADWD",
    "name": "dawd",
    "mint": "4rS1nUnF66ToFDPrc6m7tMx6LiJaZfJLzCs1PzAkpair",
-   "age_s": 54,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4637,9 +4691,9 @@
    "symbol": "Vibevestin",
    "name": "Vibevesting",
    "mint": "8ipfSB8kAQJpqyaKmTmm98cyfuRoUB7aVMTx4iBApump",
-   "age_s": 66,
+   "age_s": 99,
    "sol_in": 2.48,
-   "buys": 5,
+   "buys": 6,
    "sells": 4,
    "rise_pct": 15.6,
    "mcap_sol": 39.0,
@@ -4655,7 +4709,7 @@
    "symbol": "POR",
    "name": "Pump Or Rug",
    "mint": "DXqbcg36KTdmbdRdk7HmmaJWqu1Yg9FYT9Jo9Mvwpump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.24,
    "buys": 6,
    "sells": 13,
@@ -4673,7 +4727,7 @@
    "symbol": "COPEX",
    "name": "CopeX",
    "mint": "7JyHJVfZ7f8gE2ufDQKBHNMSGcdp62vU9B6Zx3P2pump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.29,
    "buys": 3,
    "sells": 0,
@@ -4691,10 +4745,10 @@
    "symbol": "FAFO",
    "name": "Fuck Around & Find Out",
    "mint": "2vp6tCrzdfE1PEXPSMxrMeiNoTqRCqq7YyVWR9t2pump",
-   "age_s": 121,
+   "age_s": 154,
    "sol_in": 0.53,
    "buys": 5,
-   "sells": 3,
+   "sells": 4,
    "rise_pct": 3.6,
    "mcap_sol": 29.5,
    "dev_pct": 1.0,
@@ -4709,7 +4763,7 @@
    "symbol": "Doge Pepe",
    "name": "Doge Pepe",
    "mint": "3wLyP3ZLYhKH9ySuKr1GJiMfaVoSoSjb6yJ74wFYpump",
-   "age_s": 124,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4781,7 @@
    "symbol": "DOG",
    "name": "Dog",
    "mint": "4CEft6MzSNEmoAS4aGYVBnuMfeEcL99MM3HKHXBXbphx",
-   "age_s": 129,
+   "age_s": 162,
    "sol_in": -0.01,
    "buys": 6,
    "sells": 5,
@@ -4736,42 +4790,6 @@
    "dev_pct": 0.2,
    "big_sell": 0.56,
    "x": "https://x.com/Yoda4ever",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ETOX",
-   "name": "eTooX",
-   "mint": "35y2GYxcuY21pwaFQ9sbGXJBH3JRap13Aww2nd4upump",
-   "age_s": 148,
-   "sol_in": 0.02,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MIM",
-   "name": "Magic Internet Money",
-   "mint": "DGj1ZZa3Psavj5GiuLzbutZb38ExT2kvXwEYucAxpump",
-   "age_s": 151,
-   "sol_in": 35.0,
-   "buys": 91,
-   "sells": 47,
-   "rise_pct": 241.0,
-   "mcap_sol": 181.0,
-   "dev_pct": 29.4,
-   "big_sell": 4.37,
-   "x": "https://x.com/esotericpigeon/status/2130010952204521503?a=A9qUqCpiWWaXW57AYXI",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
