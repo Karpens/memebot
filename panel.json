@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:05:05Z",
+ "updated": "2026-12-07T08:05:39Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 969,
+  "flagged": 971,
   "checked": 0,
   "filtered": 0,
-  "lines": 1864,
+  "lines": 1866,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LIVE",
-   "why": "snipe",
-   "t": "2026-12-07T07:57:24Z"
-  },
-  {
-   "coin": "AEGIS",
-   "why": "snipe",
-   "t": "2026-12-07T07:58:49Z"
-  },
   {
    "coin": "KOTA",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "NEXUS",
    "why": "snipe",
    "t": "2026-12-07T08:05:03Z"
+  },
+  {
+   "coin": "KNOX",
+   "why": "snipe",
+   "t": "2026-12-07T08:05:25Z"
+  },
+  {
+   "coin": "ponzi",
+   "why": "snipe",
+   "t": "2026-12-07T08:05:32Z"
   }
  ],
  "curve": [
@@ -2262,24 +2262,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-07T07:01:18Z",
-   "time": "08:01:18",
-   "agent": "SCANNER",
-   "coin": "BigTrout",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1665
-  },
-  {
-   "t": "2026-12-07T07:02:00Z",
-   "time": "08:02:00",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 10.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 3, mayhem mode 2)",
-   "n": 1666
-  },
-  {
    "t": "2026-12-07T07:03:01Z",
    "time": "08:03:01",
    "agent": "SCANNER",
@@ -4060,6 +4042,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.1 s after the create · 3.1 SOL in · +19% since the create · mcap 42 SOL",
    "n": 1864
+  },
+  {
+   "t": "2026-12-07T08:05:25Z",
+   "time": "09:05:25",
+   "agent": "SCANNER",
+   "coin": "KNOX",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 27.7 SOL in · +261% since the create · mcap 107 SOL",
+   "n": 1865
+  },
+  {
+   "t": "2026-12-07T08:05:32Z",
+   "time": "09:05:32",
+   "agent": "SCANNER",
+   "coin": "ponzi",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 17.3 SOL in · +149% since the create · mcap 70 SOL",
+   "n": 1866
   }
  ],
  "nights": [
@@ -4280,7 +4280,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1020 (222 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 1020 (222 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4288,15 +4288,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 914,
-    "last_event_age_s": 2.6,
+    "events": 917,
+    "last_event_age_s": 0.2,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20812,
+    "events": 20850,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4304,8 +4304,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 495,
-    "last_event_age_s": 2.5,
+    "events": 497,
+    "last_event_age_s": 7.4,
     "errors": 13,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4318,9 +4318,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
-  "watching": 0,
-  "followed": 8,
+  "creates_per_min": 3.6,
+  "watching": 1,
+  "followed": 11,
   "odd_readings": 1020,
   "odd_coins": 222
  },
@@ -4369,28 +4369,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12322,
+   "sent": 12359,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12327,
+   "sent": 12364,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Mayhem",
+   "name": "The Camel",
+   "mint": "EJyiQw7yFwus2yEd4URAdCM1BAJoMwk4aGwmCkwCpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 62.4,
+   "dev_pct": 35.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "ponzi",
+   "name": "ponzicoin",
+   "mint": "5WKqdV11y7BTPFKDNyr3oUA23P2pfdoAnFPZFeGBpump",
+   "age_s": 7,
+   "sol_in": 17.59,
+   "buys": 5,
+   "sells": 1,
+   "rise_pct": 151.6,
+   "mcap_sol": 70.4,
+   "dev_pct": 0.0,
+   "big_sell": 1.69,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "KNOX",
+   "name": "Knox",
+   "mint": "2BEA5TuvJd28mCn3ZwHqoZ1vHFfMJdeD1HB4QrUJpump",
+   "age_s": 15,
+   "sol_in": 26.76,
+   "buys": 5,
+   "sells": 9,
+   "rise_pct": 248.8,
+   "mcap_sol": 103.1,
+   "dev_pct": 2.9,
+   "big_sell": 1.51,
+   "x": "https://x.com/qknoxfun",
+   "tg": false,
+   "web": "https://qknox.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "NEXUS",
    "name": "Nexus",
    "mint": "HDT72fRhm1hxAS64uk1UAXrNyzpwPf3bNr7VQgT2pump",
-   "age_s": 2,
-   "sol_in": -3.31,
+   "age_s": 36,
+   "sol_in": -3.78,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": -18.7,
-   "mcap_sol": 28.8,
+   "sells": 3,
+   "rise_pct": -21.1,
+   "mcap_sol": 28.0,
    "dev_pct": 12.0,
    "big_sell": 14.54,
    "x": "https://x.com/nexusapisol",
@@ -4403,7 +4457,7 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "DnALQHroFFNyHHUbbBESPdT3x9nBpRxRttH8mBP5pump",
-   "age_s": 9,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4421,7 +4475,7 @@
    "symbol": "PESOMIL",
    "name": "Peso Millionaire",
    "mint": "BjQXCsVo8oHk8HBPYy4eeAZxJUjZN5WoRWCyHbi5Cns1",
-   "age_s": 18,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4439,7 +4493,7 @@
    "symbol": "NEXUS",
    "name": "Nexus",
    "mint": "4fwmyxVvdwZm3oovJ4xRMuQm7dA11ozKctJsrErGpump",
-   "age_s": 31,
+   "age_s": 65,
    "sol_in": -3.78,
    "buys": 0,
    "sells": 4,
@@ -4457,7 +4511,7 @@
    "symbol": "ASS",
    "name": "ASS",
    "mint": "3khXwwyLVYmkEZULkkiQ7hzXV6Fzdnc8zjnaBSfzpump",
-   "age_s": 88,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4475,7 +4529,7 @@
    "symbol": "Carpenter",
    "name": "Sabrina Carpenter",
    "mint": "H9UaJTZ9vxACU1Koo8yPr7ZPLSrzBFidKTqEUnhu3XFX",
-   "age_s": 90,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4493,7 +4547,7 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "mint": "9BFa3JJGwUKA2TcLrdfM6rY6daMZ9y2WsMsJQYAbLrkg",
-   "age_s": 91,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4511,11 +4565,11 @@
    "symbol": "SGQI",
    "name": "Super Galactic Quantum Inu",
    "mint": "9PQV9Z4heNXLHGK7aVAZz4Dmvf4Lt4zgZwH1WLVtpump",
-   "age_s": 93,
-   "sol_in": -0.9,
+   "age_s": 127,
+   "sol_in": -0.93,
    "buys": 4,
-   "sells": 3,
-   "rise_pct": -5.7,
+   "sells": 4,
+   "rise_pct": -5.9,
    "mcap_sol": 28.1,
    "dev_pct": 3.4,
    "big_sell": 0.99,
@@ -4529,12 +4583,12 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "mint": "E8A66kmyTrtWPXCqaXFAcz24AnmftAfYtQk6NpDMpump",
-   "age_s": 110,
-   "sol_in": 0.12,
+   "age_s": 144,
+   "sol_in": -0.62,
    "buys": 9,
-   "sells": 26,
-   "rise_pct": 0.7,
-   "mcap_sol": 34.0,
+   "sells": 29,
+   "rise_pct": -3.8,
+   "mcap_sol": 32.5,
    "dev_pct": 9.6,
    "big_sell": 2.57,
    "x": "https://x.com/AxTrades32/status/2129849110023090360?a=5isEfSjT5OXPz32V-Qk&s=20",
@@ -4547,7 +4601,7 @@
    "symbol": "OverloadANT",
    "name": "OverloadANT",
    "mint": "ARKZD2eFbjYg4iJzC2ywACsfxFgDRD1qpSAjvz3P41jF",
-   "age_s": 114,
+   "age_s": 148,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4565,7 +4619,7 @@
    "symbol": "AVAAI",
    "name": "PUMP AVA AI",
    "mint": "3x1YPXaZQF5CaWhQXJ9YCvcma4a77RTQyX2ATvn9pump",
-   "age_s": 139,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
