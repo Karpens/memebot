@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:46:49Z",
+ "updated": "2026-12-07T02:47:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 461,
+  "flagged": 462,
   "checked": 0,
   "filtered": 0,
-  "lines": 847,
+  "lines": 850,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "KNOCKOFF",
-   "why": "snipe",
-   "t": "2026-12-07T02:41:37Z"
-  },
   {
    "coin": "MCCAIN",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "RIEMANN",
    "why": "snipe",
    "t": "2026-12-07T02:45:19Z"
+  },
+  {
+   "coin": "Pois",
+   "why": "snipe",
+   "t": "2026-12-07T02:47:16Z"
   }
  ],
  "curve": [
@@ -977,6 +977,10 @@
   [
    1796611560,
    48.9
+  ],
+  [
+   1796611620,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -985,33 +989,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T01:54:53Z",
-   "time": "02:54:53",
-   "agent": "SIZER",
-   "coin": "Simpsons",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 648
-  },
-  {
-   "t": "2026-12-07T01:55:48Z",
-   "time": "02:55:48",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.8 a minute · 0 watched · 16 rejected (mayhem mode 7, serial launcher 6, snipe not bought: only to size 3)",
-   "n": 649
-  },
-  {
-   "t": "2026-12-07T01:56:18Z",
-   "time": "02:56:18",
-   "agent": "SCANNER",
-   "coin": "DOUBLE",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · -0.0 SOL in · +0% since the create · mcap 33 SOL",
-   "n": 650
-  },
   {
    "t": "2026-12-07T01:56:34Z",
    "time": "02:56:34",
@@ -2784,6 +2761,33 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 16 rejected (snipe not bought: only to size 5, serial launcher 5, mayhem mode 5)",
    "n": 847
+  },
+  {
+   "t": "2026-12-07T02:47:14Z",
+   "time": "03:47:14",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (mayhem mode 5, snipe not bought: only to size 3, serial launcher 2)",
+   "n": 848
+  },
+  {
+   "t": "2026-12-07T02:47:16Z",
+   "time": "03:47:16",
+   "agent": "SCANNER",
+   "coin": "Pois",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 849
+  },
+  {
+   "t": "2026-12-07T02:47:16Z",
+   "time": "03:47:16",
+   "agent": "SIZER",
+   "coin": "Pois",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 850
   }
  ],
  "nights": [
@@ -3006,7 +3010,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 201 (102 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 201 (102 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3014,24 +3018,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1674,
-    "last_event_age_s": 46.4,
+    "events": 1678,
+    "last_event_age_s": 2.3,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17343,
+    "events": 17411,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 694,
-    "last_event_age_s": 88.0,
+    "connected": true,
+    "events": 696,
+    "last_event_age_s": 2.1,
     "errors": 34,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -3044,9 +3048,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 201,
   "odd_coins": 102
  },
@@ -3095,23 +3099,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13737,
+   "sent": 13768,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13739,
+   "sent": 13770,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Pois",
+   "name": "Pois",
+   "mint": "9qBcX7Jt4VTdVd4NGnBPkmcsUjMf8DBGYVNmiZ7Fpump",
+   "age_s": 2,
+   "sol_in": 0.13,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.9,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/DOGAINZ/status/1971070194492768506",
+   "tg": false,
+   "web": "https://x.com/abyglebops/status/1970901932018393349",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "ASCEND",
+   "name": "Project Ascend",
+   "mint": "CqDFsvM2wZPc3rUYe5BdRhC8X5bgJM7fWtqUpGg4fbTP",
+   "age_s": 5,
+   "sol_in": -6.16,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": -30.6,
+   "mcap_sol": 29.4,
+   "dev_pct": 20.1,
+   "big_sell": 3.81,
+   "x": "https://x.com/intelligentdog9/status/2129769667728199976",
+   "tg": false,
+   "web": "https://axiom.trade/token/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn?chain=sol&chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol,base",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "BPCATE",
+   "name": "Looksmax CATE",
+   "mint": "FV7Drbo1bjVWvRgimZoxWNuRYDacqKqoHGHc54BFpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "BTN",
+   "name": "BITCOINER",
+   "mint": "3ee4RLdRagqRhZV3tZabHbwfv6dhNSX9zNdgmXdhpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "GTG",
    "name": "Guess The Game",
    "mint": "HEgq4Z3q53sxfP54MrNYJk5ZWskMoB8gFXzv1hjpump",
-   "age_s": 46,
+   "age_s": 75,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3129,7 +3205,7 @@
    "symbol": "RIEMANN",
    "name": "Riemann Hypothesis",
    "mint": "8maoErtERPacDMwWQxDiffV77ypJk1sQxbTwF6atpump",
-   "age_s": 90,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3147,7 +3223,7 @@
    "symbol": "ST",
    "name": "supersonic tsunami",
    "mint": "UWbT6yLJqAwFHpHEmz9VubDudN6Q57CzW6ejJvqJ536",
-   "age_s": 99,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3165,7 +3241,7 @@
    "symbol": "CHAROC",
    "name": "Chaotic Rocket",
    "mint": "ETKtobPkmqmH86yXN7rbrh3zZm8vteo4JmDvVUVmpump",
-   "age_s": 101,
+   "age_s": 130,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3183,7 +3259,7 @@
    "symbol": "faucat",
    "name": "faucat",
    "mint": "H2aSt1vwUEdb4S2chQKgPkJcdLoo4P2DxtHZKMLFpump",
-   "age_s": 101,
+   "age_s": 130,
    "sol_in": -0.73,
    "buys": 2,
    "sells": 3,
@@ -3201,7 +3277,7 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "7XC6xoCMr9GS2X9gwsP478mF7fKGVLE4TXzsDWo3pump",
-   "age_s": 103,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3219,7 +3295,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FnTKqHConDmwRgCcqMZtUaYnexSUyz1vs1STq2y4pump",
-   "age_s": 131,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3237,53 +3313,17 @@
    "symbol": "Chud",
    "name": "Chud Cat",
    "mint": "14rzrA1A1Jafwqc2ENGKpkPjQAA6dCidiRPdLY2Xpump",
-   "age_s": 149,
-   "sol_in": -2.79,
-   "buys": 10,
+   "age_s": 178,
+   "sol_in": -2.56,
+   "buys": 11,
    "sells": 21,
-   "rise_pct": -15.8,
-   "mcap_sol": 30.2,
+   "rise_pct": -14.5,
+   "mcap_sol": 30.6,
    "dev_pct": 12.5,
    "big_sell": 2.57,
    "x": "https://x.com/CoachPatNFT/status/2129768944709820621",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ASCEND",
-   "name": "Project Ascend",
-   "mint": "AE9uJ3sFL2rcbSu2dtTXK8wx3S5g8xPEJhhtXL1Ypump",
-   "age_s": 155,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.8,
-   "dev_pct": 6.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "TAMAOWL",
-   "name": "Tama Owl",
-   "mint": "FzJuh1tgYUFvFJdeW3Pg2RzwEYjFGV6apC3nbobCpump",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.2,
-   "x": "https://x.com/muse3y5k/status/2129768886879072330",
-   "tg": false,
-   "web": "https://x.com/TamaZooPark/status/2129767850923663749",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
