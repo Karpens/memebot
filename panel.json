@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:42:36Z",
+ "updated": "2026-12-07T02:43:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 455,
+  "flagged": 456,
   "checked": 0,
   "filtered": 0,
-  "lines": 836,
+  "lines": 837,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ZOO",
-   "why": "snipe",
-   "t": "2026-12-07T02:36:08Z"
-  },
   {
    "coin": "HHOLE",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "MCCAIN",
    "why": "snipe",
    "t": "2026-12-07T02:42:09Z"
+  },
+  {
+   "coin": "Ascend",
+   "why": "snipe",
+   "t": "2026-12-07T02:42:52Z"
   }
  ],
  "curve": [
@@ -961,6 +961,10 @@
   [
    1796611320,
    48.9
+  ],
+  [
+   1796611380,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -969,15 +973,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T01:50:43Z",
-   "time": "02:50:43",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.2 a minute · 0 watched · 33 rejected (serial launcher 14, snipe not bought: only to size 10, mayhem mode 6)",
-   "n": 637
-  },
   {
    "t": "2026-12-07T01:51:22Z",
    "time": "02:51:22",
@@ -2768,6 +2763,15 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 4, serial launcher 4, mayhem mode 3)",
    "n": 836
+  },
+  {
+   "t": "2026-12-07T02:42:52Z",
+   "time": "03:42:52",
+   "agent": "SCANNER",
+   "coin": "Ascend",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 837
   }
  ],
  "nights": [
@@ -2990,7 +2994,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 200 (101 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 200 (101 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2998,26 +3002,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1655,
-    "last_event_age_s": 27.3,
+    "events": 1656,
+    "last_event_age_s": 18.2,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16669,
-    "last_event_age_s": 0.0,
+    "events": 16767,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 683,
-    "last_event_age_s": 26.7,
-    "errors": 32,
-    "last_error": "pf.jake-98f.workers.dev: HTTP 404"
+    "connected": false,
+    "events": 684,
+    "last_event_age_s": 18.0,
+    "errors": 33,
+    "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
   ],
   "strategies": [
@@ -3030,7 +3034,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 8,
+  "followed": 7,
   "odd_readings": 200,
   "odd_coins": 101
  },
@@ -3079,23 +3083,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13467,
+   "sent": 13504,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13469,
+   "sent": 13506,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Ascend",
+   "name": "Project Ascend",
+   "mint": "2Cqez4rDv6auiTjYs2Zif8zya6C4NKyK5orEzs1npump",
+   "age_s": 18,
+   "sol_in": -0.5,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -3.2,
+   "mcap_sol": 28.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.99,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "MCCAIN",
    "name": "Jared McCain",
    "mint": "4oV8qMiAFHPNeXCSW1uiUrezUTu6aGGfAsygd6izpump",
-   "age_s": 27,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3113,7 +3135,7 @@
    "symbol": "Jesus",
    "name": "So Did Jesus",
    "mint": "5wQJQjPooMeRerxURWihHgmsrBRi9R24fTmDhvRDpump",
-   "age_s": 46,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3131,14 +3153,14 @@
    "symbol": "CLAUDIA",
    "name": "Claudia",
    "mint": "EVqs2sYaSxErZMQgKpPHVUTGvJCsKFUZFJi4Tw1BRo8Z",
-   "age_s": 51,
-   "sol_in": 74.54,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 1000.3,
-   "mcap_sol": 353.7,
+   "age_s": 85,
+   "sol_in": 68.32,
+   "buys": 7,
+   "sells": 4,
+   "rise_pct": 875.9,
+   "mcap_sol": 313.7,
    "dev_pct": 7.2,
-   "big_sell": 0.28,
+   "big_sell": 4.94,
    "x": "https://x.com/i/status/2107646349873463492",
    "tg": false,
    "web": "https://github.com/anabologyco-maker",
@@ -3149,12 +3171,12 @@
    "symbol": "KNOCKOFF",
    "name": "Knockoff Cup",
    "mint": "EetTLbC8vEJhWRwr9Lgb5QZk6yJ4Xn1dFzRmVzepump",
-   "age_s": 59,
-   "sol_in": 7.52,
-   "buys": 32,
-   "sells": 15,
-   "rise_pct": 54.5,
-   "mcap_sol": 46.1,
+   "age_s": 93,
+   "sol_in": 6.56,
+   "buys": 43,
+   "sells": 26,
+   "rise_pct": 46.8,
+   "mcap_sol": 43.8,
    "dev_pct": 3.4,
    "big_sell": 1.26,
    "x": "https://x.com/KnockoffCup",
@@ -3167,7 +3189,7 @@
    "symbol": "TP",
    "name": "thielpill",
    "mint": "2cZqbwwRZQNCeyyxUifcaVeXFFgwzwdvgPwEHskGkYTM",
-   "age_s": 75,
+   "age_s": 109,
    "sol_in": -14.22,
    "buys": 2,
    "sells": 9,
@@ -3185,12 +3207,12 @@
    "symbol": "CLAUDIA",
    "name": "Claudia",
    "mint": "D39Gv2PBLNrtRAnAAMEJzozat1LQNVve2aa9gbaXsoYk",
-   "age_s": 92,
-   "sol_in": -1.81,
+   "age_s": 126,
+   "sol_in": -1.96,
    "buys": 5,
-   "sells": 1,
-   "rise_pct": -10.9,
-   "mcap_sol": 28.6,
+   "sells": 2,
+   "rise_pct": -11.8,
+   "mcap_sol": 28.4,
    "dev_pct": 7.2,
    "big_sell": 2.19,
    "x": "https://x.com/i/status/2107646349873463492",
@@ -3203,12 +3225,12 @@
    "symbol": "TN",
    "name": "TRENCHNITE",
    "mint": "6TekeVsMQZrMUjHkQLhWQ25NsmfQJJ7t2PgQEL7QpuMp",
-   "age_s": 109,
-   "sol_in": 25.54,
-   "buys": 54,
-   "sells": 52,
-   "rise_pct": 219.2,
-   "mcap_sol": 104.6,
+   "age_s": 143,
+   "sol_in": 16.91,
+   "buys": 65,
+   "sells": 71,
+   "rise_pct": 131.3,
+   "mcap_sol": 75.7,
    "dev_pct": 8.2,
    "big_sell": 7.66,
    "x": "https://x.com/PLAY_TRENCHNITE/status/2129767869739315610?a=mLaamlj_d19gzFHxnxk&s=20",
@@ -3221,7 +3243,7 @@
    "symbol": "ANIREVEAL",
    "name": "Anime Guessing Game",
    "mint": "6nJJcUP84mVNekUtZeppJiaavbhf879fCMDdS3NYpump",
-   "age_s": 128,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3239,7 +3261,7 @@
    "symbol": "Jesus",
    "name": "So Did Jesus",
    "mint": "9ZVqarEQ5qEwWWG4Qq2heyxkmi4zAF6picnDkP22pump",
-   "age_s": 136,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3252,42 +3274,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "CLAUDIA",
-   "name": "Claudia",
-   "mint": "J87ygQ4w9afEUgB8zeLdhvZ1M2sWWbpKTSBBh3XPSt6N",
-   "age_s": 160,
-   "sol_in": -1.99,
-   "buys": 7,
-   "sells": 2,
-   "rise_pct": -12.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 7.5,
-   "big_sell": 2.3,
-   "x": "https://x.com/i/status/2107646349873463492",
-   "tg": false,
-   "web": "https://github.com/anabologyco-maker",
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
-  },
-  {
-   "symbol": "POKOS",
-   "name": "POKOS LABS",
-   "mint": "kipADZXt55NDxtev7Uj1RHZALyNemt9SDqB6Ao9pump",
-   "age_s": 171,
-   "sol_in": 2.55,
-   "buys": 25,
-   "sells": 20,
-   "rise_pct": 15.1,
-   "mcap_sol": 43.6,
-   "dev_pct": 15.2,
-   "big_sell": 1.83,
-   "x": "https://x.com/Nostalgicgareth/status/2129767684044640768?a=SbWWZfigC9yi8SGnqYA&s=20",
-   "tg": false,
-   "web": "https://pokoslabs.pro/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
