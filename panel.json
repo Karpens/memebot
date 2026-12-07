@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:40:38Z",
+ "updated": "2026-12-07T01:41:08Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 319,
+  "flagged": 320,
   "checked": 0,
   "filtered": 0,
-  "lines": 600,
+  "lines": 601,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QSTOAT",
-   "why": "snipe",
-   "t": "2026-12-07T01:31:45Z"
-  },
   {
    "coin": "zoloft",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "NEST",
    "why": "snipe",
    "t": "2026-12-07T01:40:03Z"
+  },
+  {
+   "coin": "ELF",
+   "why": "snipe",
+   "t": "2026-12-07T01:41:05Z"
   }
  ],
  "curve": [
@@ -713,6 +713,10 @@
   [
    1796607600,
    48.9
+  ],
+  [
+   1796607660,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -721,15 +725,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T00:36:30Z",
-   "time": "01:36:30",
-   "agent": "SIZER",
-   "coin": "capmas",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 401
-  },
   {
    "t": "2026-12-07T00:36:55Z",
    "time": "01:36:55",
@@ -2520,6 +2515,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (mayhem mode 4, snipe not bought: only to size 3, serial launcher 2)",
    "n": 600
+  },
+  {
+   "t": "2026-12-07T01:41:05Z",
+   "time": "02:41:05",
+   "agent": "SCANNER",
+   "coin": "ELF",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 3.6 SOL in · +25% since the create · mcap 37 SOL",
+   "n": 601
   }
  ],
  "nights": [
@@ -2742,7 +2746,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 160 (77 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 160 (77 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2750,15 +2754,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1280,
-    "last_event_age_s": 3.5,
+    "events": 1283,
+    "last_event_age_s": 3.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11339,
+    "events": 11384,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -2766,8 +2770,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 438,
-    "last_event_age_s": 3.5,
+    "events": 439,
+    "last_event_age_s": 3.9,
     "errors": 21,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -2780,9 +2784,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 160,
   "odd_coins": 77
  },
@@ -2831,23 +2835,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9511,
+   "sent": 9543,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9513,
+   "sent": 9545,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GROKTIMUS",
+   "name": "Groktimus",
+   "mint": "BTB5iEBXDCwKed2M3ejBUdWDva8UiAHUQZ92NJqfpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "ELF",
+   "name": "ELF",
+   "mint": "5RpdQ1pZ3DvgaiubU5rdmYBPus3wnah3PstXx7jbpump",
+   "age_s": 3,
+   "sol_in": 4.4,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 30.4,
+   "mcap_sol": 38.9,
+   "dev_pct": 3.4,
+   "big_sell": 0.02,
+   "x": "https://x.com/elftakeoverPF",
+   "tg": false,
+   "web": "https://elftakeover.lol/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Kpurr",
+   "name": "Kpurr",
+   "mint": "32ZWaXiWr6H1XmUcH4ngxyLR3tLSdA7esxMkfCfwpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "MAYBE",
    "name": "MAYBE",
    "mint": "GXPUUZCF6q8w1TJJwbisUzDkPzbZa92ZBBTRzybMpump",
-   "age_s": 3,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2865,7 +2923,7 @@
    "symbol": "NEST",
    "name": "Game Day Nest",
    "mint": "H9ACDpkBVUsbYacLXkStXVnFfuKQABnK4fxgw8Wspump",
-   "age_s": 36,
+   "age_s": 66,
    "sol_in": -3.35,
    "buys": 4,
    "sells": 4,
@@ -2883,7 +2941,7 @@
    "symbol": "BTC2",
    "name": "TEST BITCOIN 2",
    "mint": "6rA1YoNUVPmqrg9DKnqsFxEnhhWhtvHN9KAV6VrY8svk",
-   "age_s": 66,
+   "age_s": 96,
    "sol_in": 0.02,
    "buys": 3,
    "sells": 2,
@@ -2901,7 +2959,7 @@
    "symbol": "Diamond",
    "name": "Diamond",
    "mint": "DzpGQQrMt48JNLMAgzgp8Puhc2xqsYvgdSb3L6xapump",
-   "age_s": 69,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2919,7 +2977,7 @@
    "symbol": "VOTE NO",
    "name": "VOTE NO",
    "mint": "BwmnTi7huC3PvBimeJzKyL1ppGPCNGZQF3o2yhPzpump",
-   "age_s": 108,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2937,12 +2995,12 @@
    "symbol": "DIAMOND",
    "name": "Diamond",
    "mint": "2ELRpVewvpsN7xRCyXJMWPUgjfYnzskPD27reQzapump",
-   "age_s": 111,
-   "sol_in": 4.55,
-   "buys": 31,
-   "sells": 28,
-   "rise_pct": 31.5,
-   "mcap_sol": 39.2,
+   "age_s": 141,
+   "sol_in": 3.33,
+   "buys": 36,
+   "sells": 36,
+   "rise_pct": 22.6,
+   "mcap_sol": 36.6,
    "dev_pct": 3.4,
    "big_sell": 9.56,
    "x": "https://x.com/diamondpadfun",
@@ -2955,31 +3013,13 @@
    "symbol": "TWPILL",
    "name": "The White pill",
    "mint": "71RH2PTbqoXS9kaumEYkpW4Q2W5fA5b5tDV9ifUopump",
-   "age_s": 131,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 29.0,
    "dev_pct": 1.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GROKTIMUS",
-   "name": "Groktimus",
-   "mint": "HBjFS3BrVBKSH7KVxExjeZjErxTEedXqWEwG2ZVtpump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
