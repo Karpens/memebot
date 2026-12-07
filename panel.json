@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T04:52:18Z",
+ "updated": "2026-12-07T04:52:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 645,
   "checked": 0,
   "filtered": 0,
-  "lines": 1229,
+  "lines": 1230,
   "last_rug": null
  },
  "flags": [
@@ -1489,15 +1489,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T03:51:34Z",
-   "time": "04:51:34",
-   "agent": "SCANNER",
-   "coin": "QI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1.105e+05 is not 30 + real SOL 7.177e+04 (off +3.867e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 259 odd readings from 120 coins tonight",
-   "n": 1030
-  },
   {
    "t": "2026-12-07T03:51:34Z",
    "time": "04:51:34",
@@ -3288,6 +3279,15 @@
    "action": "feed",
    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
    "n": 1229
+  },
+  {
+   "t": "2026-12-07T04:52:48Z",
+   "time": "05:52:48",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
+   "n": 1230
   }
  ],
  "nights": [
@@ -3516,8 +3516,8 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 0,
-    "last_event_age_s": null,
+    "events": 1,
+    "last_event_age_s": 6.0,
     "errors": 0,
     "last_error": null
    },
@@ -3546,7 +3546,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 0.0,
+  "creates_per_min": 0.2,
   "watching": 0,
   "followed": 0,
   "odd_readings": 400,
@@ -3597,18 +3597,37 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13,
+   "sent": 50,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18,
+   "sent": 55,
    "errors": 0,
    "last_error": null
   }
  },
- "watch": [],
+ "watch": [
+  {
+   "symbol": "SATINU",
+   "name": "Satoshi Inu",
+   "mint": "yuzeRLmqWq7A5sNtEzhcgi4dmGsyazMGWwC4ZhEpump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  }
+ ],
  "strategies": [
   "new_pairs"
  ],
