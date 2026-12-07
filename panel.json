@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:20:23Z",
+ "updated": "2026-12-07T08:20:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 998,
+  "flagged": 999,
   "checked": 0,
   "filtered": 0,
-  "lines": 1934,
+  "lines": 1936,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "jeff",
-   "why": "snipe",
-   "t": "2026-12-07T08:15:00Z"
-  },
   {
    "coin": "ANSEM",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Samsung",
    "why": "snipe",
    "t": "2026-12-07T08:19:48Z"
+  },
+  {
+   "coin": "decembear",
+   "why": "snipe",
+   "t": "2026-12-07T08:20:38Z"
   }
  ],
  "curve": [
@@ -2322,24 +2322,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-07T07:22:12Z",
-   "time": "08:22:12",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 6 rejected (serial launcher 4, snipe not bought: only to size 2)",
-   "n": 1735
-  },
-  {
-   "t": "2026-12-07T07:22:35Z",
-   "time": "08:22:35",
-   "agent": "SCANNER",
-   "coin": "$1",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.8632 is not 30 + real SOL 0.08956 (off -29.23 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 977 odd readings from 207 coins tonight",
-   "n": 1736
-  },
-  {
    "t": "2026-12-07T07:22:47Z",
    "time": "08:22:47",
    "agent": "SCANNER",
@@ -4120,6 +4102,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 8, serial launcher 2, mayhem mode 1)",
    "n": 1934
+  },
+  {
+   "t": "2026-12-07T08:20:38Z",
+   "time": "09:20:38",
+   "agent": "SCANNER",
+   "coin": "decembear",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.8 SOL in · +6% since the create · mcap 30 SOL",
+   "n": 1935
+  },
+  {
+   "t": "2026-12-07T08:20:51Z",
+   "time": "09:20:51",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 9 rejected (snipe not bought: only to size 6, serial launcher 2, no bonding curve key 1)",
+   "n": 1936
   }
  ],
  "nights": [
@@ -4340,7 +4340,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1216 (245 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 1216 (245 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4348,15 +4348,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 987,
-    "last_event_age_s": 35.6,
+    "events": 988,
+    "last_event_age_s": 19.6,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23465,
+    "events": 23537,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4364,8 +4364,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 555,
-    "last_event_age_s": 35.5,
+    "events": 556,
+    "last_event_age_s": 19.3,
     "errors": 15,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4378,9 +4378,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 8,
   "odd_readings": 1216,
   "odd_coins": 245
  },
@@ -4429,26 +4429,44 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13299,
+   "sent": 13336,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13304,
+   "sent": 13341,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "decembear",
+   "name": "decembear",
+   "mint": "4aKHxf3ukgd4uRctTAmGntn1DMAXw7rCyXiVCkHhpump",
+   "age_s": 19,
+   "sol_in": 0.85,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 5.7,
+   "mcap_sol": 29.6,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/testerlabor_/status/2129853514033876994?a=2cjHQC5OfccpEQOhFBg&s=20",
+   "tg": false,
+   "web": "https://decembear.lol/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Samsung",
    "name": "SAMSUNG",
    "mint": "FJNbJr2b2pDNWULck2HdUpDTeNtQpj6kjNMsVeGuk6Kr",
-   "age_s": 35,
+   "age_s": 69,
    "sol_in": 0.18,
-   "buys": 4,
-   "sells": 1,
+   "buys": 5,
+   "sells": 2,
    "rise_pct": 1.1,
    "mcap_sol": 32.5,
    "dev_pct": 7.2,
@@ -4463,10 +4481,10 @@
    "symbol": "Samsung",
    "name": "SAMSUNG",
    "mint": "HvfAaNGpUwVeWzy6LcL1oDPoK9BdEX1nfbFbacK6rqCy",
-   "age_s": 56,
+   "age_s": 90,
    "sol_in": 0.16,
-   "buys": 5,
-   "sells": 1,
+   "buys": 6,
+   "sells": 2,
    "rise_pct": 1.0,
    "mcap_sol": 32.5,
    "dev_pct": 7.2,
@@ -4481,12 +4499,12 @@
    "symbol": "Million",
    "name": "Make Me a Million",
    "mint": "9pniUqnJUqmioChcSE9k2NeW8TnfgGVXF3sPBajmpump",
-   "age_s": 84,
-   "sol_in": -7.77,
-   "buys": 15,
-   "sells": 41,
-   "rise_pct": -36.8,
-   "mcap_sol": 28.2,
+   "age_s": 118,
+   "sol_in": -7.62,
+   "buys": 16,
+   "sells": 42,
+   "rise_pct": -36.2,
+   "mcap_sol": 28.5,
    "dev_pct": 22.4,
    "big_sell": 5.31,
    "x": "https://x.com/ZzzzzSol/status/2129853162492137541",
@@ -4499,7 +4517,7 @@
    "symbol": "Samsung",
    "name": "SAMSUNG",
    "mint": "CatfApFS1snmaJ6PF6v23obyF56YK2Lfq71QE3hs1e1w",
-   "age_s": 92,
+   "age_s": 126,
    "sol_in": -1.9,
    "buys": 5,
    "sells": 1,
@@ -4517,12 +4535,12 @@
    "symbol": "Popdog",
    "name": "Popdog",
    "mint": "C39jyGXQ2xxFhBDDALYKFGa4h6vDEeH4fKNeXhjXpump",
-   "age_s": 108,
-   "sol_in": 64.08,
-   "buys": 53,
-   "sells": 48,
-   "rise_pct": 841.2,
-   "mcap_sol": 280.8,
+   "age_s": 142,
+   "sol_in": 61.69,
+   "buys": 67,
+   "sells": 62,
+   "rise_pct": 794.6,
+   "mcap_sol": 266.9,
    "dev_pct": 3.4,
    "big_sell": 6.72,
    "x": "https://x.com/Xavierbfb/status/2129852836062335110?a=8sgLO8Gwh6AxEFI-IWc&s=20",
@@ -4535,11 +4553,11 @@
    "symbol": "Samsung",
    "name": "SAMSUNG",
    "mint": "72cnyxvQ7om5meTZLUgwRLctUNFFwMkqSrS6Ew9HrP74",
-   "age_s": 116,
-   "sol_in": -1.93,
+   "age_s": 150,
+   "sol_in": -1.96,
    "buys": 6,
-   "sells": 2,
-   "rise_pct": -11.7,
+   "sells": 3,
+   "rise_pct": -11.8,
    "mcap_sol": 28.4,
    "dev_pct": 7.2,
    "big_sell": 2.19,
@@ -4553,7 +4571,7 @@
    "symbol": "IFONLY",
    "name": "Ifonly",
    "mint": "9RNWiaP9ZUYDCFibekwSKtW8ZdUi7dm9K5ZdVP6Uon1y",
-   "age_s": 129,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4571,7 +4589,7 @@
    "symbol": "INSANE",
    "name": "HELLO IS THIS NOT INSANE???",
    "mint": "55uknNtCQ1ZMpRPvP6F591XTqjmjpuDhSqKnZ1zEB5w",
-   "age_s": 140,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4584,60 +4602,6 @@
    "web": false,
    "status": "rejected: serial launcher: 12 more coins in 60 min",
    "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "MOMMY",
-   "name": "MOMMY COIN",
-   "mint": "7mMi6i8463Q7o6YpuiUGDxteW2WiM8JKgJ4Au4PKpump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "AREA",
-   "name": "getarea.app",
-   "mint": "73kmu9c8bHsRGtW1kagWn2R4TfGpgY6pvcoNp6iHpump",
-   "age_s": 167,
-   "sol_in": 1.38,
-   "buys": 7,
-   "sells": 9,
-   "rise_pct": 9.2,
-   "mcap_sol": 31.6,
-   "dev_pct": 1.7,
-   "big_sell": 1.46,
-   "x": "https://x.com/getareaapp",
-   "tg": false,
-   "web": "https://getarea.app/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Struggle",
-   "name": "Struggle Cat",
-   "mint": "DqDChRJdHEi8U56dmMDk8PX18YcHuZdpWGG3D9z9pump",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 6,
-   "sells": 5,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.89,
-   "x": "https://x.com/rorymoon_2/status/2129852666390200749",
-   "tg": false,
-   "web": "https://x.com/Meowversetwt/status/2125726223628148754?a=O-Qr7_Mo485DELFWiG8&s=20",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
