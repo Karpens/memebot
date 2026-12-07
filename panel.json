@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:39:00Z",
+ "updated": "2026-12-07T01:39:33Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 317,
+  "flagged": 318,
   "checked": 0,
   "filtered": 0,
-  "lines": 596,
+  "lines": 597,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "S◎Lmates",
-   "why": "snipe",
-   "t": "2026-12-07T01:31:18Z"
-  },
   {
    "coin": "DIAMONDPAD",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DIAMOND",
    "why": "snipe",
    "t": "2026-12-07T01:38:46Z"
+  },
+  {
+   "coin": "BTC2",
+   "why": "snipe",
+   "t": "2026-12-07T01:39:32Z"
   }
  ],
  "curve": [
@@ -717,15 +717,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T00:35:33Z",
-   "time": "01:35:33",
-   "agent": "SCANNER",
-   "coin": "HTML",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 10.6 SOL in · +78% since the create · mcap 56 SOL",
-   "n": 397
-  },
   {
    "t": "2026-12-07T00:35:46Z",
    "time": "01:35:46",
@@ -2516,6 +2507,15 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 596
+  },
+  {
+   "t": "2026-12-07T01:39:32Z",
+   "time": "02:39:32",
+   "agent": "SCANNER",
+   "coin": "BTC2",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 597
   }
  ],
  "nights": [
@@ -2746,24 +2746,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1276,
-    "last_event_age_s": 10.7,
+    "events": 1278,
+    "last_event_age_s": 1.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11206,
-    "last_event_age_s": 1.6,
+    "events": 11256,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 435,
-    "last_event_age_s": 10.5,
+    "events": 436,
+    "last_event_age_s": 1.7,
     "errors": 21,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -2776,9 +2776,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 19.0,
+  "creates_per_min": 19.2,
   "watching": 0,
-  "followed": 2,
+  "followed": 3,
   "odd_readings": 160,
   "odd_coins": 77
  },
@@ -2827,23 +2827,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9407,
+   "sent": 9442,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9409,
+   "sent": 9444,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BTC2",
+   "name": "TEST BITCOIN 2",
+   "mint": "6rA1YoNUVPmqrg9DKnqsFxEnhhWhtvHN9KAV6VrY8svk",
+   "age_s": 1,
+   "sol_in": 0.02,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Diamond",
+   "name": "Diamond",
+   "mint": "DzpGQQrMt48JNLMAgzgp8Puhc2xqsYvgdSb3L6xapump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.0,
+   "dev_pct": 1.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "VOTE NO",
    "name": "VOTE NO",
    "mint": "BwmnTi7huC3PvBimeJzKyL1ppGPCNGZQF3o2yhPzpump",
-   "age_s": 10,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2861,12 +2897,12 @@
    "symbol": "DIAMOND",
    "name": "Diamond",
    "mint": "2ELRpVewvpsN7xRCyXJMWPUgjfYnzskPD27reQzapump",
-   "age_s": 13,
-   "sol_in": 16.33,
-   "buys": 5,
-   "sells": 7,
-   "rise_pct": 133.2,
-   "mcap_sol": 69.6,
+   "age_s": 46,
+   "sol_in": 16.79,
+   "buys": 20,
+   "sells": 13,
+   "rise_pct": 137.7,
+   "mcap_sol": 70.9,
    "dev_pct": 3.4,
    "big_sell": 4.36,
    "x": "https://x.com/diamondpadfun",
@@ -2879,7 +2915,7 @@
    "symbol": "TWPILL",
    "name": "The White pill",
    "mint": "71RH2PTbqoXS9kaumEYkpW4Q2W5fA5b5tDV9ifUopump",
-   "age_s": 33,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2897,7 +2933,7 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "HBjFS3BrVBKSH7KVxExjeZjErxTEedXqWEwG2ZVtpump",
-   "age_s": 61,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2915,7 +2951,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "B188dZM5fXzp2aHaNAHEPgt4MhAhYmBYNf5bMFVopump",
-   "age_s": 82,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2933,7 +2969,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "BCaMFKsz4VN4JUi3XCnugo3XCPqxcyjg59B6b7TNpump",
-   "age_s": 90,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2951,7 +2987,7 @@
    "symbol": "BitcoinCat",
    "name": "Bitcoin Cat",
    "mint": "8S3uusxv2r29rqyvBEgYFtxAVAimhUePT1j4uCq4pump",
-   "age_s": 96,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2969,7 +3005,7 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "6RBCVpgV1gcTdwoLCbdhcHrSNctiFKYhpYZexDY8pump",
-   "age_s": 100,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2987,25 +3023,7 @@
    "symbol": "BitcoinCat",
    "name": "Bitcoin Cat",
    "mint": "6HnpMRyBSwd6ZBCvh6EMRGUSGqw2SPscALeRBDHfpump",
-   "age_s": 117,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.0,
-   "dev_pct": 1.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "BitcoinCat",
-   "name": "Bitcoin Cat",
-   "mint": "GLN7Sg8qyXLKymfDAhtH86bRLJ6f46A3DCgVJ1Ffpump",
-   "age_s": 154,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
