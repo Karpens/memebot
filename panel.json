@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:50:25Z",
+ "updated": "2026-12-07T05:50:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 754,
+  "flagged": 755,
   "checked": 0,
   "filtered": 0,
-  "lines": 1441,
+  "lines": 1443,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CMC",
-   "why": "snipe",
-   "t": "2026-12-07T05:45:51Z"
-  },
   {
    "coin": "Archer",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "STEWQUID",
    "why": "snipe",
    "t": "2026-12-07T05:48:07Z"
+  },
+  {
+   "coin": "GLOPIGE",
+   "why": "snipe",
+   "t": "2026-12-07T05:50:40Z"
   }
  ],
  "curve": [
@@ -1721,24 +1721,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T04:56:14Z",
-   "time": "05:56:14",
-   "agent": "SCANNER",
-   "coin": "squig",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 12.9 SOL in · +104% since the create · mcap 58 SOL",
-   "n": 1242
-  },
-  {
-   "t": "2026-12-07T04:56:50Z",
-   "time": "05:56:50",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.2 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, mayhem mode 3)",
-   "n": 1243
-  },
   {
    "t": "2026-12-07T04:57:22Z",
    "time": "05:57:22",
@@ -3520,6 +3502,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 4 rejected (snipe not bought: only to size 2, serial launcher 1, mayhem mode 1)",
    "n": 1441
+  },
+  {
+   "t": "2026-12-07T05:50:40Z",
+   "time": "06:50:40",
+   "agent": "SCANNER",
+   "coin": "GLOPIGE",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 8.0 SOL in · +53% since the create · mcap 54 SOL",
+   "n": 1442
+  },
+  {
+   "t": "2026-12-07T05:50:40Z",
+   "time": "06:50:40",
+   "agent": "SIZER",
+   "coin": "GLOPIGE",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1443
   }
  ],
  "nights": [
@@ -3748,15 +3748,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 248,
-    "last_event_age_s": 77.6,
+    "events": 250,
+    "last_event_age_s": 14.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6197,
+    "events": 6248,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3764,8 +3764,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 162,
-    "last_event_age_s": 138.5,
+    "events": 163,
+    "last_event_age_s": 14.0,
     "errors": 6,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3778,9 +3778,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 3,
+  "followed": 2,
   "odd_readings": 687,
   "odd_coins": 176
  },
@@ -3829,23 +3829,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3723,
+   "sent": 3753,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3728,
+   "sent": 3758,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GLOPIGE",
+   "name": "Glossy Pigeon",
+   "mint": "AWTeozZ9u1TcW7ai4MT6uBJSw6yMEXdBbJQGCnKRpump",
+   "age_s": 14,
+   "sol_in": -3.09,
+   "buys": 3,
+   "sells": 3,
+   "rise_pct": -17.5,
+   "mcap_sol": 29.3,
+   "dev_pct": 12.0,
+   "big_sell": 8.47,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "ZPAD",
+   "name": "Zoompad",
+   "mint": "AZC1ALiGorJDd4c5B7YczrsU7dRX18xgomZGhnvXj89d",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "GOON",
    "name": "GOONER",
    "mint": "FkgVq8DUy2vEEvMv14U4awZFiqV6mtiWsum59qbapump",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3863,7 +3899,7 @@
    "symbol": "STEWQUID",
    "name": "STEWQUID",
    "mint": "7evmKYmTgZ4tpXBvVty8ejULJMBEc8qT15xCnRSVpump",
-   "age_s": 138,
+   "age_s": 166,
    "sol_in": -0.87,
    "buys": 7,
    "sells": 5,
@@ -3876,42 +3912,6 @@
    "web": "https://hypursol.lol/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SILPEPP",
-   "name": "Silly Pepper",
-   "mint": "6TCxMN1a9aDS7zPrVcNeSwCK8ZEs2Pf2z3A5VcExpump",
-   "age_s": 166,
-   "sol_in": -3.69,
-   "buys": 3,
-   "sells": 3,
-   "rise_pct": -20.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 11.8,
-   "big_sell": 8.08,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "rud",
-   "name": "rud",
-   "mint": "CvCoj7J1eN5PeejbzZghWv8ra1pePTHpWMPzbqhpump",
-   "age_s": 173,
-   "sol_in": -2.87,
-   "buys": 17,
-   "sells": 23,
-   "rise_pct": -16.7,
-   "mcap_sol": 28.1,
-   "dev_pct": 9.6,
-   "big_sell": 4.62,
-   "x": "https://x.com/Milsaftermils/status/2129815050336485767",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
