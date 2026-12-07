@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T16:12:27Z",
+ "updated": "2026-12-07T16:13:09Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1934,
   "checked": 0,
   "filtered": 0,
-  "lines": 3623,
+  "lines": 3627,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796623922,
-   48.9
-  ],
   [
    1796623982,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796659887,
    48.9
+  ],
+  [
+   1796659974,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,42 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T15:21:53Z",
-   "time": "16:21:53",
-   "agent": "SCANNER",
-   "coin": "CARDPAD",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 12.2 SOL in · +96% since the create · mcap 57 SOL",
-   "n": 3424
-  },
-  {
-   "t": "2026-12-07T15:21:54Z",
-   "time": "16:21:54",
-   "agent": "SCANNER",
-   "coin": "POPPY",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 8.0 SOL in · +46% since the create · mcap 68 SOL",
-   "n": 3425
-  },
-  {
-   "t": "2026-12-07T15:22:05Z",
-   "time": "16:22:05",
-   "agent": "SCANNER",
-   "coin": "POPPY",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3426
-  },
-  {
-   "t": "2026-12-07T15:22:05Z",
-   "time": "16:22:05",
-   "agent": "SCANNER",
-   "coin": "POPPY",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3427
-  },
   {
    "t": "2026-12-07T15:22:05Z",
    "time": "16:22:05",
@@ -4276,6 +4240,42 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 11 rejected (mayhem mode 4, snipe not bought: last min of th 3, serial launcher 2)",
    "n": 3623
+  },
+  {
+   "t": "2026-12-07T16:12:54Z",
+   "time": "17:12:54",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 3624
+  },
+  {
+   "t": "2026-12-07T16:12:55Z",
+   "time": "17:12:55",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 3625
+  },
+  {
+   "t": "2026-12-07T16:12:57Z",
+   "time": "17:12:57",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest LIGHTWELL: no curve reading yet",
+   "n": 3626
+  },
+  {
+   "t": "2026-12-07T16:12:58Z",
+   "time": "17:12:58",
+   "agent": "SCANNER",
+   "coin": "LIGHTWELL",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.01199 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1904 odd readings from 417 coins tonight",
+   "n": 3627
   }
  ],
  "nights": [
@@ -4496,34 +4496,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 22 watched · ws off · odd curve readings 1903 (416 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 1904 (417 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 2921,
-    "last_event_age_s": 5.6,
-    "errors": 4,
-    "last_error": "silent for 90 s · reconnecting"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 12.3,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 28068,
-    "last_event_age_s": 0.1,
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 11.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1472,
-    "last_event_age_s": 5.4,
-    "errors": 123,
-    "last_error": "meta.changpengzhaotracker.com: HTTP 404"
+    "events": 1,
+    "last_event_age_s": 9.6,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4534,11 +4534,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 5,
-  "odd_readings": 1903,
-  "odd_coins": 416
+  "followed": 1,
+  "odd_readings": 1904,
+  "odd_coins": 417
  },
  "learner": {
   "samples": 182,
@@ -4585,95 +4585,23 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21711,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21710,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "Ret",
-   "name": "Ret",
-   "mint": "8FW6MTLPawFTCpXgfPuEGcZ7t7dHzqxqJmjo788bpump",
-   "age_s": 5,
-   "sol_in": 30.13,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 289.0,
-   "mcap_sol": 116.0,
-   "dev_pct": 3.4,
-   "big_sell": 6.93,
-   "x": "https://x.com/retonpf/status/2129972123313807518?a=m72LLOJ_lTawBRekXXQ&s=20",
-   "tg": false,
-   "web": "https://retcoin.fun/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "Ret",
-   "name": "Ret",
-   "mint": "BnKknudjkMY349jHiS6cMFJZvBXNUJnD9KS1oDqhpump",
-   "age_s": 22,
-   "sol_in": -1.54,
-   "buys": 3,
-   "sells": 12,
-   "rise_pct": -8.8,
-   "mcap_sol": 32.7,
-   "dev_pct": 12.6,
-   "big_sell": 2.59,
-   "x": "https://x.com/retonpf/status/2129972123313807518?a=m72LLOJ_lTawBRekXXQ&s=20",
-   "tg": false,
-   "web": "https://retcoin.fun/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "ANY",
-   "name": "AnyCard",
-   "mint": "C9mnkS65REDZTzzhxiV2w7SSt5WU1pFoe5hfkTF7CARD",
-   "age_s": 31,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "Poppy",
-   "name": "Justice For Poppy",
-   "mint": "ALUnraApsLH8f6dRhK15F7SSvWHaLEnFz1VFFVSW6phT",
-   "age_s": 49,
-   "sol_in": -7.53,
-   "buys": 9,
-   "sells": 29,
-   "rise_pct": -35.8,
-   "mcap_sol": 28.6,
-   "dev_pct": 22.4,
-   "big_sell": 9.48,
-   "x": "https://x.com/mrwhobob/status/2129961572542112203",
-   "tg": false,
-   "web": "https://www.instagram.com/p/B6CKAwCFciS/?hl=en&img_index=4",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "OWLCRYPTO",
-   "name": "OWL CRYPTO",
-   "mint": "CoofLsy5Ya1BdWYtvUQycKmRTT6KRiK3dyGKo73zPmpJ",
-   "age_s": 58,
+   "symbol": "LIGHTWELL",
+   "name": "Project Lightwell",
+   "mint": "HBtnZEApre9c1EmpyykQctLB8uhjhT1w4xejANF1rntB",
+   "age_s": 12,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4681,101 +4609,11 @@
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
-   "x": false,
+   "x": "https://twitter.com/IBM/status/2129972436317733195",
    "tg": false,
    "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "QHERON",
-   "name": "Kyber Heron",
-   "mint": "77mDZF3SwngkRhycAaePTLsK1De2iXmSDe7exSbxajqZ",
-   "age_s": 93,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 1.03,
-   "x": false,
-   "tg": false,
-   "web": "https://pqc.market/coin/q/77mDZF3SwngkRhycAaePTLsK1De2iXmSDe7exSbxajqZ",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "OWLCRYPTO",
-   "name": "OWL CRYPTO",
-   "mint": "jqfXjVGuM7zMiS4VFz4PCgNQsYP6qnDvVJGU4RXfNq5",
-   "age_s": 96,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SPEND",
-   "name": "SPEND",
-   "mint": "HyeqVP9g9kVvNGoQMbBpjcaaq99zptV3zcjcpoGxfwUp",
-   "age_s": 122,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/spndapp",
-   "tg": false,
-   "web": "https://spend.agentapp.fun/",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "9itfuRZ7vtVH2dUhUvRJ7sQ6J1PU5PutppsDqfhET3Je",
-   "age_s": 134,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "dead",
-   "name": "Dont mind the dead hookers",
-   "mint": "2A7eKkgzGqLZvQeChveuJb9bv9jQVj4UreeJrZ5qpump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
+   "status": "rejected: odd curve reading: virtual SOL 0.01199 is not 30 + real SOL 0 (off -29.99 SOL)",
+   "why": "odd curve reading: virtual SOL 0.01199 is not 30 + real SOL 0 (off -29.99 SOL)"
   }
  ],
  "strategies": [
