@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:45:22Z",
+ "updated": "2026-12-07T13:45:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1606,
+  "flagged": 1607,
   "checked": 0,
   "filtered": 0,
-  "lines": 3039,
+  "lines": 3041,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LOVECAT",
-   "why": "snipe",
-   "t": "2026-12-07T13:42:16Z"
-  },
   {
    "coin": "Schrödog",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "LAURA",
    "why": "snipe",
    "t": "2026-12-07T13:44:46Z"
+  },
+  {
+   "coin": "FATR",
+   "why": "snipe",
+   "t": "2026-12-07T13:45:40Z"
   }
  ],
  "curve": [
-  [
-   1796615100,
-   48.9
-  ],
   [
    1796615160,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796651067,
    48.9
+  ],
+  [
+   1796651127,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T12:52:10Z",
-   "time": "13:52:10",
-   "agent": "SCANNER",
-   "coin": "PoKoS",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1.61e+05 is not 30 + real SOL 0 (off +1.61e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1557 odd readings from 330 coins tonight",
-   "n": 2840
-  },
-  {
-   "t": "2026-12-07T12:52:36Z",
-   "time": "13:52:36",
-   "agent": "SCANNER",
-   "coin": "KATC",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.2 SOL in · +2% since the create · mcap 30 SOL",
-   "n": 2841
-  },
   {
    "t": "2026-12-07T12:52:38Z",
    "time": "13:52:38",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 2.0 SOL in · +10% since the create · mcap 57 SOL",
    "n": 3039
+  },
+  {
+   "t": "2026-12-07T13:45:30Z",
+   "time": "14:45:30",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 12 rejected (snipe not bought: only to size 7, serial launcher 4, mayhem mode 1)",
+   "n": 3040
+  },
+  {
+   "t": "2026-12-07T13:45:40Z",
+   "time": "14:45:40",
+   "agent": "SCANNER",
+   "coin": "FATR",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3041
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 1603 (348 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1603 (348 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1682,
-    "last_event_age_s": 14.5,
+    "events": 1683,
+    "last_event_age_s": 10.9,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15559,
+    "events": 15597,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 745,
-    "last_event_age_s": 14.3,
+    "events": 746,
+    "last_event_age_s": 10.6,
     "errors": 31,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4534,7 +4534,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.4,
   "watching": 0,
   "followed": 12,
   "odd_readings": 1603,
@@ -4585,30 +4585,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12318,
+   "sent": 12348,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12317,
+   "sent": 12347,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FATR",
+   "name": "FATTY REINDEER",
+   "mint": "EQY4vXXUAXDuRzp6hrVANT3f3hRXegfCvLzv15VVpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CI",
    "name": "Celebrity Inu",
    "mint": "5HNrM2NBWYzE7CWsUpAh1VTCoXWrGGTKqwFvLnWXpump",
-   "age_s": 14,
-   "sol_in": 16.15,
-   "buys": 12,
-   "sells": 3,
-   "rise_pct": 98.7,
-   "mcap_sol": 96.0,
+   "age_s": 42,
+   "sol_in": 23.26,
+   "buys": 28,
+   "sells": 15,
+   "rise_pct": 152.8,
+   "mcap_sol": 122.1,
    "dev_pct": 25.7,
-   "big_sell": 3.62,
+   "big_sell": 4.35,
    "x": "https://x.com/fadoorr/status/2129935144454643795",
    "tg": false,
    "web": false,
@@ -4619,7 +4637,7 @@
    "symbol": "LAURA",
    "name": "Laura VERDICT",
    "mint": "EXSgNJgifTDyTSZkkoaebPJtN4MzJGgD37Dned6apump",
-   "age_s": 25,
+   "age_s": 53,
    "sol_in": -9.21,
    "buys": 2,
    "sells": 5,
@@ -4637,10 +4655,10 @@
    "symbol": "LAURA",
    "name": "Laura VERDICT",
    "mint": "DRPnbsuXtCL2hK4jEr86WLB6Rx5UScYtrXQQpekSpump",
-   "age_s": 36,
+   "age_s": 64,
    "sol_in": -9.92,
    "buys": 8,
-   "sells": 8,
+   "sells": 9,
    "rise_pct": -42.8,
    "mcap_sol": 29.4,
    "dev_pct": 28.2,
@@ -4655,7 +4673,7 @@
    "symbol": "SMIRKCAT",
    "name": "Smirk Cat",
    "mint": "2vfoiKaTXyTHHSPSJmVfiXY5pvnxY9hJYQZCqHawpump",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": -9.29,
    "buys": 5,
    "sells": 6,
@@ -4673,7 +4691,7 @@
    "symbol": "Slingoor",
    "name": "The White Bull",
    "mint": "J4LJifERmm6WMD67pKBLs4Pf2781VfH8peRuQVtopump",
-   "age_s": 52,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4691,12 +4709,12 @@
    "symbol": "Gooby",
    "name": "Gooby",
    "mint": "AUsC55w1j9hcLGmv6A5JAMwmLR3R9E6ExVK1TL9Rpump",
-   "age_s": 62,
-   "sol_in": 8.29,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 60.6,
-   "mcap_sol": 47.9,
+   "age_s": 90,
+   "sol_in": 11.27,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 86.0,
+   "mcap_sol": 55.5,
    "dev_pct": 3.4,
    "big_sell": 0.0,
    "x": "https://x.com/KreekCraft/status/2129070683392999769",
@@ -4709,7 +4727,7 @@
    "symbol": "GOLAZO",
    "name": "Castillo Golazo",
    "mint": "7fhCYyYEi8JUcPt5nJWk1Uksckqi7Kjd5is4MbzBpump",
-   "age_s": 63,
+   "age_s": 91,
    "sol_in": -2.24,
    "buys": 2,
    "sells": 2,
@@ -4727,14 +4745,14 @@
    "symbol": "CAT",
    "name": "cat password",
    "mint": "4AjSrQhn6wqLkzXMaRqXcjrqXm9mK3PXXjqR1BQ5pump",
-   "age_s": 75,
-   "sol_in": 0.0,
+   "age_s": 103,
+   "sol_in": -0.4,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.7,
+   "sells": 2,
+   "rise_pct": -2.6,
+   "mcap_sol": 28.0,
    "dev_pct": 1.4,
-   "big_sell": 0.0,
+   "big_sell": 0.4,
    "x": "https://x.com/lisa_aiish/status/2129601966687011320?a=LmvGUCR_K8zT-yv6-8w&s=20",
    "tg": false,
    "web": "https://www.catpassword.com/",
@@ -4745,7 +4763,7 @@
    "symbol": "SMIRKCAT",
    "name": "Smirk Cat",
    "mint": "9zGQNZmWyt3kjdd9WahRYyJNhk9VpZUWXV3CpF71pump",
-   "age_s": 95,
+   "age_s": 123,
    "sol_in": -8.11,
    "buys": 11,
    "sells": 35,
@@ -4763,7 +4781,7 @@
    "symbol": "Peg",
    "name": "Pegcoin",
    "mint": "8KD3DJSsh1PaM4AfVZYc7AyTZa3ceXoxCTLA1nCA7nG5",
-   "age_s": 109,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4799,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "FNGtmZEyVrmXAC46tM38XnMcDTQBZyRdDdA4DZci8YBB",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4817,7 @@
    "symbol": "NINYOVY",
    "name": "Ninyovy",
    "mint": "NiNY2C9UmWjqE5EwkWg98M8vzpZnbJytPQopzr8NA79",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": -1.78,
    "buys": 4,
    "sells": 3,
@@ -4810,24 +4828,6 @@
    "x": "https://x.com/ninyovyio/status/2129918759019995705",
    "tg": "https://t.me/ninyovycommunity",
    "web": "https://github.com/ninyovyhq/ninyovy",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Schrödog",
-   "name": "Schrödog",
-   "mint": "GdN6ngwv3WuwWyij9R9qJJsCTafNkVUFiY5mB2z2pump",
-   "age_s": 176,
-   "sol_in": -0.0,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": "https://schroders.fun/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
