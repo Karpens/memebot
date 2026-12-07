@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:52:19Z",
+ "updated": "2026-12-07T12:52:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1489,
+  "flagged": 1491,
   "checked": 0,
   "filtered": 0,
-  "lines": 2840,
+  "lines": 2842,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QR",
-   "why": "snipe",
-   "t": "2026-12-07T12:46:40Z"
-  },
-  {
-   "coin": "Pokos",
-   "why": "snipe",
-   "t": "2026-12-07T12:46:48Z"
-  },
   {
    "coin": "MCS",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "PCAT",
    "why": "snipe",
    "t": "2026-12-07T12:52:04Z"
+  },
+  {
+   "coin": "KATC",
+   "why": "snipe",
+   "t": "2026-12-07T12:52:36Z"
+  },
+  {
+   "coin": "Amber",
+   "why": "snipe",
+   "t": "2026-12-07T12:52:38Z"
   }
  ],
  "curve": [
-  [
-   1796611920,
-   48.9
-  ],
   [
    1796611980,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796647887,
    48.9
+  ],
+  [
+   1796647947,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:50:27Z",
-   "time": "12:50:27",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.2 a minute · 0 watched · 21 rejected (snipe not bought: only to size 9, mayhem mode 7, serial launcher 4)",
-   "n": 2641
-  },
-  {
-   "t": "2026-12-07T11:50:47Z",
-   "time": "12:50:47",
-   "agent": "SCANNER",
-   "coin": "Satoshi",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1442 odd readings from 312 coins tonight",
-   "n": 2642
-  },
   {
    "t": "2026-12-07T11:51:28Z",
    "time": "12:51:28",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 1.61e+05 is not 30 + real SOL 0 (off +1.61e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1557 odd readings from 330 coins tonight",
    "n": 2840
+  },
+  {
+   "t": "2026-12-07T12:52:36Z",
+   "time": "13:52:36",
+   "agent": "SCANNER",
+   "coin": "KATC",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.2 SOL in · +2% since the create · mcap 30 SOL",
+   "n": 2841
+  },
+  {
+   "t": "2026-12-07T12:52:38Z",
+   "time": "13:52:38",
+   "agent": "SCANNER",
+   "coin": "Amber",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · -1.7 SOL in · -10% since the create · mcap 28 SOL",
+   "n": 2842
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1557 (330 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 1557 (330 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1431,
-    "last_event_age_s": 9.7,
+    "events": 1435,
+    "last_event_age_s": 10.5,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10506,
+    "events": 10553,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 555,
-    "last_event_age_s": 6.5,
+    "events": 559,
+    "last_event_age_s": 9.5,
     "errors": 27,
     "last_error": "drill.family: timeout after 2 s"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 8,
   "odd_readings": 1557,
   "odd_coins": 330
  },
@@ -4585,23 +4585,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8931,
+   "sent": 8968,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8930,
+   "sent": 8967,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Najha",
+   "name": "50M VIEWS CRAZY",
+   "mint": "ADd3RP17rhpkGp2GcHdkZc19P8vXcNboAs7aSHSCpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/DarwinXbt/status/2129913695333482751",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 17 more coins in 60 min",
+   "why": "serial launcher: 17 more coins in 60 min"
+  },
+  {
+   "symbol": "Amber",
+   "name": "Amber Summit",
+   "mint": "AmBEt3t8Jzp7aS42GzyfERhEThwUTb7mA9itsT7iUboD",
+   "age_s": 16,
+   "sol_in": -1.68,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -10.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 5.7,
+   "big_sell": 1.68,
+   "x": "https://x.com/ambersummitcoin/status/2129805217513592144",
+   "tg": "https://t.me/ambersummitportal",
+   "web": "https://github.com/ambersummit-labs/ambersummit",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "KATC",
+   "name": "katcoin",
+   "mint": "CbJQbaQHqhfdZourt9eNDxfswvTMyeRo6eynhMh3ibcJ",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.1,
+   "big_sell": 0.22,
+   "x": "https://x.com/catcoin",
+   "tg": "https://t.me/catcoincash",
+   "web": "https://catcoin.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "QT",
+   "name": "Quanttrezor",
+   "mint": "GAPhBBquYoMWcmzhnWzfAoMVakM9eDTNYrP7mDE5v84n",
+   "age_s": 23,
+   "sol_in": -2.94,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -17.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 9.6,
+   "big_sell": 2.96,
+   "x": "https://x.com/Quanttrezor",
+   "tg": false,
+   "web": "https://Quanttrezor.fun",
+   "status": "rejected: dump: 3.0 SOL sold",
+   "why": "dump: 3.0 SOL sold"
+  },
+  {
    "symbol": "PoKoS",
    "name": "PoKoS",
    "mint": "ExUV8GHRr2dFSXX6V8hiPLiXNZoPFRdUxyEE2yCHEa7o",
-   "age_s": 9,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,12 +4691,12 @@
    "symbol": "PCAT",
    "name": "pokos cat",
    "mint": "6seRtfBUYtzD4eH172DmUMVem1FVoHiBVdVumeHayJRc",
-   "age_s": 15,
-   "sol_in": 1.92,
-   "buys": 3,
+   "age_s": 50,
+   "sol_in": 4.64,
+   "buys": 4,
    "sells": 0,
-   "rise_pct": 13.2,
-   "mcap_sol": 31.7,
+   "rise_pct": 33.3,
+   "mcap_sol": 37.3,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4637,7 +4709,7 @@
    "symbol": "fsip",
    "name": "fat stoner in profit",
    "mint": "8PdJ442RtMasDAJu7yhdQk6nTLq7nZNQrfRKRBiMpump",
-   "age_s": 38,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4727,7 @@
    "symbol": "Punch",
    "name": "Punch",
    "mint": "EW1otvKezoDxv4icEdmHSzvYtQbtHxpkkheNkenqpump",
-   "age_s": 101,
+   "age_s": 136,
    "sol_in": -0.39,
    "buys": 1,
    "sells": 2,
@@ -4673,11 +4745,11 @@
    "symbol": "Silentmint",
    "name": "UseSilentMint",
    "mint": "GU2hub37ks6FjyyyuUws9Guo3NSbqt1SugnSRfZopump",
-   "age_s": 131,
-   "sol_in": -0.93,
+   "age_s": 166,
+   "sol_in": -0.96,
    "buys": 2,
-   "sells": 3,
-   "rise_pct": -5.9,
+   "sells": 4,
+   "rise_pct": -6.1,
    "mcap_sol": 28.0,
    "dev_pct": 3.3,
    "big_sell": 4.03,
