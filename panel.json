@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:16:14Z",
+ "updated": "2026-12-07T13:16:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1547,
+  "flagged": 1548,
   "checked": 0,
   "filtered": 0,
-  "lines": 2934,
+  "lines": 2935,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HASH",
-   "why": "snipe",
-   "t": "2026-12-07T13:13:52Z"
-  },
   {
    "coin": "$KUNI",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "FLAME",
    "why": "snipe",
    "t": "2026-12-07T13:16:05Z"
+  },
+  {
+   "coin": "AGSGRADE",
+   "why": "snipe",
+   "t": "2026-12-07T13:16:34Z"
   }
  ],
  "curve": [
-  [
-   1796613360,
-   48.9
-  ],
   [
    1796613420,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796649327,
    48.9
+  ],
+  [
+   1796649387,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T12:19:49Z",
-   "time": "13:19:49",
-   "agent": "SCANNER",
-   "coin": "PQC",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 9.0 SOL in · +67% since the create · mcap 50 SOL",
-   "n": 2735
-  },
   {
    "t": "2026-12-07T12:19:50Z",
    "time": "13:19:50",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 7.6 a minute · 0 watched · 20 rejected (snipe not bought: only to size 11, serial launcher 6, mayhem mode 2)",
    "n": 2934
+  },
+  {
+   "t": "2026-12-07T13:16:34Z",
+   "time": "14:16:34",
+   "agent": "SCANNER",
+   "coin": "AGSGRADE",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.8 SOL in · +5% since the create · mcap 30 SOL",
+   "n": 2935
   }
  ],
  "nights": [
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1572,
-    "last_event_age_s": 3.1,
+    "events": 1575,
+    "last_event_age_s": 8.3,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 12981,
+    "events": 13043,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 656,
-    "last_event_age_s": 3.0,
+    "events": 658,
+    "last_event_age_s": 8.0,
     "errors": 29,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.4,
+  "creates_per_min": 7.8,
   "watching": 0,
-  "followed": 15,
+  "followed": 17,
   "odd_readings": 1563,
   "odd_coins": 335
  },
@@ -4585,23 +4585,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10458,
+   "sent": 10488,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10457,
+   "sent": 10487,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "AGSGRADE",
+   "name": "AGSGRADING",
+   "mint": "5QfAQoomR2KTxFZVGkjesNJ4aKF3UZdHQqoy8LPjpump",
+   "age_s": 8,
+   "sol_in": 0.79,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 5.2,
+   "mcap_sol": 30.5,
+   "dev_pct": 1.8,
+   "big_sell": 0.02,
+   "x": "https://x.com/agsgrading",
+   "tg": false,
+   "web": "https://agscard.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "fsip",
+   "name": "fat stoner in profit",
+   "mint": "8wcJVhgLtzns8TXPhLx8nwg4bWNi4qEEcKxskQdrpump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "c/RATED",
+   "name": "Rates Pump Cards",
+   "mint": "7DXP15Xkazg6aYwaj6QVV1naGLV97pne7uv7SAxo7YZ6",
+   "age_s": 27,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/rated_cardes/status/2129927060864880822?a=Ds6h_Rj63ScZSoA5Sio&s=20",
+   "tg": false,
+   "web": "https://ratedcards.xyz/",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
    "symbol": "c/RATED",
    "name": "Rates Pump Cards",
    "mint": "7sqETf1FFPRgnAo6tzTxDHx6AhMGTkgQQQnbbpn2YMwm",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,7 +4673,7 @@
    "symbol": "c/RATED",
    "name": "Rates Pump Cards",
    "mint": "gyzsx14hJK5Wpwgdd3irUEKPe1s2C57AJAS4AatMpf3",
-   "age_s": 6,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,12 +4691,12 @@
    "symbol": "FLAME",
    "name": "FlameBot",
    "mint": "KjncZAdh59sy6XLeG6PVBJqvGRDyRXwVfH9QwGhpump",
-   "age_s": 9,
-   "sol_in": 2.29,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 10.5,
-   "mcap_sol": 68.9,
+   "age_s": 37,
+   "sol_in": 5.55,
+   "buys": 19,
+   "sells": 17,
+   "rise_pct": 26.3,
+   "mcap_sol": 78.8,
    "dev_pct": 35.5,
    "big_sell": 5.15,
    "x": "https://x.com/flamebot_fun/status/2129927862308487494",
@@ -4655,7 +4709,7 @@
    "symbol": "c/RATED",
    "name": "Rates Pump Cards",
    "mint": "SrU3fN9dcbzB2rc9eeZMU8gDFqAqbViqQzbEZpqy27u",
-   "age_s": 11,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4727,7 @@
    "symbol": "schnozi",
    "name": "schnozi",
    "mint": "9okrnqE7NnQcKXcesNUwfF1umLggYqBpz5am7t6mpump",
-   "age_s": 14,
+   "age_s": 42,
    "sol_in": 0.58,
    "buys": 2,
    "sells": 3,
@@ -4691,7 +4745,7 @@
    "symbol": "c/RATED",
    "name": "Rates Pump Cards",
    "mint": "4tWyN18wAm7vWpRM4Wp8zpBifYb3XSDKYsECLaUveM4M",
-   "age_s": 15,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4763,7 @@
    "symbol": "c/RATED",
    "name": "Rates Pump Cards",
    "mint": "F1UyYPk7X9sWrEz1mN3wBuFwke34RVmUhimaWUPGxQag",
-   "age_s": 19,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,12 +4781,12 @@
    "symbol": "TIPLUS",
    "name": "Ticker Plus",
    "mint": "F3mmrJYtrXGfBqPXN97qP6XatCEmY43u25uWM83Hpump",
-   "age_s": 23,
-   "sol_in": 12.9,
-   "buys": 10,
-   "sells": 7,
-   "rise_pct": 100.6,
-   "mcap_sol": 59.8,
+   "age_s": 51,
+   "sol_in": 14.17,
+   "buys": 18,
+   "sells": 12,
+   "rise_pct": 112.4,
+   "mcap_sol": 63.4,
    "dev_pct": 3.4,
    "big_sell": 3.32,
    "x": "https://x.com/tickplus_xyz/status/2129927616115405063",
@@ -4745,7 +4799,7 @@
    "symbol": "VOUCHBOOK",
    "name": "Vouchbook",
    "mint": "9zKzBBWECzgSqXkWLuLPc5TC6JxTgBYwvtQMkCH4pump",
-   "age_s": 41,
+   "age_s": 69,
    "sol_in": -2.15,
    "buys": 1,
    "sells": 2,
@@ -4763,7 +4817,7 @@
    "symbol": "fsip",
    "name": "fat stoner in profit",
    "mint": "21bxk2X6zk9fp9AtocUYmjHsZbEbWMLwRCGNF8bapump",
-   "age_s": 45,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4835,7 @@
    "symbol": "$DEAL",
    "name": "ART OF THE DEAL",
    "mint": "98UY5aKw4S3VWWL97GHa5uLeHzuqS5dmcYzmv94Mpump",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4799,7 +4853,7 @@
    "symbol": "?",
    "name": "",
    "mint": "3ng8iCAwp5Fbeuk3vzpzngBZ2PqPdJXk3a5Rk1G1JxvC",
-   "age_s": 62,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,7 +4871,7 @@
    "symbol": "NARUTO",
    "name": "NARUTO",
    "mint": "B6ehB82NcUdfkjtDzX38uh4oy7qhJeaaasRd6QS8pump",
-   "age_s": 68,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4835,7 +4889,7 @@
    "symbol": "PASSKEY",
    "name": "Passkey Wallet",
    "mint": "BvQNbCBuqREjAWiymaKHSfG9VhmSbQZ6tSaDxvuRpump",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4853,7 +4907,7 @@
    "symbol": "$KUNI",
    "name": "KUNICHIVA",
    "mint": "GQDvn9cxBZdjLSTy4XDuPXX7TdmXxFHUnbUyNpVcpump",
-   "age_s": 124,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4871,7 +4925,7 @@
    "symbol": "NUT",
    "name": "CRACKER",
    "mint": "6phnPjFzMJcXtbFvvdiTyq55TwUKckypLT5ayfc6pump",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4889,25 +4943,7 @@
    "symbol": "HASH",
    "name": "Hashcash",
    "mint": "XYpZzJpUjfcSfzot6qwEHn3WnHKQuinzFPLUjuTpump",
-   "age_s": 142,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/NikolaiHauckx/status/2129926421015380042",
-   "tg": false,
-   "web": "https://bitcoinmagazine.com/technical/bitcoin-adam-backs-complete-emails-satoshi-nakamoto",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "HASH",
-   "name": "Hashcash",
-   "mint": "f1UdPkM4nhDZ7TcEysm8sawxX1E2tKsp5FJBBWopump",
-   "age_s": 142,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
