@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:34:10Z",
+ "updated": "2026-12-07T13:34:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1583,
+  "flagged": 1584,
   "checked": 0,
   "filtered": 0,
-  "lines": 2999,
+  "lines": 3001,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "YEAAABUD",
-   "why": "snipe",
-   "t": "2026-12-07T13:30:13Z"
-  },
   {
    "coin": "BELIEVE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "FALCON",
    "why": "snipe",
    "t": "2026-12-07T13:33:02Z"
+  },
+  {
+   "coin": "SCOP",
+   "why": "snipe",
+   "t": "2026-12-07T13:34:36Z"
   }
  ],
  "curve": [
-  [
-   1796614440,
-   48.9
-  ],
   [
    1796614500,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796650407,
    48.9
+  ],
+  [
+   1796650467,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T12:38:52Z",
-   "time": "13:38:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 17 rejected (serial launcher 6, mayhem mode 6, snipe not bought: only to size 5)",
-   "n": 2800
-  },
-  {
-   "t": "2026-12-07T12:39:10Z",
-   "time": "13:39:10",
-   "agent": "SCANNER",
-   "coin": "WOJAKIFY",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 3434 is not 30 + real SOL 0 (off +3404 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1542 odd readings from 328 coins tonight",
-   "n": 2801
-  },
   {
    "t": "2026-12-07T12:39:52Z",
    "time": "13:39:52",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 9 rejected (snipe not bought: only to size 7, mayhem mode 2)",
    "n": 2999
+  },
+  {
+   "t": "2026-12-07T13:34:23Z",
+   "time": "14:34:23",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 5, mayhem mode 1)",
+   "n": 3000
+  },
+  {
+   "t": "2026-12-07T13:34:36Z",
+   "time": "14:34:36",
+   "agent": "SCANNER",
+   "coin": "SCOP",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3001
   }
  ],
  "nights": [
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1636,
-    "last_event_age_s": 68.8,
-    "errors": 3,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "events": 1637,
+    "last_event_age_s": 7.8,
+    "errors": 4,
+    "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14874,
+    "events": 14921,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 706,
-    "last_event_age_s": 68.4,
+    "events": 707,
+    "last_event_age_s": 7.4,
     "errors": 30,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 5,
+  "followed": 3,
   "odd_readings": 1594,
   "odd_coins": 344
  },
@@ -4585,23 +4585,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11603,
+   "sent": 11638,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11602,
+   "sent": 11637,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SCOP",
+   "name": "Extreme Fear",
+   "mint": "DeJDCzAfMZ4j6JTHUhnxq2NTCTD7N72rxArk37AVpump",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "FALCON",
    "name": "Black Falcon",
    "mint": "4RKPWYrKvodZBM8sK3fiABvmzgbatnS6xXc8LPEb3yec",
-   "age_s": 68,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4619,7 +4637,7 @@
    "symbol": "SATOS",
    "name": "SATOS",
    "mint": "74tCg7hDMioLKyybbevCJCXGt7K6MjM7uoB4sz6Epump",
-   "age_s": 93,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,71 +4655,17 @@
    "symbol": "Schröders",
    "name": "Schröders",
    "mint": "BxYf3ivtN4kxxQdK2rCbUqzgcucQLXQmrdNu9JaDpump",
-   "age_s": 130,
-   "sol_in": 50.05,
-   "buys": 66,
-   "sells": 59,
-   "rise_pct": 596.2,
-   "mcap_sol": 201.8,
+   "age_s": 163,
+   "sol_in": 49.25,
+   "buys": 86,
+   "sells": 71,
+   "rise_pct": 582.5,
+   "mcap_sol": 197.8,
    "dev_pct": 1.9,
    "big_sell": 5.74,
    "x": "https://x.com/SchrodersNFT/status/2129931851636601046?a=A9uOBffQXZK57PooXEY&s=20",
    "tg": false,
    "web": "https://schroders.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BONK",
-   "name": "Bonk",
-   "mint": "22dtvU5Rij1NQLKWQrEiXtFHPyFeWm44LdTw9m3gZpjK",
-   "age_s": 147,
-   "sol_in": -3.5,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -19.8,
-   "mcap_sol": 28.0,
-   "dev_pct": 11.2,
-   "big_sell": 3.5,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "bun",
-   "name": "bun",
-   "mint": "7Lt8HKdNMGyWKSgdnzz43B7MovNmYyCGHvpb96Pfpump",
-   "age_s": 150,
-   "sol_in": -3.14,
-   "buys": 8,
-   "sells": 21,
-   "rise_pct": -16.8,
-   "mcap_sol": 33.0,
-   "dev_pct": 17.2,
-   "big_sell": 8.14,
-   "x": "https://x.com/kryptonite3ee/status/2129931794900480198?a=BT2gGg5Lv7PmRA0FQ1s&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Gooby",
-   "name": "Gooby",
-   "mint": "BqSJWbh9EtnZeVm3r88JRdNWSH9ruFeoydPGyWFPpump",
-   "age_s": 158,
-   "sol_in": 0.04,
-   "buys": 8,
-   "sells": 18,
-   "rise_pct": 0.3,
-   "mcap_sol": 30.9,
-   "dev_pct": 5.0,
-   "big_sell": 4.83,
-   "x": "https://x.com/KreekCraft/status/2129070683392999769?a=WDG9yGuC3bjJHRHwxWs&s=20",
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
