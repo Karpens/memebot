@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:56:15Z",
+ "updated": "2026-12-07T05:56:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 759,
+  "flagged": 760,
   "checked": 0,
   "filtered": 0,
-  "lines": 1453,
+  "lines": 1456,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "JMAR",
-   "why": "snipe",
-   "t": "2026-12-07T05:47:15Z"
-  },
   {
    "coin": "SILPEPP",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "growers",
    "why": "snipe",
    "t": "2026-12-07T05:54:37Z"
+  },
+  {
+   "coin": "HUMMARB",
+   "why": "snipe",
+   "t": "2026-12-07T05:56:41Z"
   }
  ],
  "curve": [
@@ -1745,33 +1745,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T05:00:01Z",
-   "time": "06:00:01",
-   "agent": "SCANNER",
-   "coin": "0",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 3.9 SOL in · +24% since the create · mcap 47 SOL",
-   "n": 1254
-  },
-  {
-   "t": "2026-12-07T05:00:52Z",
-   "time": "06:00:52",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.8 a minute · 0 watched · 9 rejected (mayhem mode 4, snipe not bought: only to size 3, odd curve reading: virtual SOL i 2)",
-   "n": 1255
-  },
-  {
-   "t": "2026-12-07T05:00:57Z",
-   "time": "06:00:57",
-   "agent": "SCANNER",
-   "coin": "PLULANT",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 3.8 SOL in · +24% since the create · mcap 43 SOL",
-   "n": 1256
-  },
   {
    "t": "2026-12-07T05:00:57Z",
    "time": "06:00:57",
@@ -3544,6 +3517,33 @@
    "action": "scan",
    "text": "new pairs · 1.6 a minute · 0 watched · 4 rejected (snipe not bought: only to size 2, serial launcher 2)",
    "n": 1453
+  },
+  {
+   "t": "2026-12-07T05:56:22Z",
+   "time": "06:56:22",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 1.2 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, serial launcher 2, mayhem mode 1)",
+   "n": 1454
+  },
+  {
+   "t": "2026-12-07T05:56:41Z",
+   "time": "06:56:41",
+   "agent": "SCANNER",
+   "coin": "HUMMARB",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 3.9 SOL in · +25% since the create · mcap 42 SOL",
+   "n": 1455
+  },
+  {
+   "t": "2026-12-07T05:56:41Z",
+   "time": "06:56:41",
+   "agent": "SIZER",
+   "coin": "HUMMARB",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1456
   }
  ],
  "nights": [
@@ -3764,7 +3764,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 688 (177 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 688 (177 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3772,15 +3772,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 263,
-    "last_event_age_s": 2.9,
+    "events": 265,
+    "last_event_age_s": 3.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6670,
+    "events": 6724,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -3788,8 +3788,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 169,
-    "last_event_age_s": 92.0,
+    "events": 170,
+    "last_event_age_s": 3.0,
     "errors": 6,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3853,23 +3853,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4096,
+   "sent": 4126,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4101,
+   "sent": 4131,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "HUMMARB",
+   "name": "Humble Marble",
+   "mint": "BrAFkfsYYBKuL7NxSaS6H4NhrFmY9wvfv3742xcnpump",
+   "age_s": 3,
+   "sol_in": 3.61,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 23.0,
+   "mcap_sol": 41.8,
+   "dev_pct": 10.0,
+   "big_sell": 0.25,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "2hSxxPMvaFWEUvXepYM1fDQEq3vP8APSED3hiNFxpump",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3887,7 +3905,7 @@
    "symbol": "HEXUMLITE",
    "name": "The Neet Bull",
    "mint": "95j11hG59q3SXh1KjLFNcvpXjXtJBPVKMpGf9MjUbG3F",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3905,12 +3923,12 @@
    "symbol": "growers",
    "name": "growers",
    "mint": "JDiXV1m4uY3kghe9dTorJTZcsAnTAmZg1Z3RX1vypump",
-   "age_s": 99,
-   "sol_in": -0.84,
+   "age_s": 127,
+   "sol_in": -0.87,
    "buys": 2,
-   "sells": 1,
-   "rise_pct": -5.4,
-   "mcap_sol": 28.1,
+   "sells": 2,
+   "rise_pct": -5.6,
+   "mcap_sol": 28.0,
    "dev_pct": 3.1,
    "big_sell": 0.9,
    "x": "https://x.com/rorymoon_2/status/2129816393931727087",
@@ -3923,12 +3941,12 @@
    "symbol": "HEXUMLITE",
    "name": "The Neet Bull",
    "mint": "DQDM8pgEwkpWbajgP58DxUxzt9ncZhhp5bDFsAt8pump",
-   "age_s": 119,
-   "sol_in": 14.49,
-   "buys": 56,
-   "sells": 36,
-   "rise_pct": 91.1,
-   "mcap_sol": 85.3,
+   "age_s": 147,
+   "sol_in": 13.3,
+   "buys": 69,
+   "sells": 43,
+   "rise_pct": 82.5,
+   "mcap_sol": 81.4,
    "dev_pct": 22.4,
    "big_sell": 3.68,
    "x": "https://x.com/ZzzzzSol/status/2129816743887438161",
@@ -3936,24 +3954,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "WITSAUC",
-   "name": "Witty Saucer",
-   "mint": "8AwDQ3VB29p7LSh3kuc9ZGrShoZ7SNjxXT3o9KFdpump",
-   "age_s": 155,
-   "sol_in": -3.14,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": -18.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 10.2,
-   "big_sell": 6.19,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
