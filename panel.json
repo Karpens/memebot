@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T03:02:03Z",
+ "updated": "2026-12-07T03:02:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 479,
+  "flagged": 480,
   "checked": 0,
   "filtered": 0,
-  "lines": 891,
+  "lines": 893,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Pokos",
-   "why": "snipe",
-   "t": "2026-12-07T02:53:37Z"
-  },
   {
    "coin": "SEED",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "ORBIT",
    "why": "snipe",
    "t": "2026-12-07T03:01:29Z"
+  },
+  {
+   "coin": "FEAR",
+   "why": "snipe",
+   "t": "2026-12-07T03:02:15Z"
   }
  ],
  "curve": [
@@ -1049,24 +1049,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T02:02:42Z",
-   "time": "03:02:42",
-   "agent": "SCANNER",
-   "coin": "CANCER",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.101e+05 is not 30 + real SOL 0 (off +2.101e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 180 odd readings from 90 coins tonight",
-   "n": 692
-  },
-  {
-   "t": "2026-12-07T02:02:49Z",
-   "time": "03:02:49",
-   "agent": "SCANNER",
-   "coin": "Lusvia",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 3.9 SOL in · +26% since the create · mcap 39 SOL",
-   "n": 693
-  },
   {
    "t": "2026-12-07T02:02:50Z",
    "time": "03:02:50",
@@ -2848,6 +2830,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 7.0 SOL in · +51% since the create · mcap 44 SOL",
    "n": 891
+  },
+  {
+   "t": "2026-12-07T03:02:15Z",
+   "time": "04:02:15",
+   "agent": "SCANNER",
+   "coin": "FEAR",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 24.3 SOL in · +227% since the create · mcap 92 SOL",
+   "n": 892
+  },
+  {
+   "t": "2026-12-07T03:02:21Z",
+   "time": "04:02:21",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (mayhem mode 4, snipe not bought: only to size 3, serial launcher 1)",
+   "n": 893
   }
  ],
  "nights": [
@@ -3078,24 +3078,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1737,
-    "last_event_age_s": 33.2,
+    "events": 1738,
+    "last_event_age_s": 16.3,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 18779,
-    "last_event_age_s": 0.9,
+    "events": 18857,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 728,
-    "last_event_age_s": 32.0,
+    "events": 729,
+    "last_event_age_s": 15.9,
     "errors": 34,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -3108,9 +3108,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 3,
+  "followed": 4,
   "odd_readings": 211,
   "odd_coins": 109
  },
@@ -3159,23 +3159,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14710,
+   "sent": 14739,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 14712,
+   "sent": 14741,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FEAR",
+   "name": "Buy The Fear",
+   "mint": "AiAHAb8Rqt433a5kWZd7EzLbdSRKGfxXKFxskWfdpump",
+   "age_s": 16,
+   "sol_in": 27.51,
+   "buys": 9,
+   "sells": 7,
+   "rise_pct": 266.9,
+   "mcap_sol": 103.0,
+   "dev_pct": 0.2,
+   "big_sell": 5.69,
+   "x": "https://x.com/whats_ca/status/2129773391531901377?a=AhfgNiQmAMHDxTgXExs&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "LQ",
    "name": "Logo Quiz",
    "mint": "9YpJaGEbekCjpVU8o45p11kyvuuXgbAnVi7EMFnepump",
-   "age_s": 33,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3193,12 +3211,12 @@
    "symbol": "ORBIT",
    "name": "Orbit",
    "mint": "spxn7FJJKzAqC2GfA1P64SdnXQHDhe1YjNe4fxopump",
-   "age_s": 34,
-   "sol_in": 2.44,
+   "age_s": 62,
+   "sol_in": 0.21,
    "buys": 4,
-   "sells": 5,
-   "rise_pct": 16.6,
-   "mcap_sol": 33.9,
+   "sells": 7,
+   "rise_pct": 1.4,
+   "mcap_sol": 29.5,
    "dev_pct": 2.1,
    "big_sell": 2.03,
    "x": "https://x.com/getinorbit_sol/status/2129773067576717457?a=N7a-xdXVxQqgARO_RxE&s=20",
@@ -3211,14 +3229,14 @@
    "symbol": "Mentality",
    "name": "Mentality",
    "mint": "HQbdogaaCfeKkusUK3DmBEvpGgyxeZinFCSUo9Xhpump",
-   "age_s": 67,
-   "sol_in": 0.0,
+   "age_s": 95,
+   "sol_in": -0.99,
    "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
+   "sells": 1,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
-   "big_sell": 0.0,
+   "big_sell": 0.99,
    "x": "https://x.com/mentalitydotfun",
    "tg": false,
    "web": "https://www.tiktok.com/search?q=Mentality&t=1796612442073",
@@ -3229,7 +3247,7 @@
    "symbol": "LQ",
    "name": "Logo Quiz",
    "mint": "JDpgMDXgZUL4JLYgtA72xknrdpv5t2jPRuc4LTUtpump",
-   "age_s": 88,
+   "age_s": 116,
    "sol_in": -0.45,
    "buys": 1,
    "sells": 1,
@@ -3247,7 +3265,7 @@
    "symbol": "SNOOZE",
    "name": "Snooze",
    "mint": "38jakPgWVrJjhZ6gYkUYQGeUgcbSQMwLuCg8xuiEpump",
-   "age_s": 90,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3265,7 +3283,7 @@
    "symbol": "BADOG",
    "name": "doge coin",
    "mint": "92mUbmSLVuZQUKn514hLy6RuJYTvjTq2iZ9yfqRR1Kxd",
-   "age_s": 108,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3283,7 +3301,7 @@
    "symbol": "ergreg",
    "name": "erger",
    "mint": "GSBzaCQDi2EhFeBZWLjGwFhbeCQiipeu14VAQiR5pump",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
