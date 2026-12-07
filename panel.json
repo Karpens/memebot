@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T11:17:13Z",
+ "updated": "2026-12-07T11:17:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1327,
+  "flagged": 1328,
   "checked": 0,
   "filtered": 0,
-  "lines": 2532,
+  "lines": 2534,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "KIMCHI",
-   "why": "snipe",
-   "t": "2026-12-07T11:13:46Z"
-  },
   {
    "coin": "FLARE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Fisher",
    "why": "snipe",
    "t": "2026-12-07T11:16:27Z"
+  },
+  {
+   "coin": "FLOYD",
+   "why": "snipe",
+   "t": "2026-12-07T11:17:28Z"
   }
  ],
  "curve": [
-  [
-   1796606220,
-   48.9
-  ],
   [
    1796606280,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796642187,
    48.9
+  ],
+  [
+   1796642247,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T10:20:57Z",
-   "time": "11:20:57",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.2 a minute · 0 watched · 15 rejected (snipe not bought: only to size 7, serial launcher 5, mayhem mode 3)",
-   "n": 2333
-  },
-  {
-   "t": "2026-12-07T10:21:30Z",
-   "time": "11:21:30",
-   "agent": "SCANNER",
-   "coin": "CHIN",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2334
-  },
   {
    "t": "2026-12-07T10:21:34Z",
    "time": "11:21:34",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 7.4 a minute · 0 watched · 27 rejected (serial launcher 16, snipe not bought: only to size 7, mayhem mode 4)",
    "n": 2532
+  },
+  {
+   "t": "2026-12-07T11:17:28Z",
+   "time": "12:17:28",
+   "agent": "SCANNER",
+   "coin": "FLOYD",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 42 SOL",
+   "n": 2533
+  },
+  {
+   "t": "2026-12-07T11:17:28Z",
+   "time": "12:17:28",
+   "agent": "SIZER",
+   "coin": "FLOYD",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2534
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 1406 (297 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 1406 (297 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 334,
-    "last_event_age_s": 7.2,
+    "events": 335,
+    "last_event_age_s": 14.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3552,
+    "events": 3593,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 222,
-    "last_event_age_s": 7.1,
+    "events": 223,
+    "last_event_age_s": 14.2,
     "errors": 17,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4534,9 +4534,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.2,
+  "creates_per_min": 7.0,
   "watching": 0,
-  "followed": 23,
+  "followed": 22,
   "odd_readings": 1406,
   "odd_coins": 297
  },
@@ -4585,23 +4585,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2859,
+   "sent": 2890,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2858,
+   "sent": 2889,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FLOYD",
+   "name": "Floyd Money Mayweather",
+   "mint": "5XVrp8mGLCB3aaGcRrnzVE9rxcMiZUhq6pYYVHxDpump",
+   "age_s": 14,
+   "sol_in": -6.67,
+   "buys": 0,
+   "sells": 2,
+   "rise_pct": -33.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 19.5,
+   "big_sell": 4.4,
+   "x": "https://x.com/unusual_whales/status/2129897961341501909",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "UNIVERSITY",
    "name": "RETARDS SHOULD BE CASHBACK",
    "mint": "7N5XNTKVgVkEcec4xxHzqypXxiqmRiHxftCsMBbnMb3i",
-   "age_s": 7,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4619,7 +4637,7 @@
    "symbol": "UNIVERSITY",
    "name": "RETARDS SHOULD BE CASHBACK",
    "mint": "FYKchkcqdXDGpct1sYNjZkUFpDwD9ge5dKsJcdYc4KY",
-   "age_s": 7,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,12 +4655,12 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "8NXTSHadu3Xunrv4xXSWTgG8exAMpcmXLuhgC2Expump",
-   "age_s": 10,
-   "sol_in": 10.2,
-   "buys": 3,
+   "age_s": 39,
+   "sol_in": 10.23,
+   "buys": 4,
    "sells": 0,
-   "rise_pct": 79.6,
-   "mcap_sol": 50.2,
+   "rise_pct": 79.8,
+   "mcap_sol": 50.3,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/bot",
@@ -4655,7 +4673,7 @@
    "symbol": "ch",
    "name": "chair",
    "mint": "7V9EAsEyLv9wYPAjfn5VGwaL3j7ErXpZocbw5yFkpump",
-   "age_s": 10,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4691,7 @@
    "symbol": "UNIVERSITY",
    "name": "Grok University",
    "mint": "Du62v5R3vHz8q9Y8Z5Xkc7dnceN6TKjkj6pEYjDTksNG",
-   "age_s": 25,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4709,7 @@
    "symbol": "UNIVERSITY",
    "name": "RETARDS SHOULD BE CASHBACK",
    "mint": "3BPvtVVcrRPcf2jLSo6vCMkPWkhQCkFe7RkBB3YRCJnp",
-   "age_s": 40,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4727,7 @@
    "symbol": "UNIVERSITY",
    "name": "RETARDS SHOULD BE CASHBACK",
    "mint": "mz68mbnteCwytZ7U7nZndPw4CEuvBB7G32A7N1MLr4y",
-   "age_s": 41,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4745,7 @@
    "symbol": "Fisher",
    "name": "Spanish Fishermen",
    "mint": "34hVXBsAkF3SXEAEePvbji471kdA4aAjqgRkNVMppump",
-   "age_s": 46,
+   "age_s": 75,
    "sol_in": 0.57,
    "buys": 4,
    "sells": 1,
@@ -4745,7 +4763,7 @@
    "symbol": "UNIVERSITY",
    "name": "RETARDS SHOULD BE CASHBACK",
    "mint": "G3PerfPve8fitiALHsKR2LwssjpxSy6ADrH74AJ2cg9Y",
-   "age_s": 47,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4781,7 @@
    "symbol": "UNIVERSITY",
    "name": "RETARDS SHOULD BE CASHBACK",
    "mint": "Hs3WQi31hfMNjHfJK4cgRfMKmau71nmX79LFNH4bRe7T",
-   "age_s": 47,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,12 +4799,12 @@
    "symbol": "Ollie",
    "name": "Super Intelligence Owl",
    "mint": "6vp71QWzBfveCF3LFsyvM6GZDGHrAkND8moCrovCpump",
-   "age_s": 56,
-   "sol_in": 29.6,
-   "buys": 31,
-   "sells": 25,
-   "rise_pct": 194.6,
-   "mcap_sol": 156.3,
+   "age_s": 85,
+   "sol_in": 41.91,
+   "buys": 47,
+   "sells": 38,
+   "rise_pct": 305.7,
+   "mcap_sol": 215.2,
    "dev_pct": 29.4,
    "big_sell": 11.08,
    "x": "https://x.com/sirchadinio/status/2129897101303718143",
@@ -4799,10 +4817,10 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "2XHpj9xZsANWswFzXaxqCZxyjM3KuuwrL8ZzRUHGpump",
-   "age_s": 61,
-   "sol_in": 1.05,
+   "age_s": 90,
+   "sol_in": 1.04,
    "buys": 5,
-   "sells": 3,
+   "sells": 4,
    "rise_pct": 7.1,
    "mcap_sol": 29.9,
    "dev_pct": 0.0,
@@ -4817,7 +4835,7 @@
    "symbol": "STOPJOSH",
    "name": "Stop Josh Allen",
    "mint": "3ixX75krw3bL6L1oQ3Qn2MnqNn5J22j2DrAQDcdkpump",
-   "age_s": 66,
+   "age_s": 95,
    "sol_in": -3.2,
    "buys": 2,
    "sells": 4,
@@ -4835,7 +4853,7 @@
    "symbol": "Ollie",
    "name": "Super Intelligence Owl",
    "mint": "J11mUJxNyMLN3wqhrKPaEJDRD5FLoThiL6v7xMenp62J",
-   "age_s": 69,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4853,14 +4871,14 @@
    "symbol": "DGDCSH",
    "name": "DODGECASHHHH",
    "mint": "DmX6UA2QzGfwqYBSAVBgZm4eiwboecwtxF2VLGNcpump",
-   "age_s": 72,
-   "sol_in": 0.0,
+   "age_s": 101,
+   "sol_in": -0.1,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "sells": 2,
+   "rise_pct": -0.7,
+   "mcap_sol": 28.0,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
+   "big_sell": 0.1,
    "x": "https://x.com/cb_doge/status/2129896451761377622",
    "tg": false,
    "web": false,
@@ -4871,7 +4889,7 @@
    "symbol": "Intelligence",
    "name": "Super Intelligence",
    "mint": "Gs92A32shKzfJaJsAxcnW6rXqErAmQoKBdmpnw18pump",
-   "age_s": 74,
+   "age_s": 103,
    "sol_in": -9.48,
    "buys": 4,
    "sells": 5,
@@ -4889,7 +4907,7 @@
    "symbol": "Intelligence",
    "name": "Super Intelligence",
    "mint": "AYMTNwKmt1YCL4fGV1wJQoXeZHsaE6aeFMeqVPMjPqJ4",
-   "age_s": 76,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4907,7 +4925,7 @@
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "94JhJh3dD5fvJvQ1omHtcJ3NXSt72p9x7eiFibtipump",
-   "age_s": 79,
+   "age_s": 108,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4925,7 +4943,7 @@
    "symbol": "DONT BUY",
    "name": "BUY",
    "mint": "3tKRLKzXUN6uCNU6hz1WG1tRLYxBr1qLAcdbgE6xpump",
-   "age_s": 83,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4938,24 +4956,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "FIGHT",
-   "name": "FIGHT",
-   "mint": "ETKk123M9koPdNU1Jfj6rsfU7WZFFGRskzz9DvKmpump",
-   "age_s": 84,
-   "sol_in": -11.41,
-   "buys": 5,
-   "sells": 8,
-   "rise_pct": -47.5,
-   "mcap_sol": 28.0,
-   "dev_pct": 29.6,
-   "big_sell": 12.72,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
