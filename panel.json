@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:53:34Z",
+ "updated": "2026-12-07T05:54:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 757,
+  "flagged": 758,
   "checked": 0,
   "filtered": 0,
-  "lines": 1448,
+  "lines": 1449,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "$abacus",
-   "why": "snipe",
-   "t": "2026-12-07T05:46:57Z"
-  },
   {
    "coin": "SMIRKCAT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "LAUR",
    "why": "snipe",
    "t": "2026-12-07T05:51:32Z"
+  },
+  {
+   "coin": "WITSAUC",
+   "why": "snipe",
+   "t": "2026-12-07T05:53:40Z"
   }
  ],
  "curve": [
@@ -1725,6 +1725,10 @@
   [
    1796622782,
    48.9
+  ],
+  [
+   1796622842,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1733,15 +1737,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T04:58:58Z",
-   "time": "05:58:58",
-   "agent": "SCANNER",
-   "coin": "AMCBank",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1.086 is not 30 + real SOL 0 (off -28.91 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 402 odd readings from 147 coins tonight",
-   "n": 1249
-  },
   {
    "t": "2026-12-07T04:59:51Z",
    "time": "05:59:51",
@@ -3532,6 +3527,15 @@
    "action": "scan",
    "text": "new pairs · 1.0 a minute · 0 watched · 4 rejected (snipe not bought: only to size 3, no bonding curve key 1)",
    "n": 1448
+  },
+  {
+   "t": "2026-12-07T05:53:40Z",
+   "time": "06:53:40",
+   "agent": "SCANNER",
+   "coin": "WITSAUC",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 5.1 SOL in · +33% since the create · mcap 46 SOL",
+   "n": 1449
   }
  ],
  "nights": [
@@ -3760,24 +3764,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 254,
-    "last_event_age_s": 41.2,
+    "events": 255,
+    "last_event_age_s": 26.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6449,
-    "last_event_age_s": 1.4,
+    "events": 6476,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 165,
-    "last_event_age_s": 122.9,
+    "events": 166,
+    "last_event_age_s": 26.7,
     "errors": 6,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3790,9 +3794,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.0,
+  "creates_per_min": 1.2,
   "watching": 0,
-  "followed": 3,
+  "followed": 2,
   "odd_readings": 687,
   "odd_coins": 176
  },
@@ -3841,23 +3845,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3925,
+   "sent": 3959,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3930,
+   "sent": 3964,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WITSAUC",
+   "name": "Witty Saucer",
+   "mint": "8AwDQ3VB29p7LSh3kuc9ZGrShoZ7SNjxXT3o9KFdpump",
+   "age_s": 26,
+   "sol_in": -3.14,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": -18.1,
+   "mcap_sol": 28.0,
+   "dev_pct": 10.2,
+   "big_sell": 6.19,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "LAUR",
    "name": "Laura Signal",
    "mint": "7PapeG7LT81ivqqbdTAB6ASpbtRQNUqBJ2R5buedC7C3",
-   "age_s": 123,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3870,60 +3892,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "QOOMER",
-   "name": "Qoomer",
-   "mint": "FezrBjqabGxP6rrDsUNyHzRVoQYkEE8T6wBjtEsKpump",
-   "age_s": 149,
-   "sol_in": 0.14,
-   "buys": 5,
-   "sells": 8,
-   "rise_pct": 0.9,
-   "mcap_sol": 28.2,
-   "dev_pct": 0.0,
-   "big_sell": 2.66,
-   "x": "https://x.com/testerlabor_/status/2129815856804729050?a=gq__bgqnAkvLneDyN4s&s=20",
-   "tg": false,
-   "web": "https://www.waruso.org/biz/thread/53062830#p53062830",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "GLOPIGE",
-   "name": "Glossy Pigeon",
-   "mint": "AWTeozZ9u1TcW7ai4MT6uBJSw6yMEXdBbJQGCnKRpump",
-   "age_s": 175,
-   "sol_in": -3.78,
-   "buys": 3,
-   "sells": 6,
-   "rise_pct": -21.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 12.0,
-   "big_sell": 8.47,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ZPAD",
-   "name": "Zoompad",
-   "mint": "AZC1ALiGorJDd4c5B7YczrsU7dRX18xgomZGhnvXj89d",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.3,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
