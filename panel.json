@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:14:19Z",
+ "updated": "2026-12-07T12:14:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1417,
   "checked": 0,
   "filtered": 0,
-  "lines": 2716,
+  "lines": 2717,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796609640,
-   48.9
-  ],
   [
    1796609700,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796645607,
    48.9
+  ],
+  [
+   1796645667,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:13:56Z",
-   "time": "12:13:56",
-   "agent": "SCANNER",
-   "coin": "Suncoin",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1401 odd readings from 293 coins tonight",
-   "n": 2517
-  },
   {
    "t": "2026-12-07T11:14:06Z",
    "time": "12:14:06",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2716
+  },
+  {
+   "t": "2026-12-07T12:14:39Z",
+   "time": "13:14:39",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 13 rejected (snipe not bought: only to size 7, serial launcher 3, mayhem mode 3)",
+   "n": 2717
   }
  ],
  "nights": [
@@ -4504,24 +4504,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1246,
-    "last_event_age_s": 32.9,
+    "events": 1249,
+    "last_event_age_s": 10.2,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7681,
-    "last_event_age_s": 1.1,
+    "events": 7726,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 420,
-    "last_event_age_s": 32.9,
+    "connected": true,
+    "events": 422,
+    "last_event_age_s": 10.0,
     "errors": 24,
     "last_error": "no uri"
    }
@@ -4534,7 +4534,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 3.8,
   "watching": 0,
   "followed": 8,
   "odd_readings": 1466,
@@ -4585,26 +4585,80 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6505,
+   "sent": 6536,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6504,
+   "sent": 6535,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BOBO",
+   "name": "bobo",
+   "mint": "FR1hX7QFryJCtJEsPXhpMMTejjVzcSpfQbH3SWcDpump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "Bitch",
+   "name": "BitchCoin",
+   "mint": "DT63SLx6a5RfAij9Yhmn3yQvQqaURqHq9vUjUMHWpump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "ROKU",
+   "name": "Rokucoin",
+   "mint": "9LTmLursEsqe86S213ULbQvcBA8buykbKBLx1UqtMVDG",
+   "age_s": 21,
+   "sol_in": 5.74,
+   "buys": 9,
+   "sells": 13,
+   "rise_pct": 37.7,
+   "mcap_sol": 46.8,
+   "dev_pct": 9.9,
+   "big_sell": 3.72,
+   "x": "https://x.com/StepCoinsol8/status/2129912395225289064",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "SNPTST",
    "name": "Snipe E2E Test",
    "mint": "BVShxrZFqKsi3JrU135z2rD66LTS6mVHizXFa6b2bf4G",
-   "age_s": 32,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
+   "sells": 1,
    "rise_pct": 0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
@@ -4619,11 +4673,11 @@
    "symbol": "PQC",
    "name": "PQCrypto",
    "mint": "8tvuJx5NPu89jcQhTVoYRsE6QAp9YLEQ9nL226Q2pump",
-   "age_s": 34,
-   "sol_in": -0.05,
+   "age_s": 63,
+   "sol_in": -0.06,
    "buys": 16,
-   "sells": 10,
-   "rise_pct": -0.3,
+   "sells": 11,
+   "rise_pct": -0.4,
    "mcap_sol": 29.8,
    "dev_pct": 3.6,
    "big_sell": 17.71,
@@ -4637,7 +4691,7 @@
    "symbol": "BIGwEEk",
    "name": "BIGwEEk",
    "mint": "BRQrSyejVGnJ2bq95qyrGF8uxYJ4oH2feQskearEpump",
-   "age_s": 60,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4709,7 @@
    "symbol": "THUS",
    "name": "THUS PAD",
    "mint": "9vAbJesn1PYqEbDrb3CTCLQzzm22Z44xn65oZjPDtB8E",
-   "age_s": 70,
+   "age_s": 99,
    "sol_in": -0.15,
    "buys": 1,
    "sells": 6,
@@ -4673,7 +4727,7 @@
    "symbol": "ANGRYCAT",
    "name": "AngryCat",
    "mint": "B5C6LehPGpoZYF3gNCaYV3nhYMd8MinNVvENMPkNbCzE",
-   "age_s": 98,
+   "age_s": 127,
    "sol_in": -0.25,
    "buys": 0,
    "sells": 1,
@@ -4691,7 +4745,7 @@
    "symbol": "$SILLY",
    "name": "SILLY FROG",
    "mint": "5SPs1KEUaXukt88w4sMyRreb3oVzr9kyQH9zfTBhpump",
-   "age_s": 107,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4763,7 @@
    "symbol": "MAINT",
    "name": "Emergency Maintenance",
    "mint": "2L9G15DhgE1EA1KSpco1S8kP4wNFGs6nH2NHjxXapump",
-   "age_s": 116,
+   "age_s": 145,
    "sol_in": -3.76,
    "buys": 3,
    "sells": 4,
@@ -4727,7 +4781,7 @@
    "symbol": "PQC",
    "name": "PQCrypto",
    "mint": "2XaHNrwwUWYetvj9RAJFrQQHR6ap326pgXr2HbUDpump",
-   "age_s": 148,
+   "age_s": 177,
    "sol_in": -1.01,
    "buys": 7,
    "sells": 10,
@@ -4738,42 +4792,6 @@
    "x": "https://x.com/PQCryptoFun",
    "tg": false,
    "web": "https://PQCrypto.fun",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "sùdù",
-   "name": "速度",
-   "mint": "8eyJEKrUDSpWXQSaQNTR1v6Qgg7BpTFkJPvVkFjUpump",
-   "age_s": 153,
-   "sol_in": 0.72,
-   "buys": 3,
-   "sells": 5,
-   "rise_pct": 4.9,
-   "mcap_sol": 29.3,
-   "dev_pct": 0.0,
-   "big_sell": 3.7,
-   "x": "https://x.com/melsdevs/status/2129911444787384373",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "HELWIT",
-   "name": "Helwit Foundatuion",
-   "mint": "ASrRJsSL52cAajUtW3NJnu1x1FM2dZV7arVsfJtZpump",
-   "age_s": 159,
-   "sol_in": -0.59,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": -3.8,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.1,
-   "big_sell": 0.61,
-   "x": "https://x.com/helwit",
-   "tg": false,
-   "web": "https://helwit.co.uk/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
