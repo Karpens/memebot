@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:18:14Z",
+ "updated": "2026-12-07T05:18:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 699,
+  "flagged": 700,
   "checked": 0,
   "filtered": 0,
-  "lines": 1319,
+  "lines": 1320,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ZIPROBI",
-   "why": "snipe",
-   "t": "2026-12-07T05:13:01Z"
-  },
   {
    "coin": "ABC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "LEABERR",
    "why": "snipe",
    "t": "2026-12-07T05:18:07Z"
+  },
+  {
+   "coin": "QNT",
+   "why": "snipe",
+   "t": "2026-12-07T05:18:26Z"
   }
  ],
  "curve": [
@@ -1593,15 +1593,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T04:19:22Z",
-   "time": "05:19:22",
-   "agent": "SCANNER",
-   "coin": "NANRADI",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 4.4 SOL in · +28% since the create · mcap 44 SOL",
-   "n": 1120
-  },
   {
    "t": "2026-12-07T04:19:23Z",
    "time": "05:19:23",
@@ -3392,6 +3383,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 3.3 SOL in · +21% since the create · mcap 41 SOL",
    "n": 1319
+  },
+  {
+   "t": "2026-12-07T05:18:26Z",
+   "time": "06:18:26",
+   "agent": "SCANNER",
+   "coin": "QNT",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 24.8 SOL in · +231% since the create · mcap 94 SOL",
+   "n": 1320
   }
  ],
  "nights": [
@@ -3612,7 +3612,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 402 (147 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 402 (147 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3620,24 +3620,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 107,
-    "last_event_age_s": 8.2,
+    "events": 110,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1432,
-    "last_event_age_s": 4.7,
+    "events": 1445,
+    "last_event_age_s": 3.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 64,
-    "last_event_age_s": 8.0,
+    "events": 65,
+    "last_event_age_s": 17.5,
     "errors": 3,
     "last_error": "dweb.link: HTTP 403 · out of time"
    }
@@ -3650,9 +3650,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.0,
+  "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 402,
   "odd_coins": 147
  },
@@ -3701,23 +3701,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1668,
+   "sent": 1698,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1673,
+   "sent": 1703,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TRUST",
+   "name": "Mayhem Farmer",
+   "mint": "C8f4wUD4P156n7ZuLV5btaehJmwSmi31DAg6sNsgpump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QNT",
+   "name": "Quantum",
+   "mint": "FNR6P46XHm3fVg7xakaGg3mkUvDS1GLy3pD72tmmpump",
+   "age_s": 17,
+   "sol_in": 17.45,
+   "buys": 6,
+   "sells": 5,
+   "rise_pct": 148.4,
+   "mcap_sol": 70.8,
+   "dev_pct": 1.0,
+   "big_sell": 3.26,
+   "x": "https://x.com/QNTChain",
+   "tg": false,
+   "web": "https://quantumchain.site/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "LEABERR",
    "name": "Leafy Berry",
    "mint": "2BzvQFR8gD6aWEuJLVCvg94bDQA4arT627AVpCzspump",
-   "age_s": 8,
+   "age_s": 36,
    "sol_in": -2.85,
    "buys": 2,
    "sells": 2,
@@ -3735,11 +3771,11 @@
    "symbol": "MIFF",
    "name": "miff",
    "mint": "7frbBHrs1r7CYZ1W8MTy5TxiHQoqX2aAMk2ZS9MKSRHX",
-   "age_s": 48,
-   "sol_in": 0.05,
+   "age_s": 76,
+   "sol_in": 0.02,
    "buys": 3,
-   "sells": 1,
-   "rise_pct": 0.3,
+   "sells": 2,
+   "rise_pct": 0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 2.15,
@@ -3753,7 +3789,7 @@
    "symbol": "Luddite",
    "name": "The Luddite",
    "mint": "HAZSLJajUQy1xt9JWKhwEWV2Y6oWBCen9bpXiauFJWWX",
-   "age_s": 54,
+   "age_s": 82,
    "sol_in": -7.9,
    "buys": 1,
    "sells": 4,
@@ -3771,7 +3807,7 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "mint": "CU3yNqCeM1nw46HQqzQmhVx2djk2pvpPZdXS1EFdpump",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": -0.0,
    "buys": 3,
    "sells": 5,
@@ -3789,7 +3825,7 @@
    "symbol": "OMB",
    "name": "Ordinal Maxi Biz",
    "mint": "4RvgCyXFNVbWiHQXb8f4b9W5HNfJa24Uz5JtLfHGpump",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.39,
    "buys": 2,
    "sells": 1,
@@ -3807,7 +3843,7 @@
    "symbol": "XMAS",
    "name": "XMAS1690",
    "mint": "3WbF6DWzQKuGUMsYSmsJvMAhEoJdb1svu7asRrX6pump",
-   "age_s": 151,
+   "age_s": 179,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 1,
