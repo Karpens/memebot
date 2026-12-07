@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T05:16:02Z",
+ "updated": "2026-12-07T05:16:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 694,
+  "flagged": 695,
   "checked": 0,
   "filtered": 0,
-  "lines": 1311,
+  "lines": 1313,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Santa",
-   "why": "snipe",
-   "t": "2026-12-07T05:11:13Z"
-  },
   {
    "coin": "XmasCurse",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "XMAS",
    "why": "snipe",
    "t": "2026-12-07T05:15:44Z"
+  },
+  {
+   "coin": "OMB",
+   "why": "snipe",
+   "t": "2026-12-07T05:16:20Z"
   }
  ],
  "curve": [
@@ -1585,24 +1585,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T04:15:58Z",
-   "time": "05:15:58",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.2 a minute · 0 watched · 5 rejected (snipe not bought: only to size 4, mayhem mode 1)",
-   "n": 1112
-  },
-  {
-   "t": "2026-12-07T04:16:23Z",
-   "time": "05:16:23",
-   "agent": "SCANNER",
-   "coin": "COZBROW",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 3.6 SOL in · +23% since the create · mcap 42 SOL",
-   "n": 1113
-  },
   {
    "t": "2026-12-07T04:16:47Z",
    "time": "05:16:47",
@@ -3384,6 +3366,24 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 3)",
    "n": 1311
+  },
+  {
+   "t": "2026-12-07T05:16:20Z",
+   "time": "06:16:20",
+   "agent": "SCANNER",
+   "coin": "OMB",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 1.3 SOL in · +9% since the create · mcap 32 SOL",
+   "n": 1312
+  },
+  {
+   "t": "2026-12-07T05:16:20Z",
+   "time": "06:16:20",
+   "agent": "SIZER",
+   "coin": "OMB",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1313
   }
  ],
  "nights": [
@@ -3604,7 +3604,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 402 (147 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 402 (147 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3612,24 +3612,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 102,
-    "last_event_age_s": 19.0,
+    "events": 103,
+    "last_event_age_s": 16.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1389,
-    "last_event_age_s": 8.7,
+    "events": 1397,
+    "last_event_age_s": 5.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 59,
-    "last_event_age_s": 18.8,
+    "events": 60,
+    "last_event_age_s": 16.7,
     "errors": 2,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3642,9 +3642,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 2.4,
   "watching": 0,
-  "followed": 2,
+  "followed": 3,
   "odd_readings": 402,
   "odd_coins": 147
  },
@@ -3693,23 +3693,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1528,
+   "sent": 1564,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1533,
+   "sent": 1569,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "OMB",
+   "name": "Ordinal Maxi Biz",
+   "mint": "4RvgCyXFNVbWiHQXb8f4b9W5HNfJa24Uz5JtLfHGpump",
+   "age_s": 16,
+   "sol_in": 0.36,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 2.4,
+   "mcap_sol": 30.0,
+   "dev_pct": 2.4,
+   "big_sell": 0.99,
+   "x": "https://x.com/OrdinalMaxiBiz",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "XMAS",
    "name": "XMAS1690",
    "mint": "3WbF6DWzQKuGUMsYSmsJvMAhEoJdb1svu7asRrX6pump",
-   "age_s": 19,
+   "age_s": 53,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 0,
@@ -3727,7 +3745,7 @@
    "symbol": "USOV",
    "name": "USOV",
    "mint": "Gb1AYPiD8wnmFgzEVgqud3WPpLgJM4eiaFYM57Y3pump",
-   "age_s": 58,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3745,14 +3763,14 @@
    "symbol": "ABC",
    "name": "A Basic Coin",
    "mint": "B2JZrk4D2tCsY4NuturDhqcEw4XccduTnBaLsW5Gpump",
-   "age_s": 112,
-   "sol_in": 3.8,
-   "buys": 5,
-   "sells": 4,
-   "rise_pct": 26.0,
-   "mcap_sol": 37.6,
+   "age_s": 146,
+   "sol_in": -0.96,
+   "buys": 6,
+   "sells": 6,
+   "rise_pct": -6.1,
+   "mcap_sol": 28.0,
    "dev_pct": 3.5,
-   "big_sell": 1.07,
+   "big_sell": 4.71,
    "x": "https://x.com/rorymoon_2/status/2129806522276593994",
    "tg": false,
    "web": "https://x.com/i/status/1286675223434141697",
@@ -3763,25 +3781,7 @@
    "symbol": "SATINU",
    "name": "Satoshi Inu",
    "mint": "6Vq8q318QyP6w9j2zobvvY5RLqpBZycmwZvmzcgYpump",
-   "age_s": 118,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SATINU",
-   "name": "Satoshi Inu",
-   "mint": "2m8NhhyuvrLLDWQC3X478JdHtWr7WiS1YmVs6Dfkpump",
-   "age_s": 167,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
