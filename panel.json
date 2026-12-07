@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:25:14Z",
+ "updated": "2026-12-07T02:25:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 419,
+  "flagged": 420,
   "checked": 0,
   "filtered": 0,
-  "lines": 776,
+  "lines": 777,
   "last_rug": null
  },
  "flags": [
@@ -49,11 +49,6 @@
    "t": "2026-12-07T02:21:49Z"
   },
   {
-   "coin": "CALLS",
-   "why": "snipe",
-   "t": "2026-12-07T02:23:26Z"
-  },
-  {
    "coin": "QUANTUMQUR",
    "why": "snipe",
    "t": "2026-12-07T02:23:37Z"
@@ -67,6 +62,11 @@
    "coin": "BTC",
    "why": "snipe",
    "t": "2026-12-07T02:24:26Z"
+  },
+  {
+   "coin": "CALLS",
+   "why": "snipe",
+   "t": "2026-12-07T02:25:22Z"
   }
  ],
  "curve": [
@@ -901,15 +901,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T01:30:33Z",
-   "time": "02:30:33",
-   "agent": "SCANNER",
-   "coin": "GRAFT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02358 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 160 odd readings from 77 coins tonight",
-   "n": 577
-  },
   {
    "t": "2026-12-07T01:30:49Z",
    "time": "02:30:49",
@@ -2700,6 +2691,15 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 6 rejected (snipe not bought: only to size 4, serial launcher 1, mayhem mode 1)",
    "n": 776
+  },
+  {
+   "t": "2026-12-07T02:25:22Z",
+   "time": "03:25:22",
+   "agent": "SCANNER",
+   "coin": "CALLS",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 777
   }
  ],
  "nights": [
@@ -2922,32 +2922,32 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 188 (98 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 188 (98 coins, never a price) · live 1s",
   "last_scan_ms": null,
-  "watch_ms": 0,
+  "watch_ms": 1,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1557,
-    "last_event_age_s": 3.9,
+    "events": 1560,
+    "last_event_age_s": 1.3,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15137,
-    "last_event_age_s": 2.1,
+    "events": 15159,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 627,
-    "last_event_age_s": 48.3,
+    "events": 629,
+    "last_event_age_s": 1.3,
     "errors": 30,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2962,7 +2962,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 5,
+  "followed": 7,
   "odd_readings": 188,
   "odd_coins": 98
  },
@@ -3011,23 +3011,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12358,
+   "sent": 12395,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12360,
+   "sent": 12397,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ACU",
+   "name": "ACHUNG US",
+   "mint": "PtLevPLSNENV5RgB6yGeqoHyQiwYA8b5mzSobaDpump",
+   "age_s": 1,
+   "sol_in": 0.32,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 2.1,
+   "mcap_sol": 30.4,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/QuantTwins/status/2129763928083517625?a=RBfwnR-ZVZZ7VrRMpTg&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 6 more coins in 60 min",
+   "why": "serial launcher: 6 more coins in 60 min"
+  },
+  {
+   "symbol": "AA",
+   "name": "aa",
+   "mint": "66KaYrrsrBodqwauijARaQUrvmh7v1DUuPkwmsCNpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CALLS",
+   "name": "LIVE OFF CALLS",
+   "mint": "7ZBdaCmp7K74fh8zr6B3HxU7fh5qBPYw564RA9pypump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/eveningxbt/status/2129721088049553490",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PATRICK",
    "name": "just PATRICK",
    "mint": "GHhvgxoBUzYmJdbED1wmoWV2EY2hPJ2w7Fi2jrvLpump",
-   "age_s": 3,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3045,12 +3099,12 @@
    "symbol": "BTC",
    "name": "Buy The Cat",
    "mint": "5kK8BBGFDLKwHrUygcG8V8qPUcEjkUbU3J57MRntpump",
-   "age_s": 48,
-   "sol_in": 0.29,
+   "age_s": 82,
+   "sol_in": -0.02,
    "buys": 4,
-   "sells": 7,
-   "rise_pct": 1.9,
-   "mcap_sol": 28.7,
+   "sells": 8,
+   "rise_pct": -0.1,
+   "mcap_sol": 28.1,
    "dev_pct": 0.4,
    "big_sell": 0.95,
    "x": "https://x.com/Kitty_Clicker/status/2129763761607385348",
@@ -3063,7 +3117,7 @@
    "symbol": "JRUS",
    "name": "Jrus fat ass head",
    "mint": "9tFrbctxQt9bmuhora3yyiYxgaxU2k2JPfbhSVLxpump",
-   "age_s": 62,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3081,7 +3135,7 @@
    "symbol": "GERTRUDE",
    "name": "Gertrudecoin",
    "mint": "FufHpkpzGcZh4mfD9seLDYDwytqhhwvFxQuMJ7YN99Bn",
-   "age_s": 72,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3099,12 +3153,12 @@
    "symbol": "QUANTUMQUR",
    "name": "Qurve",
    "mint": "987tZYMy7HSgexzBpQ2DG9tyNWZ5dohwivZPDCd7Ckvd",
-   "age_s": 97,
-   "sol_in": 5.79,
+   "age_s": 131,
+   "sol_in": 5.69,
    "buys": 6,
-   "sells": 2,
-   "rise_pct": 42.3,
-   "mcap_sol": 39.8,
+   "sells": 4,
+   "rise_pct": 41.6,
+   "mcap_sol": 39.6,
    "dev_pct": 0.0,
    "big_sell": 0.25,
    "x": "https://x.com/QuantumQurve",
@@ -3117,7 +3171,7 @@
    "symbol": "PATRICK",
    "name": "just PATRICK",
    "mint": "HbRYkEfxm1uKicdWRmnN9a8LZCS2C9ZeyNuHw1dSpump",
-   "age_s": 104,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3135,7 +3189,7 @@
    "symbol": "CALLS",
    "name": "Live off Calls",
    "mint": "HdbJwBgoM12zpTypNtKPDV9spyprBAfa87Shabibpump",
-   "age_s": 108,
+   "age_s": 142,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
