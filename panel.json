@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:28:00Z",
+ "updated": "2026-12-07T12:28:33Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1446,
+  "flagged": 1447,
   "checked": 0,
   "filtered": 0,
-  "lines": 2763,
+  "lines": 2765,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PQC",
-   "why": "snipe",
-   "t": "2026-12-07T12:25:12Z"
-  },
   {
    "coin": "BLAZING",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SKISTYM",
    "why": "snipe",
    "t": "2026-12-07T12:27:56Z"
+  },
+  {
+   "coin": "qSOL",
+   "why": "snipe",
+   "t": "2026-12-07T12:28:07Z"
   }
  ],
  "curve": [
-  [
-   1796610480,
-   48.9
-  ],
   [
    1796610540,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796646447,
    48.9
+  ],
+  [
+   1796646507,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T11:27:57Z",
-   "time": "12:27:57",
-   "agent": "SCANNER",
-   "coin": "QPIKA",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 2.8 SOL in · +20% since the create · mcap 33 SOL",
-   "n": 2564
-  },
-  {
-   "t": "2026-12-07T11:27:57Z",
-   "time": "12:27:57",
-   "agent": "SIZER",
-   "coin": "QPIKA",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2565
-  },
   {
    "t": "2026-12-07T11:28:15Z",
    "time": "12:28:15",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2763
+  },
+  {
+   "t": "2026-12-07T12:28:07Z",
+   "time": "13:28:07",
+   "agent": "SCANNER",
+   "coin": "qSOL",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 2764
+  },
+  {
+   "t": "2026-12-07T12:28:13Z",
+   "time": "13:28:13",
+   "agent": "SCANNER",
+   "coin": "SQL",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.6885 is not 30 + real SOL 0.1542 (off -29.47 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1470 odd readings from 325 coins tonight",
+   "n": 2765
   }
  ],
  "nights": [
@@ -4496,7 +4496,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 1469 (324 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1482 (325 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4504,15 +4504,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1307,
-    "last_event_age_s": 4.4,
+    "events": 1309,
+    "last_event_age_s": 20.8,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8976,
+    "events": 9045,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -4520,8 +4520,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 463,
-    "last_event_age_s": 4.3,
+    "events": 465,
+    "last_event_age_s": 20.7,
     "errors": 25,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4534,11 +4534,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 9,
-  "odd_readings": 1469,
-  "odd_coins": 324
+  "odd_readings": 1482,
+  "odd_coins": 325
  },
  "learner": {
   "samples": 182,
@@ -4585,30 +4585,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7379,
+   "sent": 7414,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7378,
+   "sent": 7413,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SQL",
+   "name": "Quantumlana",
+   "mint": "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/luminaries/status/2129915781148246328",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "qSOL",
+   "name": "Quantumlana",
+   "mint": "6B1FfjPckkgZgBGtEYhT8pj5H36DsjmK2rYREVQfpump",
+   "age_s": 26,
+   "sol_in": -0.99,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 3.4,
+   "big_sell": 0.99,
+   "x": "https://x.com/luminaries/status/2129915781148246328",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SKISTYM",
    "name": "Skistym",
    "mint": "FqnXHabnzqG3m21jGnpecKpK8gmenkj9NQiNX2Tpump",
-   "age_s": 4,
-   "sol_in": 3.45,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 23.1,
-   "mcap_sol": 37.9,
+   "age_s": 37,
+   "sol_in": -1.41,
+   "buys": 4,
+   "sells": 4,
+   "rise_pct": -8.8,
+   "mcap_sol": 28.1,
    "dev_pct": 5.0,
-   "big_sell": 0.03,
+   "big_sell": 4.44,
    "x": "https://x.com/skistymfun/status/2129804104986831949",
    "tg": "https://t.me/skistymcoin",
    "web": "https://github.com/skistym-dev/skistym",
@@ -4619,12 +4655,12 @@
    "symbol": "QUANTUMLANA",
    "name": "Quantumlana",
    "mint": "BqPekLaqw2mQKLYzcVs4yj6MY7LoJFYRwoz99wcggRNA",
-   "age_s": 8,
-   "sol_in": -2.68,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": -13.0,
-   "mcap_sol": 43.0,
+   "age_s": 41,
+   "sol_in": -7.42,
+   "buys": 5,
+   "sells": 14,
+   "rise_pct": -33.8,
+   "mcap_sol": 32.7,
    "dev_pct": 26.6,
    "big_sell": 2.94,
    "x": "https://x.com/luminaries/status/2129915781148246328",
@@ -4637,7 +4673,7 @@
    "symbol": "BTCEYE",
    "name": "BTC EYE",
    "mint": "BHx8b4fceAnjG7yJsLDDzEKM6WSdvUFQ2pvqyEJkpump",
-   "age_s": 22,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4691,7 @@
    "symbol": "Hizeomal",
    "name": "Hizeomal",
    "mint": "GoGbqgu2wSXM43FthoweUFXAJVbawWFGtGkmSv2apump",
-   "age_s": 27,
+   "age_s": 60,
    "sol_in": -1.57,
    "buys": 3,
    "sells": 3,
@@ -4673,7 +4709,7 @@
    "symbol": "PQC",
    "name": "Cosmic PQCrypto",
    "mint": "EDtZFC5cKC3jxfgLL9v7ZXHmQno6ygFksuq1LTiccY6B",
-   "age_s": 31,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4727,7 @@
    "symbol": "boob",
    "name": "Boob",
    "mint": "HCJwgo3XQwoyt84RcidDgT1UyjPeMYWTcguk59ospump",
-   "age_s": 39,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4745,7 @@
    "symbol": "DUMINU",
    "name": "DUM INU",
    "mint": "3yJfQL6t99hftQsUiv4cT2xEXF8ZqPBHY28DiNoUpump",
-   "age_s": 52,
+   "age_s": 85,
    "sol_in": 0.06,
    "buys": 2,
    "sells": 0,
@@ -4727,7 +4763,7 @@
    "symbol": "$ZEN$",
    "name": "$ZEN$",
    "mint": "6jewDgnSZMj3YaQLBYiD4Ntw5i8d22vL6mJx8jaJpump",
-   "age_s": 61,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4781,7 @@
    "symbol": "boob",
    "name": "Boob",
    "mint": "8qkXgXRtD8PKnZYxHnaeMHLo7162QQD3uLB2GCbPpump",
-   "age_s": 94,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4799,7 @@
    "symbol": "BROKE",
    "name": "The Broke Millionaire",
    "mint": "5qCyioua8vP88tZSRqGVz7fk1AZAq7qCXdSTXsTWpump",
-   "age_s": 98,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4817,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "83eZqQo4fmtxDhgwJNwYWinQEimoqHu9DJ82fDCb4Z6x",
-   "age_s": 102,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4835,7 @@
    "symbol": "Quantdom",
    "name": "Quantdom",
    "mint": "3M531BTTe61hxtcGagh7XaX7xbTgEDT4NcCHk3qGpump",
-   "age_s": 140,
+   "age_s": 173,
    "sol_in": -0.89,
    "buys": 1,
    "sells": 4,
@@ -4817,7 +4853,7 @@
    "symbol": "Ludger",
    "name": "Ludger",
    "mint": "7gX9c6ZfcfCm8cTSjZvM8PhcFAUjMRGNsFv4DPLY8Pc3",
-   "age_s": 142,
+   "age_s": 175,
    "sol_in": -2.25,
    "buys": 8,
    "sells": 10,
@@ -4830,60 +4866,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BLAZING",
-   "name": "ALBAROSSI COIN",
-   "mint": "3wXrgzhzEHkGx8oK3MT8xKdjqKRn2qx2MSFbabkcpump",
-   "age_s": 152,
-   "sol_in": 0.06,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.6,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/albarosi5",
-   "tg": false,
-   "web": "https://www.last.fm/music/Alborosie",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PQC",
-   "name": "PQCrypto",
-   "mint": "5q1wmQLVumksqLjo3tqUrZwnZX4AznYhFX6dxDekpump",
-   "age_s": 169,
-   "sol_in": 77.88,
-   "buys": 96,
-   "sells": 70,
-   "rise_pct": 1137.8,
-   "mcap_sol": 367.8,
-   "dev_pct": 3.2,
-   "big_sell": 8.68,
-   "x": "https://x.com/PQCryptoFun",
-   "tg": false,
-   "web": "https://PQCrypto.fun",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "boob",
-   "name": "Boob",
-   "mint": "TvV9KsitA4dMiiuWM1XWzDfouyLLnSsWhaNSm3Lpump",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
