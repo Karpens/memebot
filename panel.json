@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T02:45:14Z",
+ "updated": "2026-12-07T02:45:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 460,
+  "flagged": 461,
   "checked": 0,
   "filtered": 0,
-  "lines": 845,
+  "lines": 846,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TN",
-   "why": "snipe",
-   "t": "2026-12-07T02:40:47Z"
-  },
   {
    "coin": "KNOCKOFF",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "faucat",
    "why": "snipe",
    "t": "2026-12-07T02:45:08Z"
+  },
+  {
+   "coin": "RIEMANN",
+   "why": "snipe",
+   "t": "2026-12-07T02:45:19Z"
   }
  ],
  "curve": [
@@ -981,15 +981,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T01:54:47Z",
-   "time": "02:54:47",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.0 a minute · 0 watched · 12 rejected (mayhem mode 6, snipe not bought: only to size 4, serial launcher 2)",
-   "n": 646
-  },
   {
    "t": "2026-12-07T01:54:53Z",
    "time": "02:54:53",
@@ -2780,6 +2771,15 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 15 rejected (snipe not bought: only to size 5, serial launcher 5, mayhem mode 4)",
    "n": 845
+  },
+  {
+   "t": "2026-12-07T02:45:19Z",
+   "time": "03:45:19",
+   "agent": "SCANNER",
+   "coin": "RIEMANN",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 846
   }
  ],
  "nights": [
@@ -3010,26 +3010,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1670,
-    "last_event_age_s": 4.1,
+    "events": 1673,
+    "last_event_age_s": 1.7,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17086,
-    "last_event_age_s": 0.0,
+    "events": 17176,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 693,
-    "last_event_age_s": 4.1,
-    "errors": 33,
-    "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "connected": false,
+    "events": 694,
+    "last_event_age_s": 26.0,
+    "errors": 34,
+    "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
   ],
   "strategies": [
@@ -3040,9 +3040,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 10,
+  "followed": 11,
   "odd_readings": 201,
   "odd_coins": 102
  },
@@ -3091,23 +3091,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13636,
+   "sent": 13671,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13638,
+   "sent": 13673,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RIEMANN",
+   "name": "Riemann Hypothesis",
+   "mint": "8maoErtERPacDMwWQxDiffV77ypJk1sQxbTwF6atpump",
+   "age_s": 28,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ST",
    "name": "supersonic tsunami",
    "mint": "UWbT6yLJqAwFHpHEmz9VubDudN6Q57CzW6ejJvqJ536",
-   "age_s": 4,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3125,7 +3143,7 @@
    "symbol": "CHAROC",
    "name": "Chaotic Rocket",
    "mint": "ETKtobPkmqmH86yXN7rbrh3zZm8vteo4JmDvVUVmpump",
-   "age_s": 6,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3143,7 +3161,7 @@
    "symbol": "faucat",
    "name": "faucat",
    "mint": "H2aSt1vwUEdb4S2chQKgPkJcdLoo4P2DxtHZKMLFpump",
-   "age_s": 6,
+   "age_s": 39,
    "sol_in": 0.38,
    "buys": 2,
    "sells": 1,
@@ -3161,7 +3179,7 @@
    "symbol": "SXSN",
    "name": "67%",
    "mint": "7XC6xoCMr9GS2X9gwsP478mF7fKGVLE4TXzsDWo3pump",
-   "age_s": 8,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3179,7 +3197,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FnTKqHConDmwRgCcqMZtUaYnexSUyz1vs1STq2y4pump",
-   "age_s": 36,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3197,7 +3215,7 @@
    "symbol": "Chud",
    "name": "Chud Cat",
    "mint": "14rzrA1A1Jafwqc2ENGKpkPjQAA6dCidiRPdLY2Xpump",
-   "age_s": 54,
+   "age_s": 87,
    "sol_in": 2.54,
    "buys": 9,
    "sells": 16,
@@ -3215,7 +3233,7 @@
    "symbol": "ASCEND",
    "name": "Project Ascend",
    "mint": "AE9uJ3sFL2rcbSu2dtTXK8wx3S5g8xPEJhhtXL1Ypump",
-   "age_s": 60,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3233,7 +3251,7 @@
    "symbol": "TAMAOWL",
    "name": "Tama Owl",
    "mint": "FzJuh1tgYUFvFJdeW3Pg2RzwEYjFGV6apC3nbobCpump",
-   "age_s": 62,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3251,7 +3269,7 @@
    "symbol": "ASCEND",
    "name": "Project Ascend",
    "mint": "GDGyxFKrexDUqH6JSTRra4aNJyLhWoikEfVzHYAhtQv5",
-   "age_s": 91,
+   "age_s": 124,
    "sol_in": -6.93,
    "buys": 0,
    "sells": 1,
@@ -3269,7 +3287,7 @@
    "symbol": "ASCEND",
    "name": "Project Ascend",
    "mint": "FeZUy3dwmgB6HCt3DrozWMWgm1xP6f6BsX2cE5Na4kLg",
-   "age_s": 98,
+   "age_s": 131,
    "sol_in": -6.88,
    "buys": 1,
    "sells": 1,
@@ -3287,7 +3305,7 @@
    "symbol": "ASCEND",
    "name": "Project Ascend",
    "mint": "B83PCYSyKmuNRnysb12oe16y59akJ1vwFy4LJXvQuauo",
-   "age_s": 100,
+   "age_s": 133,
    "sol_in": -6.88,
    "buys": 1,
    "sells": 1,
@@ -3305,7 +3323,7 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "mint": "Dq7VNPvgZGdGLx4sHDpFMtwTxgWGVyyZ1U5NeNmSpump",
-   "age_s": 102,
+   "age_s": 135,
    "sol_in": -0.0,
    "buys": 3,
    "sells": 4,
@@ -3323,12 +3341,12 @@
    "symbol": "ASCEND",
    "name": "Project Ascend",
    "mint": "2vKWy7bcTqhD5N12eLbfs5TE1u1Qn95LsuNxgj3bwnfd",
-   "age_s": 104,
-   "sol_in": 21.37,
-   "buys": 15,
-   "sells": 13,
-   "rise_pct": 149.2,
-   "mcap_sol": 105.6,
+   "age_s": 137,
+   "sol_in": 9.75,
+   "buys": 24,
+   "sells": 28,
+   "rise_pct": 59.7,
+   "mcap_sol": 67.7,
    "dev_pct": 20.1,
    "big_sell": 13.58,
    "x": "https://x.com/intelligentdog9/status/2129768731362340923",
@@ -3341,7 +3359,7 @@
    "symbol": "GENSHINDLE",
    "name": "GenshinDle",
    "mint": "DfNChJ4rF9NCVsYkfdutPE4CdBPsXr2GGuugFUm3pump",
-   "age_s": 105,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3359,7 +3377,7 @@
    "symbol": "Ascend",
    "name": "Project Ascend",
    "mint": "2Cqez4rDv6auiTjYs2Zif8zya6C4NKyK5orEzs1npump",
-   "age_s": 142,
+   "age_s": 175,
    "sol_in": -0.99,
    "buys": 1,
    "sells": 2,
