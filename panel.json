@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:54:22Z",
+ "updated": "2026-12-07T08:54:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1074,
+  "flagged": 1075,
   "checked": 0,
   "filtered": 0,
-  "lines": 2056,
+  "lines": 2057,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LIFE",
-   "why": "snipe",
-   "t": "2026-12-07T08:48:19Z"
-  },
   {
    "coin": "BOSWELL",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "ARCADIA",
    "why": "snipe",
    "t": "2026-12-07T08:54:01Z"
+  },
+  {
+   "coin": "BI",
+   "why": "snipe",
+   "t": "2026-12-07T08:54:31Z"
   }
  ],
  "curve": [
@@ -2458,15 +2458,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-07T08:03:12Z",
-   "time": "09:03:12",
-   "agent": "SCANNER",
-   "coin": "OverloadANT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02676 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1016 odd readings from 220 coins tonight",
-   "n": 1857
-  },
-  {
    "t": "2026-12-07T08:03:16Z",
    "time": "09:03:16",
    "agent": "SCANNER",
@@ -4256,6 +4247,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 5 rejected (snipe not bought: only to size 3, serial launcher 2)",
    "n": 2056
+  },
+  {
+   "t": "2026-12-07T08:54:31Z",
+   "time": "09:54:31",
+   "agent": "SCANNER",
+   "coin": "BI",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
+   "n": 2057
   }
  ],
  "nights": [
@@ -4486,24 +4486,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1132,
-    "last_event_age_s": 13.9,
+    "events": 1134,
+    "last_event_age_s": 2.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26987,
-    "last_event_age_s": 0.1,
+    "events": 27021,
+    "last_event_age_s": 0.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 668,
-    "last_event_age_s": 21.2,
+    "events": 669,
+    "last_event_age_s": 20.4,
     "errors": 18,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4518,7 +4518,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 5,
+  "followed": 4,
   "odd_readings": 1238,
   "odd_coins": 248
  },
@@ -4567,23 +4567,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15469,
+   "sent": 15500,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15474,
+   "sent": 15505,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CHIPS",
+   "name": "Jiminy Cricket",
+   "mint": "7MKXXVFgRnadBKiWmC5VBCznq19UmhC9eJnY3HHnyCKo",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.5,
+   "dev_pct": 2.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "BI",
+   "name": "Bitcoin Inu",
+   "mint": "HnAprJGeNiQsdoX8GpxtuqijVv81tAvas3QHhFjipump",
+   "age_s": 20,
+   "sol_in": 0.51,
+   "buys": 2,
+   "sells": 5,
+   "rise_pct": 3.4,
+   "mcap_sol": 28.9,
+   "dev_pct": 0.0,
+   "big_sell": 0.06,
+   "x": false,
+   "tg": false,
+   "web": "https://www.stonkfun.xyz/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Bunkcard",
    "name": "Bunk Card",
    "mint": "GaqqSqRe97K5Ebkz7oZJ1cNeTkXAhNUAHMCXh67ACUEV",
-   "age_s": 13,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4601,7 +4637,7 @@
    "symbol": "ARCADIA",
    "name": "Arcadia",
    "mint": "VszxbFA2asLdYsvZ7DrkMvWfQEcbgN2CKqq4t48pump",
-   "age_s": 21,
+   "age_s": 50,
    "sol_in": -3.77,
    "buys": 1,
    "sells": 7,
@@ -4619,7 +4655,7 @@
    "symbol": "BTC",
    "name": "Big Titty Coin",
    "mint": "8Xxe5m8K36U6STXLWVPjX615byrEAdpunicbMC1wgh4W",
-   "age_s": 67,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4637,7 +4673,7 @@
    "symbol": "Shrek",
    "name": "1995 Shrek",
    "mint": "6F4pHi6zA93F72nS54LNw8fykRKw5NnQmE82i1bspump",
-   "age_s": 88,
+   "age_s": 117,
    "sol_in": -0.49,
    "buys": 0,
    "sells": 1,
@@ -4650,42 +4686,6 @@
    "web": false,
    "status": "rejected: serial launcher: 10 more coins in 60 min",
    "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "POPDOG",
-   "name": "POPDOG",
-   "mint": "6EbphhxN7cRMLNJ7QEKfYFAtSB5trZjb9zNCfQQhpump",
-   "age_s": 151,
-   "sol_in": 0.19,
-   "buys": 5,
-   "sells": 0,
-   "rise_pct": 1.1,
-   "mcap_sol": 40.5,
-   "dev_pct": 17.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "100x",
-   "name": "FAST 100X",
-   "mint": "A3zXVJLWppgswsto79Ut2X9YTWcGbKF3A3BCHs9Epump",
-   "age_s": 157,
-   "sol_in": -1.38,
-   "buys": 3,
-   "sells": 6,
-   "rise_pct": -8.6,
-   "mcap_sol": 28.0,
-   "dev_pct": 4.7,
-   "big_sell": 1.96,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
