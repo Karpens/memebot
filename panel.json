@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T08:28:23Z",
+ "updated": "2026-12-07T08:28:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 1016,
+  "flagged": 1017,
   "checked": 0,
   "filtered": 0,
-  "lines": 1962,
+  "lines": 1964,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "John",
-   "why": "snipe",
-   "t": "2026-12-07T08:23:42Z"
-  },
   {
    "coin": "HANDSMAS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "BITPAIR",
    "why": "snipe",
    "t": "2026-12-07T08:27:34Z"
+  },
+  {
+   "coin": "IM LIVE",
+   "why": "snipe",
+   "t": "2026-12-07T08:28:53Z"
   }
  ],
  "curve": [
@@ -2354,24 +2354,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-07T07:29:29Z",
-   "time": "08:29:29",
-   "agent": "SCANNER",
-   "coin": "GTAVI",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 4.8 SOL in · +35% since the create · mcap 38 SOL",
-   "n": 1763
-  },
-  {
-   "t": "2026-12-07T07:29:29Z",
-   "time": "08:29:29",
-   "agent": "SIZER",
-   "coin": "GTAVI",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1764
-  },
-  {
    "t": "2026-12-07T07:29:46Z",
    "time": "08:29:46",
    "agent": "SCANNER",
@@ -4152,6 +4134,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, serial launcher 2)",
    "n": 1962
+  },
+  {
+   "t": "2026-12-07T08:28:53Z",
+   "time": "09:28:53",
+   "agent": "SCANNER",
+   "coin": "IM LIVE",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 1963
+  },
+  {
+   "t": "2026-12-07T08:28:55Z",
+   "time": "09:28:55",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.8 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, serial launcher 3, mayhem mode 1)",
+   "n": 1964
   }
  ],
  "nights": [
@@ -4382,15 +4382,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1014,
-    "last_event_age_s": 7.0,
+    "events": 1018,
+    "last_event_age_s": 4.5,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24636,
+    "events": 24685,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4398,10 +4398,10 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 577,
-    "last_event_age_s": 50.1,
-    "errors": 16,
-    "last_error": "127.0.0.1:38888: ConnectionRefusedError: [Errno 111] Connection refused"
+    "events": 579,
+    "last_event_age_s": 4.2,
+    "errors": 17,
+    "last_error": "meta.uxento.io: HTTP 404"
    }
   ],
   "strategies": [
@@ -4412,9 +4412,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 7,
+  "followed": 8,
   "odd_readings": 1216,
   "odd_coins": 245
  },
@@ -4463,23 +4463,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13810,
+   "sent": 13846,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13815,
+   "sent": 13851,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "IM LIVE",
+   "name": "PAST MY BEDTIME",
+   "mint": "52JghwaUDXggKE3mBh5UvtLcUbR1XKYYkfpGgyM2pump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Rimba",
+   "name": "リンバ",
+   "mint": "C3awY3hPZvGZnYo26YKCYjYCDw1JfYYwF9dRpSfVpump",
+   "age_s": 12,
+   "sol_in": 2.85,
+   "buys": 7,
+   "sells": 5,
+   "rise_pct": 15.6,
+   "mcap_sol": 51.6,
+   "dev_pct": 22.4,
+   "big_sell": 1.66,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "PORN",
    "name": "PORN COIN",
    "mint": "AgRSFZnPGrgtSLkYtR5s23z3NdHKZdFvmdornDmwpump",
-   "age_s": 7,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4497,14 +4533,14 @@
    "symbol": "BITPAIR",
    "name": "bitpair",
    "mint": "ETUjE6d5jsPMkp5pNdFUugxNxU49d4Xo5Xtm4QHgpump",
-   "age_s": 50,
-   "sol_in": 3.11,
-   "buys": 4,
-   "sells": 7,
-   "rise_pct": 21.7,
-   "mcap_sol": 34.4,
+   "age_s": 84,
+   "sol_in": 4.96,
+   "buys": 5,
+   "sells": 9,
+   "rise_pct": 35.6,
+   "mcap_sol": 38.3,
    "dev_pct": 0.5,
-   "big_sell": 1.79,
+   "big_sell": 2.08,
    "x": "https://x.com/bitpairdotfun",
    "tg": false,
    "web": "https://bitpair00.fun",
@@ -4515,12 +4551,12 @@
    "symbol": "Open AI",
    "name": "OpenAI | Official Team",
    "mint": "3hSqmEaAWjM5AGwCP8FmjKPJJ1GVtb4Dg2YQhcMzMxuC",
-   "age_s": 59,
+   "age_s": 93,
    "sol_in": 2.42,
-   "buys": 8,
-   "sells": 1,
+   "buys": 9,
+   "sells": 3,
    "rise_pct": 16.8,
-   "mcap_sol": 32.7,
+   "mcap_sol": 32.6,
    "dev_pct": 0.0,
    "big_sell": 0.02,
    "x": "https://x.com/openai",
@@ -4533,7 +4569,7 @@
    "symbol": "UPMAS",
    "name": "UPMAS",
    "mint": "6tyA33q1Aeh8aeG6SHfuTPSCiWajvSKUD25Agsfwpump",
-   "age_s": 76,
+   "age_s": 110,
    "sol_in": 0.3,
    "buys": 3,
    "sells": 3,
@@ -4551,12 +4587,12 @@
    "symbol": "NETTO",
    "name": "Netto",
    "mint": "9FxxrYdpghdm43ZDGAsVe7MPgmQvAXF91iarvpBrpump",
-   "age_s": 108,
-   "sol_in": 0.14,
+   "age_s": 142,
+   "sol_in": 0.08,
    "buys": 7,
-   "sells": 10,
-   "rise_pct": 0.9,
-   "mcap_sol": 30.1,
+   "sells": 12,
+   "rise_pct": 0.5,
+   "mcap_sol": 30.0,
    "dev_pct": 3.4,
    "big_sell": 0.71,
    "x": "https://x.com/UseNetto",
@@ -4569,7 +4605,7 @@
    "symbol": "QG",
    "name": "Quantum Gorilla",
    "mint": "EaerAeErFG65eyK71gZaaic4xWid31iiccFbgPJApump",
-   "age_s": 110,
+   "age_s": 144,
    "sol_in": -0.49,
    "buys": 2,
    "sells": 4,
@@ -4587,11 +4623,11 @@
    "symbol": "PONZI",
    "name": "Ponzicoin",
    "mint": "AFPE48YQ3K1fTJ5Z8rpoSFVpHBTMvvdVrUVDTd3Upump",
-   "age_s": 123,
-   "sol_in": 0.14,
+   "age_s": 157,
+   "sol_in": 0.12,
    "buys": 3,
-   "sells": 5,
-   "rise_pct": 0.9,
+   "sells": 6,
+   "rise_pct": 0.8,
    "mcap_sol": 28.3,
    "dev_pct": 0.1,
    "big_sell": 3.19,
@@ -4600,24 +4636,6 @@
    "web": "https://www.reddit.com/r/Buttcoin/comments/1ydc7lr/i_finally_accept_that_cryptocurrency_is_a_ponzi/",
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "Pumpmas",
-   "name": "Pumpmas",
-   "mint": "4HaUPXQHVW6c3Xcb6Y8vqH2E8btoHkDk2Avi1nJBpump",
-   "age_s": 175,
-   "sol_in": 21.31,
-   "buys": 74,
-   "sells": 52,
-   "rise_pct": 138.6,
-   "mcap_sol": 113.4,
-   "dev_pct": 25.0,
-   "big_sell": 9.79,
-   "x": "https://x.com/pumpmas_pf/status/2129854690934616190",
-   "tg": false,
-   "web": "https://pumpchristmas.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
