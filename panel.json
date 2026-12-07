@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:35:19Z",
+ "updated": "2026-12-07T06:35:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 829,
+  "flagged": 830,
   "checked": 0,
   "filtered": 0,
-  "lines": 1586,
+  "lines": 1588,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Elves",
-   "why": "snipe",
-   "t": "2026-12-07T06:29:24Z"
-  },
   {
    "coin": "$CLAP",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "CLAV",
    "why": "snipe",
    "t": "2026-12-07T06:34:13Z"
+  },
+  {
+   "coin": "INBED",
+   "why": "snipe",
+   "t": "2026-12-07T06:35:33Z"
   }
  ],
  "curve": [
@@ -1902,24 +1902,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-07T05:31:27Z",
-   "time": "06:31:27",
-   "agent": "SCANNER",
-   "coin": "ZENITH",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.285e+05 is not 30 + real SOL 0 (off +2.285e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 632 odd readings from 169 coins tonight",
-   "n": 1387
-  },
-  {
-   "t": "2026-12-07T05:31:40Z",
-   "time": "06:31:40",
-   "agent": "SCANNER",
-   "coin": "NGU",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.606e+05 is not 30 + real SOL 0 (off +2.606e+05 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 646 odd readings from 170 coins tonight",
-   "n": 1388
-  },
-  {
    "t": "2026-12-07T05:31:52Z",
    "time": "06:31:52",
    "agent": "SCANNER",
@@ -3700,6 +3682,24 @@
    "action": "scan",
    "text": "new pairs · 2.2 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, serial launcher 1, mayhem mode 1)",
    "n": 1586
+  },
+  {
+   "t": "2026-12-07T06:35:33Z",
+   "time": "07:35:33",
+   "agent": "SCANNER",
+   "coin": "INBED",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1587
+  },
+  {
+   "t": "2026-12-07T06:35:46Z",
+   "time": "07:35:46",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 3, mayhem mode 2, serial launcher 1)",
+   "n": 1588
   }
  ],
  "nights": [
@@ -3928,15 +3928,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 532,
-    "last_event_age_s": 27.8,
+    "events": 533,
+    "last_event_age_s": 18.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10477,
+    "events": 10507,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -3944,8 +3944,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 272,
-    "last_event_age_s": 67.0,
+    "events": 273,
+    "last_event_age_s": 17.8,
     "errors": 6,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3958,7 +3958,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.2,
+  "creates_per_min": 2.4,
   "watching": 0,
   "followed": 4,
   "odd_readings": 783,
@@ -4009,23 +4009,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 6590,
+   "sent": 6623,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 6595,
+   "sent": 6628,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "INBED",
+   "name": "In-bed-ai",
+   "mint": "Cpvi5ddY3giPDn5wmbJrgKBTzZdzAG2iXLujDqnnpump",
+   "age_s": 18,
+   "sol_in": 0.03,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.2,
+   "mcap_sol": 29.6,
+   "dev_pct": 2.9,
+   "big_sell": 0.0,
+   "x": "https://x.com/rorymoon_2/status/2129827085388562878",
+   "tg": false,
+   "web": "https://github.com/geeks-accelerator/in-bed-ai",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "INTERN",
    "name": "Wall Street Intern",
    "mint": "PoPdDQhLkskNkh6sXfxnJisAZdvtipwaRjkzRTVpump",
-   "age_s": 27,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4043,7 +4061,7 @@
    "symbol": "CLAV",
    "name": "Official Clavicular Coin",
    "mint": "GcgQBLgkQpDNtaXHjH7Pit9J5kQej85cPwAKy22dpump",
-   "age_s": 67,
+   "age_s": 98,
    "sol_in": 0.11,
    "buys": 1,
    "sells": 9,
@@ -4061,14 +4079,14 @@
    "symbol": "USDT",
    "name": "United States Dog Token",
    "mint": "3rWDZrKR2yAWUX69afN2D5nKMzHN7pwJwvBQu7TTpump",
-   "age_s": 82,
-   "sol_in": 0.3,
+   "age_s": 113,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 2.0,
-   "mcap_sol": 28.5,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.3,
    "x": "https://x.com/saultostada/status/2129826348462170112?a=qoAxz0L2dl2a9c8r8Eg&s=20",
    "tg": false,
    "web": "https://www.google.com/search?q=recommended+coin&rlz=1C1CHBD_enCA1103CA1103&oq=recommended+coin&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiABDIICAIQABgWGB4yDQgDEAAYhgMYgAQYigUyBwgEEAAY7wUyCggFEAAYgAQYogQy",
@@ -4079,7 +4097,7 @@
    "symbol": "Taylor",
    "name": "The Swiftie Era",
    "mint": "8RunWWVaRPNtvqRgktjAVUUauhDWQ3P8T42JyYvug93i",
-   "age_s": 112,
+   "age_s": 143,
    "sol_in": 0.17,
    "buys": 6,
    "sells": 3,
@@ -4097,7 +4115,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "8kagbUgbhDQjJnWHEu8aV2N9S28mhciwNmxrDrMQpump",
-   "age_s": 129,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4110,24 +4128,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "duh",
-   "name": "duh",
-   "mint": "EuN2apcTS4vvLRmLcbsQsR7sG8oiykx9iSoCrUPGpump",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.83,
-   "x": "https://x.com/testerlabor_/status/2129826329369432462?a=GkSRvYUid9m1k-20W4U&s=20",
-   "tg": false,
-   "web": "https://www.tiktok.com/@juanito77777pro?_r=1&_t=ZS-9BILWEEPn64",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
