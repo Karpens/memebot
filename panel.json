@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T03:45:03Z",
+ "updated": "2026-12-07T03:45:38Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 538,
+  "flagged": 539,
   "checked": 0,
   "filtered": 0,
-  "lines": 1009,
+  "lines": 1010,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "QuantStreamer",
-   "why": "snipe",
-   "t": "2026-12-07T03:39:25Z"
-  },
   {
    "coin": "CD",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "d/acc",
    "why": "snipe",
    "t": "2026-12-07T03:44:40Z"
+  },
+  {
+   "coin": "Cupsea",
+   "why": "snipe",
+   "t": "2026-12-07T03:45:33Z"
   }
  ],
  "curve": [
@@ -1221,15 +1221,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T02:34:06Z",
-   "time": "03:34:06",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 18 rejected (mayhem mode 9, serial launcher 6, snipe not bought: only to size 3)",
-   "n": 810
-  },
   {
    "t": "2026-12-07T02:34:15Z",
    "time": "03:34:15",
@@ -3020,6 +3011,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 7 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 1)",
    "n": 1009
+  },
+  {
+   "t": "2026-12-07T03:45:33Z",
+   "time": "04:45:33",
+   "agent": "SCANNER",
+   "coin": "Cupsea",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1010
   }
  ],
  "nights": [
@@ -3242,7 +3242,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 249 (117 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 249 (117 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3250,24 +3250,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1877,
-    "last_event_age_s": 15.3,
+    "events": 1879,
+    "last_event_age_s": 6.4,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24330,
+    "events": 24435,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 810,
-    "last_event_age_s": 23.6,
+    "connected": true,
+    "events": 811,
+    "last_event_age_s": 6.3,
     "errors": 36,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3280,7 +3280,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.8,
   "watching": 0,
   "followed": 6,
   "odd_readings": 249,
@@ -3331,23 +3331,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17456,
+   "sent": 17493,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17458,
+   "sent": 17495,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Cupsea",
+   "name": "Cupsea",
+   "mint": "74rCXdsnG58RXA4TT12wSkZ8Wmaqc2RacVkjxET6pump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/gunsnsoni/status/2129775433444983088",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SWX",
+   "name": "Switch",
+   "mint": "BHbUrMcbAeCnN8YmBdvLKaCrCZnsPanw6gWCdBo5swch",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "TREND",
    "name": "Trending",
    "mint": "HzqtJ2W9QdyhRkPzYnvhVwjJL5gw5d4WgwXnPbKqpump",
-   "age_s": 15,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3365,12 +3401,12 @@
    "symbol": "d/acc",
    "name": "Decel Accelarationism",
    "mint": "Evi89YtwYCmzvxiWFiyc6nKd1ACB3s5Dy3rgadJWqz5G",
-   "age_s": 23,
-   "sol_in": 5.48,
-   "buys": 8,
-   "sells": 5,
-   "rise_pct": 32.8,
-   "mcap_sol": 53.3,
+   "age_s": 58,
+   "sol_in": 8.92,
+   "buys": 13,
+   "sells": 8,
+   "rise_pct": 55.8,
+   "mcap_sol": 62.5,
    "dev_pct": 17.7,
    "big_sell": 4.75,
    "x": false,
@@ -3383,7 +3419,7 @@
    "symbol": "Frigger",
    "name": "Frigger",
    "mint": "EpkYUitvz9RCV7jWqW6FWn5affjUUiUCUExyEA95pump",
-   "age_s": 71,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3401,7 +3437,7 @@
    "symbol": "MEAT",
    "name": "Meat Proxy",
    "mint": "jpQ6RfRPZFVbUPEvf1oZ1v5Thq53ZgzaJJp5SFqY4c1",
-   "age_s": 110,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3419,12 +3455,12 @@
    "symbol": "d/acc",
    "name": "Defective Acceleration",
    "mint": "C2unAbXyR41kw3v6T2tJv7Lk7o6iUKp4R8FP3biMpump",
-   "age_s": 114,
-   "sol_in": 25.46,
-   "buys": 56,
-   "sells": 53,
-   "rise_pct": 179.4,
-   "mcap_sol": 124.7,
+   "age_s": 149,
+   "sol_in": 2.48,
+   "buys": 65,
+   "sells": 74,
+   "rise_pct": 13.5,
+   "mcap_sol": 50.7,
    "dev_pct": 22.4,
    "big_sell": 5.02,
    "x": "https://x.com/ZzzzzSol/status/2129783747260096761",
@@ -3437,12 +3473,12 @@
    "symbol": "nillionaire",
    "name": "nillionaire",
    "mint": "GKvvLnKXbATQW57nhAs8seRHEBJrA9ZU4rMNgLHkpump",
-   "age_s": 114,
-   "sol_in": 0.9,
+   "age_s": 149,
+   "sol_in": 0.34,
    "buys": 5,
-   "sells": 10,
-   "rise_pct": 5.9,
-   "mcap_sol": 31.6,
+   "sells": 12,
+   "rise_pct": 2.2,
+   "mcap_sol": 30.5,
    "dev_pct": 3.4,
    "big_sell": 3.36,
    "x": "https://x.com/nillionairepf_/status/2129783704218137043",
@@ -3455,7 +3491,7 @@
    "symbol": "TSUNAMI",
    "name": "Supersonic Tsunami",
    "mint": "DaTExLrJ276rCUmq1Zr2PqpDGN6y4M2RtwTbJUfNXKQP",
-   "age_s": 127,
+   "age_s": 162,
    "sol_in": 0.35,
    "buys": 3,
    "sells": 0,
@@ -3468,24 +3504,6 @@
    "web": "https://nextdrop.fun/drop/supersonic-tsunami/",
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "KOLFILES",
-   "name": "KOL FILES",
-   "mint": "GVn7ftX2e39msZ27WDWhZ9McM3XKia4JM1CycV7Qpump",
-   "age_s": 153,
-   "sol_in": -0.02,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.02,
-   "x": "https://x.com/Chairman_DN/status/2129766415368675537",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
