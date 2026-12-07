@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:44:14Z",
+ "updated": "2026-12-07T06:44:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 838,
+  "flagged": 840,
   "checked": 0,
   "filtered": 0,
-  "lines": 1608,
+  "lines": 1610,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "INBED",
-   "why": "snipe",
-   "t": "2026-12-07T06:35:33Z"
-  },
-  {
-   "coin": "ELF",
-   "why": "snipe",
-   "t": "2026-12-07T06:36:31Z"
-  },
   {
    "coin": "PIGS",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "Steve",
    "why": "snipe",
    "t": "2026-12-07T06:42:12Z"
+  },
+  {
+   "coin": "IRRELEVANT",
+   "why": "snipe",
+   "t": "2026-12-07T06:44:38Z"
+  },
+  {
+   "coin": "TEST",
+   "why": "snipe",
+   "t": "2026-12-07T06:44:40Z"
   }
  ],
  "curve": [
@@ -1938,24 +1938,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-07T05:39:42Z",
-   "time": "06:39:42",
-   "agent": "SCANNER",
-   "coin": "BANANA",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 11.9 SOL in · +92% since the create · mcap 57 SOL",
-   "n": 1409
-  },
-  {
-   "t": "2026-12-07T05:40:03Z",
-   "time": "06:40:03",
-   "agent": "SCANNER",
-   "coin": "BANANA",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006201 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 683 odd readings from 172 coins tonight",
-   "n": 1410
-  },
-  {
    "t": "2026-12-07T05:40:14Z",
    "time": "06:40:14",
    "agent": "SCANNER",
@@ -3736,6 +3718,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.006264 is not 30 + real SOL 6.282e-05 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 790 odd readings from 193 coins tonight",
    "n": 1608
+  },
+  {
+   "t": "2026-12-07T06:44:38Z",
+   "time": "07:44:38",
+   "agent": "SCANNER",
+   "coin": "IRRELEVANT",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1609
+  },
+  {
+   "t": "2026-12-07T06:44:40Z",
+   "time": "07:44:40",
+   "agent": "SCANNER",
+   "coin": "TEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 1610
   }
  ],
  "nights": [
@@ -3956,7 +3956,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 792 (193 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 793 (193 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3964,7 +3964,7 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 557,
+    "events": 561,
     "last_event_age_s": 8.2,
     "errors": 0,
     "last_error": null
@@ -3972,7 +3972,7 @@
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 11552,
+    "events": 11629,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -3980,8 +3980,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 287,
-    "last_event_age_s": 8.1,
+    "events": 290,
+    "last_event_age_s": 7.9,
     "errors": 6,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3994,10 +3994,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 7,
-  "odd_readings": 792,
+  "followed": 9,
+  "odd_readings": 793,
   "odd_coins": 193
  },
  "learner": {
@@ -4045,23 +4045,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7160,
+   "sent": 7196,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7165,
+   "sent": 7201,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TEST",
+   "name": "[TEST]",
+   "mint": "C5HSdUZZ45HcveUL2MBHy9147p3CRjbt8wjCeoMKpump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "IRRELEVANT",
+   "name": "Irrelevant Coin",
+   "mint": "Ft5exa39Hdw4fizsC95jTfofuGbUDe6ftfUNRQmRpump",
+   "age_s": 10,
+   "sol_in": -0.05,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -0.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.2,
+   "big_sell": 0.05,
+   "x": "https://x.com/NikolaiHauckx/status/2129829336064708936?a=OnY3KwyyTho57xK1BPo&s=20",
+   "tg": false,
+   "web": "https://www.billionaires.africa/2026/12/05/american-billionaire-elon-musk-predicts-conventional-money-may-be-irrelevant-within-10-years-as-bitcoin-falls/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PIGS",
+   "name": "PIG COIN",
+   "mint": "JAFmfGagHyotNVr8xuxaqwzCM8MWfwMyxqc6zNeSpump",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "⏸",
+   "name": "⏸",
+   "mint": "BzfKLXxhc4kAdzDYmsZV8SBMdoNTbqh8wFituqNJpump",
+   "age_s": 24,
+   "sol_in": -1.01,
+   "buys": 2,
+   "sells": 9,
+   "rise_pct": -6.2,
+   "mcap_sol": 29.8,
+   "dev_pct": 6.6,
+   "big_sell": 0.8,
+   "x": "https://x.com/munnyonly/status/2129829318234984535",
+   "tg": false,
+   "web": "https://x.com/search?q=from%3APauseAI%20%E2%8F%B8&src=typed_query",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "Orange",
    "name": "OrangeCoin",
    "mint": "2fL53pyJSo52hSrZEgzVN6bZ6shTiQQBgtwZjCJp1Lq2",
-   "age_s": 8,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4079,7 +4151,7 @@
    "symbol": "Orange",
    "name": "OrangeCoin",
    "mint": "FjKG6qUMaL9goteY4uC6uKn3GBYy9wtk5xcNLyuiLs3V",
-   "age_s": 34,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4097,7 +4169,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "2Xcs1mVeDYiuSSxzHsjuQosyVfsWUBrTXNZUXTazpump",
-   "age_s": 66,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4115,7 +4187,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Euavs5dx69h4qUamx9vYALc7dhg7BfvEHpF5q66Dpump",
-   "age_s": 102,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4133,7 +4205,7 @@
    "symbol": "PAUSE",
    "name": "Pausecoin",
    "mint": "6pM7JaLYiD9vFvp3Bye4zpBx4symqT5t44mPDAtXK5hm",
-   "age_s": 108,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4151,12 +4223,12 @@
    "symbol": "PumpCard",
    "name": "PumpCard",
    "mint": "21DEHNQHBoqRPrskqDv9nn8c2WPMFg74eBLdVFusgXnr",
-   "age_s": 122,
-   "sol_in": 5.29,
-   "buys": 55,
-   "sells": 53,
-   "rise_pct": 38.0,
-   "mcap_sol": 39.3,
+   "age_s": 156,
+   "sol_in": 3.37,
+   "buys": 57,
+   "sells": 63,
+   "rise_pct": 23.5,
+   "mcap_sol": 35.2,
    "dev_pct": 1.0,
    "big_sell": 11.83,
    "x": "https://x.com/pumpcardapp?s=11",
@@ -4169,14 +4241,14 @@
    "symbol": "Steve",
    "name": "Steve",
    "mint": "41o5NCs6mNTF69vnGe8jgkHyQe18yhXZUXyQSedkpump",
-   "age_s": 122,
-   "sol_in": 0.83,
+   "age_s": 156,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 5.6,
-   "mcap_sol": 29.5,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.83,
    "x": "https://x.com/rorymoon_2/status/2129828739538125261",
    "tg": false,
    "web": "https://buildasteve.neocities.org/",
@@ -4187,35 +4259,17 @@
    "symbol": "Bog",
    "name": "Bog",
    "mint": "8fXxZWYUjGozVrfdwC1Rfk8KLhdDHi8891jA7qgppump",
-   "age_s": 139,
-   "sol_in": 36.2,
-   "buys": 17,
-   "sells": 23,
-   "rise_pct": 386.9,
-   "mcap_sol": 136.1,
+   "age_s": 173,
+   "sol_in": 36.43,
+   "buys": 31,
+   "sells": 40,
+   "rise_pct": 390.3,
+   "mcap_sol": 137.1,
    "dev_pct": 0.0,
-   "big_sell": 2.53,
+   "big_sell": 4.67,
    "x": "https://x.com/Urnauss422/status/2129828669723926830?a=mFbn3Ja8YQAHG8Cs1a0&s=20",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PAUSE",
-   "name": "Pause AI",
-   "mint": "4t9Ai1nbYCw31UMCekX4mvCqB1apgj5y9jyWRbKwpump",
-   "age_s": 166,
-   "sol_in": -2.69,
-   "buys": 10,
-   "sells": 28,
-   "rise_pct": -15.7,
-   "mcap_sol": 28.5,
-   "dev_pct": 9.6,
-   "big_sell": 4.35,
-   "x": "https://x.com/AxTrades32/status/2129828328433471683?a=Edor27pFXTHfmL5TkmY&s=20",
-   "tg": false,
-   "web": "https://x.com/i/trending/2129801745144635418",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
