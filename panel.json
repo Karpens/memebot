@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T01:19:34Z",
+ "updated": "2026-12-07T01:20:09Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-06T23:00:00Z",
   "scans": 0,
-  "flagged": 290,
+  "flagged": 291,
   "checked": 0,
   "filtered": 0,
-  "lines": 545,
+  "lines": 546,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Solanian",
-   "why": "snipe",
-   "t": "2026-12-07T01:11:50Z"
-  },
   {
    "coin": "RECEIPTS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SOLAINER",
    "why": "snipe",
    "t": "2026-12-07T01:19:06Z"
+  },
+  {
+   "coin": "WORTHLESS",
+   "why": "snipe",
+   "t": "2026-12-07T01:19:52Z"
   }
  ],
  "curve": [
@@ -629,6 +629,10 @@
   [
    1796606340,
    48.9
+  ],
+  [
+   1796606400,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -637,15 +641,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T00:21:31Z",
-   "time": "01:21:31",
-   "agent": "SCANNER",
-   "coin": "SATS",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
-   "n": 346
-  },
   {
    "t": "2026-12-07T00:21:47Z",
    "time": "01:21:47",
@@ -2436,6 +2431,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 14 rejected (mayhem mode 8, snipe not bought: only to size 4, serial launcher 2)",
    "n": 545
+  },
+  {
+   "t": "2026-12-07T01:19:52Z",
+   "time": "02:19:52",
+   "agent": "SCANNER",
+   "coin": "WORTHLESS",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 5.0 SOL in · +36% since the create · mcap 38 SOL",
+   "n": 546
   }
  ],
  "nights": [
@@ -2658,7 +2662,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 158 (75 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 158 (75 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2666,24 +2670,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1072,
-    "last_event_age_s": 28.1,
+    "events": 1073,
+    "last_event_age_s": 17.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 10591,
-    "last_event_age_s": 3.8,
+    "events": 10603,
+    "last_event_age_s": 10.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 400,
-    "last_event_age_s": 27.9,
+    "events": 401,
+    "last_event_age_s": 17.3,
     "errors": 21,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -2696,9 +2700,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 5,
+  "followed": 4,
   "odd_readings": 158,
   "odd_coins": 75
  },
@@ -2747,23 +2751,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8166,
+   "sent": 8203,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8168,
+   "sent": 8205,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WORTHLESS",
+   "name": "Worthless Coin",
+   "mint": "BK5t3o7FLacp1h14iRygLiZwGwt4VH9PzkQhSNPqpump",
+   "age_s": 17,
+   "sol_in": 0.26,
+   "buys": 1,
+   "sells": 5,
+   "rise_pct": 1.8,
+   "mcap_sol": 28.5,
+   "dev_pct": 0.1,
+   "big_sell": 1.48,
+   "x": "https://x.com/NikolaiHauckx/status/2129747465410605301?a=OveJNCSWTOqABjpyirg&s=20",
+   "tg": false,
+   "web": "https://www.instagram.com/stories/nikolaihauck/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SOLAINER",
    "name": "Solainer",
    "mint": "4iJ7iekcDRD9eU54NpjSuXrmAFFvgAiLuuW26vAUKsF3",
-   "age_s": 28,
+   "age_s": 63,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -2781,7 +2803,7 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "GWL7h1PC9nexHZJwDdZCfjD7z9VUFkjuaxyok3wdpump",
-   "age_s": 59,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2799,7 +2821,7 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "CTWigCvEs2XVZytXPGNWTRBTnHqvFC6KxRXLpcf2pump",
-   "age_s": 64,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2817,7 +2839,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "AiCGkWwkWtwUqqPFKuRHTREmT7PPH8qM48hvdxZbpump",
-   "age_s": 92,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2835,7 +2857,7 @@
    "symbol": "LEYEX",
    "name": "La Ley Del Ex",
    "mint": "13eLDaLFoL3idKKHDef6BeGnbaFmi3j16Zupqdtmpump",
-   "age_s": 95,
+   "age_s": 130,
    "sol_in": -2.78,
    "buys": 2,
    "sells": 4,
@@ -2853,7 +2875,7 @@
    "symbol": "BROKES",
    "name": "Broke Santa",
    "mint": "8oh6tWiNQMzpQ7kLeztLNrbwwfTBBXxDs7QX25fLpump",
-   "age_s": 115,
+   "age_s": 150,
    "sol_in": 0.1,
    "buys": 4,
    "sells": 0,
@@ -2871,7 +2893,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "3VMg1TYUaisEqdYKmkQLRvWyUkW9EpKaHGAgdJWmpump",
-   "age_s": 119,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2889,7 +2911,7 @@
    "symbol": "GROKTIMUS",
    "name": "Groktimus",
    "mint": "C4stdM6ncps8n2QNwSQkMHctXKYsMpqMyaGkPGF4pump",
-   "age_s": 127,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2907,85 +2929,13 @@
    "symbol": "XDRK",
    "name": "Captain X Drake",
    "mint": "3C5q37N7cjZrHRkSHHW2YTgqzzqpMxVnK8urP4Zdpump",
-   "age_s": 131,
+   "age_s": 166,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.2,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Eˣ",
-   "name": "Eˣ INU",
-   "mint": "639NgPtfgUmyQXQ2vWyVe5day92Yua66H8Y6ck6kK9PX",
-   "age_s": 152,
-   "sol_in": -6.33,
-   "buys": 1,
-   "sells": 6,
-   "rise_pct": -31.3,
-   "mcap_sol": 29.1,
-   "dev_pct": 20.1,
-   "big_sell": 2.19,
-   "x": "https://x.com/elonmusk/status/2129746785304264885",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Eˣ",
-   "name": "Eˣ",
-   "mint": "8EZp2jdkWHbpC8AXkyTZJuPrnxtiHKxcE1hAFNKSVBnN",
-   "age_s": 162,
-   "sol_in": -13.73,
-   "buys": 3,
-   "sells": 5,
-   "rise_pct": -51.9,
-   "mcap_sol": 30.1,
-   "dev_pct": 35.5,
-   "big_sell": 8.57,
-   "x": "https://x.com/elonmusk/status/2129746785304264885",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "TREND",
-   "name": "Trending",
-   "mint": "DtHiWJKHNV4zLg9CJLqE5Xi9BRNNhnvjRZmCcBqqpump",
-   "age_s": 171,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Bitcoiner",
-   "name": "Bitcoiner",
-   "mint": "3RAtjN7iNUdqF3T1KWCox983cujzbyugyd6UCx1Fpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
    "big_sell": 0.0,
    "x": false,
    "tg": false,
