@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:15:45Z",
+ "updated": "2026-12-08T14:16:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1733,
+  "flagged": 1735,
   "checked": 0,
   "filtered": 0,
-  "lines": 3404,
+  "lines": 3406,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Rodos",
-   "why": "snipe",
-   "t": "2026-12-08T14:11:29Z"
-  },
-  {
-   "coin": "REDSTONE",
-   "why": "snipe",
-   "t": "2026-12-08T14:12:33Z"
-  },
   {
    "coin": "АPPLE",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "Bob",
    "why": "snipe",
    "t": "2026-12-08T14:15:19Z"
+  },
+  {
+   "coin": "mini",
+   "why": "snipe",
+   "t": "2026-12-08T14:15:49Z"
+  },
+  {
+   "coin": "OTTANGLE",
+   "why": "snipe",
+   "t": "2026-12-08T14:16:10Z"
   }
  ],
  "curve": [
-  [
-   1796703360,
-   48.9
-  ],
   [
    1796703420,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796739300,
    48.9
+  ],
+  [
+   1796739360,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T13:21:41Z",
-   "time": "14:21:41",
-   "agent": "SCANNER",
-   "coin": "HORS",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 2.5 SOL in · +16% since the create · mcap 35 SOL",
-   "n": 3205
-  },
-  {
-   "t": "2026-12-08T13:21:41Z",
-   "time": "14:21:41",
-   "agent": "SIZER",
-   "coin": "HORS",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 3206
-  },
   {
    "t": "2026-12-08T13:21:48Z",
    "time": "14:21:48",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 6.0 a minute · 0 watched · 20 rejected (snipe not bought: only to size 7, serial launcher 5, mayhem mode 5)",
    "n": 3404
+  },
+  {
+   "t": "2026-12-08T14:15:49Z",
+   "time": "15:15:49",
+   "agent": "SCANNER",
+   "coin": "mini",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 2.9 SOL in · +19% since the create · mcap 40 SOL",
+   "n": 3405
+  },
+  {
+   "t": "2026-12-08T14:16:10Z",
+   "time": "15:16:10",
+   "agent": "SCANNER",
+   "coin": "OTTANGLE",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3406
   }
  ],
  "nights": [
@@ -4510,7 +4510,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 1664 (560 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 50 watched · ws off · odd curve readings 1664 (560 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4518,26 +4518,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2035,
-    "last_event_age_s": 20.2,
+    "events": 2038,
+    "last_event_age_s": 3.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27114,
-    "last_event_age_s": 1.8,
+    "events": 27154,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1129,
-    "last_event_age_s": 25.8,
-    "errors": 77,
-    "last_error": "meta.changpengzhaotracker.com: HTTP 404"
+    "connected": false,
+    "events": 1132,
+    "last_event_age_s": 3.9,
+    "errors": 79,
+    "last_error": "ottangle.pages.dev: HTTP 522"
    }
   ],
   "strategies": [
@@ -4548,9 +4548,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.8,
+  "creates_per_min": 6.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 8,
   "odd_readings": 1664,
   "odd_coins": 560
  },
@@ -4599,23 +4599,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19270,
+   "sent": 19301,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19269,
+   "sent": 19300,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "OTTANGLE",
+   "name": "Ottangle",
+   "mint": "7zgRGar2TRS7BcqpsXFvuf4k9Z1VPvCedUjgrfC8grRU",
+   "age_s": 3,
+   "sol_in": 0.98,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 6.6,
+   "mcap_sol": 30.3,
+   "dev_pct": 0.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BICHON",
+   "name": "Bichon Frisé",
+   "mint": "AP3jcybpcg7LbJYDGi5CAwSrJRDxuKUyYUuvpeRUxbuD",
+   "age_s": 7,
+   "sol_in": 27.66,
+   "buys": 4,
+   "sells": 3,
+   "rise_pct": 231.5,
+   "mcap_sol": 117.0,
+   "dev_pct": 11.8,
+   "big_sell": 3.78,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "mini",
+   "name": "mini",
+   "mint": "GCNxJCWnbP5yAr4mwu2QhqiHcPukdQGkAqNG2hoepump",
+   "age_s": 24,
+   "sol_in": -2.96,
+   "buys": 2,
+   "sells": 8,
+   "rise_pct": -17.2,
+   "mcap_sol": 28.0,
+   "dev_pct": 9.6,
+   "big_sell": 1.23,
+   "x": "https://x.com/pfminiarmy/status/2130305333172064348",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "RENT",
    "name": "Moon Landlord",
    "mint": "HtiXzTup1cdCZVK5rsDD8XepwbkDGULtbwB4woGaMEME",
-   "age_s": 20,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4633,14 +4687,14 @@
    "symbol": "Bob",
    "name": "Thе Last Ride",
    "mint": "6ceyomWW26GTCLsdHD8FJYnsYzeVNtTY8ZLNckcbpump",
-   "age_s": 26,
-   "sol_in": -2.12,
+   "age_s": 55,
+   "sol_in": -4.26,
    "buys": 2,
-   "sells": 7,
-   "rise_pct": -12.0,
-   "mcap_sol": 32.1,
+   "sells": 8,
+   "rise_pct": -23.3,
+   "mcap_sol": 28.0,
    "dev_pct": 13.3,
-   "big_sell": 0.49,
+   "big_sell": 2.14,
    "x": "https://x.com/thedevvvor/status/2130305222769553730",
    "tg": false,
    "web": false,
@@ -4651,7 +4705,7 @@
    "symbol": "CHAROC",
    "name": "Chaotic Rocket",
    "mint": "Ggi4p2KX12QYPXLP38U4bWEE77cwpgTgsHCDYN57pump",
-   "age_s": 29,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4669,7 +4723,7 @@
    "symbol": "C4T",
    "name": "C4T",
    "mint": "1eLWSmSfETPxtSj9A76sWbQ9MaBJMGuJU6ZJjKcBAnV",
-   "age_s": 29,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4687,12 +4741,12 @@
    "symbol": "Crapto",
    "name": "Crapto",
    "mint": "6f2WLo37i7qMzvvsDeeCf3q7EtmhcSFpW8AUCwyNnCR6",
-   "age_s": 47,
-   "sol_in": 0.1,
-   "buys": 19,
-   "sells": 16,
-   "rise_pct": 0.6,
-   "mcap_sol": 34.2,
+   "age_s": 76,
+   "sol_in": -1.7,
+   "buys": 20,
+   "sells": 22,
+   "rise_pct": -10.0,
+   "mcap_sol": 30.5,
    "dev_pct": 9.9,
    "big_sell": 4.27,
    "x": "https://x.com/nonanon124/status/2130305103827505211",
@@ -4705,7 +4759,7 @@
    "symbol": "34%",
    "name": "34percent",
    "mint": "ECdPQm1mou6pu1r8q3XfYiBbVPFUDm99iUWz1KBFpump",
-   "age_s": 57,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4723,7 +4777,7 @@
    "symbol": "£1GFE",
    "name": "£1 Meme GUY FAWKES EDITION $$$",
    "mint": "4H6Nh5QnssFT4yahPF4UTLdCNbp8JNjimfBH9Lwzpump",
-   "age_s": 85,
+   "age_s": 114,
    "sol_in": 0.05,
    "buys": 1,
    "sells": 0,
@@ -4741,7 +4795,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "3h81KAonvXBNcXPdTpLpfjRFNfz2yGBUSXZfe5LHpump",
-   "age_s": 89,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4759,7 +4813,7 @@
    "symbol": "fun",
    "name": "fun",
    "mint": "9PGDRZHTjTiiSxwLanXgBonTaKiH2iZEm7GzPgQjtwYx",
-   "age_s": 127,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4777,7 +4831,7 @@
    "symbol": "1000",
    "name": "1000 niggas vs 1000 ching chong",
    "mint": "GAYmh6mjMFSUyF4cHNgK3DHrE8pQYhak3VW5p3vLpump",
-   "age_s": 131,
+   "age_s": 160,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 2,
@@ -4790,78 +4844,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SPACEDOG",
-   "name": "Space Dog",
-   "mint": "2ZnAngTvWP9xsdzn5VXa7CR1k9AV9AYc2KV4fCyujd3Z",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 46.6,
-   "dev_pct": 24.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "BetOnBlak",
-   "name": "BetOnBlack",
-   "mint": "EpHDKAhUrNZ1ACxobmLs5fTSCpuHmkE9u6YxvdZmpump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Duge",
-   "name": "Dugecoin",
-   "mint": "BmTLGEBZFdVgfAeJBUgArMbHmNDbRnsdpLGS1qK1pump",
-   "age_s": 172,
-   "sol_in": 26.47,
-   "buys": 15,
-   "sells": 14,
-   "rise_pct": 234.1,
-   "mcap_sol": 106.1,
-   "dev_pct": 6.6,
-   "big_sell": 18.19,
-   "x": "https://x.com/wublockchain12/status/2130300051578908889",
-   "tg": false,
-   "web": "https://wublock123.com/news/sec-charges-former-bit-origin-ceo-related-party-disclosure-violations-73426",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FYRO",
-   "name": "Fyro",
-   "mint": "HhGJkzop2T8QzoGFVsMfcVUqcnoeTRBGTrU561SUjY1b",
-   "age_s": 175,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 49.4,
-   "dev_pct": 26.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
