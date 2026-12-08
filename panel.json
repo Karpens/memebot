@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:08:34Z",
+ "updated": "2026-12-08T12:09:02Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1497,
+  "flagged": 1498,
   "checked": 0,
   "filtered": 0,
-  "lines": 2959,
+  "lines": 2960,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MPOX",
-   "why": "snipe",
-   "t": "2026-12-08T12:03:31Z"
-  },
   {
    "coin": "POX",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "MISSIONS",
    "why": "snipe",
    "t": "2026-12-08T12:08:15Z"
+  },
+  {
+   "coin": "mpox",
+   "why": "snipe",
+   "t": "2026-12-08T12:08:42Z"
   }
  ],
  "curve": [
-  [
-   1796695740,
-   48.9
-  ],
   [
    1796695800,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796731680,
    48.9
+  ],
+  [
+   1796731740,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T11:11:32Z",
-   "time": "12:11:32",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 8 rejected (serial launcher 4, snipe not bought: only to size 2, mayhem mode 2)",
-   "n": 2760
-  },
   {
    "t": "2026-12-08T11:11:40Z",
    "time": "12:11:40",
@@ -4276,6 +4267,15 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2959
+  },
+  {
+   "t": "2026-12-08T12:08:42Z",
+   "time": "13:08:42",
+   "agent": "SCANNER",
+   "coin": "mpox",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+   "n": 2960
   }
  ],
  "nights": [
@@ -4508,7 +4508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1351 (505 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 1351 (505 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,15 +4516,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 841,
-    "last_event_age_s": 7.9,
+    "events": 845,
+    "last_event_age_s": 3.5,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17082,
+    "events": 17106,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4532,8 +4532,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 629,
-    "last_event_age_s": 19.2,
+    "events": 631,
+    "last_event_age_s": 3.3,
     "errors": 33,
     "last_error": "no uri"
    }
@@ -4546,7 +4546,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.2,
   "watching": 0,
   "followed": 10,
   "odd_readings": 1351,
@@ -4597,23 +4597,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11149,
+   "sent": 11179,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11148,
+   "sent": 11178,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "3u6TNVY1szPgZookkWLgRgfnYvh3NWwJaa8xiN9Ypump",
+   "age_s": 3,
+   "sol_in": 5.37,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 39.0,
+   "mcap_sol": 38.9,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  },
+  {
+   "symbol": "CRAB",
+   "name": "Definitely A Crab",
+   "mint": "8o9d3s1bQy3vXo8Hbv9Vb9PFSenyBCuG7oRdMw5npump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "DUNE33",
+   "name": "DUNE33",
+   "mint": "CxrB6tPz8xE6LBuPtqJskdgENRhkLjD4VgBhwQVspump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "mpox",
+   "name": "The Monkeypox",
+   "mint": "Fy5NupBA7YTy6mUpiQVAEbKbCFNsJkED9d7pZSfEpump",
+   "age_s": 20,
+   "sol_in": 0.91,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 5.7,
+   "mcap_sol": 34.0,
+   "dev_pct": 7.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/dihveleployer/status/2130271993756869037",
+   "tg": false,
+   "web": "https://x.com/search?q=monkeypox&src=typed_query",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Doggy",
    "name": "Goofy doggy",
    "mint": "5hignjCThhP49fEffDpvQpzhZwA2f9dJtoXBmK9wpump",
-   "age_s": 7,
+   "age_s": 35,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,12 +4703,12 @@
    "symbol": "MISSIONS",
    "name": "Send Him GTA Missions",
    "mint": "4W5Zi7nQszdkkSDqKG8QKHxrbSCyR6UQSGqLHSQWpump",
-   "age_s": 19,
-   "sol_in": -0.05,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": -0.3,
-   "mcap_sol": 28.3,
+   "age_s": 47,
+   "sol_in": 0.96,
+   "buys": 4,
+   "sells": 3,
+   "rise_pct": 6.4,
+   "mcap_sol": 30.2,
    "dev_pct": 0.9,
    "big_sell": 0.25,
    "x": "https://x.com/search?q=Send%20him%20gta%20missions&src=typed_query",
@@ -4649,7 +4721,7 @@
    "symbol": "BIBI",
    "name": "Balls Itching Balls Itching",
    "mint": "8d278th8MiJG2SeZBDZT5fi8tEfg77QTBhunS1ZEpump",
-   "age_s": 36,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,11 +4739,11 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "HNmtKSX1fY3NGgs4anHXDcA4hJUPEz2Y9csptCwxpump",
-   "age_s": 37,
-   "sol_in": 0.39,
-   "buys": 9,
-   "sells": 3,
-   "rise_pct": 2.6,
+   "age_s": 65,
+   "sol_in": 0.38,
+   "buys": 10,
+   "sells": 6,
+   "rise_pct": 2.5,
    "mcap_sol": 28.7,
    "dev_pct": 0.0,
    "big_sell": 4.96,
@@ -4685,7 +4757,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "AsUnM1xmC6QaZFtgGwhbUMK74kJvkeEggNX2tgWuyFXp",
-   "age_s": 46,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4775,7 @@
    "symbol": "Кеnning",
    "name": "Justice for Кеnning",
    "mint": "FizsJ9RmYoS5agBQ57tM2AZeGXHSAJaJdFkd1NcYpump",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": -4.27,
    "buys": 0,
    "sells": 4,
@@ -4721,7 +4793,7 @@
    "symbol": "URANUS",
    "name": "Uranus Coin",
    "mint": "68MfxezK5BHyN3ik99biruJgfyuxqkgXV6gYv2uspzzd",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4811,7 @@
    "symbol": "2027 meme",
    "name": "2027 meme",
    "mint": "43td6UrbiYamqYdcpMsoXDHdGnJoPfu9G4YQoQwTpump",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4757,47 +4829,11 @@
    "symbol": "SNPL6",
    "name": "Snpl Six",
    "mint": "2CYHXqQeq4Uw33ycj1w6J3MkAi9bZbZkn2HQN4m2DoCe",
-   "age_s": 137,
-   "sol_in": 0.0,
+   "age_s": 165,
+   "sol_in": -0.0,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "popu",
-   "name": "popu",
-   "mint": "AP1qLfvii2VsyEadQBRxBfn1EdGsaxaCn1uJdmXwpump",
-   "age_s": 160,
-   "sol_in": -4.07,
-   "buys": 27,
-   "sells": 40,
-   "rise_pct": -22.4,
-   "mcap_sol": 28.3,
-   "dev_pct": 13.3,
-   "big_sell": 9.02,
-   "x": "https://x.com/itspopu",
-   "tg": false,
-   "web": "https://www.itspopu.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FRG",
-   "name": "crazy frog",
-   "mint": "HL9Nrdd9WtRsXnUbBpqnwKj5P327jR1gaY5fjnh8pump",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "sells": 2,
+   "rise_pct": -0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
