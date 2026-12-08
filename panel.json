@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:44:27Z",
+ "updated": "2026-12-08T10:45:00Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1357,
+  "flagged": 1359,
   "checked": 0,
   "filtered": 0,
-  "lines": 2661,
+  "lines": 2663,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "误闯天家",
-   "why": "snipe",
-   "t": "2026-12-08T10:39:20Z"
-  },
-  {
-   "coin": "FLYCAT",
-   "why": "snipe",
-   "t": "2026-12-08T10:39:37Z"
-  },
   {
    "coin": "SK",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "FORTS",
    "why": "snipe",
    "t": "2026-12-08T10:44:26Z"
+  },
+  {
+   "coin": "Baxter",
+   "why": "snipe",
+   "t": "2026-12-08T10:44:29Z"
+  },
+  {
+   "coin": "Debrina",
+   "why": "snipe",
+   "t": "2026-12-08T10:44:36Z"
   }
  ],
  "curve": [
-  [
-   1796690700,
-   48.9
-  ],
   [
    1796690760,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796726640,
    48.9
+  ],
+  [
+   1796726700,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T09:49:00Z",
-   "time": "10:49:00",
-   "agent": "SIZER",
-   "coin": "Permafrost",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2462
-  },
-  {
-   "t": "2026-12-08T09:49:46Z",
-   "time": "10:49:46",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.0 a minute · 0 watched · 17 rejected (serial launcher 9, mayhem mode 5, snipe not bought: only to size 3)",
-   "n": 2463
-  },
   {
    "t": "2026-12-08T09:49:48Z",
    "time": "10:49:48",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2661
+  },
+  {
+   "t": "2026-12-08T10:44:29Z",
+   "time": "11:44:29",
+   "agent": "SCANNER",
+   "coin": "Baxter",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 41 SOL",
+   "n": 2662
+  },
+  {
+   "t": "2026-12-08T10:44:36Z",
+   "time": "11:44:36",
+   "agent": "SCANNER",
+   "coin": "Debrina",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.6 SOL in · +4% since the create · mcap 29 SOL",
+   "n": 2663
   }
  ],
  "nights": [
@@ -4508,7 +4508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 992 (447 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 992 (447 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,15 +4516,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 453,
-    "last_event_age_s": 0.9,
+    "events": 455,
+    "last_event_age_s": 24.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 8476,
+    "events": 8549,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4532,8 +4532,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 309,
-    "last_event_age_s": 0.3,
+    "events": 311,
+    "last_event_age_s": 24.1,
     "errors": 18,
     "last_error": "example.com: HTTP 404"
    }
@@ -4548,7 +4548,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 992,
   "odd_coins": 447
  },
@@ -4597,30 +4597,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5778,
+   "sent": 5813,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5777,
+   "sent": 5812,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Debrina",
+   "name": "Debrina Kawam",
+   "mint": "5JVyJgXetyMYy2Ewj6oXjyTvzWETLM2Qn6RpUsTPpump",
+   "age_s": 24,
+   "sol_in": 0.31,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 2.1,
+   "mcap_sol": 28.7,
+   "dev_pct": 0.4,
+   "big_sell": 0.6,
+   "x": "https://x.com/TruthFairy131/status/2130096297160155187",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Baxter",
+   "name": "Baxter",
+   "mint": "5QR4CgM9BG279iHmJ8CDaQFnYLDmUMTnYbVYLkKXpump",
+   "age_s": 31,
+   "sol_in": -2.59,
+   "buys": 7,
+   "sells": 7,
+   "rise_pct": -13.7,
+   "mcap_sol": 35.4,
+   "dev_pct": 18.7,
+   "big_sell": 2.07,
+   "x": "https://x.com/bondorrrrrrrr/status/2130252151460855956",
+   "tg": false,
+   "web": "https://www.tiktok.com/@exoticanimaladventure/video/7714728933186473229",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "FORTS",
    "name": "Forts",
    "mint": "25KKJLQznuFTuGVycsZNyxPNq2mCFeZ2z1kw4yyrkiQP",
-   "age_s": 0,
-   "sol_in": 2.31,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 15.9,
-   "mcap_sol": 32.9,
+   "age_s": 33,
+   "sol_in": 4.89,
+   "buys": 7,
+   "sells": 7,
+   "rise_pct": 34.9,
+   "mcap_sol": 38.4,
    "dev_pct": 0.9,
-   "big_sell": 0.0,
+   "big_sell": 1.67,
    "x": "https://x.com/FortsDuel",
    "tg": false,
    "web": "https://fortsduel.xyz",
@@ -4631,7 +4667,7 @@
    "symbol": "lamp",
    "name": "Lamp",
    "mint": "GcqmrBtVnvdoQiajpcCdWT3d1LbS7T4er67rqtxMpump",
-   "age_s": 52,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,12 +4685,12 @@
    "symbol": "DCTY",
    "name": "DacityCoin",
    "mint": "2ZYRphS1ZctoJ7M3r66EkRDoZCqgZtTMbwF9jBp8pump",
-   "age_s": 100,
-   "sol_in": 5.31,
-   "buys": 8,
-   "sells": 7,
-   "rise_pct": 38.5,
-   "mcap_sol": 38.7,
+   "age_s": 133,
+   "sol_in": 4.05,
+   "buys": 9,
+   "sells": 11,
+   "rise_pct": 28.9,
+   "mcap_sol": 36.0,
    "dev_pct": 0.0,
    "big_sell": 2.62,
    "x": "https://x.com/DCTY_VI",
@@ -4667,11 +4703,11 @@
    "symbol": "MNC",
    "name": "man coin",
    "mint": "DcfqgCnBB2SFhkYiiHe6C5wpHf4LycHAGatVWnvMpump",
-   "age_s": 124,
-   "sol_in": 0.27,
-   "buys": 3,
+   "age_s": 157,
+   "sol_in": 0.29,
+   "buys": 4,
    "sells": 2,
-   "rise_pct": 1.8,
+   "rise_pct": 1.9,
    "mcap_sol": 28.7,
    "dev_pct": 0.4,
    "big_sell": 0.0,
@@ -4685,7 +4721,7 @@
    "symbol": "Pumpmas",
    "name": "Pumpmas",
    "mint": "BDC12TeHxW6333Gt9mXTrvwcByr5pSrSNerVHekJMZ5f",
-   "age_s": 125,
+   "age_s": 158,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4739,7 @@
    "symbol": "STRUTCAT",
    "name": "Strut Cat",
    "mint": "4sPXZSiHrA1HFzTxapCU58KnPkBtM2KjR36TJVyAwmSf",
-   "age_s": 142,
+   "age_s": 175,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4716,42 +4752,6 @@
    "web": "https://www.reddit.com/r/MadeMeSmile/comments/1yfs2f7/officer_cat_is_on_patrol_and_absolutely_nobody_is/",
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "Crunch",
-   "name": "Crunch",
-   "mint": "Abiw7WhidKS7gSzowybkwLbp3GDYK7NryLhsgw1mpump",
-   "age_s": 159,
-   "sol_in": -1.24,
-   "buys": 2,
-   "sells": 23,
-   "rise_pct": -7.7,
-   "mcap_sol": 28.4,
-   "dev_pct": 5.0,
-   "big_sell": 3.68,
-   "x": "https://x.com/munnyonly/status/2130251453700993100",
-   "tg": false,
-   "web": "https://www.instagram.com/crunch.e.leaves/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "pippin",
-   "name": "pippin",
-   "mint": "8H8FBPt5jZViw4niWtWGPtWvvq5ueD7ASXrThqQ5pump",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
