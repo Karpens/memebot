@@ -225,42 +225,6 @@
   "started": "2026-12-07T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-08T20:34:47Z",
-    "time": "21:34:47",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "feed",
-    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-    "n": 5401
-   },
-   {
-    "t": "2026-12-08T20:34:47Z",
-    "time": "21:34:47",
-    "agent": "LOGGER",
-    "coin": null,
-    "action": "tape",
-    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-    "n": 5402
-   },
-   {
-    "t": "2026-12-08T20:34:49Z",
-    "time": "21:34:49",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
-    "n": 5403
-   },
-   {
-    "t": "2026-12-08T20:34:56Z",
-    "time": "21:34:56",
-    "agent": "LEARNER",
-    "coin": null,
-    "action": "snipe",
-    "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
-    "n": 5404
-   },
-   {
     "t": "2026-12-08T20:34:56Z",
     "time": "21:34:56",
     "agent": "SCANNER",
@@ -5623,6 +5587,42 @@
     "action": "flag",
     "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 33 SOL",
     "n": 6000
+   },
+   {
+    "t": "2026-12-08T22:31:31Z",
+    "time": "23:31:31",
+    "agent": "SCANNER",
+    "coin": "CHKA",
+    "action": "flag",
+    "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+    "n": 6001
+   },
+   {
+    "t": "2026-12-08T22:31:37Z",
+    "time": "23:31:37",
+    "agent": "SCANNER",
+    "coin": "Pumpmas",
+    "action": "flag",
+    "text": "snipe · first reading 0.7 s after the create · 16.2 SOL in · +123% since the create · mcap 75 SOL",
+    "n": 6002
+   },
+   {
+    "t": "2026-12-08T22:31:38Z",
+    "time": "23:31:38",
+    "agent": "SCANNER",
+    "coin": "SABRIN",
+    "action": "flag",
+    "text": "snipe · first reading 0.9 s after the create · 3.3 SOL in · +21% since the create · mcap 39 SOL",
+    "n": 6003
+   },
+   {
+    "t": "2026-12-08T22:31:38Z",
+    "time": "23:31:38",
+    "agent": "SCANNER",
+    "coin": "CHKB",
+    "action": "odd",
+    "text": "odd curve reading: virtual SOL 1386 is not 30 + real SOL 0 (off +1356 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 4400 odd readings from 1132 coins tonight",
+    "n": 6004
    }
   ],
   "trades": [],
@@ -5630,26 +5630,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 3141,
+  "flagged": 3144,
   "checked": 0,
   "filtered": 0,
-  "lines": 6000,
+  "lines": 6004,
   "flags": [
-   {
-    "coin": "SOLOPTIONS",
-    "why": "snipe",
-    "t": "2026-12-08T22:28:21Z"
-   },
-   {
-    "coin": "TWO",
-    "why": "snipe",
-    "t": "2026-12-08T22:28:26Z"
-   },
-   {
-    "coin": "ONEWALLET",
-    "why": "snipe",
-    "t": "2026-12-08T22:29:28Z"
-   },
    {
     "coin": "UDB",
     "why": "snipe",
@@ -5674,6 +5659,21 @@
     "coin": "PUMPMAS",
     "why": "snipe",
     "t": "2026-12-08T22:31:04Z"
+   },
+   {
+    "coin": "CHKA",
+    "why": "snipe",
+    "t": "2026-12-08T22:31:31Z"
+   },
+   {
+    "coin": "Pumpmas",
+    "why": "snipe",
+    "t": "2026-12-08T22:31:37Z"
+   },
+   {
+    "coin": "SABRIN",
+    "why": "snipe",
+    "t": "2026-12-08T22:31:38Z"
    }
   ],
   "curve": [
@@ -8085,11 +8085,10 @@
    "at": 1796768830.263721
   },
   "odd": {
-   "readings": 4399,
-   "coins": 1131,
+   "readings": 4400,
+   "coins": 1132,
    "followed": 0,
    "mints": [
-    "QWDiwy42z4Aqjo6nRfqD1wpHqQiVZ1hyjJL8r3vjLUE",
     "3BEdLgbAfhNVmvTZwbyDyTaXkrfbqcM41ZbJA5hcD5bh",
     "BwCM4puskvG4R9WNwsS12z6hjdLmVdQt9eU9qryULtez",
     "9Um5PUNzBT8aDvSzAMoQoNgn1V6hDu18skPt9Qsjg4xG",
@@ -8588,7 +8587,8 @@
     "Bm1huZX2UNLeUwEBC9eC4hZ9qacSMYwnHqwKWUcq4nVe",
     "AY2dW3cRwcfSpZD3sHUZ98SdF2K6EQxNETYwsFgX1JQA",
     "xKRpSgR6r3f4fjfEiyLqfshuK88YSzepfSY13nFu4DF",
-    "67bzEmb2nG2ev695SBkPS9QGPJp434guCst7pXqzN2Lj"
+    "67bzEmb2nG2ev695SBkPS9QGPJp434guCst7pXqzN2Lj",
+    "EdVNbTSDDzcGDHnrs4wW1YZ9CTFJ3pG9nDM4Ss2c4evX"
    ]
   },
   "risk_said": {
