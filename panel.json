@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:14:46Z",
+ "updated": "2026-12-08T09:15:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1184,
+  "flagged": 1186,
   "checked": 0,
   "filtered": 0,
-  "lines": 2324,
+  "lines": 2328,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Rowan",
-   "why": "snipe",
-   "t": "2026-12-08T09:02:10Z"
-  },
-  {
-   "coin": "BUDDY",
-   "why": "snipe",
-   "t": "2026-12-08T09:02:12Z"
-  },
   {
    "coin": "LIANG",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "CoinVenda",
    "why": "snipe",
    "t": "2026-12-08T09:08:29Z"
+  },
+  {
+   "coin": "Yelto",
+   "why": "snipe",
+   "t": "2026-12-08T09:14:53Z"
+  },
+  {
+   "coin": "RNDO",
+   "why": "snipe",
+   "t": "2026-12-08T09:14:54Z"
   }
  ],
  "curve": [
-  [
-   1796685300,
-   48.9
-  ],
   [
    1796685360,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796721240,
    48.9
+  ],
+  [
+   1796721300,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,42 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T08:18:22Z",
-   "time": "09:18:22",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 9, mayhem mode 2, no bonding curve key 1)",
-   "n": 2125
-  },
-  {
-   "t": "2026-12-08T08:18:48Z",
-   "time": "09:18:48",
-   "agent": "SCANNER",
-   "coin": "GTAVI",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 4.9 SOL in · +35% since the create · mcap 38 SOL",
-   "n": 2126
-  },
-  {
-   "t": "2026-12-08T08:18:58Z",
-   "time": "09:18:58",
-   "agent": "SCANNER",
-   "coin": "Hanukat",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1394 is not 30 + real SOL 0 (off +1364 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 721 odd readings from 376 coins tonight",
-   "n": 2127
-  },
-  {
-   "t": "2026-12-08T08:19:16Z",
-   "time": "09:19:16",
-   "agent": "SCANNER",
-   "coin": "EQUALITY",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 2.3 SOL in · +12% since the create · mcap 59 SOL",
-   "n": 2128
-  },
   {
    "t": "2026-12-08T08:19:23Z",
    "time": "09:19:23",
@@ -4276,6 +4240,42 @@
    "action": "scan",
    "text": "new pairs · 0.2 a minute · 0 watched · 1 rejected (mayhem mode 1)",
    "n": 2324
+  },
+  {
+   "t": "2026-12-08T09:14:53Z",
+   "time": "10:14:53",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 2325
+  },
+  {
+   "t": "2026-12-08T09:14:53Z",
+   "time": "10:14:53",
+   "agent": "SCANNER",
+   "coin": "Yelto",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 2326
+  },
+  {
+   "t": "2026-12-08T09:14:53Z",
+   "time": "10:14:53",
+   "agent": "SIZER",
+   "coin": "Yelto",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2327
+  },
+  {
+   "t": "2026-12-08T09:14:54Z",
+   "time": "10:14:54",
+   "agent": "SCANNER",
+   "coin": "RNDO",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2328
   }
  ],
  "nights": [
@@ -4508,7 +4508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 740 (392 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 2 watched · ws off · odd curve readings 740 (392 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,24 +4516,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2,
-    "last_event_age_s": 20.9,
+    "events": 5,
+    "last_event_age_s": 24.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 0,
-    "last_event_age_s": null,
+    "connected": true,
+    "events": 6,
+    "last_event_age_s": 6.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 0,
-    "last_event_age_s": null,
+    "connected": true,
+    "events": 2,
+    "last_event_age_s": 24.5,
     "errors": 0,
     "last_error": null
    }
@@ -4546,9 +4546,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 0.2,
+  "creates_per_min": 0.8,
   "watching": 0,
-  "followed": 0,
+  "followed": 2,
   "odd_readings": 740,
   "odd_coins": 392
  },
@@ -4597,23 +4597,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 52,
+   "sent": 86,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 51,
+   "sent": 85,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RNDO",
+   "name": "randocoin",
+   "mint": "3GGYQhUdUzrpd8mPAbecJe4KhCxBDXWwfnv86pLXpump",
+   "age_s": 24,
+   "sol_in": 0.02,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Yelto",
+   "name": "Yelto",
+   "mint": "3dLbAtrcvnfbHaoHVD8BRFjYBk24sRNn75MrrQfApump",
+   "age_s": 25,
+   "sol_in": -0.62,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": -4.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 2.5,
+   "big_sell": 0.74,
+   "x": "https://x.com/yelto_rh",
+   "tg": false,
+   "web": "https://yelto.xyz",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Ponzi Cat",
+   "name": "Ponzi Cat",
+   "mint": "BxNUCW7yZQA2HpHCVQTkvqVyLdi1JYreui53HxXipump",
+   "age_s": 29,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "COMFY",
    "name": "Comfy",
    "mint": "Ch9T1GgtqMYvrB23h58w5h92ZDrJTYJTs3WVYgvLpump",
-   "age_s": 21,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
