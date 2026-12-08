@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:41:25Z",
+ "updated": "2026-12-08T02:41:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 496,
+  "flagged": 497,
   "checked": 0,
   "filtered": 0,
-  "lines": 1010,
+  "lines": 1011,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SI",
-   "why": "snipe",
-   "t": "2026-12-08T02:35:52Z"
-  },
   {
    "coin": "DATA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Slop",
    "why": "snipe",
    "t": "2026-12-08T02:41:22Z"
+  },
+  {
+   "coin": "CALLPAY",
+   "why": "snipe",
+   "t": "2026-12-08T02:41:31Z"
   }
  ],
  "curve": [
@@ -965,15 +965,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T02:02:39Z",
-   "time": "03:02:39",
-   "agent": "SCANNER",
-   "coin": "ai18z",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.4 SOL in · +3% since the create · mcap 31 SOL",
-   "n": 811
-  },
   {
    "t": "2026-12-08T02:02:40Z",
    "time": "03:02:40",
@@ -2764,6 +2755,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 12.2 SOL in · +88% since the create · mcap 63 SOL",
    "n": 1010
+  },
+  {
+   "t": "2026-12-08T02:41:31Z",
+   "time": "03:41:31",
+   "agent": "SCANNER",
+   "coin": "CALLPAY",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 11.7 SOL in · +59% since the create · mcap 99 SOL",
+   "n": 1011
   }
  ],
  "nights": [
@@ -3004,24 +3004,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2336,
-    "last_event_age_s": 4.0,
+    "events": 2338,
+    "last_event_age_s": 26.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 33786,
-    "last_event_age_s": 2.4,
+    "events": 33843,
+    "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1504,
-    "last_event_age_s": 3.8,
+    "events": 1505,
+    "last_event_age_s": 27.1,
     "errors": 61,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3034,9 +3034,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 477,
   "odd_coins": 242
  },
@@ -3085,28 +3085,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18402,
+   "sent": 18436,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18402,
+   "sent": 18436,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ODECE",
+   "name": "odecett",
+   "mint": "3NTou9MmCcBsTXvaVqGjn14Za7e9mTtxQaYdFUExpump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 40.1,
+   "dev_pct": 17.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CALLPAY",
+   "name": "CALLPAY",
+   "mint": "3Mt9hEVsyaYnsAEyjEUs7gjobUPwKWQeSQKNEymfCALL",
+   "age_s": 27,
+   "sol_in": 1.71,
+   "buys": 6,
+   "sells": 21,
+   "rise_pct": 7.8,
+   "mcap_sol": 67.2,
+   "dev_pct": 35.5,
+   "big_sell": 4.03,
+   "x": "https://x.com/callpayfun/status/2130130572706206206",
+   "tg": false,
+   "web": "https://www.callpay.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Slop",
    "name": "your AI slop bores me",
    "mint": "EMrSn2qt7wimvAvA8RXBJdb6DBkh3GocZKCp5Ywzpump",
-   "age_s": 3,
-   "sol_in": 8.32,
+   "age_s": 35,
+   "sol_in": 0.04,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 56.8,
-   "mcap_sol": 52.9,
+   "sells": 5,
+   "rise_pct": 0.2,
+   "mcap_sol": 33.8,
    "dev_pct": 9.6,
    "big_sell": 3.91,
    "x": "https://x.com/leviackermanft/status/2112066213442617430",
@@ -3119,7 +3155,7 @@
    "symbol": "normie",
    "name": "normie",
    "mint": "HzQdsKF9JuhPAiPMWCRtU5dFgroJYo4Phb6Hh5HRNURL",
-   "age_s": 15,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3137,7 +3173,7 @@
    "symbol": "GTAVI",
    "name": "GTA VI",
    "mint": "7WKymyDMd1PVWbgwN6fonjVwjCpV4tdnUrArG37ipump",
-   "age_s": 22,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3155,7 +3191,7 @@
    "symbol": "Ulwl",
    "name": "Ulwalis",
    "mint": "DyP5VpmXiS2rFLzqmmyqYio1ajaa492YFYTC87uopump",
-   "age_s": 31,
+   "age_s": 63,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3173,7 +3209,7 @@
    "symbol": "?",
    "name": "",
    "mint": "JBcHeho2tat1gcLiL7Prcy5Ag5CB2uNB378n3k1pnYRp",
-   "age_s": 42,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3191,7 +3227,7 @@
    "symbol": "wojak",
    "name": "wojak",
    "mint": "7E7Et6iDBBWZKfAzaWnz5Myn9Yvy2AvyLbuRAtjgpump",
-   "age_s": 64,
+   "age_s": 96,
    "sol_in": 0.89,
    "buys": 2,
    "sells": 0,
@@ -3209,12 +3245,12 @@
    "symbol": "NI",
    "name": "Nuclear Inu",
    "mint": "CHQ95nHoVgKYFEVnS1T7FGXGyTkd3s32h8qhBZtcBxQK",
-   "age_s": 86,
-   "sol_in": -13.24,
-   "buys": 9,
-   "sells": 18,
-   "rise_pct": -50.4,
-   "mcap_sol": 31.0,
+   "age_s": 118,
+   "sol_in": -13.4,
+   "buys": 10,
+   "sells": 19,
+   "rise_pct": -50.9,
+   "mcap_sol": 30.7,
    "dev_pct": 35.5,
    "big_sell": 7.83,
    "x": "https://x.com/Polymarket/status/2130130186444169425",
@@ -3227,7 +3263,7 @@
    "symbol": "OGPEPE",
    "name": "2004 OG Pepe",
    "mint": "4FG3cWYosaB8jcg9MKdnopxmKeXPq12mJPBS7ZMBpump",
-   "age_s": 138,
+   "age_s": 170,
    "sol_in": 1.71,
    "buys": 9,
    "sells": 13,
@@ -3240,24 +3276,6 @@
    "web": "https://2004ogpepe.fun",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Flokimas",
-   "name": "Floki Santa",
-   "mint": "9fBxds1hQ3n6iHmKQzciU37Me8BVrV2tiry63xeqXetx",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 42.6,
-   "dev_pct": 20.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
