@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:15:10Z",
+ "updated": "2026-12-08T04:15:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 670,
+  "flagged": 671,
   "checked": 0,
   "filtered": 0,
-  "lines": 1364,
+  "lines": 1367,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BURN",
-   "why": "snipe",
-   "t": "2026-12-08T04:03:38Z"
-  },
   {
    "coin": "torpad",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "MEMELIFE",
    "why": "snipe",
    "t": "2026-12-08T04:14:54Z"
+  },
+  {
+   "coin": "FROSTSEAL",
+   "why": "snipe",
+   "t": "2026-12-08T04:15:21Z"
   }
  ],
  "curve": [
@@ -1341,33 +1341,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T03:12:13Z",
-   "time": "04:12:13",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.4 a minute · 0 watched · 21 rejected (snipe not bought: only to size 9, serial launcher 7, mayhem mode 3)",
-   "n": 1165
-  },
-  {
-   "t": "2026-12-08T03:12:30Z",
-   "time": "04:12:30",
-   "agent": "SCANNER",
-   "coin": "OPC",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 2.1 SOL in · +15% since the create · mcap 33 SOL",
-   "n": 1166
-  },
-  {
-   "t": "2026-12-08T03:12:37Z",
-   "time": "04:12:37",
-   "agent": "SCANNER",
-   "coin": "MIKE",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1167
-  },
   {
    "t": "2026-12-08T03:12:37Z",
    "time": "04:12:37",
@@ -3140,6 +3113,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 16.2 SOL in · +127% since the create · mcap 72 SOL",
    "n": 1364
+  },
+  {
+   "t": "2026-12-08T04:15:11Z",
+   "time": "05:15:11",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 7 rejected (mayhem mode 5, snipe not bought: only to size 2)",
+   "n": 1365
+  },
+  {
+   "t": "2026-12-08T04:15:21Z",
+   "time": "05:15:21",
+   "agent": "SCANNER",
+   "coin": "FROSTSEAL",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 7.0 SOL in · +52% since the create · mcap 43 SOL",
+   "n": 1366
+  },
+  {
+   "t": "2026-12-08T04:15:21Z",
+   "time": "05:15:21",
+   "agent": "SIZER",
+   "coin": "FROSTSEAL",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1367
   }
  ],
  "nights": [
@@ -3374,7 +3374,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 12 watched · ws off · odd curve readings 625 (306 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 11 watched · ws off · odd curve readings 625 (306 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3382,15 +3382,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 263,
-    "last_event_age_s": 1.5,
+    "events": 264,
+    "last_event_age_s": 20.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4004,
+    "events": 4034,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -3398,8 +3398,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 95,
-    "last_event_age_s": 16.4,
+    "events": 96,
+    "last_event_age_s": 20.7,
     "errors": 3,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -3412,7 +3412,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.6,
   "watching": 0,
   "followed": 2,
   "odd_readings": 625,
@@ -3463,23 +3463,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2651,
+   "sent": 2685,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2651,
+   "sent": 2685,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FROSTSEAL",
+   "name": "Frostseal",
+   "mint": "5wyWWz9ewEMgpZxWsHVDQiSTXFXquEMoGdcqZm7Lpump",
+   "age_s": 20,
+   "sol_in": 7.22,
+   "buys": 5,
+   "sells": 8,
+   "rise_pct": 53.4,
+   "mcap_sol": 43.7,
+   "dev_pct": 1.0,
+   "big_sell": 1.39,
+   "x": "https://x.com/Frostsealgifts",
+   "tg": false,
+   "web": "https://frostseal.gift",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ch",
    "name": "chair",
    "mint": "F1ixJdVnmVWwqj4NhqhpahMPV5ct1xrNHimWvh93pump",
-   "age_s": 1,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3497,7 +3515,7 @@
    "symbol": "GLOOB",
    "name": "Gloob",
    "mint": "J5dTDhewnsbYAaMwELCH47rxbCT4AkSKfzk1eM8ypump",
-   "age_s": 2,
+   "age_s": 34,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3515,12 +3533,12 @@
    "symbol": "MEMELIFE",
    "name": "MEME LIFE",
    "mint": "7gEdspRqWj7URzKUcsWEoitnFxzm735KX61XY2iYpump",
-   "age_s": 16,
-   "sol_in": 16.84,
-   "buys": 8,
-   "sells": 7,
-   "rise_pct": 133.0,
-   "mcap_sol": 74.0,
+   "age_s": 48,
+   "sol_in": 14.31,
+   "buys": 16,
+   "sells": 15,
+   "rise_pct": 109.6,
+   "mcap_sol": 66.6,
    "dev_pct": 6.6,
    "big_sell": 4.03,
    "x": "https://x.com/cooldevisback/status/2130154084237758672?a=8dNEpK_93HufRFFyFFE&s=20",
@@ -3533,7 +3551,7 @@
    "symbol": "SWEEN",
    "name": "Sydney Sweeny",
    "mint": "7HMzsxEmGd2KrMrNWLiDyJ487s94nTw4zvUZ8Eggpump",
-   "age_s": 57,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3551,7 +3569,7 @@
    "symbol": "SWEEN",
    "name": "Sydney Sweeny",
    "mint": "B2pp8BSWwwaSB9THK57kcHCiNtRyzBcvayoG32VTpump",
-   "age_s": 124,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3564,42 +3582,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "$CAT",
-   "name": "CATECOIN",
-   "mint": "Ho5pgjAtDQuenTTufJHrPVsARo98UcDsXCKPBdZxpump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Godzilla",
-   "name": "Godzilla Supernova",
-   "mint": "GW9KA2hmzy6Sw74A2131aVMuCcqVKMxtV2ZqmeKKpump",
-   "age_s": 176,
-   "sol_in": -2.3,
-   "buys": 6,
-   "sells": 11,
-   "rise_pct": -13.5,
-   "mcap_sol": 29.2,
-   "dev_pct": 9.6,
-   "big_sell": 2.08,
-   "x": "https://x.com/IuriMorelli/status/2129995556797690305?a=NtS3GmYq0Ym5birANuI&s=20",
-   "tg": false,
-   "web": "https://x.com/Omegax_27/status/2129788355344822707",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
