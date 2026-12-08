@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:50:37Z",
+ "updated": "2026-12-08T12:51:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1566,
+  "flagged": 1567,
   "checked": 0,
   "filtered": 0,
-  "lines": 3103,
+  "lines": 3104,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "RIDE",
-   "why": "snipe",
-   "t": "2026-12-08T12:46:27Z"
-  },
   {
    "coin": "PERPES",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SK",
    "why": "snipe",
    "t": "2026-12-08T12:50:33Z"
+  },
+  {
+   "coin": "RED",
+   "why": "snipe",
+   "t": "2026-12-08T12:50:54Z"
   }
  ],
  "curve": [
-  [
-   1796698260,
-   48.9
-  ],
   [
    1796698320,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796734200,
    48.9
+  ],
+  [
+   1796734260,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T11:53:35Z",
-   "time": "12:53:35",
-   "agent": "SCANNER",
-   "coin": "YAHU",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
-   "n": 2904
-  },
   {
    "t": "2026-12-08T11:53:55Z",
    "time": "12:53:55",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 3103
+  },
+  {
+   "t": "2026-12-08T12:50:54Z",
+   "time": "13:50:54",
+   "agent": "SCANNER",
+   "coin": "RED",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 5.9 SOL in · +39% since the create · mcap 47 SOL",
+   "n": 3104
   }
  ],
  "nights": [
@@ -4508,7 +4508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 1443 (530 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 1443 (530 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,24 +4516,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1091,
-    "last_event_age_s": 4.0,
+    "events": 1094,
+    "last_event_age_s": 9.6,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19829,
-    "last_event_age_s": 0.6,
+    "events": 19866,
+    "last_event_age_s": 1.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 797,
-    "last_event_age_s": 4.0,
+    "connected": true,
+    "events": 799,
+    "last_event_age_s": 10.7,
     "errors": 44,
     "last_error": "example.com: HTTP 404"
    }
@@ -4548,7 +4548,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 1443,
   "odd_coins": 530
  },
@@ -4597,23 +4597,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13834,
+   "sent": 13869,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13833,
+   "sent": 13868,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "beer",
+   "name": "beer",
+   "mint": "9c6DWHM3XGb5Xn5ojJQodRYY2PbyCY69aQNtbD6Upump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "8mRneGejCmJYGmov5ijMbQLbnoU3JahUMDji6W3tpump",
+   "age_s": 10,
+   "sol_in": 9.16,
+   "buys": 4,
+   "sells": 0,
+   "rise_pct": 70.4,
+   "mcap_sol": 47.6,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: serial launcher: 26 more coins in 60 min",
+   "why": "serial launcher: 26 more coins in 60 min"
+  },
+  {
+   "symbol": "RED",
+   "name": "RED COIN",
+   "mint": "4JD9Qosniv9Qt1NWKP4eDWE8m5YaEqKe9JCz2E7ypump",
+   "age_s": 16,
+   "sol_in": 0.58,
+   "buys": 2,
+   "sells": 8,
+   "rise_pct": 3.6,
+   "mcap_sol": 35.0,
+   "dev_pct": 9.6,
+   "big_sell": 1.49,
+   "x": "https://x.com/Milsaftermils/status/2130283981304107198",
+   "tg": false,
+   "web": "https://x.com/BullTheoryio/status/2130276638092861879",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SK",
    "name": "SMOKE",
    "mint": "DPTTYPcXQRPygwzMcYLWuq7te8b3CXM9ghjJbctQ5Fqr",
-   "age_s": 4,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4685,7 @@
    "symbol": "USMS",
    "name": "USMS",
    "mint": "TuUTHb4FeEyq9ajefnt2WTHnm9uqsabXwqPrwpvpump",
-   "age_s": 28,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4703,7 @@
    "symbol": "FRENCHIE",
    "name": "Frenchie",
    "mint": "2aa8JE2S23s2ZjWKkz2S94ADjmXAkQ81QiMPM6sLpump",
-   "age_s": 28,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4721,7 @@
    "symbol": "QNTM",
    "name": "Quantum",
    "mint": "J15XhQKnW37Kec7h85hWbJYkzwnyG79FXUiDExb3wPdU",
-   "age_s": 53,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,12 +4739,12 @@
    "symbol": "PEDA",
    "name": "Pepe Doodle Art",
    "mint": "8uZfhk2QVD7SZ5i76Ymm7M9ki9zGwd2JYm5azctfpump",
-   "age_s": 78,
-   "sol_in": 5.05,
-   "buys": 12,
-   "sells": 18,
-   "rise_pct": 31.0,
-   "mcap_sol": 49.7,
+   "age_s": 111,
+   "sol_in": 5.08,
+   "buys": 13,
+   "sells": 19,
+   "rise_pct": 31.2,
+   "mcap_sol": 49.8,
    "dev_pct": 15.2,
    "big_sell": 2.92,
    "x": "https://x.com/pedadotfun",
@@ -4703,7 +4757,7 @@
    "symbol": "Keyonna",
    "name": "Jail Keyonna Porter",
    "mint": "5aSvWUkHu6TDdNjHXWLr7FPtfScSSHu7mQSvozbfpump",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4775,7 @@
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "BXmg5mFjnnKBaU2Aei88Rc9CvZaxRWc7cFMjiakmpump",
-   "age_s": 123,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,11 +4793,11 @@
    "symbol": "BLOOP",
    "name": "Bloopfish",
    "mint": "E7yfhtPbxnnyye4D9YujiXY2pCk1CkKTcSNP9cKFyooF",
-   "age_s": 129,
-   "sol_in": -1.14,
+   "age_s": 162,
+   "sol_in": -1.19,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": -7.2,
+   "sells": 2,
+   "rise_pct": -7.5,
    "mcap_sol": 28.0,
    "dev_pct": 4.1,
    "big_sell": 1.19,
@@ -4757,35 +4811,17 @@
    "symbol": "obo",
    "name": "obo",
    "mint": "FTcgo8aRxLDebsNM6J3KaEawZnwFsPCwo1cgKnW9pump",
-   "age_s": 143,
-   "sol_in": 1.49,
-   "buys": 57,
-   "sells": 67,
-   "rise_pct": 9.1,
-   "mcap_sol": 37.9,
+   "age_s": 176,
+   "sol_in": 0.25,
+   "buys": 62,
+   "sells": 78,
+   "rise_pct": 1.5,
+   "mcap_sol": 35.3,
    "dev_pct": 11.1,
    "big_sell": 5.09,
    "x": "https://x.com/Marcello_6952/status/2130283267165495452",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "shaven",
-   "name": "Swift Haven",
-   "mint": "sHAVetuuR69gx7dRTa6nHYHrbYcm8VMGREVpZRTfonA",
-   "age_s": 161,
-   "sol_in": -1.98,
-   "buys": 8,
-   "sells": 12,
-   "rise_pct": -12.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.6,
-   "big_sell": 26.79,
-   "x": "https://x.com/i/communities/2130011453056755676",
-   "tg": "https://t.me/swifthavenportal",
-   "web": "https://github.com/swifthaven-labs/swifthaven",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
