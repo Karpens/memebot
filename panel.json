@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:13:52Z",
+ "updated": "2026-12-08T00:14:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 173,
+  "flagged": 174,
   "checked": 0,
   "filtered": 0,
-  "lines": 316,
+  "lines": 318,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HASHBALL",
-   "why": "snipe",
-   "t": "2026-12-08T00:07:02Z"
-  },
   {
    "coin": "UNLOCKED",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Nika",
    "why": "snipe",
    "t": "2026-12-08T00:12:48Z"
+  },
+  {
+   "coin": "Washington",
+   "why": "snipe",
+   "t": "2026-12-08T00:13:53Z"
   }
  ],
  "curve": [
@@ -365,6 +365,10 @@
   [
    1796688780,
    48.9
+  ],
+  [
+   1796688840,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -373,24 +377,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-07T23:27:44Z",
-   "time": "00:27:44",
-   "agent": "SCANNER",
-   "coin": "good",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1401 is not 30 + real SOL 0 (off +1371 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 22 odd readings from 15 coins tonight",
-   "n": 117
-  },
-  {
-   "t": "2026-12-07T23:28:08Z",
-   "time": "00:28:08",
-   "agent": "SCANNER",
-   "coin": "PVE",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1401 is not 30 + real SOL 0 (off +1371 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 25 odd readings from 16 coins tonight",
-   "n": 118
-  },
   {
    "t": "2026-12-07T23:28:10Z",
    "time": "00:28:10",
@@ -2172,6 +2158,24 @@
    "action": "scan",
    "text": "new pairs · 5.2 a minute · 0 watched · 12 rejected (snipe not bought: only to size 3, serial launcher 3, no bonding curve key 3)",
    "n": 316
+  },
+  {
+   "t": "2026-12-08T00:13:53Z",
+   "time": "01:13:53",
+   "agent": "SCANNER",
+   "coin": "Washington",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 6.3 SOL in · +46% since the create · mcap 41 SOL",
+   "n": 317
+  },
+  {
+   "t": "2026-12-08T00:13:53Z",
+   "time": "01:13:53",
+   "agent": "SIZER",
+   "coin": "Washington",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 318
   }
  ],
  "nights": [
@@ -2412,15 +2416,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1257,
-    "last_event_age_s": 15.1,
+    "events": 1260,
+    "last_event_age_s": 2.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 18494,
+    "events": 18531,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -2428,8 +2432,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 874,
-    "last_event_age_s": 63.8,
+    "events": 875,
+    "last_event_age_s": 31.5,
     "errors": 33,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2442,7 +2446,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.6,
   "watching": 0,
   "followed": 6,
   "odd_readings": 124,
@@ -2493,23 +2497,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8979,
+   "sent": 9013,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8979,
+   "sent": 9013,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "?",
+   "name": "",
+   "mint": "4PEJEXsgbSoMTj17FMUADsEdTsAR2bXBsKPHErK7pump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "Washington",
+   "name": "Official Washington Coin",
+   "mint": "9kpjDdWCTjkt7gzWm39aviXD9wSWBrjMXzVWEGPYpump",
+   "age_s": 31,
+   "sol_in": 4.34,
+   "buys": 3,
+   "sells": 5,
+   "rise_pct": 30.7,
+   "mcap_sol": 37.2,
+   "dev_pct": 1.0,
+   "big_sell": 2.08,
+   "x": false,
+   "tg": false,
+   "web": "https://www.instagram.com/emmettscottt/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "lol",
    "name": "loll",
    "mint": "46prUFv6whh5o28CDZp2PzabaLkbx9N2stqHCx6Zpump",
-   "age_s": 15,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2527,7 +2567,7 @@
    "symbol": "DCB",
    "name": "Dead Cat Bounce",
    "mint": "5WQQyE4EAYgFPeU96pdX8zGNeqyYe9sNPpsNLi1Ndray",
-   "age_s": 58,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2545,12 +2585,12 @@
    "symbol": "Nika",
    "name": "The black panda",
    "mint": "FptoJXuz6whZMpWe88sjeYDHvQDVeZVe9WPbyGo2pump",
-   "age_s": 64,
-   "sol_in": 24.96,
-   "buys": 26,
-   "sells": 32,
-   "rise_pct": 213.3,
-   "mcap_sol": 102.3,
+   "age_s": 96,
+   "sol_in": 20.16,
+   "buys": 35,
+   "sells": 45,
+   "rise_pct": 163.0,
+   "mcap_sol": 85.9,
    "dev_pct": 8.0,
    "big_sell": 4.59,
    "x": "https://x.com/ZeddsDegens/status/2125769620212867350?a=R2vQXSgcG4u-oEvH6Zk&s=20",
@@ -2563,7 +2603,7 @@
    "symbol": "ai/dec",
    "name": "AI Decelerationism",
    "mint": "gw61nz8twyJCKii3qqEPLeR1j5uay9GCdTno9Xjpump",
-   "age_s": 67,
+   "age_s": 99,
    "sol_in": 0.54,
    "buys": 4,
    "sells": 7,
@@ -2581,7 +2621,7 @@
    "symbol": "lol",
    "name": "lol",
    "mint": "8h3FcyP8bWZs2Umx732PUiuoRLJiH7S8E5teWra4pump",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": -0.2,
    "buys": 0,
    "sells": 1,
@@ -2599,7 +2639,7 @@
    "symbol": "SPCEGZLA",
    "name": "Space Godzilla",
    "mint": "DNQBXjRFwBNqGZCaK4rKrw1nAQUBH3d1F5W8HR8pPr4Y",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2617,7 +2657,7 @@
    "symbol": "?",
    "name": "",
    "mint": "AGJqVysh2G56E91Qg1t5NBWFvN5Xy6qNoUkGAY7Cpump",
-   "age_s": 84,
+   "age_s": 116,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2635,7 +2675,7 @@
    "symbol": "POPEYES",
    "name": "Popeyes Kid",
    "mint": "C4gtFP5reoULcR7Xypm3EV5z7UCUBkKnJupZfvhkpump",
-   "age_s": 86,
+   "age_s": 118,
    "sol_in": 0.09,
    "buys": 2,
    "sells": 0,
@@ -2653,7 +2693,7 @@
    "symbol": "Taylor",
    "name": "The Swiftie Era",
    "mint": "JDQJpQsAsP2MdosSfMVzSYMgvoHRc23NUTQMGA8Tps1t",
-   "age_s": 104,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2671,7 +2711,7 @@
    "symbol": "loll",
    "name": "loll",
    "mint": "FUc9C7Z6JbubfWWLf2iNE2zocXd7fEPdyK2MsVyCpump",
-   "age_s": 128,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2689,7 +2729,7 @@
    "symbol": "HACKOOOR",
    "name": "The Hackooor",
    "mint": "GsYcNH1Z4u2t8xr7yR2iResosu5M73wZwFuuj41vDsuH",
-   "age_s": 137,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2702,24 +2742,6 @@
    "web": false,
    "status": "rejected: serial launcher: 43 more coins in 60 min",
    "why": "serial launcher: 43 more coins in 60 min"
-  },
-  {
-   "symbol": "monse",
-   "name": "Monse",
-   "mint": "8u352NswYTKrTVp7ZBpBW2jGHvcELdmu9KwJ9zLpump",
-   "age_s": 162,
-   "sol_in": 0.62,
-   "buys": 16,
-   "sells": 22,
-   "rise_pct": 4.0,
-   "mcap_sol": 31.0,
-   "dev_pct": 3.4,
-   "big_sell": 10.06,
-   "x": "https://x.com/monseonsol",
-   "tg": false,
-   "web": "https://monse.wtf/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
