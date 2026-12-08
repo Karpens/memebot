@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:05:07Z",
+ "updated": "2026-12-08T07:05:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 948,
+  "flagged": 949,
   "checked": 0,
   "filtered": 0,
-  "lines": 1905,
+  "lines": 1906,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TAAF",
-   "why": "snipe",
-   "t": "2026-12-08T06:59:07Z"
-  },
   {
    "coin": "ECAT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "disorderly",
    "why": "snipe",
    "t": "2026-12-08T07:03:55Z"
+  },
+  {
+   "coin": "PSEND",
+   "why": "snipe",
+   "t": "2026-12-08T07:05:30Z"
   }
  ],
  "curve": [
@@ -2022,15 +2022,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-08T05:55:37Z",
-   "time": "06:55:37",
-   "agent": "SCANNER",
-   "coin": "FSD",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02521 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 678 odd readings from 348 coins tonight",
-   "n": 1706
-  },
-  {
    "t": "2026-12-08T05:56:04Z",
    "time": "06:56:04",
    "agent": "SCANNER",
@@ -3820,6 +3811,15 @@
    "action": "scan",
    "text": "new pairs · 2.6 a minute · 0 watched · 9 rejected (snipe not bought: only to size 6, serial launcher 2, no symbol or name 1)",
    "n": 1905
+  },
+  {
+   "t": "2026-12-08T07:05:30Z",
+   "time": "08:05:30",
+   "agent": "SCANNER",
+   "coin": "PSEND",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 8.3 SOL in · +62% since the create · mcap 46 SOL",
+   "n": 1906
   }
  ],
  "nights": [
@@ -4054,7 +4054,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 709 (366 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 709 (366 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4062,24 +4062,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1185,
-    "last_event_age_s": 13.7,
+    "events": 1187,
+    "last_event_age_s": 7.0,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20292,
-    "last_event_age_s": 1.0,
+    "events": 20310,
+    "last_event_age_s": 2.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 527,
-    "last_event_age_s": 71.9,
+    "events": 529,
+    "last_event_age_s": 6.7,
     "errors": 18,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4092,9 +4092,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 7,
+  "followed": 6,
   "odd_readings": 709,
   "odd_coins": 366
  },
@@ -4143,23 +4143,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13503,
+   "sent": 13534,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13503,
+   "sent": 13534,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PSEND",
+   "name": "PrivateSend",
+   "mint": "FQFvzzZjWdRT7ebBJ3UiZW6ZdLiKkad6oUN6aQqupump",
+   "age_s": 6,
+   "sol_in": 6.61,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": 48.4,
+   "mcap_sol": 42.3,
+   "dev_pct": 1.0,
+   "big_sell": 1.25,
+   "x": "https://x.com/usepsend",
+   "tg": false,
+   "web": "https://privatesend.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "ixiaospeed",
+   "name": "ixiaospeed",
+   "mint": "GatrceopBmjV3a5W6x7HqHD1rJPXaVvBvzVaJMakpump",
+   "age_s": 9,
+   "sol_in": -0.54,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": -3.3,
+   "mcap_sol": 30.7,
+   "dev_pct": 6.6,
+   "big_sell": 1.64,
+   "x": "https://x.com/KingVampCT/status/2130196996502032822",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "3RSAaUBUQ2nbEN9DyvNZHQRFFAe2SW9LwgT2WSJhiGch",
-   "age_s": 13,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4177,7 +4213,7 @@
    "symbol": "disorderly",
    "name": "disorderly",
    "mint": "8Z7Qa6W32onEoH5FmTZR4vg7Yvt2bfm64H7GP35hpump",
-   "age_s": 72,
+   "age_s": 101,
    "sol_in": 0.32,
    "buys": 1,
    "sells": 2,
@@ -4195,7 +4231,7 @@
    "symbol": "mirrorfund",
    "name": "mirrorfund",
    "mint": "4yu9FKv4BEfCyHSNJGaWaqzZUUEv5GywX826TMF1pump",
-   "age_s": 77,
+   "age_s": 106,
    "sol_in": 0.27,
    "buys": 12,
    "sells": 22,
@@ -4213,14 +4249,14 @@
    "symbol": "Pois",
    "name": "Pois",
    "mint": "GLAoSPrCcmwNUWb3uXgXyZrraXP9Kgpj4yg64so2pump",
-   "age_s": 106,
-   "sol_in": 10.23,
-   "buys": 5,
-   "sells": 4,
-   "rise_pct": 79.8,
-   "mcap_sol": 50.3,
+   "age_s": 135,
+   "sol_in": 0.52,
+   "buys": 6,
+   "sells": 5,
+   "rise_pct": 3.5,
+   "mcap_sol": 28.9,
    "dev_pct": 0.0,
-   "big_sell": 0.02,
+   "big_sell": 10.27,
    "x": "https://telegram.me/poisportal",
    "tg": false,
    "web": "https://poiscto.com/",
@@ -4231,7 +4267,7 @@
    "symbol": "?",
    "name": "",
    "mint": "GjHtnCgnN7gfwj9hssuK6gPZF84pavru3CocanN3pump",
-   "age_s": 111,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4249,7 +4285,7 @@
    "symbol": "黑鬼",
    "name": "黑鬼",
    "mint": "62nTpqx7XFriJ6QWryqXQbeq4RbR452D923xnm9nGytV",
-   "age_s": 114,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4262,60 +4298,6 @@
    "web": false,
    "status": "rejected: serial launcher: 15 more coins in 60 min",
    "why": "serial launcher: 15 more coins in 60 min"
-  },
-  {
-   "symbol": "Tom",
-   "name": "Satoshi Nakamoto",
-   "mint": "4Sy9Zuxxjuy1Awh1y3wjdmRLhe4KNcfd6qZBzDe6pump",
-   "age_s": 165,
-   "sol_in": -1.98,
-   "buys": 1,
-   "sells": 7,
-   "rise_pct": -12.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.6,
-   "big_sell": 1.05,
-   "x": "https://x.com/KingVampCT/status/2130196044206223464",
-   "tg": false,
-   "web": "https://x.com/Tom1990_0101/status/2130195243253612884",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "WHITE",
-   "name": "White Pill",
-   "mint": "CzMg3uxveHGPsGZeKwuTeBuniq6mouiQCwcWSghvyNQ6",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/elonmusk/status/2130195467149647958",
-   "tg": "https://t.me/NextDropFun",
-   "web": "https://nextdrop.fun/drop/white-pill-2/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "WIGNERS",
-   "name": "Wigners",
-   "mint": "3sJTJfQwjsoi8AprB9fyp4X2V7oVtDndrc3q1PUSpump",
-   "age_s": 176,
-   "sol_in": -3.78,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -21.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 12.0,
-   "big_sell": 6.53,
-   "x": "https://x.com/wignersnft",
-   "tg": false,
-   "web": "https://wigners.fun",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
