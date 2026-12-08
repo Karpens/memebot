@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:37:48Z",
+ "updated": "2026-12-08T09:38:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1243,
+  "flagged": 1244,
   "checked": 0,
   "filtered": 0,
-  "lines": 2419,
+  "lines": 2420,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HAREM",
-   "why": "snipe",
-   "t": "2026-12-08T09:35:21Z"
-  },
   {
    "coin": "KINDRED",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SANTA",
    "why": "snipe",
    "t": "2026-12-08T09:37:33Z"
+  },
+  {
+   "coin": "BRIAN",
+   "why": "snipe",
+   "t": "2026-12-08T09:38:02Z"
   }
  ],
  "curve": [
-  [
-   1796686680,
-   48.9
-  ],
   [
    1796686740,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796722620,
    48.9
+  ],
+  [
+   1796722680,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T08:40:36Z",
-   "time": "09:40:36",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.0 a minute · 0 watched · 17 rejected (snipe not bought: only to size 7, mayhem mode 6, serial launcher 3)",
-   "n": 2220
-  },
   {
    "t": "2026-12-08T08:40:38Z",
    "time": "09:40:38",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 14 rejected (snipe not bought: only to size 9, mayhem mode 4, serial launcher 1)",
    "n": 2419
+  },
+  {
+   "t": "2026-12-08T09:38:02Z",
+   "time": "10:38:02",
+   "agent": "SCANNER",
+   "coin": "BRIAN",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 10.5 SOL in · +79% since the create · mcap 53 SOL",
+   "n": 2420
   }
  ],
  "nights": [
@@ -4516,15 +4516,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 97,
-    "last_event_age_s": 15.2,
+    "events": 100,
+    "last_event_age_s": 3.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1695,
+    "events": 1742,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4532,8 +4532,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 67,
-    "last_event_age_s": 14.9,
+    "events": 68,
+    "last_event_age_s": 19.2,
     "errors": 0,
     "last_error": null
    }
@@ -4597,30 +4597,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1522,
+   "sent": 1558,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1521,
+   "sent": 1557,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WORTHLESS",
+   "name": "Worthless Coin",
+   "mint": "6SptpGeUC6ueBMyEVqrZ5NU4CWwJbF4FboFFpPshpump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SolAURA",
+   "name": "SolAURA",
+   "mint": "GnFRnTX6nfGdKyb9SaCbCZnYgbkwvrK7nwcDj4xpc36E",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "BRIAN",
+   "name": "The Robot",
+   "mint": "GV25FusacWMvkEvExj82DnTbxPPivy44LydXDabPpump",
+   "age_s": 19,
+   "sol_in": 14.0,
+   "buys": 10,
+   "sells": 8,
+   "rise_pct": 110.8,
+   "mcap_sol": 62.9,
+   "dev_pct": 3.4,
+   "big_sell": 1.36,
+   "x": "https://x.com/uncquant/status/2130235424014544924",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SANTA",
    "name": "Santa Smurf",
    "mint": "2yqGkEuHZ7qdCQH2RSe3bHhgazhzVEkqw6hx3CCwpump",
-   "age_s": 15,
-   "sol_in": 0.02,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.1,
+   "age_s": 48,
+   "sol_in": 0.88,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 5.9,
+   "mcap_sol": 29.7,
    "dev_pct": 0.1,
-   "big_sell": 0.0,
+   "big_sell": 0.02,
    "x": false,
    "tg": false,
    "web": false,
@@ -4631,7 +4685,7 @@
    "symbol": "LMAO",
    "name": "LMAO",
    "mint": "Gh7oV8X3Ym66Lxdc3PZMWy5UrUp8zFcaHNaVgNGCpump",
-   "age_s": 19,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4703,7 @@
    "symbol": "SIMPSONS",
    "name": "The Simpsons vs The Future",
    "mint": "Dxi3aQcA11rTpVXaHosfhwafXxWSTgQTTmCJ1bQiY1g6",
-   "age_s": 37,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4721,7 @@
    "symbol": "CATBALL",
    "name": "Cat Ball",
    "mint": "GQgyZJzNLPDaT2eJTzUFov9XzCkJPzEBbtfk1R3Upump",
-   "age_s": 40,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4739,7 @@
    "symbol": "ELF",
    "name": "ELF",
    "mint": "FkFGvhVCkYaacNZd7aQpUazUkVDXQZa9PVeF2ZXepump",
-   "age_s": 59,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,10 +4757,10 @@
    "symbol": "DCTY",
    "name": "DacityCoin",
    "mint": "6dRDkXv2Ew7AS44KXY6CTX4rhu3Mevv4GzPjcB6Cpump",
-   "age_s": 64,
-   "sol_in": 10.29,
+   "age_s": 97,
+   "sol_in": 10.28,
    "buys": 5,
-   "sells": 2,
+   "sells": 3,
    "rise_pct": 80.3,
    "mcap_sol": 50.4,
    "dev_pct": 0.0,
@@ -4721,7 +4775,7 @@
    "symbol": "SIP-360",
    "name": "The Quantum Proposal",
    "mint": "BBsN3sbzaUoVZgcJPiwK4QD1fMjx7aBy6W5jAGZFpump",
-   "age_s": 91,
+   "age_s": 124,
    "sol_in": -0.4,
    "buys": 2,
    "sells": 14,
@@ -4739,7 +4793,7 @@
    "symbol": "PET",
    "name": "Petryk",
    "mint": "JA2LsDoNNcPB2BgqxJW5tgUxCTkUGwjEjwgZtYy5pump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4757,10 +4811,10 @@
    "symbol": "HOE",
    "name": "Hoe",
    "mint": "28zyMNDGe1B3To9WmPuveZh33Eq3SwYfMYojQtGJpump",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 0.27,
    "buys": 2,
-   "sells": 1,
+   "sells": 2,
    "rise_pct": 1.8,
    "mcap_sol": 28.6,
    "dev_pct": 0.3,
@@ -4775,7 +4829,7 @@
    "symbol": "DCTY",
    "name": "DacityCoin",
    "mint": "3agFcUyGtXVQePQq5CAKLqYySFhajBPWGmMp8LYhpump",
-   "age_s": 125,
+   "age_s": 158,
    "sol_in": 0.18,
    "buys": 5,
    "sells": 4,
@@ -4793,7 +4847,7 @@
    "symbol": "Optus",
    "name": "Optus",
    "mint": "4pHKgfKRkQKxXNmtEGoZjBRYuNKiUxaUTLA8ynUqpump",
-   "age_s": 131,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 4,
    "sells": 5,
@@ -4811,7 +4865,7 @@
    "symbol": "KINDRED",
    "name": "Kindred",
    "mint": "6JELuYEWq6ZN79B4tUG4kVwwnJmtApqz2ikY4gKUpump",
-   "age_s": 133,
+   "age_s": 166,
    "sol_in": -3.58,
    "buys": 9,
    "sells": 10,
@@ -4829,7 +4883,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "3xg1XkrCyBFFSKUyoEjbMGCeasvB4PhmZfsG36z6X2HK",
-   "age_s": 137,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4842,24 +4896,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "HAREM",
-   "name": "HAREM",
-   "mint": "DJHGaMfa6E4Fc6BPiED7U2x2TuRBRvAg7WoYntBPpump",
-   "age_s": 147,
-   "sol_in": 1.12,
-   "buys": 7,
-   "sells": 8,
-   "rise_pct": 7.4,
-   "mcap_sol": 31.6,
-   "dev_pct": 2.8,
-   "big_sell": 0.35,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
