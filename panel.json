@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:35:05Z",
+ "updated": "2026-12-08T02:35:38Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 486,
+  "flagged": 487,
   "checked": 0,
   "filtered": 0,
-  "lines": 988,
+  "lines": 990,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GTA6",
-   "why": "snipe",
-   "t": "2026-12-08T02:28:22Z"
-  },
   {
    "coin": "McLaren",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SI",
    "why": "snipe",
    "t": "2026-12-08T02:33:49Z"
+  },
+  {
+   "coin": "CHINA",
+   "why": "snipe",
+   "t": "2026-12-08T02:35:34Z"
   }
  ],
  "curve": [
@@ -941,24 +941,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T01:57:51Z",
-   "time": "02:57:51",
-   "agent": "SCANNER",
-   "coin": "CAP",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1809 is not 30 + real SOL 389.5 (off +1389 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 334 odd readings from 163 coins tonight",
-   "n": 789
-  },
-  {
-   "t": "2026-12-08T01:58:34Z",
-   "time": "02:58:34",
-   "agent": "SCANNER",
-   "coin": "$Jensen",
-   "action": "flag",
-   "text": "snipe · first reading 1.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 790
-  },
   {
    "t": "2026-12-08T01:58:38Z",
    "time": "02:58:38",
@@ -2740,6 +2722,24 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 13 rejected (serial launcher 8, snipe not bought: only to size 2, no symbol or name 1)",
    "n": 988
+  },
+  {
+   "t": "2026-12-08T02:35:23Z",
+   "time": "03:35:23",
+   "agent": "SCANNER",
+   "coin": "COS",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.02551 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 470 odd readings from 239 coins tonight",
+   "n": 989
+  },
+  {
+   "t": "2026-12-08T02:35:34Z",
+   "time": "03:35:34",
+   "agent": "SCANNER",
+   "coin": "CHINA",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 990
   }
  ],
  "nights": [
@@ -2972,7 +2972,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 34 watched · ws off · odd curve readings 469 (238 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 470 (239 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2980,24 +2980,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2306,
-    "last_event_age_s": 11.8,
+    "events": 2309,
+    "last_event_age_s": 5.2,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 33286,
-    "last_event_age_s": 3.4,
+    "events": 33289,
+    "last_event_age_s": 4.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1489,
-    "last_event_age_s": 8.8,
+    "events": 1491,
+    "last_event_age_s": 4.1,
     "errors": 61,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3010,11 +3010,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.8,
+  "creates_per_min": 4.6,
   "watching": 0,
   "followed": 9,
-  "odd_readings": 469,
-  "odd_coins": 238
+  "odd_readings": 470,
+  "odd_coins": 239
  },
  "learner": {
   "samples": 182,
@@ -3061,23 +3061,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17998,
+   "sent": 18033,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17998,
+   "sent": 18033,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CHINA",
+   "name": "China",
+   "mint": "4RqHP93cGBkqP7M7JjXAJkesii4yMBQdhKkSZxC5pump",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/A1RING2RULE",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "COS",
+   "name": "Chief Of Staff",
+   "mint": "4Pk9fKRr2k7tT2X1A79j8uSBEm6WU15faTjYpMcxdS2E",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/xcad3z/status/2130129042523197626",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 92 more coins in 60 min",
+   "why": "serial launcher: 92 more coins in 60 min"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 30.5,
+   "dev_pct": 4.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "NCAT",
    "name": "Nokia Cat",
    "mint": "EYV4uX985CSdisQ2M2B6xRxkwreUKzFcS7BhQJkZG95D",
-   "age_s": 11,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3095,7 +3149,7 @@
    "symbol": "i quit",
    "name": "i quit",
    "mint": "ASRtY3Vp9LsCChSM2JuZ9Pr7fqZuHoWKhGdV3LLUpump",
-   "age_s": 40,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3113,7 +3167,7 @@
    "symbol": "GRINDOOR",
    "name": "Cupsey The Grindoor",
    "mint": "HwQDP7RFJfC7QCxuSBezuVPMFmza8x7Sc8EPsAYYkyiz",
-   "age_s": 44,
+   "age_s": 77,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3131,7 +3185,7 @@
    "symbol": "ANSEM",
    "name": "The Black Bull",
    "mint": "5XZuyjDDkiA7BEFB2s7vx9LvQPEQu3M9pn9SapBLyfk6",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": -9.42,
    "buys": 1,
    "sells": 4,
@@ -3149,7 +3203,7 @@
    "symbol": "SI",
    "name": "ITS HATING ON PUMP WHY PAIR",
    "mint": "DjC2gg2Q5Chapjmhi6BSHDPcQp8iBvwWnaAggWTtpump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": -2.96,
    "buys": 1,
    "sells": 7,
@@ -3167,7 +3221,7 @@
    "symbol": "OFFSEVEN",
    "name": "Offsides Seven",
    "mint": "DdEdj5jVym6B3QLwZvQ8JEib3QPHKpcpNXuCw4WXUzBW",
-   "age_s": 85,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3185,7 +3239,7 @@
    "symbol": "$RIZZMAS",
    "name": "67 Rizzmas",
    "mint": "3yJ7pdCVZ7or2bhbKALxkndr7r1mNwkinxkefkqKpump",
-   "age_s": 86,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3203,7 +3257,7 @@
    "symbol": "SI",
    "name": "Sheep Inu",
    "mint": "4Zf3478HXgcx74kVd8Ufgfq8fQNnBxs7zfnamtAHAiDb",
-   "age_s": 114,
+   "age_s": 147,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3221,7 +3275,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Gix9NvgMxrHrvaDahtsGkQc2W5k2qFmgzYcqbi5pump",
-   "age_s": 123,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3239,7 +3293,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "FStDwk7qbjtGu1kjVjrGmbe3VfC17KCBXghtMbDipump",
-   "age_s": 129,
+   "age_s": 162,
    "sol_in": 1.85,
    "buys": 3,
    "sells": 0,
@@ -3252,42 +3306,6 @@
    "web": "https://www.spacex.com/",
    "status": "rejected: serial launcher: 10 more coins in 60 min",
    "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "CALLCENTER",
-   "name": "Call Center",
-   "mint": "78pCDzaNmQnn4nJfwdLHptFKvMexzcFEoyNN9JR3NeUH",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/drilladev/status/2130128319727169806",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 91 more coins in 60 min",
-   "why": "serial launcher: 91 more coins in 60 min"
-  },
-  {
-   "symbol": "6ix9ine",
-   "name": "6ix9ine",
-   "mint": "5RuR4whaU32Q8TRpsS7qcbTmkNaz5SYXwYgbaBrBankq",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/dogwifcoin/status/2130128235468075403",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 90 more coins in 60 min",
-   "why": "serial launcher: 90 more coins in 60 min"
   }
  ],
  "strategies": [
