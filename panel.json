@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T03:34:56Z",
+ "updated": "2026-12-08T03:35:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 614,
+  "flagged": 616,
   "checked": 0,
   "filtered": 0,
-  "lines": 1238,
+  "lines": 1240,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LILPUMP2",
-   "why": "snipe",
-   "t": "2026-12-08T03:24:36Z"
-  },
-  {
-   "coin": "CALLPAY",
-   "why": "snipe",
-   "t": "2026-12-08T03:25:19Z"
-  },
   {
    "coin": "callcoin",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "Lift",
    "why": "snipe",
    "t": "2026-12-08T03:34:25Z"
+  },
+  {
+   "coin": "SHORPROOF",
+   "why": "snipe",
+   "t": "2026-12-08T03:34:58Z"
+  },
+  {
+   "coin": "Rail",
+   "why": "snipe",
+   "t": "2026-12-08T03:35:11Z"
   }
  ],
  "curve": [
@@ -1169,6 +1169,10 @@
   [
    1796700840,
    48.9
+  ],
+  [
+   1796700900,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1177,24 +1181,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T02:48:38Z",
-   "time": "03:48:38",
-   "agent": "SCANNER",
-   "coin": "PONZI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1419 is not 30 + real SOL 0 (off +1389 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 483 odd readings from 248 coins tonight",
-   "n": 1039
-  },
-  {
-   "t": "2026-12-08T02:48:55Z",
-   "time": "03:48:55",
-   "agent": "SCANNER",
-   "coin": "PONZI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1447 is not 30 + real SOL 28.05 (off +1389 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 484 odd readings from 249 coins tonight",
-   "n": 1040
-  },
   {
    "t": "2026-12-08T02:49:01Z",
    "time": "03:49:01",
@@ -2976,6 +2962,24 @@
    "action": "scan",
    "text": "new pairs · 1.4 a minute · 0 watched · 7 rejected (snipe not bought: only to size 4, mayhem mode 3)",
    "n": 1238
+  },
+  {
+   "t": "2026-12-08T03:34:58Z",
+   "time": "04:34:58",
+   "agent": "SCANNER",
+   "coin": "SHORPROOF",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 5.8 SOL in · +41% since the create · mcap 42 SOL",
+   "n": 1239
+  },
+  {
+   "t": "2026-12-08T03:35:11Z",
+   "time": "04:35:11",
+   "agent": "SCANNER",
+   "coin": "Rail",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.4 SOL in · +3% since the create · mcap 30 SOL",
+   "n": 1240
   }
  ],
  "nights": [
@@ -3208,7 +3212,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 4 watched · ws off · odd curve readings 601 (282 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 7 watched · ws off · odd curve readings 601 (282 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3216,15 +3220,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 10,
-    "last_event_age_s": 23.5,
+    "events": 15,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26,
+    "events": 84,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -3232,8 +3236,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 4,
-    "last_event_age_s": 31.1,
+    "events": 7,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    }
@@ -3246,9 +3250,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.4,
-  "watching": 0,
-  "followed": 4,
+  "creates_per_min": 2.4,
+  "watching": 1,
+  "followed": 7,
   "odd_readings": 601,
   "odd_coins": 282
  },
@@ -3297,28 +3301,118 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 82,
+   "sent": 119,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 82,
+   "sent": 119,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ESSKETITT",
+   "name": "ESSKETITTT",
+   "mint": "3P2dSdpbGmRQ8VdXos79x99c2viiM1Y1jT2bzr5Qpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/lilpump?s=11",
+   "tg": false,
+   "web": false,
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "Comeandsee",
+   "name": "The Chosen",
+   "mint": "BUXb9jRGv63tikAdsSq82c4NAJLdgJ9k93T37RJ8pump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Rail",
+   "name": "Rail",
+   "mint": "B43fsZLhxHoPdocG6EWmy5tafHKkhtoEKJUEVMkspump",
+   "age_s": 19,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.1,
+   "big_sell": 0.4,
+   "x": "https://x.com/raildotgg",
+   "tg": false,
+   "web": "https://rail.gg/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SHORPROOF",
+   "name": "Shorproof",
+   "mint": "jYbE4ExWNT4hSRJAkUwGax5AB1PTwT766qKSxehpump",
+   "age_s": 32,
+   "sol_in": 7.3,
+   "buys": 18,
+   "sells": 10,
+   "rise_pct": 52.7,
+   "mcap_sol": 45.5,
+   "dev_pct": 3.4,
+   "big_sell": 2.37,
+   "x": "https://x.com/ShorproofX",
+   "tg": false,
+   "web": "https://shorproof.space/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BetOnBlak",
+   "name": "BetOnBlack",
+   "mint": "3Cajoh6z7MgHu9mmd2b4adAH4oc3vJDNoi9bid81pump",
+   "age_s": 32,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "Lift",
    "name": "Lift",
    "mint": "GNqWUxXHeAuixajhe9aWQf4NdpuPPxjym2GqjikuaBuL",
-   "age_s": 31,
-   "sol_in": 0.24,
-   "buys": 5,
+   "age_s": 65,
+   "sol_in": 0.29,
+   "buys": 6,
    "sells": 1,
-   "rise_pct": 0.8,
-   "mcap_sol": 112.7,
+   "rise_pct": 1.0,
+   "mcap_sol": 112.9,
    "dev_pct": 53.6,
    "big_sell": 0.01,
    "x": "https://x.com/Lift_pad",
@@ -3331,7 +3425,7 @@
    "symbol": "SWEEN",
    "name": "Sydney Sweeny",
    "mint": "C93qJDyTiYUR69jmq63xGj1eMKMsWTa7Zw22NN5tpump",
-   "age_s": 31,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3349,7 +3443,7 @@
    "symbol": "TACOOO",
    "name": "donald trump",
    "mint": "DoJjG1Zk9SH1w1R4wpCS2qNVYtgDYzjLijZgdo3zpump",
-   "age_s": 35,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3367,14 +3461,14 @@
    "symbol": "DIP",
    "name": "BuyTheDip",
    "mint": "7vzxtmiC3bmVuwm6SDb9bSLRXX4VdpxqVXUYB4cDpump",
-   "age_s": 59,
-   "sol_in": 0.29,
+   "age_s": 93,
+   "sol_in": 0.27,
    "buys": 4,
-   "sells": 0,
-   "rise_pct": 1.9,
+   "sells": 1,
+   "rise_pct": 1.8,
    "mcap_sol": 28.7,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
+   "big_sell": 0.02,
    "x": false,
    "tg": false,
    "web": false,
@@ -3385,7 +3479,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "mint": "DHLtcmE4ST9KuNDvBupAogQcBqgMsQntnR6y6Nyrpump",
-   "age_s": 60,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3403,7 +3497,7 @@
    "symbol": "GLUMLOT",
    "name": "GLUMLOT",
    "mint": "7PsMC14GFqTLKtL4vBhecN14UVqune7KQaGUnbHVuzXU",
-   "age_s": 63,
+   "age_s": 97,
    "sol_in": 0.98,
    "buys": 1,
    "sells": 0,
@@ -3421,14 +3515,14 @@
    "symbol": "SpaceX  SI",
    "name": "SpaceXSI",
    "mint": "7wPjeuq4nKNFpP3hzaccE7i3dveeniFMGKpdccGupump",
-   "age_s": 67,
-   "sol_in": 71.98,
-   "buys": 9,
-   "sells": 4,
-   "rise_pct": 1055.7,
-   "mcap_sol": 323.1,
+   "age_s": 101,
+   "sol_in": 71.42,
+   "buys": 27,
+   "sells": 12,
+   "rise_pct": 1043.0,
+   "mcap_sol": 319.6,
    "dev_pct": 0.0,
-   "big_sell": 0.64,
+   "big_sell": 0.98,
    "x": "https://x.com/SpaceXSI",
    "tg": false,
    "web": "https://spacexsi.com/",
