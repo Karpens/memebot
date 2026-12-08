@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:05:21Z",
+ "updated": "2026-12-08T12:05:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1491,
+  "flagged": 1492,
   "checked": 0,
   "filtered": 0,
-  "lines": 2948,
+  "lines": 2949,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TWT",
-   "why": "snipe",
-   "t": "2026-12-08T11:59:51Z"
-  },
   {
    "coin": "Mpox",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "POX",
    "why": "snipe",
    "t": "2026-12-08T12:03:49Z"
+  },
+  {
+   "coin": "FRG",
+   "why": "snipe",
+   "t": "2026-12-08T12:05:41Z"
   }
  ],
  "curve": [
@@ -2483,15 +2483,6 @@
    "agent": "SCANNER",
    "coin": "Haryana",
    "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2749
-  },
-  {
-   "t": "2026-12-08T11:07:44Z",
-   "time": "12:07:44",
-   "agent": "SCANNER",
-   "coin": "Haryana",
-   "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2750
   },
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 16 rejected (serial launcher 8, snipe not bought: only to size 5, mayhem mode 2)",
    "n": 2948
+  },
+  {
+   "t": "2026-12-08T12:05:41Z",
+   "time": "13:05:41",
+   "agent": "SCANNER",
+   "coin": "FRG",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2949
   }
  ],
  "nights": [
@@ -4516,15 +4516,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 829,
-    "last_event_age_s": 19.0,
+    "events": 831,
+    "last_event_age_s": 12.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16891,
+    "events": 16928,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -4532,8 +4532,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 618,
-    "last_event_age_s": 52.6,
+    "events": 620,
+    "last_event_age_s": 12.5,
     "errors": 32,
     "last_error": "no uri"
    }
@@ -4548,7 +4548,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 12,
+  "followed": 13,
   "odd_readings": 1350,
   "odd_coins": 504
  },
@@ -4597,23 +4597,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10944,
+   "sent": 10978,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10943,
+   "sent": 10977,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "FRG",
+   "name": "crazy frog",
+   "mint": "HL9Nrdd9WtRsXnUbBpqnwKj5P327jR1gaY5fjnh8pump",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "fomo",
+   "name": "fomo",
+   "mint": "G8rD5q5qATJDYqp44xArbVdHHExBPQuKp1ucnWgUpump",
+   "age_s": 22,
+   "sol_in": 5.32,
+   "buys": 7,
+   "sells": 0,
+   "rise_pct": 38.6,
+   "mcap_sol": 38.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/fomo",
+   "tg": false,
+   "web": "https://fomo.family/",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
    "symbol": "POX",
    "name": "Monkey Pox",
    "mint": "Cfnvp1FeNRzWCRuBkDvZ2Y85uAYxCWeN29tjSUuBpump",
-   "age_s": 18,
+   "age_s": 50,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "goofy",
    "name": "Goofy blacky",
    "mint": "EoPJEsuLqKuWMg3YJJGJF9qSwFi7cj9Jn4EFDpVDpump",
-   "age_s": 49,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "MPOX",
    "name": "Monkey Pox OG 2 YRS OLD",
    "mint": "85vCXH6fNbVRAKWYZYhJDYMZmNm1rcq6tWAKHC58nzb",
-   "age_s": 52,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "MPOX",
    "name": "Monkey Pox OG 2 YRS OLD",
    "mint": "3P4z5MYzb3d1TJfMktfd8nWdjDaW2zFygVaWCgrsUHsb",
-   "age_s": 52,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,12 +4721,12 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "Ba5pnZPZ7YdQhebDdxkMHSQxxoDyL92v4XSUL5aEpump",
-   "age_s": 53,
-   "sol_in": 0.35,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": 2.4,
-   "mcap_sol": 28.6,
+   "age_s": 85,
+   "sol_in": 0.37,
+   "buys": 9,
+   "sells": 5,
+   "rise_pct": 2.5,
+   "mcap_sol": 28.7,
    "dev_pct": 0.0,
    "big_sell": 5.12,
    "x": "https://x.com/fomo",
@@ -4703,7 +4739,7 @@
    "symbol": "ELONGATE",
    "name": "Elongate",
    "mint": "2uFsV4uPuqyxpLYG9jjDzaGV4v71QF87PgU4A6GKRdgb",
-   "age_s": 83,
+   "age_s": 115,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "ZOOT",
    "name": "ZOOTED",
    "mint": "5HwsEqaWVxHaZUF7aH5rp6MszRnKGSP32cFiyqA8Vn3M",
-   "age_s": 91,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4775,7 @@
    "symbol": "POX",
    "name": "Monkey poc",
    "mint": "2WHWHTYk3GYPhJF5PdnFufMkWZd8UZp8H7zA7H2jpump",
-   "age_s": 92,
+   "age_s": 124,
    "sol_in": -0.07,
    "buys": 0,
    "sells": 1,
@@ -4757,7 +4793,7 @@
    "symbol": "MPOX",
    "name": "Monkey Pox OG 2 YRS OLD",
    "mint": "Geqeij7KsTU5dJekj4SgnFtVsZ8sb5ZVJMpFq8QCcBwy",
-   "age_s": 110,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4811,7 @@
    "symbol": "MPOX",
    "name": "Monkey Pox OG 2 YRS OLD",
    "mint": "3A6N57a9Pu8oc4gvvdMugYgVjKjW5LFVmQKuffpWyu4j",
-   "age_s": 111,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,7 +4829,7 @@
    "symbol": "RAIDUP",
    "name": "Raiders Update",
    "mint": "ALkyE3W7JGvX8yzru8xBVxrVQow2adg3Y3auED54oiqR",
-   "age_s": 118,
+   "age_s": 150,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 2,
@@ -4811,7 +4847,7 @@
    "symbol": "sol",
    "name": "Goofy cat",
    "mint": "HyDTCCMwJhDjWHbh2JV2HyPey5gcrS7TxhHFXU3pump",
-   "age_s": 123,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4829,7 +4865,7 @@
    "symbol": "URANUS",
    "name": "URANUS",
    "mint": "ELFzSi8ogxU4vpHAQimsvZjw6UFYjpZP8AjJcHYppump",
-   "age_s": 132,
+   "age_s": 164,
    "sol_in": -1.98,
    "buys": 1,
    "sells": 2,
@@ -4847,7 +4883,7 @@
    "symbol": "RATTHEW",
    "name": "Justice For Ratthew",
    "mint": "14QHEv6ifEpWPgKfVegLx69rv6ysXfy5uFHQvKTMDtdw",
-   "age_s": 134,
+   "age_s": 166,
    "sol_in": -13.26,
    "buys": 8,
    "sells": 12,
@@ -4865,7 +4901,7 @@
    "symbol": "MPOX",
    "name": "Monkey Pox Coin",
    "mint": "5QQiuZemkqfHaa9rYtmh21eTpuh8zc6cLQyqAFkEpump",
-   "age_s": 138,
+   "age_s": 170,
    "sol_in": -5.36,
    "buys": 5,
    "sells": 7,
@@ -4878,24 +4914,6 @@
    "web": "https://www.giantmicrobes.com/us/products/monkeypox.html",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SXSI",
-   "name": "SpaceX Super Inu",
-   "mint": "8jP2vNi7DJwZFsBGg3BVzAX1m2gdjWNcttgNzhUqBFs6",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/PANewsCN/status/2130271707089031621",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 16 more coins in 60 min",
-   "why": "serial launcher: 16 more coins in 60 min"
   }
  ],
  "strategies": [
