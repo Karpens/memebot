@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T20:20:27Z",
+ "updated": "2026-12-08T20:20:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 2760,
   "checked": 0,
   "filtered": 0,
-  "lines": 5331,
+  "lines": 5332,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796725200,
-   48.9
-  ],
   [
    1796725260,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796761169,
    48.9
+  ],
+  [
+   1796761229,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T19:45:44Z",
-   "time": "20:45:44",
-   "agent": "SCANNER",
-   "coin": "lean",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.7 SOL in · +5% since the create · mcap 30 SOL",
-   "n": 5132
-  },
   {
    "t": "2026-12-08T19:46:08Z",
    "time": "20:46:08",
@@ -4276,6 +4267,15 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 1366 is not 30 + real SOL 0 (off +1336 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 4031 odd readings from 1006 coins tonight",
    "n": 5331
+  },
+  {
+   "t": "2026-12-08T20:20:36Z",
+   "time": "21:20:36",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 11.6 a minute · 0 watched · 36 rejected (mayhem mode 17, snipe not bought: only to size 9, serial launcher 8)",
+   "n": 5332
   }
  ],
  "nights": [
@@ -4512,7 +4512,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 60 watched · ws off · odd curve readings 4032 (1006 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 56 watched · ws off · odd curve readings 4034 (1006 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4520,26 +4520,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 4109,
-    "last_event_age_s": 3.6,
+    "events": 4111,
+    "last_event_age_s": 16.9,
     "errors": 3,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 38498,
-    "last_event_age_s": 2.9,
+    "events": 38521,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 2067,
-    "last_event_age_s": 16.1,
-    "errors": 156,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 2068,
+    "last_event_age_s": 16.7,
+    "errors": 157,
+    "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
   ],
   "strategies": [
@@ -4550,10 +4550,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 11.8,
+  "creates_per_min": 11.0,
   "watching": 0,
-  "followed": 19,
-  "odd_readings": 4032,
+  "followed": 15,
+  "odd_readings": 4034,
   "odd_coins": 1006
  },
  "learner": {
@@ -4601,23 +4601,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20813,
+   "sent": 20843,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20813,
+   "sent": 20843,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QUANTICULAR",
+   "name": "The Cryptographer",
+   "mint": "5kzzZH9MDA1FoS7LF4GvdNgHFiZatYbzA4PeY457xWey",
+   "age_s": 16,
+   "sol_in": -5.9,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -28.7,
+   "mcap_sol": 31.8,
+   "dev_pct": 22.4,
+   "big_sell": 5.9,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 16 more coins in 60 min",
+   "why": "serial launcher: 16 more coins in 60 min"
+  },
+  {
+   "symbol": "Comeandsee",
+   "name": "The Chosen",
+   "mint": "9v8GRcxZ8NGFdqsRDh263PKGMAKxagY7nq2fokUpump",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "DUNE3",
    "name": "DUNE3",
    "mint": "TaXqMR6HcXiHrSfhVX3eKKHTt2aWYKWSBVSEna6pump",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4635,7 +4671,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "5vMdk99fn3Kywqu4b5mvMcN7YHg3mYWkutq2cRJWpump",
-   "age_s": 5,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4653,7 +4689,7 @@
    "symbol": "TariffsDon",
    "name": "Tax the world.",
    "mint": "4pw8sQkEsnd2Am2P8UHFyhofmw3ojY7UTFhbDTKKd1yF",
-   "age_s": 8,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4671,7 +4707,7 @@
    "symbol": "Pumpatar",
    "name": "Pumpatar",
    "mint": "3JbeJow1cuifMXVU3pt7Zyy24YFuqzNwoGF6QQWy4cUY",
-   "age_s": 16,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4689,10 +4725,10 @@
    "symbol": "TariffsDon",
    "name": "Tax the world.",
    "mint": "ENgNnMc3ixaVs4VBM3bNY5e2KJo37kaNwbz8gtMmPiCu",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.45,
    "buys": 7,
-   "sells": 2,
+   "sells": 3,
    "rise_pct": 3.0,
    "mcap_sol": 28.8,
    "dev_pct": 0.0,
@@ -4707,7 +4743,7 @@
    "symbol": "BI",
    "name": "Banana Inu",
    "mint": "8WRwtQPo94RPuhUUWe7V4JNuP2yPeD3casramDDarX1K",
-   "age_s": 48,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4725,7 +4761,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "3vXdBaxhUu52zjwwR7dpqjv4GX4dTdWuKvovYdqmbmbo",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4743,7 +4779,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "4GtygJzrxwY1pQqeMTUL6BqEDHhiFebmdHVdC46Upump",
-   "age_s": 65,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4761,7 +4797,7 @@
    "symbol": "UI",
    "name": "Universal Income",
    "mint": "CKmUSECCzFBMP93oz19EBE3FrV2HFDPTTXZEZH8Npump",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": -1.68,
    "buys": 1,
    "sells": 2,
@@ -4779,7 +4815,7 @@
    "symbol": "BPCATE",
    "name": "Looksmax CATE",
    "mint": "Fyo3sVtHbvbm7A1VrQwtFeQsxkbR7mxE8BJLg9Y5pump",
-   "age_s": 81,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4797,7 +4833,7 @@
    "symbol": "TariffsDon",
    "name": "Tax the world.",
    "mint": "DxKAjVaK3K9s3eY3qTH1XZsdXJwAeDN87UU17AC4KQsZ",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": 0.42,
    "buys": 6,
    "sells": 3,
@@ -4815,7 +4851,7 @@
    "symbol": "SOLOMON",
    "name": "Solomon",
    "mint": "FZPcftiKhZuHBQkdXaPd9KSWdUDbbhKgLLFps22Zpump",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": 0.43,
    "buys": 5,
    "sells": 2,
@@ -4833,12 +4869,12 @@
    "symbol": "TariffsDon",
    "name": "Tax the world.",
    "mint": "t1a6jSskke2KFXX39Rnns7GiX4VPg1jAcDHCBhTCdGk",
-   "age_s": 93,
-   "sol_in": 0.42,
+   "age_s": 121,
+   "sol_in": 0.4,
    "buys": 5,
-   "sells": 2,
-   "rise_pct": 2.8,
-   "mcap_sol": 28.8,
+   "sells": 3,
+   "rise_pct": 2.7,
+   "mcap_sol": 28.7,
    "dev_pct": 0.0,
    "big_sell": 2.61,
    "x": "https://x.com/realDonaldTrump",
@@ -4851,7 +4887,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "GPcoSHvU9ReoxqydCDgoDa16CBaS6PxuDWpAuGtVpump",
-   "age_s": 94,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4869,7 +4905,7 @@
    "symbol": "Forbes",
    "name": "Forbes",
    "mint": "FUUu5FftNZ1enotG5y2whws3gkyZF9QtqXsxArXdpump",
-   "age_s": 96,
+   "age_s": 124,
    "sol_in": 9.24,
    "buys": 6,
    "sells": 4,
@@ -4887,7 +4923,7 @@
    "symbol": "FFIJ",
    "name": "FixedFloat Is Jewish",
    "mint": "A8q5fohqshzwix4Gp53ubMj9Jc1XUynh4cXtUCL2pump",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4905,7 +4941,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "CD6zuKXEk3NAXif5YBa4B635QJhFy8kdAd7M4vXapump",
-   "age_s": 109,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4923,7 +4959,7 @@
    "symbol": "PATE",
    "name": "Pepe Cat",
    "mint": "CzK8hw9B3envk9fR6nGhCuGPAKyidmzCY7s9BHLSqH9z",
-   "age_s": 111,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4936,42 +4972,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "GTA 6",
-   "name": "GTA 6 Intel",
-   "mint": "BwSXjQ1ckMeuVgwfEeAnfVCpaZxxihDBNB6vmW78pump",
-   "age_s": 114,
-   "sol_in": 9.62,
-   "buys": 8,
-   "sells": 6,
-   "rise_pct": 74.4,
-   "mcap_sol": 48.8,
-   "dev_pct": 0.0,
-   "big_sell": 0.25,
-   "x": "https://x.com/GTAlphaintel",
-   "tg": false,
-   "web": "https://www.dexerto.com/",
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
-  },
-  {
-   "symbol": "TariffsDon",
-   "name": "Tax the world.",
-   "mint": "2vJpSEmLdwp9z5P9weMy8HmbX44bzA9mQGL2bd59edoU",
-   "age_s": 114,
-   "sol_in": 0.23,
-   "buys": 4,
-   "sells": 3,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.65,
-   "x": "https://x.com/realDonaldTrump",
-   "tg": false,
-   "web": "https://www.instagram.com/realdonaldtrump",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
