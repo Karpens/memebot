@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:44:41Z",
+ "updated": "2026-12-08T13:45:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1658,
+  "flagged": 1659,
   "checked": 0,
   "filtered": 0,
-  "lines": 3274,
+  "lines": 3277,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SOB",
-   "why": "snipe",
-   "t": "2026-12-08T13:38:51Z"
-  },
   {
    "coin": "BLIMOTHY",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "PQM",
    "why": "snipe",
    "t": "2026-12-08T13:43:51Z"
+  },
+  {
+   "coin": "mo",
+   "why": "snipe",
+   "t": "2026-12-08T13:44:58Z"
   }
  ],
  "curve": [
-  [
-   1796701500,
-   48.9
-  ],
   [
    1796701560,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796737440,
    48.9
+  ],
+  [
+   1796737500,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T12:42:10Z",
-   "time": "13:42:10",
-   "agent": "SIZER",
-   "coin": "DEFIANT",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 3075
-  },
-  {
-   "t": "2026-12-08T12:42:24Z",
-   "time": "13:42:24",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.2 a minute · 0 watched · 17 rejected (serial launcher 13, snipe not bought: only to size 2, mayhem mode 1)",
-   "n": 3076
-  },
-  {
-   "t": "2026-12-08T12:42:51Z",
-   "time": "13:42:51",
-   "agent": "SCANNER",
-   "coin": "PUNCH",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 45 SOL",
-   "n": 3077
-  },
   {
    "t": "2026-12-08T12:43:17Z",
    "time": "13:43:17",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 13 rejected (snipe not bought: only to size 7, mayhem mode 3, serial launcher 2)",
    "n": 3274
+  },
+  {
+   "t": "2026-12-08T13:44:53Z",
+   "time": "14:44:53",
+   "agent": "SCANNER",
+   "coin": "PQM",
+   "action": "migrate",
+   "text": "migrated: the curve is complete (pump-amm)",
+   "n": 3275
+  },
+  {
+   "t": "2026-12-08T13:44:58Z",
+   "time": "14:44:58",
+   "agent": "SCANNER",
+   "coin": "mo",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.2 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 3276
+  },
+  {
+   "t": "2026-12-08T13:45:03Z",
+   "time": "14:45:03",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, mayhem mode 3, serial launcher 2)",
+   "n": 3277
   }
  ],
  "nights": [
@@ -4508,7 +4508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1480 (545 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1480 (545 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,26 +4516,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1530,
-    "last_event_age_s": 28.6,
+    "events": 1534,
+    "last_event_age_s": 16.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23599,
-    "last_event_age_s": 3.1,
+    "events": 23637,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 979,
-    "last_event_age_s": 50.8,
-    "errors": 64,
-    "last_error": "meta.changpengzhaotracker.com: HTTP 404"
+    "events": 981,
+    "last_event_age_s": 15.3,
+    "errors": 65,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4548,7 +4548,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 9,
+  "followed": 7,
   "odd_readings": 1480,
   "odd_coins": 545
  },
@@ -4597,23 +4597,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17286,
+   "sent": 17321,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17285,
+   "sent": 17320,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "mo",
+   "name": "motor oil cat",
+   "mint": "12LxNcnbNufcDZGDy3RxZnWg1qqW1RvSibQDWK4Cpump",
+   "age_s": 16,
+   "sol_in": 0.38,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 2.5,
+   "mcap_sol": 28.7,
+   "dev_pct": 0.0,
+   "big_sell": 0.2,
+   "x": "https://x.com/0xRoughneck/status/2130297282147045784",
+   "tg": "https://t.me/trench_capital",
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "?",
+   "name": "",
+   "mint": "D2dg5KpWVmhhzMTLYcfcqvhhvDX5hyfosmvis9JeWXNV",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 33.6,
+   "dev_pct": 9.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "FBtk6gU3v3QFYgXGjkUYJCSr2dnxcLTF2ggfqDVppump",
-   "age_s": 28,
+   "age_s": 61,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,12 +4667,12 @@
    "symbol": "PQM",
    "name": "Post-Quantum Meme",
    "mint": "ZzgQ8PVK2GCRicURjopb3U4GouzuoEh8C6y9HNhpump",
-   "age_s": 50,
-   "sol_in": 0.33,
-   "buys": 9,
-   "sells": 15,
-   "rise_pct": 1.8,
-   "mcap_sol": 43.1,
+   "age_s": 83,
+   "sol_in": 9.94,
+   "buys": 18,
+   "sells": 16,
+   "rise_pct": 61.1,
+   "mcap_sol": 68.2,
    "dev_pct": 20.1,
    "big_sell": 3.57,
    "x": "https://x.com/MidTermDevr/status/2130297236362059857",
@@ -4649,7 +4685,7 @@
    "symbol": "?",
    "name": "",
    "mint": "6WoeaTKjrU7ubLAQ8mijiw6gLupYrHFdeno2irWx23cF",
-   "age_s": 52,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,12 +4703,12 @@
    "symbol": "PQM",
    "name": "Post-Quantum Meme",
    "mint": "CPrvwRkMYHCMq2rqm1Yo6dvtSPNd2qojhdWR6uLuz31n",
-   "age_s": 53,
-   "sol_in": 8.14,
-   "buys": 7,
+   "age_s": 86,
+   "sol_in": 8.65,
+   "buys": 8,
    "sells": 4,
-   "rise_pct": 61.6,
-   "mcap_sol": 45.2,
+   "rise_pct": 66.0,
+   "mcap_sol": 46.4,
    "dev_pct": 0.0,
    "big_sell": 0.94,
    "x": "https://x.com/zigfriedwizard/status/2130297223519105329",
@@ -4685,10 +4721,10 @@
    "symbol": "SQL",
    "name": "SQLANA",
    "mint": "AFsdGaf84S9v3yFvjBkqgxjm7kigYosX4s1eKrH2pump",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": -7.9,
    "buys": 6,
-   "sells": 10,
+   "sells": 11,
    "rise_pct": -37.3,
    "mcap_sol": 28.0,
    "dev_pct": 22.4,
@@ -4703,7 +4739,7 @@
    "symbol": "$AURA",
    "name": "AURACOIN",
    "mint": "E7pCd7wE8YwQMAWUoKwP1PBm76FifddzVQum4aYBpump",
-   "age_s": 78,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "JENSEN",
    "name": "Jensen Is Back",
    "mint": "8RC8EQJfzwAbp9buT9zQSte6mpcydNFaqGFSuJzUpump",
-   "age_s": 83,
+   "age_s": 116,
    "sol_in": 0.22,
    "buys": 3,
    "sells": 5,
@@ -4739,7 +4775,7 @@
    "symbol": "PQM",
    "name": "Post-Quantum Meme",
    "mint": "4U8bjg3vcevj5goTy5hvruNsdURVv9PAiBrcMSMvL23U",
-   "age_s": 123,
+   "age_s": 156,
    "sol_in": -7.82,
    "buys": 1,
    "sells": 4,
@@ -4757,7 +4793,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "NJWruTXVcMDCoTuK4wJt2sRn4cVCBAGx2oXUhBmpump",
-   "age_s": 132,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4811,7 @@
    "symbol": "SIDEQUEST",
    "name": "Side Quest",
    "mint": "82puZaSpDQXnnL4NueTwj9Wd1HQeowxJXyjKpCzs4Lo",
-   "age_s": 143,
+   "age_s": 176,
    "sol_in": 0.09,
    "buys": 1,
    "sells": 0,
@@ -4788,60 +4824,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "PQM",
-   "name": "Post-Quantum Meme",
-   "mint": "GaAgq1nftyTbC6ZQKJPBBpsw55meyG1fxFcGct5CezoV",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 8,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 1.13,
-   "x": "https://x.com/Na1_N1ako/status/2130296715202732344",
-   "tg": false,
-   "web": "https://pqc.market/coin/q/GaAgq1nftyTbC6ZQKJPBBpsw55meyG1fxFcGct5CezoV",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "DUSTY",
-   "name": "Dusty Dust",
-   "mint": "94saPzFNix6WoZwah2GD7e68Q9dDQAksRUbYPJEZpump",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 3,
-   "sells": 4,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 1.51,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PONZU",
-   "name": "Ponzucoin",
-   "mint": "6NMszr7VsnDt2FYY9Xeyept9qwA2QKsZoKUvwR3WxbEV",
-   "age_s": 175,
-   "sol_in": -3.06,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": -17.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 9.9,
-   "big_sell": 3.99,
-   "x": "https://x.com/StepCoinsol8/status/2130295545168347553",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
