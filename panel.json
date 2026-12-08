@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:19:07Z",
+ "updated": "2026-12-08T12:19:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1512,
+  "flagged": 1513,
   "checked": 0,
   "filtered": 0,
-  "lines": 2988,
+  "lines": 2991,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TopTier",
-   "why": "snipe",
-   "t": "2026-12-08T12:11:40Z"
-  },
   {
    "coin": "QRpad",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Omnipair",
    "why": "snipe",
    "t": "2026-12-08T12:17:13Z"
+  },
+  {
+   "coin": "sniffer",
+   "why": "snipe",
+   "t": "2026-12-08T12:19:16Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-08T11:18:29Z",
-   "time": "12:18:29",
-   "agent": "SCANNER",
-   "coin": "PUMPCASH",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 11.9 SOL in · +94% since the create · mcap 55 SOL",
-   "n": 2789
-  },
-  {
-   "t": "2026-12-08T11:18:35Z",
-   "time": "12:18:35",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.4 a minute · 0 watched · 12 rejected (serial launcher 7, snipe not bought: only to size 4, no symbol or name 1)",
-   "n": 2790
-  },
-  {
-   "t": "2026-12-08T11:18:49Z",
-   "time": "12:18:49",
-   "agent": "SCANNER",
-   "coin": "purrps",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1371 is not 30 + real SOL 0 (off +1341 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1178 odd readings from 476 coins tonight",
-   "n": 2791
-  },
-  {
    "t": "2026-12-08T11:19:35Z",
    "time": "12:19:35",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 4.2 a minute · 0 watched · 10 rejected (mayhem mode 4, serial launcher 3, snipe not bought: only to size 3)",
    "n": 2988
+  },
+  {
+   "t": "2026-12-08T12:19:10Z",
+   "time": "13:19:10",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 10 rejected (serial launcher 5, snipe not bought: only to size 3, mayhem mode 2)",
+   "n": 2989
+  },
+  {
+   "t": "2026-12-08T12:19:16Z",
+   "time": "13:19:16",
+   "agent": "SCANNER",
+   "coin": "sniffer",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 7.3 SOL in · +54% since the create · mcap 44 SOL",
+   "n": 2990
+  },
+  {
+   "t": "2026-12-08T12:19:16Z",
+   "time": "13:19:16",
+   "agent": "SIZER",
+   "coin": "sniffer",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2991
   }
  ],
  "nights": [
@@ -4516,15 +4516,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 895,
-    "last_event_age_s": 6.6,
+    "events": 896,
+    "last_event_age_s": 19.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 17695,
+    "events": 17748,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4532,8 +4532,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 663,
-    "last_event_age_s": 6.2,
+    "events": 664,
+    "last_event_age_s": 19.6,
     "errors": 38,
     "last_error": "meta.uxento.io: timeout after 2 s"
    }
@@ -4597,30 +4597,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11823,
+   "sent": 11854,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11822,
+   "sent": 11853,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "sniffer",
+   "name": "coin sniffer",
+   "mint": "AUZQjbXqd7GFm6p4RJLWi1Jw47wrHSCC5JXkSrpepump",
+   "age_s": 19,
+   "sol_in": 1.57,
+   "buys": 4,
+   "sells": 11,
+   "rise_pct": 10.7,
+   "mcap_sol": 31.5,
+   "dev_pct": 1.0,
+   "big_sell": 2.01,
+   "x": "https://x.com/coinsnifferpfx/status/2130275879242592488",
+   "tg": false,
+   "web": "https://www.coinsnifferpump.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Elephants",
    "name": "The Odyssean Elephants",
    "mint": "8R7UskC2t2JxQR3dcSRb2B4bSwkkKCLnQE8V4MxpL61Z",
-   "age_s": 6,
-   "sol_in": 4.0,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": 25.7,
-   "mcap_sol": 42.7,
+   "age_s": 35,
+   "sol_in": 2.09,
+   "buys": 11,
+   "sells": 9,
+   "rise_pct": 13.0,
+   "mcap_sol": 38.4,
    "dev_pct": 9.9,
-   "big_sell": 1.44,
+   "big_sell": 2.75,
    "x": "https://x.com/nonanon124/status/2130275930950316045",
    "tg": false,
    "web": "https://www.tiktok.com/@news.com.au/video/7714952258575731988",
@@ -4631,7 +4649,7 @@
    "symbol": "MОUSЕ",
    "name": "Мr Mоusе",
    "mint": "54aUjA1CvxBcLbwDAsiW4EKDaqN39Gw2U6StqLMGpump",
-   "age_s": 51,
+   "age_s": 80,
    "sol_in": -3.99,
    "buys": 1,
    "sells": 4,
@@ -4649,7 +4667,7 @@
    "symbol": "RICHUFO",
    "name": "RICHUFO",
    "mint": "2XyR9P5QUDKm3J2i3muG9y8TtJGE22PWvt129M4Epump",
-   "age_s": 70,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,12 +4685,12 @@
    "symbol": "fomo",
    "name": "fomo",
    "mint": "HAbQ2c2dsm5XhhJMSWjGW16HHV1hyc7itsXWMvpgpump",
-   "age_s": 87,
-   "sol_in": 5.31,
-   "buys": 7,
+   "age_s": 116,
+   "sol_in": 5.33,
+   "buys": 9,
    "sells": 3,
-   "rise_pct": 38.5,
-   "mcap_sol": 38.7,
+   "rise_pct": 38.7,
+   "mcap_sol": 38.8,
    "dev_pct": 0.0,
    "big_sell": 0.03,
    "x": "https://x.com/fomo",
@@ -4685,7 +4703,7 @@
    "symbol": "Omnipair",
    "name": "Omnipair",
    "mint": "DTwsKNH7tWf3gpVywRHzKqG2TDKv3jMe1uuPFSa3pump",
-   "age_s": 114,
+   "age_s": 143,
    "sol_in": -0.99,
    "buys": 4,
    "sells": 8,
@@ -4703,7 +4721,7 @@
    "symbol": "CHRISTMASS",
    "name": "christmass",
    "mint": "9adqTDSwM7qfZmfZoxrFmwr2aNUJT8dNUw18k3Dzpump",
-   "age_s": 131,
+   "age_s": 160,
    "sol_in": -0.23,
    "buys": 8,
    "sells": 8,
@@ -4721,12 +4739,12 @@
    "symbol": "GRINCH",
    "name": "GRINCH",
    "mint": "3UkC5rXd6VuWexjXUtLYa4bW84jaimxxy9xisMpvpump",
-   "age_s": 134,
-   "sol_in": 19.05,
-   "buys": 41,
-   "sells": 47,
-   "rise_pct": 125.8,
-   "mcap_sol": 100.8,
+   "age_s": 163,
+   "sol_in": 16.9,
+   "buys": 51,
+   "sells": 55,
+   "rise_pct": 109.1,
+   "mcap_sol": 93.3,
    "dev_pct": 22.4,
    "big_sell": 4.3,
    "x": "https://x.com/tisgambino/status/2130275417617543561",
@@ -4739,7 +4757,7 @@
    "symbol": "INFINITE",
    "name": "Infinite Token",
    "mint": "Dii9zHQDEpbV7aSeJNj2DfzX7fCSpTxhoHoAYYxQB81L",
-   "age_s": 139,
+   "age_s": 168,
    "sol_in": -2.58,
    "buys": 5,
    "sells": 11,
@@ -4752,60 +4770,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "SXSN",
-   "name": "67%",
-   "mint": "FqzT9tAHokcNjT1VUywB14a69NQnu1MSfVMLQb9ipump",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "fomo",
-   "name": "fomo",
-   "mint": "3ygvEM1e6cvmy8jonMKGicRtmkHgkjoxWDcWf5kdpump",
-   "age_s": 170,
-   "sol_in": 0.37,
-   "buys": 9,
-   "sells": 8,
-   "rise_pct": 2.5,
-   "mcap_sol": 28.7,
-   "dev_pct": 0.0,
-   "big_sell": 4.95,
-   "x": "https://x.com/fomo",
-   "tg": false,
-   "web": "https://fomo.family/",
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "ICEMAN",
-   "name": "CALEB WINNIAMS",
-   "mint": "6y9zpBKqh2ZghMMFfA8srQf2CBDHYbK2Ui8kM9z7pump",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
