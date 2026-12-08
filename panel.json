@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:02:20Z",
+ "updated": "2026-12-08T06:02:54Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 862,
+  "flagged": 863,
   "checked": 0,
   "filtered": 0,
-  "lines": 1727,
+  "lines": 1728,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TS",
-   "why": "snipe",
-   "t": "2026-12-08T05:56:40Z"
-  },
   {
    "coin": "CALL",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "YELLOW",
    "why": "snipe",
    "t": "2026-12-08T06:01:28Z"
+  },
+  {
+   "coin": "CNC",
+   "why": "snipe",
+   "t": "2026-12-08T06:02:21Z"
   }
  ],
  "curve": [
@@ -1769,15 +1769,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T05:04:20Z",
-   "time": "06:04:20",
-   "agent": "SCANNER",
-   "coin": "SI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.03005 is not 30 + real SOL 0.004535 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 649 odd readings from 325 coins tonight",
-   "n": 1528
-  },
   {
    "t": "2026-12-08T05:04:24Z",
    "time": "06:04:24",
@@ -3568,6 +3559,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, mayhem mode 5, serial launcher 1)",
    "n": 1727
+  },
+  {
+   "t": "2026-12-08T06:02:21Z",
+   "time": "07:02:21",
+   "agent": "SCANNER",
+   "coin": "CNC",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 1.0 SOL in · +6% since the create · mcap 36 SOL",
+   "n": 1728
   }
  ],
  "nights": [
@@ -3802,7 +3802,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 678 (348 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 678 (348 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3810,15 +3810,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 931,
-    "last_event_age_s": 52.1,
+    "events": 934,
+    "last_event_age_s": 19.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15980,
+    "events": 16073,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3826,8 +3826,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 380,
-    "last_event_age_s": 51.9,
+    "events": 382,
+    "last_event_age_s": 19.0,
     "errors": 12,
     "last_error": "not an http uri"
    }
@@ -3840,9 +3840,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 678,
   "odd_coins": 348
  },
@@ -3891,28 +3891,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9494,
+   "sent": 9530,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9494,
+   "sent": 9530,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Credit",
+   "name": "社会信用",
+   "mint": "7TLUwBy9LzyBDJgSyqamcdmi5V2guF5Fv27wvyPDpump",
+   "age_s": 19,
+   "sol_in": 9.25,
+   "buys": 6,
+   "sells": 9,
+   "rise_pct": 68.6,
+   "mcap_sol": 50.3,
+   "dev_pct": 3.4,
+   "big_sell": 1.16,
+   "x": "https://x.com/exitliquid1ty/status/2130181032679026818",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "mint": "6MU2sFvsHHs8C3Wm5eFHj4WWKdwZen74Vtiazzmfpump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "CNC",
+   "name": "CHNCoin",
+   "mint": "3pmvKHJLy4oVRW3WDte13PEzfzNvM4hntHGVeqAkpump",
+   "age_s": 33,
+   "sol_in": -1.74,
+   "buys": 11,
+   "sells": 14,
+   "rise_pct": -10.3,
+   "mcap_sol": 30.3,
+   "dev_pct": 9.6,
+   "big_sell": 2.41,
+   "x": "https://x.com/onchainmidas_/status/2130181165420024135",
+   "tg": false,
+   "web": "https://bitcointalk.org/index.php?topic=192969.0",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "YELLOW",
    "name": "just racist nigga",
    "mint": "9FCzmG9oqV3XTFsmBm5kNuVVAVUbyQH8AhL1dL2epump",
-   "age_s": 52,
-   "sol_in": -2.25,
+   "age_s": 86,
+   "sol_in": -2.84,
    "buys": 6,
-   "sells": 8,
-   "rise_pct": -13.2,
-   "mcap_sol": 29.3,
+   "sells": 9,
+   "rise_pct": -16.5,
+   "mcap_sol": 28.2,
    "dev_pct": 9.6,
    "big_sell": 3.31,
    "x": "https://x.com/Apollopixel/status/2130179071141089351?a=5xqJdgf4vDq0JlbGWQQ&s=20",
@@ -3925,7 +3979,7 @@
    "symbol": "SWEEN",
    "name": "Sydney Sweeny",
    "mint": "AFXBz3XyJgMrfujNBw9Nqqt5hQKJW16HvPD24zpDpump",
-   "age_s": 68,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3943,7 +3997,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "mint": "FqJ2Mkxsa8wBH9txH16vZS13qwWhnoCayxcnkbD5pump",
-   "age_s": 91,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3961,14 +4015,14 @@
    "symbol": "SPARK",
    "name": "Spark",
    "mint": "9LUEP9RnA7vzPZmYH1e9QobgJdQqFm2DvrLxQVLvpump",
-   "age_s": 103,
-   "sol_in": 16.74,
-   "buys": 30,
-   "sells": 22,
-   "rise_pct": 123.7,
-   "mcap_sol": 79.3,
+   "age_s": 137,
+   "sol_in": 10.38,
+   "buys": 41,
+   "sells": 28,
+   "rise_pct": 70.9,
+   "mcap_sol": 60.6,
    "dev_pct": 12.0,
-   "big_sell": 2.1,
+   "big_sell": 8.98,
    "x": "https://x.com/launchwithspark",
    "tg": false,
    "web": "https://sparkapp.fun",
@@ -3979,7 +4033,7 @@
    "symbol": "ARCH",
    "name": "Trump's Arch",
    "mint": "7eFqHjyhKViQQv6RFCsKqs5abx6jDix1h9eeAnDDpump",
-   "age_s": 122,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3997,7 +4051,7 @@
    "symbol": "MoonScope",
    "name": "MoonScope",
    "mint": "CTkWYCJdhiRTt7i6z5CPwy1hvKfNdjVebBuAAVdypump",
-   "age_s": 126,
+   "age_s": 160,
    "sol_in": -4.94,
    "buys": 3,
    "sells": 7,
@@ -4015,7 +4069,7 @@
    "symbol": "ギコ",
    "name": "Giko",
    "mint": "2EL7wDHxmB6Thmud9FT4Aee2BzvodSTppz1DJ3CEpump",
-   "age_s": 127,
+   "age_s": 161,
    "sol_in": -0.14,
    "buys": 4,
    "sells": 13,
@@ -4033,7 +4087,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "8PMBxnp84pTLraQpZXbEAzbgUZezoFxXrCFxmHGppump",
-   "age_s": 133,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4046,24 +4100,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "JRUS",
-   "name": "The Asian Cutie",
-   "mint": "DYTtVSbDZS3PMTNBVMcm8nPirqncGiC6jF8CwvNWpump",
-   "age_s": 149,
-   "sol_in": -0.99,
-   "buys": 1,
-   "sells": 16,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 4.02,
-   "x": "https://x.com/exitliquid1ty/status/2130180503265296497",
-   "tg": false,
-   "web": "https://x.com/savemejrus",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
