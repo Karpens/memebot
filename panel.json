@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:50:50Z",
+ "updated": "2026-12-08T08:51:20Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1152,
+  "flagged": 1153,
   "checked": 0,
   "filtered": 0,
-  "lines": 2257,
+  "lines": 2259,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Stöpsel",
-   "why": "snipe",
-   "t": "2026-12-08T08:45:55Z"
-  },
   {
    "coin": "STAM",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "ChudDog",
    "why": "snipe",
    "t": "2026-12-08T08:50:42Z"
+  },
+  {
+   "coin": "BOR",
+   "why": "snipe",
+   "t": "2026-12-08T08:50:59Z"
   }
  ],
  "curve": [
@@ -2433,6 +2433,10 @@
   [
    1796719800,
    48.9
+  ],
+  [
+   1796719860,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2441,24 +2445,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T07:58:07Z",
-   "time": "08:58:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 13 rejected (snipe not bought: only to size 7, mayhem mode 4, serial launcher 1)",
-   "n": 2058
-  },
-  {
-   "t": "2026-12-08T07:58:42Z",
-   "time": "08:58:42",
-   "agent": "SCANNER",
-   "coin": "Fog",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1394 is not 30 + real SOL 0 (off +1364 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 716 odd readings from 373 coins tonight",
-   "n": 2059
-  },
   {
    "t": "2026-12-08T07:58:55Z",
    "time": "08:58:55",
@@ -4240,6 +4226,24 @@
    "action": "scan",
    "text": "new pairs · 7.2 a minute · 0 watched · 18 rejected (mayhem mode 11, snipe not bought: only to size 6, serial launcher 1)",
    "n": 2257
+  },
+  {
+   "t": "2026-12-08T08:50:59Z",
+   "time": "09:50:59",
+   "agent": "SCANNER",
+   "coin": "BOR",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 2.3 SOL in · +14% since the create · mcap 43 SOL",
+   "n": 2258
+  },
+  {
+   "t": "2026-12-08T08:50:59Z",
+   "time": "09:50:59",
+   "agent": "SIZER",
+   "coin": "BOR",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2259
   }
  ],
  "nights": [
@@ -4474,7 +4478,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 732 (387 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 732 (387 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4482,15 +4486,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1650,
-    "last_event_age_s": 8.4,
+    "events": 1653,
+    "last_event_age_s": 16.8,
     "errors": 6,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 33322,
+    "events": 33358,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -4498,8 +4502,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 821,
-    "last_event_age_s": 8.2,
+    "events": 822,
+    "last_event_age_s": 21.3,
     "errors": 28,
     "last_error": "webhook.site: HTTP 429"
    }
@@ -4512,9 +4516,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.0,
+  "creates_per_min": 6.4,
   "watching": 0,
-  "followed": 7,
+  "followed": 6,
   "odd_readings": 732,
   "odd_coins": 387
  },
@@ -4563,23 +4567,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20253,
+   "sent": 20285,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20253,
+   "sent": 20285,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Mayhem",
+   "name": "Mayhem",
+   "mint": "A7HDjpYFfam2BGhq55q6hrH9CVJZT1wCQ8amDiBbpump",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 37.9,
+   "dev_pct": 15.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "BOR",
+   "name": "Bear On Road",
+   "mint": "EJ1FBf1N7cCFbeivuTMePa7vCZpMcvZHCSYH7YQBpump",
+   "age_s": 21,
+   "sol_in": 11.35,
+   "buys": 10,
+   "sells": 8,
+   "rise_pct": 75.5,
+   "mcap_sol": 66.5,
+   "dev_pct": 15.2,
+   "big_sell": 1.29,
+   "x": "https://x.com/herrdevs/status/2130223568986550651?a=WVDaFmM6ackZcfkGiHM&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ChudDog",
    "name": "Chud Dog",
    "mint": "9s3ciNtErXeCNHSNpEzTJsfoHcxn9C3yoft8kXbRpump",
-   "age_s": 8,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4597,7 +4637,7 @@
    "symbol": "Fiat",
    "name": "Fiat",
    "mint": "dtpTSXXdTmtZNfE1YAsGgaysY4jPkWhJS3gGDGnpump",
-   "age_s": 8,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4615,7 +4655,7 @@
    "symbol": "JINGLE",
    "name": "The Jingle Project",
    "mint": "8jGbaqY3Jb2b4qWkFdmG9PLJi5qzJEsUqMeGGi3Sh8wZ",
-   "age_s": 26,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4633,7 +4673,7 @@
    "symbol": "JINGLE",
    "name": "The Jingle Project",
    "mint": "8rJiKHAshnesD8xRyuUFSHRRZcBLJiNGLQ18yrRaizDj",
-   "age_s": 34,
+   "age_s": 64,
    "sol_in": 0.27,
    "buys": 3,
    "sells": 1,
@@ -4651,7 +4691,7 @@
    "symbol": "Fiat",
    "name": "Fiat",
    "mint": "HWD6tGGua87mnfm6iPJMXJSiREcC458Fo6BEiJNpump",
-   "age_s": 35,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4669,7 +4709,7 @@
    "symbol": "DOGB",
    "name": "Dog Boy",
    "mint": "2JCGYAb3zFdggjCUpEVm9yRMutmHkzAc72M5Lr1bpump",
-   "age_s": 53,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4687,7 +4727,7 @@
    "symbol": "AXO",
    "name": "Astro Axolotl",
    "mint": "6cghhgndDj1QEBdKKejYZibgkKJjm2oR1fxsFeygA2Wv",
-   "age_s": 82,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4705,7 +4745,7 @@
    "symbol": "PFP",
    "name": "Pump Fun Pilly",
    "mint": "AReGr8jwrQBcee3ZYvsPiuVVWqnXXjwcVmj1sN56pump",
-   "age_s": 84,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4723,7 +4763,7 @@
    "symbol": "GTAVI",
    "name": "Official Grand Theft Auto VI",
    "mint": "H5pT8zGiS9Kggu8522nD8Bd6vBziH6mcnwJjREmfFFAH",
-   "age_s": 87,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4741,7 +4781,7 @@
    "symbol": "GTAVI",
    "name": "Official Grand Theft Auto VI",
    "mint": "BobYKUd79dhMfJ68ih6jRwvvxPXUcSLF8KiKHU9Npump",
-   "age_s": 101,
+   "age_s": 131,
    "sol_in": 5.28,
    "buys": 6,
    "sells": 2,
@@ -4759,7 +4799,7 @@
    "symbol": "Fiat",
    "name": "Fiat",
    "mint": "53K2ZWLKNvM1fJJ27ejDPNXcXoxjZ34q8V67WBK6pump",
-   "age_s": 109,
+   "age_s": 139,
    "sol_in": -4.47,
    "buys": 3,
    "sells": 4,
@@ -4777,7 +4817,7 @@
    "symbol": "JEW",
    "name": "Just Extract Wealth",
    "mint": "3cBL8x8VGW7aej9fQksRW9DgQLZtnArnhGYHscVg71ms",
-   "age_s": 123,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4795,7 +4835,7 @@
    "symbol": "INVERSE",
    "name": "Inverse The TV Guy",
    "mint": "EDYiASPRrQThvWdk8jY69SPUKWHzZNVUEhGMrVHXpump",
-   "age_s": 142,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4808,96 +4848,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "GTAVI",
-   "name": "Official Grand Theft Auto VI",
-   "mint": "CSumfGrs5xQwZUYt9dPPhBYat1TENaBMVADB3tJrpUov",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Mayhem",
-   "name": "Mayhem",
-   "mint": "8cBYDENUwdfnGyn5QgCpBJMS5KVSoyezAwTzZAdjpump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 37.9,
-   "dev_pct": 15.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GTAVI",
-   "name": "Official Grand Theft Auto VI",
-   "mint": "FMZg8PxKnnhMDYFnTYqHXctY9dBfSBzc9adR44jSpump",
-   "age_s": 166,
-   "sol_in": 0.26,
-   "buys": 6,
-   "sells": 6,
-   "rise_pct": 1.7,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 5.05,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "DOGB",
-   "name": "Dog Boy",
-   "mint": "EogSft8x28fKBvzDb1AygL2LVWk7f16NwrCTWJTEpump",
-   "age_s": 170,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "DeadFresh",
-   "name": "Ok I'm Dead Fresh",
-   "mint": "58nh5wQzmbS2pZsrK5HwY6XniEZPxjNwjM52GAZVpump",
-   "age_s": 173,
-   "sol_in": -3.93,
-   "buys": 7,
-   "sells": 19,
-   "rise_pct": -20.7,
-   "mcap_sol": 31.8,
-   "dev_pct": 17.7,
-   "big_sell": 2.62,
-   "x": "https://x.com/tuggiboat/status/2130222788191670765?a=kOHUImm90EEtBfYQ_Es&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
