@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:52:23Z",
+ "updated": "2026-12-08T02:52:56Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 516,
+  "flagged": 517,
   "checked": 0,
   "filtered": 0,
-  "lines": 1054,
+  "lines": 1057,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Bog",
-   "why": "snipe",
-   "t": "2026-12-08T02:46:21Z"
-  },
   {
    "coin": "GRASS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Renik",
    "why": "snipe",
    "t": "2026-12-08T02:50:52Z"
+  },
+  {
+   "coin": "Clippy",
+   "why": "snipe",
+   "t": "2026-12-08T02:52:54Z"
   }
  ],
  "curve": [
@@ -1009,33 +1009,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T02:10:31Z",
-   "time": "03:10:31",
-   "agent": "SCANNER",
-   "coin": "SI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.716e+04 is not 30 + real SOL 3.521 (off +4.713e+04 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 372 odd readings from 186 coins tonight",
-   "n": 855
-  },
-  {
-   "t": "2026-12-08T02:10:38Z",
-   "time": "03:10:38",
-   "agent": "SCANNER",
-   "coin": "NEUBLA",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 24.2 SOL in · +217% since the create · mcap 94 SOL",
-   "n": 856
-  },
-  {
-   "t": "2026-12-08T02:10:44Z",
-   "time": "03:10:44",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.4 a minute · 0 watched · 37 rejected (mayhem mode 17, snipe not bought: only to size 10, serial launcher 7)",
-   "n": 857
-  },
   {
    "t": "2026-12-08T02:10:50Z",
    "time": "03:10:50",
@@ -2808,6 +2781,33 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 10 rejected (serial launcher 6, snipe not bought: only to size 3, mayhem mode 1)",
    "n": 1054
+  },
+  {
+   "t": "2026-12-08T02:52:49Z",
+   "time": "03:52:49",
+   "agent": "SCANNER",
+   "coin": "tail",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1567 is not 30 + real SOL 147.4 (off +1389 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 493 odd readings from 254 coins tonight",
+   "n": 1055
+  },
+  {
+   "t": "2026-12-08T02:52:53Z",
+   "time": "03:52:53",
+   "agent": "SCANNER",
+   "coin": "tail",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1419 is not 30 + real SOL 0 (off +1389 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 497 odd readings from 255 coins tonight",
+   "n": 1056
+  },
+  {
+   "t": "2026-12-08T02:52:54Z",
+   "time": "03:52:54",
+   "agent": "SCANNER",
+   "coin": "Clippy",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 10.5 SOL in · +79% since the create · mcap 53 SOL",
+   "n": 1057
   }
  ],
  "nights": [
@@ -3040,7 +3040,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 492 (253 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 501 (255 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3048,15 +3048,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2398,
-    "last_event_age_s": 54.0,
+    "events": 2402,
+    "last_event_age_s": 3.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 35414,
+    "events": 35472,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -3064,8 +3064,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1538,
-    "last_event_age_s": 53.8,
+    "events": 1541,
+    "last_event_age_s": 1.0,
     "errors": 61,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3078,11 +3078,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 492,
-  "odd_coins": 253
+  "followed": 11,
+  "odd_readings": 501,
+  "odd_coins": 255
  },
  "learner": {
   "samples": 182,
@@ -3129,23 +3129,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19103,
+   "sent": 19138,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19103,
+   "sent": 19138,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Clippy",
+   "name": "Clippy Experiment",
+   "mint": "EYk82P6UMjwVXdRr9Z55GYq2ZCtt2453Kqx8CGF7pump",
+   "age_s": 3,
+   "sol_in": 16.28,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 132.7,
+   "mcap_sol": 69.4,
+   "dev_pct": 3.4,
+   "big_sell": 0.04,
+   "x": "https://x.com/theagentclippy",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "tail",
+   "name": "just tail",
+   "mint": "6MpYFNyua42FxQb1Y7iSzo1LHTe3Hc3Qi7erPtyk49ob",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/kryptonite3ee/status/2130133443350606020?a=8dvXUIUMtGnLd8-ZjFA&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 86 more coins in 60 min",
+   "why": "serial launcher: 86 more coins in 60 min"
+  },
+  {
+   "symbol": "tail",
+   "name": "just tail",
+   "mint": "HLemaf14vaxJgZNx187DDjWvWfCSSSJBWceXch1ppump",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.0,
+   "dev_pct": 5.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/kryptonite3ee/status/2130133443350606020?a=8dvXUIUMtGnLd8-ZjFA&s=20",
+   "tg": false,
+   "web": "https://axiom.trade/pulse?chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "🟢",
    "name": "🟢",
    "mint": "FDqzUaUUjeQDdMqkgBvysj1F1xeb9uHekpmibeqh4eMX",
-   "age_s": 53,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3163,7 +3217,7 @@
    "symbol": "IT",
    "name": "Call It",
    "mint": "ARDxer4vyqMjNbKKz4M2VsXzwtAAsdJFYwkE6V9pMbKd",
-   "age_s": 88,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3181,7 +3235,7 @@
    "symbol": "Renik",
    "name": "RenikAnonymousHack",
    "mint": "FRrukzyKPdeDEZRcYJRoBHHUZMN6MSyidsJpaz1gpump",
-   "age_s": 91,
+   "age_s": 124,
    "sol_in": 0.12,
    "buys": 4,
    "sells": 0,
@@ -3199,7 +3253,7 @@
    "symbol": "SC",
    "name": "Stable Coin",
    "mint": "Bz2TJt7hTELt6653mt93aHvjHTGgZkAHsb7t2k3xpump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3217,7 +3271,7 @@
    "symbol": "WTFC",
    "name": "WhatTheFuckCoin",
    "mint": "Efb1awEFRDF5NPj22EAFqVW8H1FSKW6gVzdNhA8tpump",
-   "age_s": 112,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3235,7 +3289,7 @@
    "symbol": "pumpcoin",
    "name": "pump it",
    "mint": "GwFxMwb3K1brb5DiyZtVn5AJfacbGSkykFT17mBPf172",
-   "age_s": 113,
+   "age_s": 146,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3253,12 +3307,12 @@
    "symbol": "Rin",
    "name": "りん",
    "mint": "Fn7qkN9c6BXLx3Md2u73tgTtuEQYTo4TN4cDogrBpump",
-   "age_s": 126,
-   "sol_in": 2.89,
-   "buys": 40,
-   "sells": 48,
-   "rise_pct": 18.3,
-   "mcap_sol": 39.9,
+   "age_s": 159,
+   "sol_in": -0.35,
+   "buys": 46,
+   "sells": 56,
+   "rise_pct": -2.1,
+   "mcap_sol": 33.0,
    "dev_pct": 9.6,
    "big_sell": 7.16,
    "x": "https://x.com/kryptonite3ee/status/2130132718839066749?a=m2I0gE-ilj36l1Y6znw&s=20",
@@ -3271,7 +3325,7 @@
    "symbol": "PawsAI",
    "name": "PawsAI",
    "mint": "25RcvQxWy7avmsA8NB1k1nhdQZpCUdfYV9m4qXBfpump",
-   "age_s": 129,
+   "age_s": 162,
    "sol_in": -0.99,
    "buys": 3,
    "sells": 11,
@@ -3289,7 +3343,7 @@
    "symbol": "calloutcoin",
    "name": "LfgGennyMoonSenderFlywheelCabal",
    "mint": "7M3XwqFDcWSu2CKUXMCZMMqP13ZRMw8Q112pVJvKcD1E",
-   "age_s": 146,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
