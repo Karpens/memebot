@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:16:20Z",
+ "updated": "2026-12-08T13:16:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1613,
+  "flagged": 1614,
   "checked": 0,
   "filtered": 0,
-  "lines": 3185,
+  "lines": 3188,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Laika",
-   "why": "snipe",
-   "t": "2026-12-08T13:10:14Z"
-  },
   {
    "coin": "DUST",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "CMM",
    "why": "snipe",
    "t": "2026-12-08T13:15:10Z"
+  },
+  {
+   "coin": "GO",
+   "why": "snipe",
+   "t": "2026-12-08T13:16:37Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-08T12:17:10Z",
-   "time": "13:17:10",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 13 rejected (snipe not bought: only to size 6, mayhem mode 5, serial launcher 2)",
-   "n": 2986
-  },
-  {
-   "t": "2026-12-08T12:17:13Z",
-   "time": "13:17:13",
-   "agent": "SCANNER",
-   "coin": "Omnipair",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 4.0 SOL in · +27% since the create · mcap 38 SOL",
-   "n": 2987
-  },
-  {
-   "t": "2026-12-08T12:18:10Z",
-   "time": "13:18:10",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 10 rejected (mayhem mode 4, serial launcher 3, snipe not bought: only to size 3)",
-   "n": 2988
-  },
-  {
    "t": "2026-12-08T12:19:10Z",
    "time": "13:19:10",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.02521 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1448 odd readings from 535 coins tonight",
    "n": 3185
+  },
+  {
+   "t": "2026-12-08T13:16:37Z",
+   "time": "14:16:37",
+   "agent": "SCANNER",
+   "coin": "GO",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 7.9 SOL in · +59% since the create · mcap 45 SOL",
+   "n": 3186
+  },
+  {
+   "t": "2026-12-08T13:16:37Z",
+   "time": "14:16:37",
+   "agent": "SIZER",
+   "coin": "GO",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 3187
+  },
+  {
+   "t": "2026-12-08T13:16:43Z",
+   "time": "14:16:43",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 14 rejected (no bonding curve key 4, serial launcher 3, snipe not bought: only to size 3)",
+   "n": 3188
   }
  ],
  "nights": [
@@ -4516,26 +4516,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1267,
-    "last_event_age_s": 7.7,
+    "events": 1269,
+    "last_event_age_s": 19.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21577,
-    "last_event_age_s": 0.4,
+    "events": 21603,
+    "last_event_age_s": 3.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 897,
-    "last_event_age_s": 20.7,
-    "errors": 52,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 898,
+    "last_event_age_s": 17.3,
+    "errors": 53,
+    "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4546,7 +4546,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 8,
   "odd_readings": 1450,
@@ -4597,23 +4597,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15476,
+   "sent": 15514,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15475,
+   "sent": 15513,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GO",
+   "name": "GO",
+   "mint": "H4Tj4V6iwLLF9zL17wncf45HJpyFk1wpL31RCKaie7V5",
+   "age_s": 19,
+   "sol_in": 5.86,
+   "buys": 2,
+   "sells": 10,
+   "rise_pct": 42.9,
+   "mcap_sol": 40.0,
+   "dev_pct": 0.0,
+   "big_sell": 1.71,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SPACEDOG",
+   "name": "Space Dog",
+   "mint": "GH4SGaWQk1uGosMCJwdpVqQbwfbSgk3qfEiUiofQD8Q3",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 45.9,
+   "dev_pct": 23.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "4PmmmvCVKQWohDhDKFAaKyMySYFvru6ywUtK4ByPpump",
-   "age_s": 7,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "ASSTERIOD",
    "name": "Assteriod",
    "mint": "HbN5wjFjWZRcFu9EZ3ndBJMg4M7FeLSgyLJZNXJNXNCn",
-   "age_s": 20,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "CPce2C5w7sNwSUNBns5jsrf9MGUYKnHDwv3CEt6kBns4",
-   "age_s": 39,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "EAToAhGPPSiovrAnx5HVEZLCuuwjWC6DWwja1VS1pump",
-   "age_s": 49,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "qWOLF",
    "name": "Quantum Wolf",
    "mint": "BA1epQWuvydgd69h5h9mZaxo515SpG7ocaFcB4f8YnuZ",
-   "age_s": 54,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4703,7 +4739,7 @@
    "symbol": "CMM",
    "name": "Chinese Models Matter",
    "mint": "Cmmk6LM3zrg29XiQb7ayYkC8ZWWqwHDintt5HsD4pump",
-   "age_s": 69,
+   "age_s": 104,
    "sol_in": 0.08,
    "buys": 1,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "QNTM",
    "name": "Quantum",
    "mint": "v5vJdgZ6x7qwfyXHFCthXSz1NEtV5bJmtopF7zRFmFc",
-   "age_s": 75,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4775,7 @@
    "symbol": "STARMAN",
    "name": "StarMan",
    "mint": "4NZ8GcvHHsAs6xo3zY29w5ZCFwJ5ku9j3KLVJgQLpump",
-   "age_s": 79,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4757,12 +4793,12 @@
    "symbol": "JENSEN",
    "name": "Jensen Is Back",
    "mint": "ENYegBJZRNcJ6hWgGHcUNAjDawRRuiJBRNJFAMJqpump",
-   "age_s": 84,
-   "sol_in": 0.62,
-   "buys": 6,
+   "age_s": 119,
+   "sol_in": 0.64,
+   "buys": 7,
    "sells": 8,
-   "rise_pct": 4.2,
-   "mcap_sol": 29.1,
+   "rise_pct": 4.3,
+   "mcap_sol": 29.2,
    "dev_pct": 0.0,
    "big_sell": 5.72,
    "x": "https://x.com/JensenIsBackX",
@@ -4775,7 +4811,7 @@
    "symbol": "COPYCALLER",
    "name": "The Copy Caller",
    "mint": "DswMsbRzmC9ewpvdoR4EPiqrnLUVoRmyLnRipVbwWWTg",
-   "age_s": 93,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,11 +4829,11 @@
    "symbol": "KARATE",
    "name": "Karate Cat",
    "mint": "GSewSwRUKzZWc8d6cQ8LoMjcKFs1EL2Fy727XuQspump",
-   "age_s": 143,
-   "sol_in": -1.96,
-   "buys": 4,
+   "age_s": 178,
+   "sol_in": -1.94,
+   "buys": 5,
    "sells": 3,
-   "rise_pct": -11.9,
+   "rise_pct": -11.8,
    "mcap_sol": 28.0,
    "dev_pct": 6.6,
    "big_sell": 1.98,
@@ -4811,7 +4847,7 @@
    "symbol": "Tweenslop",
    "name": "Tweenslop",
    "mint": "7Eb497R4CNqxEGQ8HGusgJK2wGaAdbwKy9b9vb8tHbSm",
-   "age_s": 143,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4824,24 +4860,6 @@
    "web": false,
    "status": "rejected: no bonding curve key",
    "why": "no bonding curve key"
-  },
-  {
-   "symbol": "WRONG",
-   "name": "Wrong Colour",
-   "mint": "8B5yLQsRfYkbY3eDGpMGpxoaxv7uwzjmMbU6Y85Vpump",
-   "age_s": 178,
-   "sol_in": 0.72,
-   "buys": 6,
-   "sells": 4,
-   "rise_pct": 4.8,
-   "mcap_sol": 29.5,
-   "dev_pct": 0.4,
-   "big_sell": 0.14,
-   "x": "https://x.com/Reuters/status/2130288835296657678",
-   "tg": "https://t.me/Yougotpaidinmemes",
-   "web": "https://yougotpaidinmemes.com/wrong",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
