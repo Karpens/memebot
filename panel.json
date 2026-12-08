@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:38:38Z",
+ "updated": "2026-12-08T07:39:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 993,
+  "flagged": 994,
   "checked": 0,
   "filtered": 0,
-  "lines": 1994,
+  "lines": 1996,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "mPOX",
-   "why": "snipe",
-   "t": "2026-12-08T07:34:25Z"
-  },
   {
    "coin": "PROMPT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "PARADISE",
    "why": "snipe",
    "t": "2026-12-08T07:37:55Z"
+  },
+  {
+   "coin": "WIGNERS",
+   "why": "snipe",
+   "t": "2026-12-08T07:38:58Z"
   }
  ],
  "curve": [
@@ -2145,6 +2145,10 @@
   [
    1796715480,
    48.9
+  ],
+  [
+   1796715540,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2153,24 +2157,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T06:24:33Z",
-   "time": "07:24:33",
-   "agent": "SCANNER",
-   "coin": "grelon",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.4 SOL in · +2% since the create · mcap 37 SOL",
-   "n": 1795
-  },
-  {
-   "t": "2026-12-08T06:25:18Z",
-   "time": "07:25:18",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.6 a minute · 0 watched · 13 rejected (snipe not bought: only to size 6, serial launcher 3, mayhem mode 3)",
-   "n": 1796
-  },
   {
    "t": "2026-12-08T06:25:37Z",
    "time": "07:25:37",
@@ -3952,6 +3938,24 @@
    "action": "scan",
    "text": "new pairs · 2.8 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, mayhem mode 2)",
    "n": 1994
+  },
+  {
+   "t": "2026-12-08T07:38:58Z",
+   "time": "08:38:58",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.8 a minute · 1 watched · 7 rejected (snipe not bought: only to size 4, mayhem mode 2, serial launcher 1) · closest WIGNERS: no curve reading yet",
+   "n": 1995
+  },
+  {
+   "t": "2026-12-08T07:38:58Z",
+   "time": "08:38:58",
+   "agent": "SCANNER",
+   "coin": "WIGNERS",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 5.6 SOL in · +37% since the create · mcap 47 SOL",
+   "n": 1996
   }
  ],
  "nights": [
@@ -4186,7 +4190,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 714 (371 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 714 (371 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4194,24 +4198,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1298,
-    "last_event_age_s": 18.0,
+    "events": 1299,
+    "last_event_age_s": 12.0,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23602,
-    "last_event_age_s": 7.7,
+    "events": 23624,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 602,
-    "last_event_age_s": 17.5,
+    "connected": true,
+    "events": 603,
+    "last_event_age_s": 11.9,
     "errors": 23,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4224,9 +4228,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 714,
   "odd_coins": 371
  },
@@ -4275,23 +4279,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15643,
+   "sent": 15677,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15643,
+   "sent": 15677,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WIGNERS",
+   "name": "Wigners",
+   "mint": "4nWQ51keZZu4kukjseoEFAHFX7D8pPnNwpgQ8hqRpump",
+   "age_s": 12,
+   "sol_in": 9.68,
+   "buys": 6,
+   "sells": 4,
+   "rise_pct": 67.1,
+   "mcap_sol": 56.8,
+   "dev_pct": 10.0,
+   "big_sell": 0.88,
+   "x": "https://x.com/wignersnft/status/2130205435323973917",
+   "tg": false,
+   "web": "https://wigners.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "AI",
    "name": "Asian Inu",
    "mint": "EDDwEeoDf8axysg3FHfxMcboNwtZQZYqYKm1BBvhpqjP",
-   "age_s": 17,
+   "age_s": 49,
    "sol_in": -0.4,
    "buys": 2,
    "sells": 6,
@@ -4309,7 +4331,7 @@
    "symbol": "PARADISE",
    "name": "gm Paradise",
    "mint": "99MUmTiugRaTQoRWoLvPtYgQt7NoYtCWLvHjkhP1Dbav",
-   "age_s": 43,
+   "age_s": 75,
    "sol_in": -11.08,
    "buys": 1,
    "sells": 3,
@@ -4327,7 +4349,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "2TaUwxo8TNS7zM4vTX8QYcK1RQjdw5XwWwLSsHDoK2Pz",
-   "age_s": 82,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4345,7 +4367,7 @@
    "symbol": "Sphinx",
    "name": "Sphinx",
    "mint": "8cdk3NQrfZ1Co2BGmsvi4Qs9x2MQz7kXVWfD6tw6pump",
-   "age_s": 120,
+   "age_s": 152,
    "sol_in": -0.68,
    "buys": 2,
    "sells": 2,
@@ -4363,7 +4385,7 @@
    "symbol": "nPROMPT",
    "name": "nPROMPT",
    "mint": "GFMEpHErXj2iLqAJQJnt1zBQoBRSYkXjBEC96i1Kpump",
-   "age_s": 141,
+   "age_s": 173,
    "sol_in": -0.13,
    "buys": 3,
    "sells": 6,
@@ -4374,60 +4396,6 @@
    "x": "https://x.com/nowprompt",
    "tg": false,
    "web": "https://nowprompt.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "xiaopang",
-   "name": "dogwifdouli",
-   "mint": "9CSY12E9bz3ToLNUEP6aBWRg8q6aqH6iX5PWpWkxpump",
-   "age_s": 156,
-   "sol_in": -12.6,
-   "buys": 34,
-   "sells": 78,
-   "rise_pct": -48.3,
-   "mcap_sol": 32.2,
-   "dev_pct": 35.5,
-   "big_sell": 4.67,
-   "x": "https://x.com/xWugi_wara/status/2130204740751327682",
-   "tg": false,
-   "web": "https://knowyourmeme.com/memes/xiaopang-the-chinese-dog",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "$PONCHO",
-   "name": "Poncho",
-   "mint": "99BrDpQqrKVNTUiSNrVP3FH6TmXqDMsevJbMte9Fpump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "QMONEY",
-   "name": "Quantum Money",
-   "mint": "5rLTjXG87wfEM5ooFm5s8jSZNq1TPjztaFFgLn43pump",
-   "age_s": 179,
-   "sol_in": -0.71,
-   "buys": 10,
-   "sells": 9,
-   "rise_pct": -4.5,
-   "mcap_sol": 28.5,
-   "dev_pct": 3.4,
-   "big_sell": 3.11,
-   "x": "https://x.com/sandydevsol/status/2130204610237219320?a=VfzZE-7eEnDcNV1gSJU&s=20",
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
