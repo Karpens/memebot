@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:30:23Z",
+ "updated": "2026-12-08T04:30:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 690,
+  "flagged": 691,
   "checked": 0,
   "filtered": 0,
-  "lines": 1412,
+  "lines": 1413,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BOBO",
-   "why": "snipe",
-   "t": "2026-12-08T04:25:03Z"
-  },
   {
    "coin": "kot",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "wiwi",
    "why": "snipe",
    "t": "2026-12-08T04:30:15Z"
+  },
+  {
+   "coin": "TTT",
+   "why": "snipe",
+   "t": "2026-12-08T04:30:23Z"
   }
  ],
  "curve": [
@@ -1401,15 +1401,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T03:25:18Z",
-   "time": "04:25:18",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.2 a minute · 0 watched · 21 rejected (mayhem mode 9, snipe not bought: only to size 6, serial launcher 6)",
-   "n": 1213
-  },
   {
    "t": "2026-12-08T03:25:19Z",
    "time": "04:25:19",
@@ -3200,6 +3191,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, mayhem mode 5, serial launcher 1)",
    "n": 1412
+  },
+  {
+   "t": "2026-12-08T04:30:23Z",
+   "time": "05:30:23",
+   "agent": "SCANNER",
+   "coin": "TTT",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1413
   }
  ],
  "nights": [
@@ -3434,7 +3434,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 639 (315 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 21 watched · ws off · odd curve readings 639 (315 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3442,24 +3442,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 474,
-    "last_event_age_s": 8.0,
+    "events": 476,
+    "last_event_age_s": 21.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4988,
-    "last_event_age_s": 0.6,
+    "events": 5039,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 128,
-    "last_event_age_s": 7.3,
+    "events": 129,
+    "last_event_age_s": 25.7,
     "errors": 5,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3472,9 +3472,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 639,
   "odd_coins": 315
  },
@@ -3523,23 +3523,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3623,
+   "sent": 3653,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3623,
+   "sent": 3653,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$AURA",
+   "name": "AURACOIN",
+   "mint": "2xnGiyG6y7Bod1yPhctz4nsufS8ymfpimuw6piPfpump",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "TTT",
+   "name": "help",
+   "mint": "4Ym5X1LGFedFHexjKbQvmr8HNyhCpYC6zmxfwVFVpump",
+   "age_s": 27,
+   "sol_in": 1.84,
+   "buys": 6,
+   "sells": 0,
+   "rise_pct": 12.6,
+   "mcap_sol": 31.7,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "wiwi",
    "name": "el wiwi",
    "mint": "6iSSpdTnYc28b71qYmYL7gs44aP73Su6fhnZWphjpump",
-   "age_s": 8,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3557,12 +3593,12 @@
    "symbol": "Callsheet",
    "name": "Callsheet",
    "mint": "8Mr2fXQtjqM1tLxrYTSDvXPXBqwZzEGNn1EbfCzVpump",
-   "age_s": 19,
-   "sol_in": 6.61,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": 47.7,
-   "mcap_sol": 43.2,
+   "age_s": 47,
+   "sol_in": 5.85,
+   "buys": 6,
+   "sells": 10,
+   "rise_pct": 41.7,
+   "mcap_sol": 41.5,
    "dev_pct": 2.4,
    "big_sell": 1.38,
    "x": "https://x.com/callsheetfun",
@@ -3575,7 +3611,7 @@
    "symbol": "MASAR",
    "name": "Masar",
    "mint": "ArkAa35rjcUggRiDxWKrMG22schY8Xhkh9aFZfCreAXD",
-   "age_s": 20,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3593,7 +3629,7 @@
    "symbol": "FUNFACE",
    "name": "FUNFACE",
    "mint": "7A7MgVs8Nm6kRX9uyGnEqu5RmfNQ7AvfboxwxbFMJmjC",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.27,
    "buys": 1,
    "sells": 2,
@@ -3611,10 +3647,10 @@
    "symbol": "ZXBT",
    "name": "ZachXBT",
    "mint": "FhXKsdEKn1cY1FWpBNpcUuGHMHmLSSctfWuRQSMRpump",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
+   "sells": 1,
    "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
@@ -3629,7 +3665,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "3m7SWJEnTDHUCzFwey3B5Uc6U7uvr4RYRCRR63Nppump",
-   "age_s": 85,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3647,7 +3683,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "5SMwwGrvPEUKmc4p6a9p4BHMngAjrS1uAijKWtVspump",
-   "age_s": 85,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3665,7 +3701,7 @@
    "symbol": "SWEEN",
    "name": "Sydney Sweeny",
    "mint": "JBaaAENT1nMsCUFWsGhucV8vrPcnAyMhspw7b2E9pump",
-   "age_s": 126,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3683,7 +3719,7 @@
    "symbol": "CAT",
    "name": "Callout And Thesis",
    "mint": "ABxnsFduhigZUz675JRst68Hv14PzDaQuWRgrcvvbLD9",
-   "age_s": 140,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3696,42 +3732,6 @@
    "web": "https://calloutandthesis.lol/",
    "status": "rejected: serial launcher: 19 more coins in 60 min",
    "why": "serial launcher: 19 more coins in 60 min"
-  },
-  {
-   "symbol": "LaMisery",
-   "name": "La Misery",
-   "mint": "CM2373sow1rsxWAnZ1rtdwKM71KpmrKx7wA7wBSRpump",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GLOOB",
-   "name": "Gloob",
-   "mint": "HQ1uT4eY338ExUJxbP4QNy7LE5UeoDFLmCFGfdqepump",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
