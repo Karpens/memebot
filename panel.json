@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:34:33Z",
+ "updated": "2026-12-08T04:35:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 694,
+  "flagged": 695,
   "checked": 0,
   "filtered": 0,
-  "lines": 1422,
+  "lines": 1424,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FUNFACE",
-   "why": "snipe",
-   "t": "2026-12-08T04:29:56Z"
-  },
   {
    "coin": "MASAR",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "giftcoin",
    "why": "snipe",
    "t": "2026-12-08T04:34:00Z"
+  },
+  {
+   "coin": "SANTSEM",
+   "why": "snipe",
+   "t": "2026-12-08T04:34:34Z"
   }
  ],
  "curve": [
@@ -1409,6 +1409,10 @@
   [
    1796704440,
    48.9
+  ],
+  [
+   1796704500,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1417,24 +1421,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T03:29:27Z",
-   "time": "04:29:27",
-   "agent": "RISK",
-   "coin": "RISK",
-   "action": "skip",
-   "text": "no entry: last 5 min of this job: no new entries (the next job takes over)",
-   "n": 1223
-  },
-  {
-   "t": "2026-12-08T03:30:20Z",
-   "time": "04:30:20",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 16 rejected (mayhem mode 9, snipe not bought: last min of th 4, serial launcher 2)",
-   "n": 1224
-  },
   {
    "t": "2026-12-08T03:30:32Z",
    "time": "04:30:32",
@@ -3216,6 +3202,24 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 3, serial launcher 2, mayhem mode 2)",
    "n": 1422
+  },
+  {
+   "t": "2026-12-08T04:34:34Z",
+   "time": "05:34:34",
+   "agent": "SCANNER",
+   "coin": "SANTSEM",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1423
+  },
+  {
+   "t": "2026-12-08T04:34:34Z",
+   "time": "05:34:34",
+   "agent": "SIZER",
+   "coin": "SANTSEM",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1424
   }
  ],
  "nights": [
@@ -3450,23 +3454,23 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 641 (317 coins, never a price) · live 1s",
+  "feed": "pumpportal down · curve poll 1 s · 23 watched · ws off · odd curve readings 641 (317 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": true,
-    "events": 486,
-    "last_event_age_s": 32.9,
-    "errors": 0,
-    "last_error": null
+    "connected": false,
+    "events": 488,
+    "last_event_age_s": 26.2,
+    "errors": 2,
+    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5558,
+    "events": 5639,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3474,8 +3478,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 134,
-    "last_event_age_s": 32.8,
+    "events": 135,
+    "last_event_age_s": 31.8,
     "errors": 5,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3488,9 +3492,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 641,
   "odd_coins": 317
  },
@@ -3539,30 +3543,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3889,
+   "sent": 3924,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3889,
+   "sent": 3924,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "GLOOB",
+   "name": "Gloob",
+   "mint": "HpTfrowCMgBUMqKZtSaqeXKhqdAcnog7fKtTqc9opump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "SANTSEM",
+   "name": "The Black Santa",
+   "mint": "Feo1Qv6TP6Jnk1PSbdEnLSRS2Sr1sRA1us7Kk9eiR1j6",
+   "age_s": 31,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/mareshall69/status/2130158961953296856",
+   "tg": false,
+   "web": "https://x.com/mareshall69/status/2130158961953296856",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "giftcoin",
    "name": "the currency of christmas",
    "mint": "9qw7rj6HwYg1ztxzGmCfZyTwrYazNYRjQ5uduuJJpump",
-   "age_s": 32,
-   "sol_in": 38.61,
-   "buys": 12,
-   "sells": 18,
-   "rise_pct": 421.9,
-   "mcap_sol": 146.5,
+   "age_s": 65,
+   "sol_in": 47.87,
+   "buys": 29,
+   "sells": 34,
+   "rise_pct": 572.3,
+   "mcap_sol": 188.6,
    "dev_pct": 0.2,
-   "big_sell": 1.33,
+   "big_sell": 3.47,
    "x": "https://x.com/whats_ca/status/2130158853983547798?a=4ukDZaspK4LFHJ-4zGg&s=20",
    "tg": false,
    "web": false,
@@ -3573,7 +3613,7 @@
    "symbol": "SHOGE",
    "name": "Shogecoin",
    "mint": "4BqNLC6y1UNQEdF8vcM4BoiBU7oTkgTVNTuz4xakxNqn",
-   "age_s": 59,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3591,7 +3631,7 @@
    "symbol": "SWEEN",
    "name": "Sydney Sweeny",
    "mint": "BKpRGQRufyS3Q4C15ov7FRDFWfQG8r21CvqY34JYpump",
-   "age_s": 72,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3609,7 +3649,7 @@
    "symbol": "Shibe",
    "name": "Shibecoin",
    "mint": "BtsEX6NzJkVNCrQrBEWg32AmqA5hnezLuZ6u3k8mGJV",
-   "age_s": 93,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3627,7 +3667,7 @@
    "symbol": "?",
    "name": "",
    "mint": "2qsXqJgyCQiMkzHQCP4PUeTa7G1HjbRJZjrBJxHxpump",
-   "age_s": 105,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3645,14 +3685,14 @@
    "symbol": "Shibe",
    "name": "Shibecoin",
    "mint": "9vU7ZPhAoRoxQRhQ4bB3bHLSqVhaHczyAkwvMYaQpump",
-   "age_s": 113,
-   "sol_in": 60.54,
-   "buys": 59,
-   "sells": 51,
-   "rise_pct": 704.6,
-   "mcap_sol": 271.6,
+   "age_s": 146,
+   "sol_in": 69.15,
+   "buys": 77,
+   "sells": 65,
+   "rise_pct": 859.6,
+   "mcap_sol": 323.9,
    "dev_pct": 9.6,
-   "big_sell": 3.89,
+   "big_sell": 5.67,
    "x": "https://x.com/copewifsol/status/2130158514525892846?a=yCrfpnOOGiurLmoHdnk&s=20",
    "tg": false,
    "web": "https://vm.tiktok.com/ZNRM5kW25/",
@@ -3663,7 +3703,7 @@
    "symbol": "GLOOB",
    "name": "Gloob",
    "mint": "47kpWf5RewZ7rzo76CAX5qQxUp13EgADuzpnnNWhpump",
-   "age_s": 120,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
