@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:39:56Z",
+ "updated": "2026-12-08T09:40:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1247,
   "checked": 0,
   "filtered": 0,
-  "lines": 2427,
+  "lines": 2428,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796686800,
-   48.9
-  ],
   [
    1796686860,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796722740,
    48.9
+  ],
+  [
+   1796722800,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T08:42:37Z",
-   "time": "09:42:37",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 18 rejected (snipe not bought: only to size 7, mayhem mode 7, serial launcher 2)",
-   "n": 2228
-  },
   {
    "t": "2026-12-08T08:42:42Z",
    "time": "09:42:42",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 17 rejected (snipe not bought: only to size 6, mayhem mode 6, serial launcher 4)",
    "n": 2427
+  },
+  {
+   "t": "2026-12-08T09:40:21Z",
+   "time": "10:40:21",
+   "agent": "SCANNER",
+   "coin": "BUDDY",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.00686 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 772 odd readings from 402 coins tonight",
+   "n": 2428
   }
  ],
  "nights": [
@@ -4508,7 +4508,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 38 watched · ws off · odd curve readings 762 (401 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 775 (402 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,15 +4516,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 109,
-    "last_event_age_s": 13.9,
+    "events": 112,
+    "last_event_age_s": 9.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1897,
+    "events": 1952,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4532,8 +4532,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 75,
-    "last_event_age_s": 22.9,
+    "events": 76,
+    "last_event_age_s": 7.0,
     "errors": 0,
     "last_error": null
    }
@@ -4546,11 +4546,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.2,
+  "creates_per_min": 5.4,
   "watching": 0,
   "followed": 10,
-  "odd_readings": 762,
-  "odd_coins": 401
+  "odd_readings": 775,
+  "odd_coins": 402
  },
  "learner": {
   "samples": 182,
@@ -4597,23 +4597,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1659,
+   "sent": 1695,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1658,
+   "sent": 1694,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BUDDY",
+   "name": "Buddycoin",
+   "mint": "CsfWcVDDoWrTYGJqmoKwf3XzNGywD2jhUmJtXMREEYUW",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/alvarado_sergi/status/2130235540138283021",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 8 more coins in 60 min",
+   "why": "serial launcher: 8 more coins in 60 min"
+  },
+  {
+   "symbol": "SolAURA",
+   "name": "SolAURA",
+   "mint": "4QSZaY4YSQgeFmiztJaCMWfusvEqqZMFbNTkTfeqAEjc",
+   "age_s": 33,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "DOGB",
    "name": "Dog Boy",
    "mint": "HsZasjYv3QonCj8aGPEkQB5KU6SRvCTJG1C3716Upump",
-   "age_s": 13,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4631,7 +4667,7 @@
    "symbol": "CALLWHEEL",
    "name": "Callout Flywheel",
    "mint": "2BGUfWDt8dZvfoSBswhCMRGaEScDo6v56kQoNyeNTJpH",
-   "age_s": 22,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,7 +4685,7 @@
    "symbol": "CALLWHEEL",
    "name": "Callout Flywheel",
    "mint": "Bw3FTFTrJzkLUd1WDRQEeXuSRq46g4jApZvyT43rTg4J",
-   "age_s": 24,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "DOGE",
    "name": "DOGE",
    "mint": "BjoBpP4ZPEm1hePpCThq4hhUDdY4eJ58XqPbjwpqpump",
-   "age_s": 29,
+   "age_s": 63,
    "sol_in": 0.08,
    "buys": 1,
    "sells": 0,
@@ -4685,12 +4721,12 @@
    "symbol": "BTM",
    "name": "BUFFETSATIMIA",
    "mint": "3reM3Q25WTmLiHsHArV4oohDoCsHpArHerCoDjdZpump",
-   "age_s": 30,
-   "sol_in": 0.27,
+   "age_s": 64,
+   "sol_in": 0.0,
    "buys": 2,
-   "sells": 2,
-   "rise_pct": 1.8,
-   "mcap_sol": 28.7,
+   "sells": 3,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
    "dev_pct": 0.5,
    "big_sell": 1.29,
    "x": false,
@@ -4703,7 +4739,7 @@
    "symbol": "Quanta",
    "name": "Quanta",
    "mint": "93T2M2YD2AH8JvrLeqmg7KxmnjTjaUrCtJ6uNR1epump",
-   "age_s": 40,
+   "age_s": 74,
    "sol_in": -0.74,
    "buys": 1,
    "sells": 2,
@@ -4721,7 +4757,7 @@
    "symbol": "KINDRED",
    "name": "Kindred",
    "mint": "9dQqneJk9qVbo4RWdKNYDT8wvaXA8zjLjZMiounMpump",
-   "age_s": 50,
+   "age_s": 84,
    "sol_in": -3.15,
    "buys": 3,
    "sells": 6,
@@ -4739,7 +4775,7 @@
    "symbol": "DCTY",
    "name": "DacityCoin",
    "mint": "24ZrpTi9S4PErtYnnc4xGhauUJtXUw8CZ5E4j4wwpump",
-   "age_s": 54,
+   "age_s": 88,
    "sol_in": 0.28,
    "buys": 8,
    "sells": 3,
@@ -4757,7 +4793,7 @@
    "symbol": "CATBALL",
    "name": "Cat Ball",
    "mint": "2zr4m1BgAYCxrNHsEEchuGjBV9wca8NqabzUaX9Ypump",
-   "age_s": 93,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4811,7 @@
    "symbol": "WORTHLESS",
    "name": "Worthless Coin",
    "mint": "6SptpGeUC6ueBMyEVqrZ5NU4CWwJbF4FboFFpPshpump",
-   "age_s": 98,
+   "age_s": 132,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4793,7 +4829,7 @@
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "GnFRnTX6nfGdKyb9SaCbCZnYgbkwvrK7nwcDj4xpc36E",
-   "age_s": 103,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4811,12 +4847,12 @@
    "symbol": "BRIAN",
    "name": "The Robot",
    "mint": "GV25FusacWMvkEvExj82DnTbxPPivy44LydXDabPpump",
-   "age_s": 114,
-   "sol_in": 24.41,
-   "buys": 55,
-   "sells": 42,
-   "rise_pct": 219.6,
-   "mcap_sol": 95.3,
+   "age_s": 148,
+   "sol_in": 24.27,
+   "buys": 68,
+   "sells": 60,
+   "rise_pct": 218.0,
+   "mcap_sol": 94.9,
    "dev_pct": 3.4,
    "big_sell": 2.01,
    "x": "https://x.com/uncquant/status/2130235424014544924",
@@ -4829,73 +4865,19 @@
    "symbol": "SANTA",
    "name": "Santa Smurf",
    "mint": "2yqGkEuHZ7qdCQH2RSe3bHhgazhzVEkqw6hx3CCwpump",
-   "age_s": 143,
-   "sol_in": 0.67,
+   "age_s": 177,
+   "sol_in": -0.04,
    "buys": 5,
-   "sells": 5,
-   "rise_pct": 4.5,
-   "mcap_sol": 29.3,
+   "sells": 7,
+   "rise_pct": -0.3,
+   "mcap_sol": 28.0,
    "dev_pct": 0.1,
-   "big_sell": 0.2,
+   "big_sell": 0.67,
    "x": false,
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "LMAO",
-   "name": "LMAO",
-   "mint": "Gh7oV8X3Ym66Lxdc3PZMWy5UrUp8zFcaHNaVgNGCpump",
-   "age_s": 147,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.8,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SIMPSONS",
-   "name": "The Simpsons vs The Future",
-   "mint": "Dxi3aQcA11rTpVXaHosfhwafXxWSTgQTTmCJ1bQiY1g6",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/BullClunton/status/2130233136126779819?a=vcwf0EPD_ay747BX80k&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "CATBALL",
-   "name": "Cat Ball",
-   "mint": "GQgyZJzNLPDaT2eJTzUFov9XzCkJPzEBbtfk1R3Upump",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
