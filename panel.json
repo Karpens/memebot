@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:11:56Z",
+ "updated": "2026-12-08T07:12:25Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 960,
+  "flagged": 961,
   "checked": 0,
   "filtered": 0,
-  "lines": 1925,
+  "lines": 1926,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "TAAF",
-   "why": "snipe",
-   "t": "2026-12-08T07:07:48Z"
-  },
   {
    "coin": "TST",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "yippee",
    "why": "snipe",
    "t": "2026-12-08T07:11:40Z"
+  },
+  {
+   "coin": "Kestrel",
+   "why": "snipe",
+   "t": "2026-12-08T07:12:09Z"
   }
  ],
  "curve": [
@@ -2037,6 +2037,10 @@
   [
    1796713860,
    48.9
+  ],
+  [
+   1796713920,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2045,15 +2049,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T06:01:28Z",
-   "time": "07:01:28",
-   "agent": "SCANNER",
-   "coin": "YELLOW",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 0.5 SOL in · +3% since the create · mcap 35 SOL",
-   "n": 1726
-  },
   {
    "t": "2026-12-08T06:02:08Z",
    "time": "07:02:08",
@@ -3844,6 +3839,15 @@
    "action": "scan",
    "text": "new pairs · 5.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 7, no symbol or name 1)",
    "n": 1925
+  },
+  {
+   "t": "2026-12-08T07:12:09Z",
+   "time": "08:12:09",
+   "agent": "SCANNER",
+   "coin": "Kestrel",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.4 SOL in · +3% since the create · mcap 30 SOL",
+   "n": 1926
   }
  ],
  "nights": [
@@ -4086,15 +4090,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1219,
-    "last_event_age_s": 11.9,
+    "events": 1221,
+    "last_event_age_s": 7.1,
     "errors": 3,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20791,
+    "events": 20838,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4102,8 +4106,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 553,
-    "last_event_age_s": 16.0,
+    "events": 554,
+    "last_event_age_s": 15.5,
     "errors": 20,
     "last_error": "not an http uri"
    }
@@ -4116,7 +4120,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.0,
+  "creates_per_min": 3.0,
   "watching": 0,
   "followed": 7,
   "odd_readings": 709,
@@ -4167,23 +4171,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13938,
+   "sent": 13969,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13938,
+   "sent": 13969,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "WIGNERS",
+   "name": "Wigners",
+   "mint": "8gRtQD1d7LMoRa4Lo1xTM3ZDBVrrFH4m7UhdAnEsXray",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 35.4,
+   "dev_pct": 12.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
+   "symbol": "Kestrel",
+   "name": "Kestrel",
+   "mint": "24CYSqzSx8uDvzQKy6CMmakHbrGedtgBQ9U3354apump",
+   "age_s": 16,
+   "sol_in": -0.77,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -4.9,
+   "mcap_sol": 28.0,
+   "dev_pct": 2.7,
+   "big_sell": 1.18,
+   "x": "https://x.com/Kestrellfi",
+   "tg": false,
+   "web": "https://kestrelfi.xyz",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SolAURA",
    "name": "SolAURA",
    "mint": "Auk3aK2ndF64QgmQA1TdJmvY3LvrPhfpcAZEKpPGytuo",
-   "age_s": 11,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4201,14 +4241,14 @@
    "symbol": "yippee",
    "name": "yippee",
    "mint": "u2zpzhi3USQuJcbceNfDhXE78HduFxuTxHv3feLpump",
-   "age_s": 16,
-   "sol_in": 3.23,
+   "age_s": 45,
+   "sol_in": -0.99,
    "buys": 3,
-   "sells": 8,
-   "rise_pct": 21.9,
-   "mcap_sol": 36.4,
+   "sells": 15,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
-   "big_sell": 1.16,
+   "big_sell": 1.41,
    "x": "https://x.com/yippeepf_/status/2130198555113476313",
    "tg": false,
    "web": "https://x.com/yippeepf_",
@@ -4219,12 +4259,12 @@
    "symbol": "mirrorfund",
    "name": "mirrorfund",
    "mint": "4fVkGShoQGxBm2knn82febgeTMsDQAAqNB3FsKKgpump",
-   "age_s": 81,
-   "sol_in": 22.05,
-   "buys": 30,
-   "sells": 27,
-   "rise_pct": 198.6,
-   "mcap_sol": 85.1,
+   "age_s": 110,
+   "sol_in": 23.33,
+   "buys": 33,
+   "sells": 29,
+   "rise_pct": 213.4,
+   "mcap_sol": 89.3,
    "dev_pct": 1.0,
    "big_sell": 1.04,
    "x": "https://x.com/mirrorfundtrade/status/2130196492946219500?a=ayNacrfhGNOY4ZP93uQ&s=20",
@@ -4237,7 +4277,7 @@
    "symbol": "?",
    "name": "",
    "mint": "6o76pMaF8r6DWqxa3yhrg6kkTKQYhyDqHyEgVvoGPHzU",
-   "age_s": 82,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4255,7 +4295,7 @@
    "symbol": "LION",
    "name": "Lion",
    "mint": "CA6t1jNDPJqDAgrk8RUSD6vu1ygku1ERnYvCxou7pump",
-   "age_s": 88,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4273,12 +4313,12 @@
    "symbol": "manifest",
    "name": "2027 will be our year",
    "mint": "EeYERRqVDetKmqsThKh8pXEQpNqRXgx9KAQ3eG9vpump",
-   "age_s": 95,
-   "sol_in": 31.82,
-   "buys": 40,
-   "sells": 55,
-   "rise_pct": 323.9,
-   "mcap_sol": 118.9,
+   "age_s": 124,
+   "sol_in": 32.82,
+   "buys": 52,
+   "sells": 72,
+   "rise_pct": 337.6,
+   "mcap_sol": 122.8,
    "dev_pct": 0.2,
    "big_sell": 1.38,
    "x": "https://x.com/whats_ca/status/2130198155085901832?a=5_B36TcWM6ELP_2lsSQ&s=20",
@@ -4291,7 +4331,7 @@
    "symbol": "SSCREAM",
    "name": "SKY SCREAM",
    "mint": "J5bkehUwv7zRXkZ7DxjbC6KAxFAUZHpWumcFtejY79wb",
-   "age_s": 111,
+   "age_s": 140,
    "sol_in": 0.1,
    "buys": 1,
    "sells": 0,
@@ -4309,7 +4349,7 @@
    "symbol": "PILL",
    "name": "Pillheads",
    "mint": "Dj2qWPMmKodg9JsmKzLBp8c5gLVPV5T68X9cYptvpump",
-   "age_s": 126,
+   "age_s": 155,
    "sol_in": 0.33,
    "buys": 1,
    "sells": 2,
@@ -4320,24 +4360,6 @@
    "x": "https://x.com/PillheadsOnPump",
    "tg": false,
    "web": "https://x.com/PillheadsOnPump/status/2130193377857847695?a=JTqxNz9ilherz7eyurc&s=20",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TST",
-   "name": "Test",
-   "mint": "Emoxxyqib4psLBoeWyrfuMmX2TSHXNh8DZWhhBZtZ9iw",
-   "age_s": 172,
-   "sol_in": -0.01,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.04,
-   "x": false,
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
