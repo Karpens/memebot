@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T14:09:55Z",
+ "updated": "2026-12-08T14:10:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 1722,
+  "flagged": 1723,
   "checked": 0,
   "filtered": 0,
-  "lines": 3383,
+  "lines": 3385,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "scoin",
-   "why": "snipe",
-   "t": "2026-12-08T14:04:47Z"
-  },
   {
    "coin": "SPACEPEPE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "AGS",
    "why": "snipe",
    "t": "2026-12-08T14:09:42Z"
+  },
+  {
+   "coin": "SpaceGodzilla",
+   "why": "snipe",
+   "t": "2026-12-08T14:10:15Z"
   }
  ],
  "curve": [
-  [
-   1796703000,
-   48.9
-  ],
   [
    1796703060,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796738940,
    48.9
+  ],
+  [
+   1796739000,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T13:15:42Z",
-   "time": "14:15:42",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 12 rejected (no bonding curve key 4, snipe not bought: only to size 3, serial launcher 2)",
-   "n": 3184
-  },
-  {
-   "t": "2026-12-08T13:15:59Z",
-   "time": "14:15:59",
-   "agent": "SCANNER",
-   "coin": "ASSTERIOD",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02521 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1448 odd readings from 535 coins tonight",
-   "n": 3185
-  },
   {
    "t": "2026-12-08T13:16:37Z",
    "time": "14:16:37",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.00686 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1570 odd readings from 557 coins tonight",
    "n": 3383
+  },
+  {
+   "t": "2026-12-08T14:10:15Z",
+   "time": "15:10:15",
+   "agent": "SCANNER",
+   "coin": "SpaceGodzilla",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 10.9 SOL in · +77% since the create · mcap 60 SOL",
+   "n": 3384
+  },
+  {
+   "t": "2026-12-08T14:10:20Z",
+   "time": "15:10:20",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.0 a minute · 0 watched · 12 rejected (serial launcher 6, odd curve reading: virtual SOL i 2, snipe not bought: only to size 2)",
+   "n": 3385
   }
  ],
  "nights": [
@@ -4494,7 +4494,9 @@
    "scans": 0
   }
  ],
- "errors": [],
+ "errors": [
+  "https://api.rugcheck.xyz/v1/tokens/7N3AZbkKKYdsxhQtm1zevaToB5AfgsZjCUhV5iknfvyW/report: The read operation timed out"
+ ],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -4508,7 +4510,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 62 watched · ws off · odd curve readings 1571 (557 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 59 watched · ws off · odd curve readings 1573 (557 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4516,24 +4518,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2001,
-    "last_event_age_s": 6.2,
+    "events": 2003,
+    "last_event_age_s": 6.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 26710,
+    "events": 26772,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 1111,
-    "last_event_age_s": 5.7,
+    "connected": true,
+    "events": 1112,
+    "last_event_age_s": 13.4,
     "errors": 75,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4546,10 +4548,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.2,
+  "creates_per_min": 6.4,
   "watching": 0,
-  "followed": 11,
-  "odd_readings": 1571,
+  "followed": 9,
+  "odd_readings": 1573,
   "odd_coins": 557
  },
  "learner": {
@@ -4597,30 +4599,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18897,
+   "sent": 18932,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18896,
+   "sent": 18931,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SpaceGodzilla",
+   "name": "Space Godzilla",
+   "mint": "Ge6TPTUd9nGCG4G2bJ2yUqRjCSWokeJDqMUSbGH7pump",
+   "age_s": 13,
+   "sol_in": 2.4,
+   "buys": 2,
+   "sells": 8,
+   "rise_pct": 15.1,
+   "mcap_sol": 38.8,
+   "dev_pct": 9.6,
+   "big_sell": 3.18,
+   "x": "https://x.com/CapriSunMonkey_/status/2130303686773559307",
+   "tg": false,
+   "web": "https://www.youtube.com/watch?v=OHL_fhyJGQk",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "RBC",
    "name": "Robcoin",
    "mint": "7N3AZbkKKYdsxhQtm1zevaToB5AfgsZjCUhV5iknfvyW",
-   "age_s": 6,
-   "sol_in": 5.2,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 29.3,
-   "mcap_sol": 57.7,
+   "age_s": 39,
+   "sol_in": -5.0,
+   "buys": 8,
+   "sells": 15,
+   "rise_pct": -24.6,
+   "mcap_sol": 33.6,
    "dev_pct": 22.4,
-   "big_sell": 3.73,
+   "big_sell": 11.83,
    "x": false,
    "tg": false,
    "web": false,
@@ -4631,7 +4651,7 @@
    "symbol": "QAT",
    "name": "Qat",
    "mint": "3mH6UDRx5NcGz3HttRRPstHgNqmEFLrPmLsmVXvecm3N",
-   "age_s": 12,
+   "age_s": 45,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4649,14 +4669,14 @@
    "symbol": "AGS",
    "name": "Agent Society",
    "mint": "79tNKSWWB9kMjPXkuZkiv9R6gEbt8sycV5Xes9T8pump",
-   "age_s": 13,
-   "sol_in": 2.81,
-   "buys": 1,
-   "sells": 5,
-   "rise_pct": 19.0,
-   "mcap_sol": 35.4,
+   "age_s": 46,
+   "sol_in": 1.73,
+   "buys": 3,
+   "sells": 9,
+   "rise_pct": 11.5,
+   "mcap_sol": 33.1,
    "dev_pct": 3.3,
-   "big_sell": 0.33,
+   "big_sell": 0.6,
    "x": "https://x.com/AgentSocietyAi",
    "tg": "https://t.me/AgentSocietyAGS",
    "web": "https://agsai.fun",
@@ -4667,12 +4687,12 @@
    "symbol": "Pump&Fun",
    "name": "Pump & Fun",
    "mint": "FCEkuZaWmiXfEEBhY9fsSc4ZvZ2k1b4u8PaC1yUbxoXR",
-   "age_s": 28,
-   "sol_in": -0.91,
-   "buys": 4,
-   "sells": 10,
-   "rise_pct": -5.4,
-   "mcap_sol": 32.1,
+   "age_s": 61,
+   "sol_in": -2.74,
+   "buys": 5,
+   "sells": 12,
+   "rise_pct": -15.9,
+   "mcap_sol": 28.6,
    "dev_pct": 9.9,
    "big_sell": 2.17,
    "x": "https://x.com/nonanon124/status/2130303701718114519",
@@ -4685,12 +4705,12 @@
    "symbol": "DogerFox",
    "name": "DogerFox",
    "mint": "BhEVqysgjX7K2NLmuwzYDcuxN3fxxNorpVuzFHRvpump",
-   "age_s": 45,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 78,
+   "sol_in": 0.02,
+   "buys": 1,
    "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.2,
    "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
@@ -4703,7 +4723,7 @@
    "symbol": "LATE",
    "name": "Late Filing",
    "mint": "CntmBWXWZqjDwizZBc4rKmeCV37bobgyvnwUYrybpump",
-   "age_s": 53,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,12 +4741,12 @@
    "symbol": "SpaceX",
    "name": "SpaceX Official",
    "mint": "CTwMCa1YNZMLVKxntxKV2jWkLzDW8E8FofywraEMpump",
-   "age_s": 65,
-   "sol_in": 5.73,
-   "buys": 3,
-   "sells": 5,
-   "rise_pct": 41.8,
-   "mcap_sol": 39.7,
+   "age_s": 98,
+   "sol_in": 5.53,
+   "buys": 4,
+   "sells": 8,
+   "rise_pct": 40.3,
+   "mcap_sol": 39.2,
    "dev_pct": 0.0,
    "big_sell": 0.95,
    "x": "https://x.com/SpaceX",
@@ -4739,7 +4759,7 @@
    "symbol": "LATE",
    "name": "Late Filing",
    "mint": "4bsubUpTf931zh5k9WJnT9tiZaSC46MvQRL7npPUpump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4757,7 +4777,7 @@
    "symbol": "PGT",
    "name": "Physical Gold Token",
    "mint": "CqqLzNuXf7FSTCJn3DfPKHo4Hhf4jrPVGMh2duCuBtXz",
-   "age_s": 131,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,7 +4795,7 @@
    "symbol": "BTC",
    "name": "Tokenized Nothing",
    "mint": "8ytqznERr6MRcy5QfgJGsn5o9mE8CiaMCCL7BU6WF4a6",
-   "age_s": 131,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4788,60 +4808,6 @@
    "web": false,
    "status": "rejected: serial launcher: 19 more coins in 60 min",
    "why": "serial launcher: 19 more coins in 60 min"
-  },
-  {
-   "symbol": "qPIG",
-   "name": "Quantum Piggy Bank",
-   "mint": "9ZLXAy7JfiA8kR1cLAbJunphqVZi8E1mdRNbdyMm21pD",
-   "age_s": 148,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/FT/status/2130301794869711324?a=8x7fiHL3uTSZ17fHaAw&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 18 more coins in 60 min",
-   "why": "serial launcher: 18 more coins in 60 min"
-  },
-  {
-   "symbol": "fomo",
-   "name": "fomo",
-   "mint": "4qg1GoWFSpenc3tN1kCsDHnMB3JRRiTHFD3Nt7Tcpump",
-   "age_s": 173,
-   "sol_in": 10.19,
-   "buys": 6,
-   "sells": 3,
-   "rise_pct": 79.5,
-   "mcap_sol": 50.2,
-   "dev_pct": 0.0,
-   "big_sell": 0.51,
-   "x": "https://x.com/fomo",
-   "tg": false,
-   "web": "https://fomo.family/",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "qPIG",
-   "name": "Quantum Pig",
-   "mint": "D7z4QLt3eVxVCzmHSZMovf6xUizXN2JJU3GyESWbMssc",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/FT/status/2130301794869711324?a=8x7fiHL3uTSZ17fHaAw&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 17 more coins in 60 min",
-   "why": "serial launcher: 17 more coins in 60 min"
   }
  ],
  "strategies": [
