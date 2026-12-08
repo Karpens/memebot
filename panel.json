@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T02:40:18Z",
+ "updated": "2026-12-08T02:40:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-07T23:00:00Z",
   "scans": 0,
-  "flagged": 494,
+  "flagged": 495,
   "checked": 0,
   "filtered": 0,
-  "lines": 1006,
+  "lines": 1007,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "OFFSEVEN",
-   "why": "snipe",
-   "t": "2026-12-08T02:33:41Z"
-  },
   {
    "coin": "CHINA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "NI",
    "why": "snipe",
    "t": "2026-12-08T02:40:00Z"
+  },
+  {
+   "coin": "wojak",
+   "why": "snipe",
+   "t": "2026-12-08T02:40:22Z"
   }
  ],
  "curve": [
@@ -961,15 +961,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-08T02:01:40Z",
-   "time": "03:01:40",
-   "agent": "SCANNER",
-   "coin": "CALL",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1419 is not 30 + real SOL 0 (off +1389 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 344 odd readings from 168 coins tonight",
-   "n": 807
-  },
   {
    "t": "2026-12-08T02:02:23Z",
    "time": "03:02:23",
@@ -2760,6 +2751,15 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, mayhem mode 2, no symbol or name 1)",
    "n": 1006
+  },
+  {
+   "t": "2026-12-08T02:40:22Z",
+   "time": "03:40:22",
+   "agent": "SCANNER",
+   "coin": "wojak",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · -0.0 SOL in · +0% since the create · mcap 34 SOL",
+   "n": 1007
   }
  ],
  "nights": [
@@ -2992,7 +2992,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 476 (241 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 476 (241 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3000,15 +3000,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2330,
-    "last_event_age_s": 0.9,
+    "events": 2332,
+    "last_event_age_s": 10.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 33717,
+    "events": 33764,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -3016,8 +3016,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1501,
-    "last_event_age_s": 19.2,
+    "events": 1502,
+    "last_event_age_s": 32.1,
     "errors": 61,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3030,9 +3030,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 4,
+  "followed": 3,
   "odd_readings": 476,
   "odd_coins": 241
  },
@@ -3081,28 +3081,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18331,
+   "sent": 18368,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18331,
+   "sent": 18368,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "?",
+   "name": "",
+   "mint": "JBcHeho2tat1gcLiL7Prcy5Ag5CB2uNB378n3k1pnYRp",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "wojak",
+   "name": "wojak",
+   "mint": "7E7Et6iDBBWZKfAzaWnz5Myn9Yvy2AvyLbuRAtjgpump",
+   "age_s": 32,
+   "sol_in": 0.89,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 5.5,
+   "mcap_sol": 35.6,
+   "dev_pct": 9.6,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "NI",
    "name": "Nuclear Inu",
    "mint": "CHQ95nHoVgKYFEVnS1T7FGXGyTkd3s32h8qhBZtcBxQK",
-   "age_s": 19,
-   "sol_in": -5.05,
-   "buys": 4,
-   "sells": 7,
-   "rise_pct": -21.3,
-   "mcap_sol": 49.1,
+   "age_s": 54,
+   "sol_in": -13.05,
+   "buys": 9,
+   "sells": 17,
+   "rise_pct": -49.8,
+   "mcap_sol": 31.3,
    "dev_pct": 35.5,
    "big_sell": 7.83,
    "x": "https://x.com/Polymarket/status/2130130186444169425",
@@ -3115,7 +3151,7 @@
    "symbol": "OGPEPE",
    "name": "2004 OG Pepe",
    "mint": "4FG3cWYosaB8jcg9MKdnopxmKeXPq12mJPBS7ZMBpump",
-   "age_s": 71,
+   "age_s": 106,
    "sol_in": 1.09,
    "buys": 7,
    "sells": 12,
@@ -3133,7 +3169,7 @@
    "symbol": "Flokimas",
    "name": "Floki Santa",
    "mint": "9fBxds1hQ3n6iHmKQzciU37Me8BVrV2tiry63xeqXetx",
-   "age_s": 93,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3151,7 +3187,7 @@
    "symbol": "?",
    "name": "",
    "mint": "Aw5wkii7xWE7GH8n5mBvc5zzBG6ww5w5robAupjSi5XL",
-   "age_s": 117,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3169,7 +3205,7 @@
    "symbol": "BigFish",
    "name": "TUNA",
    "mint": "3N6oXaBvhdLkeZ9cfYZxjR76GhrA3nJCXWk2RV8upump",
-   "age_s": 141,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3182,60 +3218,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "shep",
-   "name": "shep",
-   "mint": "x1bw2KxchUpJpTD5cdXAf82arTfgmNaqZUjCaAApump",
-   "age_s": 153,
-   "sol_in": 1.3,
-   "buys": 16,
-   "sells": 35,
-   "rise_pct": 8.5,
-   "mcap_sol": 32.4,
-   "dev_pct": 3.4,
-   "big_sell": 5.06,
-   "x": "https://x.com/sheponpf/status/2130129584834138167",
-   "tg": false,
-   "web": "https://x.com/sheponpf",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "GIVETOKEN",
-   "name": "GIve Us The Token",
-   "mint": "Gwj9keQnEZNbgbnAYcmbYptbbtdZzxrVaEU38XEfpump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SPOUT",
-   "name": "SPOUT",
-   "mint": "ZMGEoBQpNKns6MEt1ewooeQAnyeb2a411aED8iHpump",
-   "age_s": 175,
-   "sol_in": -0.99,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 7.5,
-   "x": "https://x.com/SpoutOnOrca",
-   "tg": false,
-   "web": "https://spoutonorca.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
