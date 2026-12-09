@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:46:10Z",
+ "updated": "2026-12-09T16:46:42Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2152,
+  "flagged": 2153,
   "checked": 0,
   "filtered": 0,
-  "lines": 3952,
+  "lines": 3954,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Ladder",
-   "why": "snipe",
-   "t": "2026-12-09T16:42:38Z"
-  },
   {
    "coin": "GHOSTPAD",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SCHF",
    "why": "snipe",
    "t": "2026-12-09T16:44:40Z"
+  },
+  {
+   "coin": "Dugs",
+   "why": "snipe",
+   "t": "2026-12-09T16:46:34Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-09T16:00:17Z",
-   "time": "17:00:17",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.8 a minute · 0 watched · 17 rejected (serial launcher 8, snipe not bought: only to size 5, mayhem mode 2)",
-   "n": 3753
-  },
-  {
-   "t": "2026-12-09T16:00:39Z",
-   "time": "17:00:39",
-   "agent": "SCANNER",
-   "coin": "POWERWALL",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.9191 is not 30 + real SOL 0 (off -29.08 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3690 odd readings from 471 coins tonight",
-   "n": 3754
-  },
-  {
    "t": "2026-12-09T16:00:47Z",
    "time": "17:00:47",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, serial launcher 3, mayhem mode 1)",
    "n": 3952
+  },
+  {
+   "t": "2026-12-09T16:46:34Z",
+   "time": "17:46:34",
+   "agent": "SCANNER",
+   "coin": "Dugs",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 32 SOL",
+   "n": 3953
+  },
+  {
+   "t": "2026-12-09T16:46:34Z",
+   "time": "17:46:34",
+   "agent": "SIZER",
+   "coin": "Dugs",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 3954
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 3774 (495 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 3774 (495 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,24 +4531,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1347,
-    "last_event_age_s": 41.0,
+    "events": 1349,
+    "last_event_age_s": 8.5,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24795,
-    "last_event_age_s": 3.2,
+    "events": 24807,
+    "last_event_age_s": 2.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 888,
-    "last_event_age_s": 40.7,
+    "events": 890,
+    "last_event_age_s": 4.6,
     "errors": 82,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4561,7 +4561,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.4,
   "watching": 0,
   "followed": 5,
   "odd_readings": 3774,
@@ -4612,23 +4612,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12155,
+   "sent": 12189,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12154,
+   "sent": 12188,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Dugs",
+   "name": "New Dogs",
+   "mint": "5HzNS5ukd7QEXxbrMXbVaJwS1dMG3hFaN1q5jMdTvamW",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 31.8,
+   "dev_pct": 6.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/lebombjam/status/2130705394796286342",
+   "tg": false,
+   "web": "https://x.com/justanacco25981/status/2130402676785786910",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "P=NIS",
+   "name": "p=nis",
+   "mint": "ADjXy5pS6FzcqzQGMi6ivU5QTk2LPn46asx6cSzchK1A",
+   "age_s": 11,
+   "sol_in": 0.19,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 1.2,
+   "mcap_sol": 33.5,
+   "dev_pct": 8.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/beffjezos/status/2129010843090358287",
+   "tg": false,
+   "web": "https://x.com/beffjezos/status/2129010843090358287",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
    "symbol": "birb",
    "name": "birb",
    "mint": "H8pSCeyKQ2Y4vyMnVTHuK3ff4n9K3wH1LwrYgULzVZs8",
-   "age_s": 41,
+   "age_s": 73,
    "sol_in": -4.94,
    "buys": 0,
    "sells": 1,
@@ -4646,7 +4682,7 @@
    "symbol": "SCHF",
    "name": "Stollery Child Health Foundation",
    "mint": "FGaKden8U17kd6q1cVCrmBFwkA1VSjSrENVVe2eKpump",
-   "age_s": 90,
+   "age_s": 122,
    "sol_in": -0.17,
    "buys": 3,
    "sells": 1,
@@ -4664,7 +4700,7 @@
    "symbol": "KOBOOM",
    "name": "KENYA OIL BOOM",
    "mint": "FLdL6Ggs7nkUaWsT1YRfRtG6vm1gLHW6AQh8UuFQpump",
-   "age_s": 145,
+   "age_s": 177,
    "sol_in": 0.11,
    "buys": 3,
    "sells": 1,
@@ -4677,60 +4713,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "COGATA",
-   "name": "小型の",
-   "mint": "EZjocHMpvMBSGisuVHYzPs5bRQ3LKHLqs9XKaKJcpump",
-   "age_s": 158,
-   "sol_in": 0.95,
-   "buys": 21,
-   "sells": 47,
-   "rise_pct": 5.8,
-   "mcap_sol": 35.7,
-   "dev_pct": 9.6,
-   "big_sell": 7.25,
-   "x": "https://x.com/tokenizedit/status/2130704793790288061",
-   "tg": false,
-   "web": "https://www.instagram.com/p/DguUHgXTILB/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "UNRUG",
-   "name": "UNRUG",
-   "mint": "5Bf9DrK2DeCAYqHjzajqyuRGQJ4yaPqSSrhBGeMYdrpp",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.1,
-   "x": "https://x.com/unrugsolana?s=11",
-   "tg": "https://t.me/UNRUGsolana",
-   "web": "https://unrugsolana.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Rot",
-   "name": "Brainrot Coin",
-   "mint": "ExqivKVfbwq6pRM622FdMbwRYSTuMNnZ7EPrGLyppump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
