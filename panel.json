@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:40:41Z",
+ "updated": "2026-12-09T07:41:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1094,
+  "flagged": 1095,
   "checked": 0,
   "filtered": 0,
-  "lines": 1993,
+  "lines": 1994,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Horizons",
-   "why": "snipe",
-   "t": "2026-12-09T07:32:57Z"
-  },
   {
    "coin": ".pump",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "WISH",
    "why": "snipe",
    "t": "2026-12-09T07:40:20Z"
+  },
+  {
+   "coin": "FFP",
+   "why": "snipe",
+   "t": "2026-12-09T07:40:56Z"
   }
  ],
  "curve": [
@@ -2153,6 +2153,10 @@
   [
    1796802008,
    48.9
+  ],
+  [
+   1796802068,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2161,15 +2165,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T06:34:20Z",
-   "time": "07:34:20",
-   "agent": "SIZER",
-   "coin": "LOTTERY",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1794
-  },
   {
    "t": "2026-12-09T06:35:09Z",
    "time": "07:35:09",
@@ -3960,6 +3955,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, serial launcher 3, mayhem mode 3)",
    "n": 1993
+  },
+  {
+   "t": "2026-12-09T07:40:56Z",
+   "time": "08:40:56",
+   "agent": "SCANNER",
+   "coin": "FFP",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1994
   }
  ],
  "nights": [
@@ -4207,7 +4211,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 955 (258 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 955 (258 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4215,24 +4219,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1604,
-    "last_event_age_s": 15.4,
+    "events": 1607,
+    "last_event_age_s": 0.3,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 32917,
-    "last_event_age_s": 0.3,
+    "events": 32965,
+    "last_event_age_s": 1.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 984,
-    "last_event_age_s": 20.4,
+    "events": 986,
+    "last_event_age_s": 12.9,
     "errors": 57,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4245,7 +4249,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 7,
   "odd_readings": 955,
@@ -4296,23 +4300,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20788,
+   "sent": 20823,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20787,
+   "sent": 20822,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "mint": "7Vg5NHqpaqGCrgPsRwgCqS8geAjzGfiB3nLQGzuspump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "RETABOMB",
+   "name": "RETABOMB",
+   "mint": "6FzrqWzZpwWxutryiwuhaqQVVuDXLkfrGsPNzkbHCwrP",
+   "age_s": 13,
+   "sol_in": -4.94,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -26.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 15.2,
+   "big_sell": 4.94,
+   "x": "https://x.com/xuegeng111/status/2130568066987884974",
+   "tg": false,
+   "web": "https://x.com/search?q=This%20is%20my%20last%20year%20looking%20for%20money%20legally&src=typed_query",
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  },
+  {
+   "symbol": "FFP",
+   "name": "Fortnite FIrst Person",
+   "mint": "Ho1D82yJeHqPDvzbHnWRFA841hCY9SQ6NxHUJy21pump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://www.fortnite.com/@epic/battle-royale-first-person",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Miami Dolp",
    "name": "Miami Dolphins",
    "mint": "4mQvkgTY3cdp1m4nEpZLT5SczAwX8RLVexZDqXVFpump",
-   "age_s": 15,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4330,12 +4388,12 @@
    "symbol": "WISH",
    "name": "Wish",
    "mint": "ZLHqWemN8U12Ybe3ygkirHsiByQA5oUu6uuzoAWpump",
-   "age_s": 21,
-   "sol_in": 6.08,
-   "buys": 13,
-   "sells": 6,
-   "rise_pct": 43.1,
-   "mcap_sol": 42.7,
+   "age_s": 54,
+   "sol_in": 5.46,
+   "buys": 31,
+   "sells": 15,
+   "rise_pct": 38.3,
+   "mcap_sol": 41.3,
    "dev_pct": 3.4,
    "big_sell": 1.13,
    "x": "https://x.com/WishPadSolana",
@@ -4348,7 +4406,7 @@
    "symbol": "BMSO",
    "name": "Blow My Shit Smoove Off",
    "mint": "3SC1s1ukPuvwX6SrztDy5BLi88n95W4EeBsmukCZpump",
-   "age_s": 29,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4366,12 +4424,12 @@
    "symbol": "FERRET",
    "name": "FerretCoin",
    "mint": "GjxjQCB7qaqsaWLqijURYHetxxz1jMKuNQKp8CFR4KiG",
-   "age_s": 51,
-   "sol_in": -10.11,
+   "age_s": 84,
+   "sol_in": -12.1,
    "buys": 14,
-   "sells": 23,
-   "rise_pct": -40.0,
-   "mcap_sol": 37.4,
+   "sells": 29,
+   "rise_pct": -46.7,
+   "mcap_sol": 33.3,
    "dev_pct": 35.5,
    "big_sell": 3.76,
    "x": "https://x.com/xuegeng111/status/2130568066987884974",
@@ -4384,7 +4442,7 @@
    "symbol": "Coge",
    "name": "Cogecoin",
    "mint": "3vScXZ95o7ARzqYgbo2hmnnKe4pjji9D6AeHK8K5xMTy",
-   "age_s": 52,
+   "age_s": 85,
    "sol_in": -2.67,
    "buys": 1,
    "sells": 2,
@@ -4402,7 +4460,7 @@
    "symbol": "dogs",
    "name": "dogs",
    "mint": "5F5mnkCWMQWi7adCVqpJuLeinGYSDEAZAsHDmgppump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": -0.09,
    "buys": 0,
    "sells": 1,
@@ -4420,7 +4478,7 @@
    "symbol": "ROGAN",
    "name": "RIPJoeRogan",
    "mint": "FTUvvT7GEqLQQ6roE3XpAhZuZ9vBBbjpiSf1TSbjpump",
-   "age_s": 95,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4431,60 +4489,6 @@
    "x": false,
    "tg": false,
    "web": "https://knowyourmeme.com/memes/ripjoerogan",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "inu",
-   "name": "inu",
-   "mint": "3uXyVhcaLDuc8hazdRkuLwCGFv22CCUdDC3sgYLo7RD9",
-   "age_s": 150,
-   "sol_in": -1.2,
-   "buys": 34,
-   "sells": 57,
-   "rise_pct": -6.7,
-   "mcap_sol": 35.4,
-   "dev_pct": 15.2,
-   "big_sell": 4.85,
-   "x": "https://x.com/MarioPrezldente/status/2130567667769831490",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "BSTOCKS",
-   "name": "bStocks",
-   "mint": "HyWiQaUWsasoqkupMqZ1FLXKKdYsqLrjge1nobWEpump",
-   "age_s": 151,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "floccinauc",
-   "name": "floccinaucinihilipilification",
-   "mint": "AfnTDt6bbchfoDCYgpsU1ce4cwg5k2S1ZzsauxJXpump",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.7,
-   "dev_pct": 3.2,
-   "big_sell": 0.94,
-   "x": "https://x.com/JinleeJessy/status/2130567318933778774",
-   "tg": false,
-   "web": "https://www.google.com/search?q=floccinaucinihilipilification",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
