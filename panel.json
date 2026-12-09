@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:07:01Z",
+ "updated": "2026-12-09T12:07:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1513,
+  "flagged": 1514,
   "checked": 0,
   "filtered": 0,
-  "lines": 2790,
+  "lines": 2792,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DD6F9B",
-   "why": "snipe",
-   "t": "2026-12-09T12:02:17Z"
-  },
   {
    "coin": "SAT",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Gilbert",
    "why": "snipe",
    "t": "2026-12-09T12:06:54Z"
+  },
+  {
+   "coin": "CUTOFF",
+   "why": "snipe",
+   "t": "2026-12-09T12:07:26Z"
   }
  ],
  "curve": [
-  [
-   1796782020,
-   48.9
-  ],
   [
    1796782080,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796817987,
    48.9
+  ],
+  [
+   1796818047,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T11:08:13Z",
-   "time": "12:08:13",
-   "agent": "SCANNER",
-   "coin": "MAME",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02482 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1430 odd readings from 291 coins tonight",
-   "n": 2591
-  },
-  {
-   "t": "2026-12-09T11:08:41Z",
-   "time": "12:08:41",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 12 rejected (mayhem mode 7, snipe not bought: only to size 2, serial launcher 2)",
-   "n": 2592
-  },
   {
    "t": "2026-12-09T11:08:42Z",
    "time": "12:08:42",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2790
+  },
+  {
+   "t": "2026-12-09T12:07:11Z",
+   "time": "13:07:11",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, mayhem mode 3, serial launcher 2)",
+   "n": 2791
+  },
+  {
+   "t": "2026-12-09T12:07:26Z",
+   "time": "13:07:26",
+   "agent": "SCANNER",
+   "coin": "CUTOFF",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · -0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2792
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 1778 (313 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1778 (313 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,24 +4531,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1284,
-    "last_event_age_s": 0.6,
+    "events": 1285,
+    "last_event_age_s": 4.9,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20426,
-    "last_event_age_s": 0.0,
+    "events": 20444,
+    "last_event_age_s": 4.0,
     "errors": 10,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 773,
-    "last_event_age_s": 7.0,
+    "events": 774,
+    "last_event_age_s": 2.3,
     "errors": 64,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4561,7 +4561,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.4,
   "watching": 0,
   "followed": 9,
   "odd_readings": 1778,
@@ -4612,23 +4612,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16063,
+   "sent": 16093,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16063,
+   "sent": 16093,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CUTOFF",
+   "name": "Cutoff",
+   "mint": "2dCbztxJN6d1T73c5X7Rbei6M312rnEHtFvmtjB3pump",
+   "age_s": 4,
+   "sol_in": -0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/mischievousdmn/status/2130629955180695702",
+   "tg": false,
+   "web": "https://github.com/anxkhn/cutoff",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "TREND",
    "name": "Trending",
    "mint": "6UKymy9oLkGw4gaxzak2Yp8NFx5zKcGvfgzWeHrLpump",
-   "age_s": 0,
+   "age_s": 29,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4646,14 +4664,14 @@
    "symbol": "Alexis",
    "name": "Justice For Alexis Gustafson",
    "mint": "728d77NpSGJXp2Lh26izDcq8GxoRKs5rEqcjq3UkXJeK",
-   "age_s": 7,
-   "sol_in": -0.88,
+   "age_s": 36,
+   "sol_in": -4.02,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": -4.6,
-   "mcap_sol": 42.6,
+   "sells": 5,
+   "rise_pct": -20.1,
+   "mcap_sol": 35.7,
    "dev_pct": 22.4,
-   "big_sell": 0.88,
+   "big_sell": 1.8,
    "x": "https://x.com/CBSNews/status/2130635035434758513",
    "tg": false,
    "web": false,
@@ -4664,7 +4682,7 @@
    "symbol": "Gilbert",
    "name": "Gilbert The Squirrel",
    "mint": "FxmykvUUe33kBU1DFamyKCZ4zLFQKs7A6RHBWCpypump",
-   "age_s": 7,
+   "age_s": 36,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 2,
@@ -4682,7 +4700,7 @@
    "symbol": "existing",
    "name": "existing",
    "mint": "2AUviafAWUKSkXqiCMUbs7AoPCg8SE1TtR1LuUXu8Ded",
-   "age_s": 14,
+   "age_s": 43,
    "sol_in": 0.49,
    "buys": 2,
    "sells": 1,
@@ -4700,7 +4718,7 @@
    "symbol": "BLOK+1",
    "name": "BLOK+1",
    "mint": "HrXHstJ1gteWTCxh7QSvV4w6sfBDX3xjVBMk1wxCpump",
-   "age_s": 20,
+   "age_s": 49,
    "sol_in": 0.43,
    "buys": 2,
    "sells": 3,
@@ -4718,7 +4736,7 @@
    "symbol": "PQC",
    "name": "PQC_Post-quantum cryptography",
    "mint": "G7AwVr99mU3KcchFjZPwvRF7QQUfR591igZ8yT9CsaMs",
-   "age_s": 24,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4736,7 +4754,7 @@
    "symbol": "عرب",
    "name": "عربMeme",
    "mint": "84LDsfHKcXA5ni5Yb3oXYZnaigeWiUapACqvo1pipump",
-   "age_s": 45,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4754,7 +4772,7 @@
    "symbol": "FKWLFI",
    "name": "World Liberty Fiasco",
    "mint": "DF5J5tX5fWrJZgHRQR5JsAo5LtNvncdxVFE6a3QDpump",
-   "age_s": 56,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4772,7 +4790,7 @@
    "symbol": "FRWHA",
    "name": "Frosty Whale",
    "mint": "HsfbWAQr7MBBfSR5ApKgQHKYt23EBuyLpsvzhN87NhPp",
-   "age_s": 64,
+   "age_s": 93,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4790,7 +4808,7 @@
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "3r3Gnjcwcm8ZimaZ4K3RStgiNvdtAsWK4VZJwpscpump",
-   "age_s": 96,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4808,7 +4826,7 @@
    "symbol": "Lucky CaT",
    "name": "Maneki-neko | 招き猫",
    "mint": "6mubjqTFJURLGFmdAxYVoH7r4NsKHeh21xwWFryspump",
-   "age_s": 110,
+   "age_s": 139,
    "sol_in": 0.05,
    "buys": 2,
    "sells": 0,
@@ -4826,12 +4844,12 @@
    "symbol": "GIF",
    "name": "GIF",
    "mint": "C7EGUSXG9TQJwVFXt657i5FtYidUtD3FZKu5Rc66pump",
-   "age_s": 124,
-   "sol_in": 7.59,
+   "age_s": 153,
+   "sol_in": 4.0,
    "buys": 23,
-   "sells": 27,
-   "rise_pct": 55.3,
-   "mcap_sol": 45.9,
+   "sells": 31,
+   "rise_pct": 27.6,
+   "mcap_sol": 37.7,
    "dev_pct": 2.9,
    "big_sell": 2.39,
    "x": "https://x.com/quietdeployer/status/2130634733046333699",
@@ -4839,24 +4857,6 @@
    "web": "https://thegif.art",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "fomo",
-   "name": "fomo",
-   "mint": "J3nDLrR2kyudyiG67CVjvfEKaDigJ3xzFXFTmw2spump",
-   "age_s": 177,
-   "sol_in": 8.83,
-   "buys": 10,
-   "sells": 10,
-   "rise_pct": 67.5,
-   "mcap_sol": 46.8,
-   "dev_pct": 0.0,
-   "big_sell": 0.5,
-   "x": "https://x.com/fomo",
-   "tg": false,
-   "web": "https://fomo.family/",
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
