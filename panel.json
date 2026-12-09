@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:48:59Z",
+ "updated": "2026-12-09T01:49:28Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 445,
+  "flagged": 446,
   "checked": 0,
   "filtered": 0,
-  "lines": 802,
+  "lines": 804,
   "last_rug": null
  },
  "flags": [
@@ -54,11 +54,6 @@
    "t": "2026-12-09T01:46:24Z"
   },
   {
-   "coin": "PQC",
-   "why": "snipe",
-   "t": "2026-12-09T01:46:29Z"
-  },
-  {
    "coin": "QJESTER",
    "why": "snipe",
    "t": "2026-12-09T01:47:01Z"
@@ -67,6 +62,11 @@
    "coin": "jester",
    "why": "snipe",
    "t": "2026-12-09T01:48:23Z"
+  },
+  {
+   "coin": "PQC",
+   "why": "snipe",
+   "t": "2026-12-09T01:49:25Z"
   }
  ],
  "curve": [
@@ -745,6 +745,10 @@
   [
    1796780880,
    48.9
+  ],
+  [
+   1796780940,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -753,24 +757,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T01:08:05Z",
-   "time": "02:08:05",
-   "agent": "SCANNER",
-   "coin": "duge",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 6725 is not 30 + real SOL 0 (off +6695 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 382 odd readings from 97 coins tonight",
-   "n": 603
-  },
-  {
-   "t": "2026-12-09T01:08:07Z",
-   "time": "02:08:07",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.2 a minute · 0 watched · 22 rejected (snipe not bought: only to size 10, mayhem mode 6, serial launcher 4)",
-   "n": 604
-  },
   {
    "t": "2026-12-09T01:08:25Z",
    "time": "02:08:25",
@@ -2552,6 +2538,24 @@
    "action": "scan",
    "text": "new pairs · 6.8 a minute · 0 watched · 19 rejected (serial launcher 8, snipe not bought: only to size 7, mayhem mode 3)",
    "n": 802
+  },
+  {
+   "t": "2026-12-09T01:49:25Z",
+   "time": "02:49:25",
+   "agent": "SCANNER",
+   "coin": "PQC",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 9.8 SOL in · +76% since the create · mcap 49 SOL",
+   "n": 803
+  },
+  {
+   "t": "2026-12-09T01:49:27Z",
+   "time": "02:49:27",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.8 a minute · 0 watched · 14 rejected (serial launcher 8, snipe not bought: only to size 4, odd curve reading: virtual SOL i 1)",
+   "n": 804
   }
  ],
  "nights": [
@@ -2807,24 +2811,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 4183,
-    "last_event_age_s": 32.3,
+    "events": 4185,
+    "last_event_age_s": 3.3,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 42151,
-    "last_event_age_s": 1.4,
+    "events": 42195,
+    "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 2078,
-    "last_event_age_s": 36.1,
+    "events": 2080,
+    "last_event_age_s": 3.2,
     "errors": 68,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2837,9 +2841,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
+  "creates_per_min": 5.8,
   "watching": 0,
-  "followed": 16,
+  "followed": 12,
   "odd_readings": 491,
   "odd_coins": 143
  },
@@ -2888,23 +2892,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20059,
+   "sent": 20090,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20064,
+   "sent": 20095,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PQC",
+   "name": "PQC_Post-quantum cryptography",
+   "mint": "E9vdihEhhFAfZE89NmjBnU1whWvzqpobDS55pPUypump",
+   "age_s": 3,
+   "sol_in": 10.04,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 78.1,
+   "mcap_sol": 49.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/PQC_Chinese",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Anthropic",
+   "name": "Anthropic | Official Team",
+   "mint": "FuuMTwzEiWaWe5h7s7NowWJMR6jX3BGLn16sDjYNtVvz",
+   "age_s": 15,
+   "sol_in": 0.36,
+   "buys": 6,
+   "sells": 2,
+   "rise_pct": 2.4,
+   "mcap_sol": 28.6,
+   "dev_pct": 0.0,
+   "big_sell": 2.29,
+   "x": "https://x.com/AnthropicAI",
+   "tg": false,
+   "web": "https://www.instagram.com/claudeai",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "jester",
    "name": "qauntum jester",
    "mint": "CRxPaagNPzKgEaZ3tJJQVYDrh9xuUmCNiuHQDiUmpump",
-   "age_s": 36,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2922,7 +2962,7 @@
    "symbol": "Trump",
    "name": "The Trump Effect",
    "mint": "A6ozwPRwbJbd4dc6FqqFmMji7DjCokrFL2UmP4wp1yYN",
-   "age_s": 62,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2940,7 +2980,7 @@
    "symbol": "Zetch",
    "name": "Zetch.fun",
    "mint": "65XAPxQeAnLdNbVhtsDdyjrYrQAsv73H6Fo3gU25CPNe",
-   "age_s": 84,
+   "age_s": 113,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2958,7 +2998,7 @@
    "symbol": "TRUMPEFFECT",
    "name": "The Trump Effect",
    "mint": "9c39HD3mYjVPwAudq42PowUstKmSXJZtUjpYxHYTWjJJ",
-   "age_s": 85,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2976,7 +3016,7 @@
    "symbol": "FILES",
    "name": "The Clav Files",
    "mint": "AkqnnNYyT9WHJj1kx6A2KFxB1WsvQ7AFzjD7LU3spump",
-   "age_s": 104,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2994,12 +3034,12 @@
    "symbol": "QJESTER",
    "name": "QUANTUM JESTER",
    "mint": "GuwYW3XWUo7wEMCkAJFWe7y14N5tF3ndKq7C59b5pump",
-   "age_s": 118,
-   "sol_in": 14.84,
+   "age_s": 147,
+   "sol_in": 14.69,
    "buys": 5,
-   "sells": 20,
-   "rise_pct": 111.2,
-   "mcap_sol": 70.3,
+   "sells": 24,
+   "rise_pct": 109.8,
+   "mcap_sol": 69.9,
    "dev_pct": 9.0,
    "big_sell": 1.64,
    "x": "https://x.com/quantumjester_",
@@ -3012,7 +3052,7 @@
    "symbol": "Whopper",
    "name": "Whopper",
    "mint": "GTdcVvBTi8ARWcBxL2Qv7rWgeBPAJVVPhGqsTrf7ZpiK",
-   "age_s": 118,
+   "age_s": 147,
    "sol_in": -4.57,
    "buys": 1,
    "sells": 8,
@@ -3030,7 +3070,7 @@
    "symbol": "Claudeflare",
    "name": "Claudeflare",
    "mint": "4mQJRJPKTCRn4UoB849PpkhvdjRJMuBR8Mx6xe5zwUTv",
-   "age_s": 128,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3048,7 +3088,7 @@
    "symbol": "SOUPY",
    "name": "just a lil soup guy",
    "mint": "2jTRo72hFT6gY1LTBmea13daVGGhfqFbwLjMj62Dq6kk",
-   "age_s": 129,
+   "age_s": 158,
    "sol_in": -0.42,
    "buys": 0,
    "sells": 1,
@@ -3066,7 +3106,7 @@
    "symbol": "Claudeflare",
    "name": "Claudeflare",
    "mint": "63njbiuPdaQYco4GEbWCF8J5uSkpUg7QLtRXR24Z9sED",
-   "age_s": 130,
+   "age_s": 159,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3084,7 +3124,7 @@
    "symbol": "PQC",
    "name": "PQC_Post-quantum cryptography",
    "mint": "13NyD12QQ5KmU1gtd6usxF4w8s4XNToMDb27uAgupump",
-   "age_s": 150,
+   "age_s": 179,
    "sol_in": 0.52,
    "buys": 7,
    "sells": 7,
@@ -3095,132 +3135,6 @@
    "x": "https://x.com/PQC_Chinese",
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "LOGOFF",
-   "name": "Logoff",
-   "mint": "CdSYFscmFp2kiX2BYLyPwzSBcu42bBcc16E24xHipHKv",
-   "age_s": 151,
-   "sol_in": -6.93,
-   "buys": 1,
-   "sells": 6,
-   "rise_pct": -34.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 20.1,
-   "big_sell": 2.09,
-   "x": "https://x.com/logoffct",
-   "tg": false,
-   "web": "https://www.tiktok.com/@logoffcat",
-   "status": "rejected: serial launcher: 10 more coins in 60 min",
-   "why": "serial launcher: 10 more coins in 60 min"
-  },
-  {
-   "symbol": "BANADINO",
-   "name": "BANADINO",
-   "mint": "HTryCzzhJk3D4HqJnduwK336oBj648BpgkZBEruxpump",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "ZOOLIESCA",
-   "name": "SCAMMERZOOL",
-   "mint": "BixzJuVz7uN2fME8SoqGMRynYB4dHKRZ6a2gL5f7SX2F",
-   "age_s": 155,
-   "sol_in": -0.0,
-   "buys": 2,
-   "sells": 2,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.3,
-   "x": false,
-   "tg": false,
-   "web": "https://www.twitch.tv/boxy",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CHILLPHONE",
-   "name": "Chill Phone",
-   "mint": "8itLs2shb55piJiTyUiX8AoVFYZk96qtZafhc4NMu4b2",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/TobiasJochike2/status/2130479101437939841",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 44 more coins in 60 min",
-   "why": "serial launcher: 44 more coins in 60 min"
-  },
-  {
-   "symbol": "HK",
-   "name": "He Knows",
-   "mint": "62eoAu2pdSErHTBMCZyxYGdbZWV5QMNH8qTWWasGpump",
-   "age_s": 161,
-   "sol_in": 0.71,
-   "buys": 6,
-   "sells": 3,
-   "rise_pct": 4.6,
-   "mcap_sol": 31.2,
-   "dev_pct": 3.4,
-   "big_sell": 1.37,
-   "x": "https://x.com/search?q=Clavicular+Satoshi&f=live&utm_source=chatgpt.com",
-   "tg": false,
-   "web": "https://www.twitch.tv/rasmrr?utm_source=chatgpt.com",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "clankworld",
-   "name": "clankworld",
-   "mint": "AkJdQhnpoxu9M6xcAVCB9MHebLQ57pNcZDfDgyUHpump",
-   "age_s": 168,
-   "sol_in": 4.98,
-   "buys": 7,
-   "sells": 2,
-   "rise_pct": 34.0,
-   "mcap_sol": 41.5,
-   "dev_pct": 5.4,
-   "big_sell": 0.41,
-   "x": "https://x.com/clankworld",
-   "tg": false,
-   "web": "https://www.clank.world/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Ghost",
-   "name": "Ghost Metal",
-   "mint": "8GCVyS6zE5nrg8eUZ6HZZ6JspReE5Tm4xcDd17Xupump",
-   "age_s": 178,
-   "sol_in": -0.77,
-   "buys": 3,
-   "sells": 4,
-   "rise_pct": -4.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.8,
-   "big_sell": 0.83,
-   "x": "https://x.com/rorymoon_2/status/2130478857119506745",
-   "tg": false,
-   "web": "https://x.com/ridark_eth/status/2129682428318842976",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
