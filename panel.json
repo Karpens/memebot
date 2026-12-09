@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:45:18Z",
+ "updated": "2026-12-09T17:45:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2329,
+  "flagged": 2330,
   "checked": 0,
   "filtered": 0,
-  "lines": 4242,
+  "lines": 4244,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "401K9",
-   "why": "snipe",
-   "t": "2026-12-09T17:39:54Z"
-  },
   {
    "coin": "401K",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Totem",
    "why": "snipe",
    "t": "2026-12-09T17:45:09Z"
+  },
+  {
+   "coin": "STARKPERPS",
+   "why": "snipe",
+   "t": "2026-12-09T17:45:48Z"
   }
  ],
  "curve": [
-  [
-   1796802308,
-   48.9
-  ],
   [
    1796802368,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796838289,
    48.9
+  ],
+  [
+   1796838349,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T17:03:15Z",
-   "time": "18:03:15",
-   "agent": "SCANNER",
-   "coin": "FEEBIE",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.7 SOL in · +5% since the create · mcap 33 SOL",
-   "n": 4043
-  },
-  {
-   "t": "2026-12-09T17:03:28Z",
-   "time": "18:03:28",
-   "agent": "SCANNER",
-   "coin": "KOOP",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.9 SOL in · +3% since the create · mcap 96 SOL",
-   "n": 4044
-  },
   {
    "t": "2026-12-09T17:03:43Z",
    "time": "18:03:43",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 4242
+  },
+  {
+   "t": "2026-12-09T17:45:19Z",
+   "time": "18:45:19",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.4 a minute · 0 watched · 15 rejected (serial launcher 5, snipe not bought: only to size 4, mayhem mode 4)",
+   "n": 4243
+  },
+  {
+   "t": "2026-12-09T17:45:48Z",
+   "time": "18:45:48",
+   "agent": "SCANNER",
+   "coin": "STARKPERPS",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 12.2 SOL in · +97% since the create · mcap 56 SOL",
+   "n": 4244
   }
  ],
  "nights": [
@@ -4532,15 +4532,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1859,
-    "last_event_age_s": 8.7,
+    "events": 1861,
+    "last_event_age_s": 3.2,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 32024,
+    "events": 32058,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -4548,8 +4548,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1193,
-    "last_event_age_s": 8.5,
+    "events": 1194,
+    "last_event_age_s": 2.7,
     "errors": 117,
     "last_error": "pad401k-production-33d0b3b0.up.railway.app: timeout after 2 s"
    }
@@ -4562,7 +4562,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.4,
+  "creates_per_min": 6.0,
   "watching": 0,
   "followed": 9,
   "odd_readings": 3906,
@@ -4613,28 +4613,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15932,
+   "sent": 15967,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15931,
+   "sent": 15966,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "STARKPERPS",
+   "name": "Stark Perps",
+   "mint": "HdefNumYGuVFEiYeUdknBF1bRyZDvK5ZpvDDCciypump",
+   "age_s": 3,
+   "sol_in": 12.69,
+   "buys": 3,
+   "sells": 0,
+   "rise_pct": 101.4,
+   "mcap_sol": 57.4,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/starkperp",
+   "tg": false,
+   "web": "https://www.starkperps.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Totem",
    "name": "Totem of Undying",
    "mint": "68uL7KLPUyjSUu7EepN175UJFS6DvHh8UrAEcppJpump",
-   "age_s": 8,
-   "sol_in": 8.43,
-   "buys": 3,
-   "sells": 6,
-   "rise_pct": 62.1,
-   "mcap_sol": 48.0,
+   "age_s": 41,
+   "sol_in": 7.35,
+   "buys": 11,
+   "sells": 22,
+   "rise_pct": 53.3,
+   "mcap_sol": 45.4,
    "dev_pct": 3.0,
    "big_sell": 4.99,
    "x": "https://x.com/totempump",
@@ -4647,7 +4665,7 @@
    "symbol": "GEMINI",
    "name": "Gemini Agent",
    "mint": "6KsCUWVShdKthiX4jfDo18rG1feuKsWinnuZPAXtKmPZ",
-   "age_s": 22,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4665,7 +4683,7 @@
    "symbol": "GKY",
    "name": "$Grok BOT",
    "mint": "3Qwck2iLqCoDKJRgrcSEb5vcQu8wHLHx3G7y53wApump",
-   "age_s": 38,
+   "age_s": 71,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4683,7 +4701,7 @@
    "symbol": "34%",
    "name": "34percent",
    "mint": "51SGrwNKMtt9UGNn6i9GRUMZgnrEN4TK4gwaLo9dpump",
-   "age_s": 45,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4701,7 +4719,7 @@
    "symbol": "SANTHROPICANS",
    "name": "Santhropicans",
    "mint": "3UzTpxgS9oyEuqQtS6AJjkEHcxQuoQ3wb83mL2qPTwJA",
-   "age_s": 47,
+   "age_s": 80,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4719,7 +4737,7 @@
    "symbol": "TYRION",
    "name": "TYRION",
    "mint": "ET4EeGVWVWNKg2XVBziSZYvpV6if8PFYpZW84vm6pump",
-   "age_s": 56,
+   "age_s": 89,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4737,12 +4755,12 @@
    "symbol": "NVIDIA",
    "name": "NVIDIA",
    "mint": "Th5WLT8ao8nozCrUbUdRjB2gJXtsdN18vBjw8J1pump",
-   "age_s": 64,
-   "sol_in": 9.93,
+   "age_s": 97,
+   "sol_in": 9.56,
    "buys": 7,
-   "sells": 4,
-   "rise_pct": 77.2,
-   "mcap_sol": 49.5,
+   "sells": 6,
+   "rise_pct": 73.9,
+   "mcap_sol": 48.6,
    "dev_pct": 0.0,
    "big_sell": 0.22,
    "x": "https://x.com/nvidia",
@@ -4755,7 +4773,7 @@
    "symbol": "speedrun",
    "name": "speedrun",
    "mint": "2wPWoEMV8hvDxvbRqAgiqjqhQrsurHgsT4ZNACVwxLZj",
-   "age_s": 67,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4773,12 +4791,12 @@
    "symbol": "dope",
    "name": "dogwifhope",
    "mint": "Fmy13HW3FXSY7wv59bE6GQ4YYyzQcend7ZR1Rhjopump",
-   "age_s": 72,
-   "sol_in": 5.63,
+   "age_s": 105,
+   "sol_in": 5.6,
    "buys": 4,
-   "sells": 11,
-   "rise_pct": 39.9,
-   "mcap_sol": 41.4,
+   "sells": 12,
+   "rise_pct": 39.6,
+   "mcap_sol": 41.3,
    "dev_pct": 3.0,
    "big_sell": 0.79,
    "x": "https://x.com/nicoscalls/status/2130720085715365987?a=vSyNupQj8MpgFdf0yU4&s=20",
@@ -4791,7 +4809,7 @@
    "symbol": "dope",
    "name": "dogwifhope",
    "mint": "EQiRYrmF4vXTcSUTpHaT74rcmoU68kqR7QNp1pe1pump",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4809,7 +4827,7 @@
    "symbol": "SENIOR",
    "name": "SENIOR",
    "mint": "Apd1BQp7JbN9Q8mEwkZL9a2aoQVYd9nwqpUi34AHpump",
-   "age_s": 98,
+   "age_s": 131,
    "sol_in": -4.83,
    "buys": 1,
    "sells": 2,
@@ -4827,7 +4845,7 @@
    "symbol": "TYRION",
    "name": "TYRION",
    "mint": "FUNso81NznJAFGMJZMMG9JE1jaB2N7SXMkWponNspump",
-   "age_s": 104,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4845,12 +4863,12 @@
    "symbol": "MONK",
    "name": "Mr. Monk",
    "mint": "5tGVyyRSkhXrk5fjeUhv3rxD1vWo2UvrzqeWjuSwpump",
-   "age_s": 125,
-   "sol_in": -2.44,
+   "age_s": 158,
+   "sol_in": -2.65,
    "buys": 14,
-   "sells": 19,
-   "rise_pct": -14.4,
-   "mcap_sol": 28.4,
+   "sells": 20,
+   "rise_pct": -15.6,
+   "mcap_sol": 28.0,
    "dev_pct": 8.8,
    "big_sell": 2.8,
    "x": "https://x.com/altf4monk",
@@ -4858,42 +4876,6 @@
    "web": "https://altf4.trading/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TREE",
-   "name": "OFFICIAL CHRISTMAS TREE",
-   "mint": "DZhV1hqYx7RXaB5PMZ3UwQEUy3zo7qL8PDfNc7EKiafj",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 44.6,
-   "dev_pct": 22.3,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "401K9",
-   "name": "Dog Invest",
-   "mint": "BUDvZfU6hZ1q2n2JjX2p2qELFyM7JiZiLi62fAZy63B",
-   "age_s": 165,
-   "sol_in": -2.33,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": -13.8,
-   "mcap_sol": 28.6,
-   "dev_pct": 8.8,
-   "big_sell": 2.72,
-   "x": "https://x.com/401K9Invest",
-   "tg": false,
-   "web": "https://401k9.fun/",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
   }
  ],
  "strategies": [
