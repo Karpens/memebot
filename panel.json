@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:18:09Z",
+ "updated": "2026-12-09T07:18:43Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1053,
+  "flagged": 1054,
   "checked": 0,
   "filtered": 0,
-  "lines": 1921,
+  "lines": 1923,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "OTRE",
-   "why": "snipe",
-   "t": "2026-12-09T07:11:32Z"
-  },
   {
    "coin": "SIGON",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Retail",
    "why": "snipe",
    "t": "2026-12-09T07:17:39Z"
+  },
+  {
+   "coin": "IQVT",
+   "why": "snipe",
+   "t": "2026-12-09T07:18:42Z"
   }
  ],
  "curve": [
@@ -2074,24 +2074,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-09T06:11:16Z",
-   "time": "07:11:16",
-   "agent": "SIZER",
-   "coin": "CB",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1722
-  },
-  {
-   "t": "2026-12-09T06:11:49Z",
-   "time": "07:11:49",
-   "agent": "SCANNER",
-   "coin": "MrBeast",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 5.0 SOL in · +36% since the create · mcap 38 SOL",
-   "n": 1723
-  },
-  {
    "t": "2026-12-09T06:11:55Z",
    "time": "07:11:55",
    "agent": "SCANNER",
@@ -3872,6 +3854,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
    "n": 1921
+  },
+  {
+   "t": "2026-12-09T07:18:30Z",
+   "time": "08:18:30",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 8 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 2)",
+   "n": 1922
+  },
+  {
+   "t": "2026-12-09T07:18:42Z",
+   "time": "08:18:42",
+   "agent": "SCANNER",
+   "coin": "IQVT",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 1923
   }
  ],
  "nights": [
@@ -4127,15 +4127,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1478,
-    "last_event_age_s": 5.2,
+    "events": 1479,
+    "last_event_age_s": 1.5,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 30228,
+    "events": 30264,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -4143,8 +4143,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 898,
-    "last_event_age_s": 29.7,
+    "events": 899,
+    "last_event_age_s": 1.0,
     "errors": 53,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4157,9 +4157,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 942,
   "odd_coins": 255
  },
@@ -4208,23 +4208,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19350,
+   "sent": 19386,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19349,
+   "sent": 19385,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "IQVT",
+   "name": "IQ video test",
+   "mint": "FCQozs5UMxxMm8C6HfhhgoywJx4pFU9GxLVQkEpTw1cy",
+   "age_s": 1,
+   "sol_in": 0.1,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://iqlabs.dev/?menu=soltube&v=aUTKqSVmb81VYNar9DWy9utkPewgCst58mPVCF9Yymep3M8nuUo9vvHHzwpgvP1jWqaChhLuXuRLKVntaF7EZRw",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "RS",
    "name": "RealSh!t",
    "mint": "HbmgrS3MLvYS5ooKVSYN8nQELvWrQceGjxSXvcqupump",
-   "age_s": 5,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4242,7 +4260,7 @@
    "symbol": "Retail",
    "name": "Retail",
    "mint": "EjpFhwnYKSrAaZntCRYSoUW2PYMLBt25fHTbmBWXpump",
-   "age_s": 29,
+   "age_s": 63,
    "sol_in": 0.59,
    "buys": 2,
    "sells": 1,
@@ -4260,12 +4278,12 @@
    "symbol": "👀",
    "name": "Fomo Cult",
    "mint": "8iRPZ1Sxb3xuhJxaPqKoDH5SddKGMJzBb5vvwpfPpump",
-   "age_s": 35,
-   "sol_in": 15.55,
-   "buys": 22,
-   "sells": 13,
-   "rise_pct": 98.9,
-   "mcap_sol": 88.8,
+   "age_s": 69,
+   "sol_in": 14.09,
+   "buys": 33,
+   "sells": 29,
+   "rise_pct": 88.2,
+   "mcap_sol": 84.0,
    "dev_pct": 22.4,
    "big_sell": 2.16,
    "x": "https://x.com/ZzzzzSol/status/2130562478891225362",
@@ -4278,12 +4296,12 @@
    "symbol": "Bread",
    "name": "Memes are dead, send the bread",
    "mint": "4QB2Y5RSiAxqLB9oPHNPVxjhPSckkNkQ957NNWvcpump",
-   "age_s": 85,
-   "sol_in": 4.95,
-   "buys": 11,
-   "sells": 20,
-   "rise_pct": 34.3,
-   "mcap_sol": 40.5,
+   "age_s": 119,
+   "sol_in": 5.82,
+   "buys": 14,
+   "sells": 22,
+   "rise_pct": 40.8,
+   "mcap_sol": 42.4,
    "dev_pct": 4.0,
    "big_sell": 1.02,
    "x": "https://x.com/Ga__ke/status/2130560681888166213?a=WuuPbtbqoW3KYLh_d-s&s=20",
@@ -4296,7 +4314,7 @@
    "symbol": "TLBC",
    "name": "Thai Ladyboy Coin",
    "mint": "EwzQtqXfD3uDV21LhwzWmj5r1uEsdKY8ZKZa7Lwhpump",
-   "age_s": 101,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4314,11 +4332,11 @@
    "symbol": "K=FC²",
    "name": "K=FC²",
    "mint": "DKxUDxNqQcEzTSCgvkzMwEvcMZXBnnr8L1ZynJXyeayK",
-   "age_s": 101,
-   "sol_in": 0.03,
-   "buys": 1,
+   "age_s": 135,
+   "sol_in": 0.04,
+   "buys": 2,
    "sells": 0,
-   "rise_pct": 0.2,
+   "rise_pct": 0.3,
    "mcap_sol": 28.4,
    "dev_pct": 0.7,
    "big_sell": 0.0,
@@ -4332,11 +4350,11 @@
    "symbol": "Rockstar",
    "name": "Rockstar Games",
    "mint": "HPwcMzhpytvKTEXeFAB6Q2WU9wmCYPKPEVkZzJsypump",
-   "age_s": 106,
-   "sol_in": 0.46,
+   "age_s": 140,
+   "sol_in": 0.45,
    "buys": 12,
-   "sells": 5,
-   "rise_pct": 3.1,
+   "sells": 6,
+   "rise_pct": 3.0,
    "mcap_sol": 28.8,
    "dev_pct": 0.0,
    "big_sell": 8.77,
@@ -4350,25 +4368,7 @@
    "symbol": "UG",
    "name": "UGa BUGa",
    "mint": "9TsQeFeUqTomgcm4FeyDf1nQ1dYu25eF7GkbhzxKpump",
-   "age_s": 140,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "$GOAT",
-   "name": "goat coin",
-   "mint": "HAzjdeRGeWnJWH8amaXsd8rZ9SFZ9r2bVf5x2X72pump",
-   "age_s": 173,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
