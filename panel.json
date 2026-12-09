@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:41:57Z",
+ "updated": "2026-12-09T05:42:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 914,
+  "flagged": 915,
   "checked": 0,
   "filtered": 0,
-  "lines": 1645,
+  "lines": 1647,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SANTAUSD",
-   "why": "snipe",
-   "t": "2026-12-09T05:34:23Z"
-  },
   {
    "coin": "MAGNUS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "CLAWDE",
    "why": "snipe",
    "t": "2026-12-09T05:40:43Z"
+  },
+  {
+   "coin": "SNPL8",
+   "why": "snipe",
+   "t": "2026-12-09T05:42:04Z"
   }
  ],
  "curve": [
@@ -1677,6 +1677,10 @@
   [
    1796794868,
    48.9
+  ],
+  [
+   1796794928,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1685,24 +1689,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T04:41:23Z",
-   "time": "05:41:23",
-   "agent": "SCANNER",
-   "coin": "HAPPY MEAL",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 1.3 SOL in · +8% since the create · mcap 31 SOL",
-   "n": 1446
-  },
-  {
-   "t": "2026-12-09T04:41:35Z",
-   "time": "05:41:35",
-   "agent": "SCANNER",
-   "coin": "GB",
-   "action": "flag",
-   "text": "snipe · first reading 0.2 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1447
-  },
   {
    "t": "2026-12-09T04:42:05Z",
    "time": "05:42:05",
@@ -3484,6 +3470,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (mayhem mode 5, serial launcher 3, snipe not bought: only to size 2)",
    "n": 1645
+  },
+  {
+   "t": "2026-12-09T05:42:04Z",
+   "time": "06:42:04",
+   "agent": "SCANNER",
+   "coin": "SNPL8",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1646
+  },
+  {
+   "t": "2026-12-09T05:42:04Z",
+   "time": "06:42:04",
+   "agent": "SIZER",
+   "coin": "SNPL8",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1647
   }
  ],
  "nights": [
@@ -3730,7 +3734,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 862 (235 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 862 (235 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3738,26 +3742,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1069,
-    "last_event_age_s": 33.0,
+    "events": 1071,
+    "last_event_age_s": 4.4,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22435,
-    "last_event_age_s": 0.3,
+    "events": 22446,
+    "last_event_age_s": 4.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": false,
-    "events": 661,
-    "last_event_age_s": 40.6,
-    "errors": 30,
-    "last_error": "ipfs.io: HTTP 403"
+    "events": 662,
+    "last_event_age_s": 26.0,
+    "errors": 31,
+    "last_error": "no uri"
    }
   ],
   "strategies": [
@@ -3768,9 +3772,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 5,
+  "followed": 6,
   "odd_readings": 862,
   "odd_coins": 235
  },
@@ -3819,23 +3823,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13207,
+   "sent": 13242,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13206,
+   "sent": 13241,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SNPL8",
+   "name": "Snpl Eight",
+   "mint": "7WX2JoKK2Ad7xj38ayRXYfjdjkR2yZtyPdFeMNK9a19S",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "REALM",
    "name": "Realm Dao",
    "mint": "j89W62i22fRuDWcm4VtVBqXP6HCNzcgRzi73MKhmdao",
-   "age_s": 33,
+   "age_s": 66,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3853,7 +3875,7 @@
    "symbol": "MADDENGIFS",
    "name": "Madden GIFs",
    "mint": "7W1deGGVW6H6sPYXdCDwUYHsFs5c1qnLMs49Z1B3kEbS",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": -0.4,
    "buys": 3,
    "sells": 3,
@@ -3871,7 +3893,7 @@
    "symbol": "CLAWDE",
    "name": "CLAWDE",
    "mint": "HyhVicYCy76f3nPS385VagEZ6uTPvjY9UZS8rJJzpump",
-   "age_s": 74,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3889,7 +3911,7 @@
    "symbol": "$SUN",
    "name": "Sunrise",
    "mint": "FS6Pc6kYhycfMeNvRNCPsrs8qeByxGMnqJAFhnXNpump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3907,7 +3929,7 @@
    "symbol": "MADDENGIFS",
    "name": "Madden GIFs",
    "mint": "3J2KNQvu9PMyMsFAXCTfkRSSZZxkRYjPWZeHcpJepump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3925,7 +3947,7 @@
    "symbol": "WTFUCK",
    "name": "WHAT-THE-FUCK",
    "mint": "6bDYRYLH9AihA8cXH99m8DHohgd45mEN2V5uKVj7pump",
-   "age_s": 84,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3943,7 +3965,7 @@
    "symbol": "MADDENGIFS",
    "name": "Madden GIFs",
    "mint": "3rHyM3veEpAhNZ44ExWF8WAqh9CGkUXnn5JGy8atpump",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3961,7 +3983,7 @@
    "symbol": "Giferator",
    "name": "maddenGIFERATOR",
    "mint": "De6zN42zzZ8LjzvjqetAGpEoFwkF3YR6913axsb5wf3z",
-   "age_s": 108,
+   "age_s": 141,
    "sol_in": -0.4,
    "buys": 1,
    "sells": 2,
@@ -3979,7 +4001,7 @@
    "symbol": "$GTPRIME",
    "name": "Groktimus Prime",
    "mint": "A4syZzFWHajPh4JY4Ta1VY59mvh8QTg1yHSqWH3opump",
-   "age_s": 138,
+   "age_s": 171,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3997,7 +4019,7 @@
    "symbol": "DOOYET",
    "name": "Doomed Yeti",
    "mint": "6A3hsaPC4rjgdnk9X6HFbqmzBJ3bFcrpVVVgm4KWpump",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4015,7 +4037,7 @@
    "symbol": "Giferator",
    "name": "maddenGIFERATOR",
    "mint": "BXbp292avg4sYywfLRj8XoKyfcyXaH4HnpBGxCs8SpMM",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": -0.4,
    "buys": 3,
    "sells": 3,
