@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:46:20Z",
+ "updated": "2026-12-09T10:46:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1378,
+  "flagged": 1379,
   "checked": 0,
   "filtered": 0,
-  "lines": 2532,
+  "lines": 2534,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SPCX",
-   "why": "snipe",
-   "t": "2026-12-09T10:42:33Z"
-  },
   {
    "coin": "NTT",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "ABUSE",
    "why": "snipe",
    "t": "2026-12-09T10:46:20Z"
+  },
+  {
+   "coin": "SANTAHAT",
+   "why": "snipe",
+   "t": "2026-12-09T10:46:30Z"
   }
  ],
  "curve": [
-  [
-   1796777160,
-   48.9
-  ],
   [
    1796777220,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796813127,
    48.9
+  ],
+  [
+   1796813187,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T09:47:57Z",
-   "time": "10:47:57",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.6 a minute · 0 watched · 22 rejected (mayhem mode 13, serial launcher 5, snipe not bought: only to size 3)",
-   "n": 2333
-  },
-  {
-   "t": "2026-12-09T09:48:58Z",
-   "time": "10:48:58",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.4 a minute · 0 watched · 16 rejected (mayhem mode 10, serial launcher 4, snipe not bought: only to size 1)",
-   "n": 2334
-  },
   {
    "t": "2026-12-09T09:49:08Z",
    "time": "10:49:08",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2532
+  },
+  {
+   "t": "2026-12-09T10:46:29Z",
+   "time": "11:46:29",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.8 a minute · 1 watched · 16 rejected (snipe not bought: only to size 7, mayhem mode 5, serial launcher 4) · closest SANTAHAT: no curve reading yet",
+   "n": 2533
+  },
+  {
+   "t": "2026-12-09T10:46:30Z",
+   "time": "11:46:30",
+   "agent": "SCANNER",
+   "coin": "SANTAHAT",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 3.3 SOL in · +20% since the create · mcap 45 SOL",
+   "n": 2534
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 39 watched · ws off · odd curve readings 1279 (287 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1279 (287 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,15 +4531,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 857,
-    "last_event_age_s": 1.4,
+    "events": 858,
+    "last_event_age_s": 24.7,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14575,
+    "events": 14618,
     "last_event_age_s": 0.6,
     "errors": 10,
     "last_error": "timeout after 5 s"
@@ -4547,8 +4547,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 486,
-    "last_event_age_s": 1.4,
+    "events": 487,
+    "last_event_age_s": 24.6,
     "errors": 40,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4563,7 +4563,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 11,
+  "followed": 10,
   "odd_readings": 1279,
   "odd_coins": 287
  },
@@ -4612,27 +4612,45 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10911,
+   "sent": 10946,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10911,
+   "sent": 10946,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SANTAHAT",
+   "name": "Pump Quantum Santa Hat",
+   "mint": "CxAY3wtg8oZH7riUF5ZBVV1mnyFMexSoVvLUwEMQpump",
+   "age_s": 24,
+   "sol_in": 0.11,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 0.7,
+   "mcap_sol": 38.2,
+   "dev_pct": 15.2,
+   "big_sell": 2.22,
+   "x": "https://x.com/pumpcoge",
+   "tg": "https://t.me/pumpcoge",
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ABUSE",
    "name": "OG 12H AGO, SO VIRALLL",
    "mint": "Mcy6nS7maavETiSNNj85pJCzpRdc4N8wyWpSyGypump",
-   "age_s": 1,
-   "sol_in": 0.0,
+   "age_s": 34,
+   "sol_in": -0.0,
    "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "sells": 1,
+   "rise_pct": -0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
@@ -4646,11 +4664,11 @@
    "symbol": "ABUSE",
    "name": "OG 12H AGO, SO VIRALLL",
    "mint": "HbjxRdGTVwyk21LZaggz6LDNtBUp5e6Hw4BpMULPpump",
-   "age_s": 1,
-   "sol_in": 0.0,
+   "age_s": 34,
+   "sol_in": -0.0,
    "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
+   "sells": 1,
+   "rise_pct": -0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
@@ -4664,12 +4682,12 @@
    "symbol": "Quno",
    "name": "Quno",
    "mint": "2nvfDvSNyyAKBDAPX8LS3mCtHdKAUFwoVSgT3ctgop46",
-   "age_s": 10,
-   "sol_in": 4.76,
+   "age_s": 43,
+   "sol_in": 0.7,
    "buys": 2,
-   "sells": 3,
-   "rise_pct": 34.2,
-   "mcap_sol": 37.5,
+   "sells": 8,
+   "rise_pct": 4.8,
+   "mcap_sol": 29.3,
    "dev_pct": 0.0,
    "big_sell": 1.49,
    "x": false,
@@ -4682,7 +4700,7 @@
    "symbol": "GОONLESS",
    "name": "Gоonless",
    "mint": "Ayrrqm5rmN9jNkqFYh7yemht8cF2pmGeFnAEH4cYkg5c",
-   "age_s": 19,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4700,7 +4718,7 @@
    "symbol": "GTA6",
    "name": "GTA VI",
    "mint": "FG6kcteTwyk4Fp4Q5J82VHJZym8WBoqxrSQicsHPvJd6",
-   "age_s": 25,
+   "age_s": 58,
    "sol_in": 1.05,
    "buys": 2,
    "sells": 0,
@@ -4718,14 +4736,14 @@
    "symbol": "GОONLESS",
    "name": "Gоonless",
    "mint": "26EphzyRgFGGo91QZH721nwUF4nxVJQWJB3xNvVepump",
-   "age_s": 26,
-   "sol_in": -2.39,
+   "age_s": 59,
+   "sol_in": -3.41,
    "buys": 4,
-   "sells": 11,
-   "rise_pct": -13.8,
-   "mcap_sol": 29.9,
+   "sells": 12,
+   "rise_pct": -19.4,
+   "mcap_sol": 28.0,
    "dev_pct": 11.0,
-   "big_sell": 0.93,
+   "big_sell": 1.02,
    "x": "https://x.com/thedevvvor/status/2130614910769910140",
    "tg": false,
    "web": "https://www.reddit.com/r/whenthe/comments/1yfh8yo/did_they_not_learn_from_what_happened_to_tumblr/",
@@ -4736,7 +4754,7 @@
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "3WZY4mPPN6PJdhFugxQzyJTt5xzQ8rFXJpM4nM3cpump",
-   "age_s": 64,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4754,7 +4772,7 @@
    "symbol": "i/acc",
    "name": "Intelligence Accelerationism",
    "mint": "9oZGpgScCrf3Asfb4wqUL1pW9hbZrw1yHuLwVSVNfufj",
-   "age_s": 71,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4772,7 +4790,7 @@
    "symbol": "QPASS",
    "name": "Quantum Passport",
    "mint": "ePBMHFLNw6u592UN4XUpQ415eNewcsn27BVRBmupump",
-   "age_s": 82,
+   "age_s": 115,
    "sol_in": -0.41,
    "buys": 13,
    "sells": 22,
@@ -4790,7 +4808,7 @@
    "symbol": "KYOKA",
    "name": "京香 OG 9 MONTHS OLD",
    "mint": "4wwaQVPEbGweAx2NgwxW54vvGTGxfxmHjUUT4hcXb3rp",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4808,7 +4826,7 @@
    "symbol": "Bunny",
    "name": "Bad Bunny",
    "mint": "5Zoq4Hu1sHs2icW4buA1s799tm1RZkur5LcCak19cNL1",
-   "age_s": 121,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4826,14 +4844,14 @@
    "symbol": "Bunny",
    "name": "Bad Bunny",
    "mint": "4dmN7N413nA1JNMULv6qJ6UTP1sG8sBDxD7NU3g1tVYt",
-   "age_s": 133,
-   "sol_in": 9.15,
-   "buys": 44,
-   "sells": 28,
-   "rise_pct": 54.1,
-   "mcap_sol": 68.8,
+   "age_s": 166,
+   "sol_in": -2.1,
+   "buys": 49,
+   "sells": 40,
+   "rise_pct": -10.8,
+   "mcap_sol": 39.8,
    "dev_pct": 22.4,
-   "big_sell": 1.83,
+   "big_sell": 4.14,
    "x": "https://x.com/MarioPrezldente/status/2130614459731521652",
    "tg": false,
    "web": "https://www.instagram.com/p/DguY8clpGJ0/",
@@ -4844,7 +4862,7 @@
    "symbol": "Pumpers",
    "name": "Pumpers",
    "mint": "6Ymy8Zzrynk4EqDoejgatxj2fCAW1HdNa9gUWmReU5v9",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4857,60 +4875,6 @@
    "web": false,
    "status": "rejected: serial launcher: 5 more coins in 60 min",
    "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "NEBB",
-   "name": "Not Employed Buying Bitcoin",
-   "mint": "DygdsUicNUxWvcMWvMjWmcQfMRXbBu2XwYJqbQBB3x3m",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Dogemas",
-   "name": "Dogesmas",
-   "mint": "HpFLhf88MLaJQ88myQsNQDzUVqmoQ15CcrPRoTFLpump",
-   "age_s": 154,
-   "sol_in": -4.01,
-   "buys": 11,
-   "sells": 19,
-   "rise_pct": -21.6,
-   "mcap_sol": 29.7,
-   "dev_pct": 15.2,
-   "big_sell": 4.65,
-   "x": "https://x.com/DogemasFUN/status/2130613975557579133?s=20",
-   "tg": false,
-   "web": "https://x.com/DogemasFUN",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "NEBB",
-   "name": "Not Employed Buying Bitcoin",
-   "mint": "D76dKLfyebajrGsyJSYAmahsuBAHvoicR1Uqm8dSGQ2j",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Jamesbonderr67/status/2130614207947088162",
-   "tg": false,
-   "web": "https://bitcointalk.org/index.php?topic=2030041.0",
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
