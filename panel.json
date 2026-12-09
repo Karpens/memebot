@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:05:23Z",
+ "updated": "2026-12-09T19:05:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2542,
+  "flagged": 2543,
   "checked": 0,
   "filtered": 0,
-  "lines": 4594,
+  "lines": 4595,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HNDL",
-   "why": "snipe",
-   "t": "2026-12-09T19:01:09Z"
-  },
   {
    "coin": "run",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "HIKE",
    "why": "snipe",
    "t": "2026-12-09T19:04:28Z"
+  },
+  {
+   "coin": "UNEMPLOYED",
+   "why": "snipe",
+   "t": "2026-12-09T19:05:26Z"
   }
  ],
  "curve": [
-  [
-   1796807127,
-   48.9
-  ],
   [
    1796807187,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796843089,
    48.9
+  ],
+  [
+   1796843149,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T18:19:22Z",
-   "time": "19:19:22",
-   "agent": "SCANNER",
-   "coin": "MLBBARS",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 4395
-  },
   {
    "t": "2026-12-09T18:19:26Z",
    "time": "19:19:26",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 9.0 a minute · 0 watched · 22 rejected (mayhem mode 7, serial launcher 6, snipe not bought: only to size 5)",
    "n": 4594
+  },
+  {
+   "t": "2026-12-09T19:05:26Z",
+   "time": "20:05:26",
+   "agent": "SCANNER",
+   "coin": "UNEMPLOYED",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 4595
   }
  ],
  "nights": [
@@ -4534,24 +4534,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2536,
-    "last_event_age_s": 29.2,
+    "events": 2538,
+    "last_event_age_s": 10.1,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 42634,
-    "last_event_age_s": 0.9,
+    "events": 42661,
+    "last_event_age_s": 3.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1572,
-    "last_event_age_s": 29.0,
+    "events": 1573,
+    "last_event_age_s": 25.2,
     "errors": 143,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4564,7 +4564,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 8.4,
+  "creates_per_min": 7.4,
   "watching": 0,
   "followed": 8,
   "odd_readings": 3984,
@@ -4615,28 +4615,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21045,
+   "sent": 21075,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21044,
+   "sent": 21074,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "dog",
+   "name": "dog coin",
+   "mint": "8FNKSZ5kcHj8BqNYM3ocVdA9rtr2s3vj6fju7HuUdSnH",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "UNEMPLOYED",
+   "name": "UNEMPLOYED",
+   "mint": "Ek9JxV32A7SBfpGXWvJTJJThdT4KXa4aGEVipx15pump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/unemployedotcom",
+   "tg": false,
+   "web": "https://unemployedcorp.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "TUGI",
    "name": "the gambling retard",
    "mint": "Dc4dpc22NdBEwvPdbzXMhntwBSkot7zABwqnBzKp5hfp",
-   "age_s": 29,
-   "sol_in": -9.54,
+   "age_s": 57,
+   "sol_in": -9.58,
    "buys": 3,
-   "sells": 9,
-   "rise_pct": -40.4,
-   "mcap_sol": 32.5,
+   "sells": 10,
+   "rise_pct": -40.5,
+   "mcap_sol": 32.4,
    "dev_pct": 30.5,
    "big_sell": 4.03,
    "x": "https://x.com/intelligentdog9/status/2130740485824057547",
@@ -4649,7 +4685,7 @@
    "symbol": "?",
    "name": "",
    "mint": "9xdnuE5EPYAak3n3dKV1fQginDqUBrGGNbSurpSipshV",
-   "age_s": 30,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4667,7 +4703,7 @@
    "symbol": "DOGS",
    "name": "Dogs",
    "mint": "8dR519cWpMnKQtGeLHCckvQ5QBj75bKG43VBSTGLehsR",
-   "age_s": 34,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4685,7 +4721,7 @@
    "symbol": "DOGS",
    "name": "Dogs",
    "mint": "6oiGfcsi9f1fU6a8ShGRT9hVfbQupWShUEF3VcBipump",
-   "age_s": 39,
+   "age_s": 67,
    "sol_in": 0.99,
    "buys": 3,
    "sells": 1,
@@ -4703,7 +4739,7 @@
    "symbol": "HIKE",
    "name": "Warsh Hikes Again",
    "mint": "bhJ4GCSvciu2Z5erm9bzTcRqsHUsDnAQKEDmxDXpump",
-   "age_s": 55,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4721,7 +4757,7 @@
    "symbol": "MONTY",
    "name": "Montycoin",
    "mint": "8LgNxxsX4n8AAmdwffDeQrjksDAPLeFdmzhFL4ioxLLR",
-   "age_s": 66,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4739,7 +4775,7 @@
    "symbol": "?",
    "name": "",
    "mint": "3AYyp7zmGJqGDbWFgqfQtypKT29Mmn4dufpPB3kzpfGi",
-   "age_s": 69,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4757,7 +4793,7 @@
    "symbol": "SLEIGH",
    "name": "ELONS SLEIGH",
    "mint": "A5ecnMvnb4pTucdFKQhneiVEzN3q3y2rghtQe1CLpump",
-   "age_s": 77,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4775,14 +4811,14 @@
    "symbol": "Q4UM",
    "name": "Q4 UNEMPLOYMENT MAXXING",
    "mint": "6XPRGr7em1vdsNHaEjBCZmE6aJZ61SNw7ZwtoEP8pump",
-   "age_s": 83,
-   "sol_in": 0.0,
+   "age_s": 111,
+   "sol_in": -0.2,
    "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
+   "sells": 1,
+   "rise_pct": -1.3,
+   "mcap_sol": 28.0,
    "dev_pct": 0.7,
-   "big_sell": 0.0,
+   "big_sell": 0.2,
    "x": "https://x.com/CGTNEurope/status/2130739379744211014?s=20",
    "tg": false,
    "web": false,
@@ -4793,7 +4829,7 @@
    "symbol": "STNDBYE",
    "name": "STDNBYE",
    "mint": "3rFZ8rTHnD1Uz5pdt4LjkMYJAMpkBEnbidvNtoRYEf7F",
-   "age_s": 102,
+   "age_s": 130,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4811,7 +4847,7 @@
    "symbol": "Milton",
    "name": "Milton",
    "mint": "8MM65zVZEmpGny7AGpeKEZ941iVrMUwRQ4xjmLgupump",
-   "age_s": 103,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 1,
@@ -4829,7 +4865,7 @@
    "symbol": "FED",
    "name": "Federal Economic Department",
    "mint": "HUgZunKKz6jweNfJhZjFf73vmAk4ekpJpTPMbDXcpump",
-   "age_s": 116,
+   "age_s": 144,
    "sol_in": 1.99,
    "buys": 3,
    "sells": 1,
@@ -4847,7 +4883,7 @@
    "symbol": "67pigeon",
    "name": "67pigeon",
    "mint": "FgwjgxJa11PanTsHKxMoZRVkcir1MWcQsF8DxxWNxKeq",
-   "age_s": 128,
+   "age_s": 156,
    "sol_in": -7.85,
    "buys": 2,
    "sells": 7,
@@ -4865,7 +4901,7 @@
    "symbol": "67pigeon",
    "name": "67pigeon",
    "mint": "3JEYBRzDsCa5QAU9FFodK1PcdKkeB9UaK4WTVLhBBFu7",
-   "age_s": 134,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4878,78 +4914,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "orange man",
-   "name": "orange",
-   "mint": "BzYAkivTx4iLv9TdGWzreodfTteBhZ7wwE1UdEk6pump",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "STNDBYE",
-   "name": "STDNBYE",
-   "mint": "HaCjHy4b8xdiSfhsKAHvChXZL5YcUCwaPkHyu1RsEAJ4",
-   "age_s": 167,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "AU79",
-   "name": "UNITED GOLD RESERVE",
-   "mint": "HaP8RwbznRgzr4ceRmL8qhBiqYbQB3WruAwczHGEHYnL",
-   "age_s": 175,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 53.7,
-   "dev_pct": 29.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "SNOWBULLSS",
-   "name": "SNOWBULLSS",
-   "mint": "HiywxcDYY5pKgRB5MbzdGV5YagZK5xBmgyYQzbgQpump",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
