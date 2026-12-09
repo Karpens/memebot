@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:55:27Z",
+ "updated": "2026-12-09T19:56:01Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2681,
+  "flagged": 2682,
   "checked": 0,
   "filtered": 0,
-  "lines": 4823,
+  "lines": 4824,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GRIZZ",
-   "why": "snipe",
-   "t": "2026-12-09T19:48:45Z"
-  },
   {
    "coin": "WARSH",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Prime",
    "why": "snipe",
    "t": "2026-12-09T19:54:08Z"
+  },
+  {
+   "coin": "VLX",
+   "why": "snipe",
+   "t": "2026-12-09T19:55:35Z"
   }
  ],
  "curve": [
@@ -2480,15 +2480,6 @@
   {
    "t": "2026-12-09T19:16:09Z",
    "time": "20:16:09",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 4624
-  },
-  {
-   "t": "2026-12-09T19:16:09Z",
-   "time": "20:16:09",
    "agent": "LOGGER",
    "coin": null,
    "action": "tape",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 3.4 a minute · 0 watched · 11 rejected (serial launcher 5, snipe not bought: only to size 3, mayhem mode 3)",
    "n": 4823
+  },
+  {
+   "t": "2026-12-09T19:55:35Z",
+   "time": "20:55:35",
+   "agent": "SCANNER",
+   "coin": "VLX",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.3 SOL in · +2% since the create · mcap 39 SOL",
+   "n": 4824
   }
  ],
  "nights": [
@@ -4520,7 +4520,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 4074 (604 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 4074 (604 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4528,24 +4528,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 357,
-    "last_event_age_s": 31.3,
+    "events": 359,
+    "last_event_age_s": 25.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2696,
-    "last_event_age_s": 1.5,
+    "events": 2722,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 266,
-    "last_event_age_s": 37.3,
+    "events": 267,
+    "last_event_age_s": 25.6,
     "errors": 9,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4560,7 +4560,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 4074,
   "odd_coins": 604
  },
@@ -4609,23 +4609,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2509,
+   "sent": 2545,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2510,
+   "sent": 2546,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "VLX",
+   "name": "Valorix",
+   "mint": "FhkiWnxbiaapADPkcAaYNv68w8x7tLtghy7Jdqjvpump",
+   "age_s": 25,
+   "sol_in": 0.29,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 1.7,
+   "mcap_sol": 38.7,
+   "dev_pct": 15.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BPCATE",
+   "name": "Looksmax CATE",
+   "mint": "GMzbhaEKSp8AFCJsbijUws4S6aEGk5KiZq5fw8Czpump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "JITTER",
    "name": "Espresso Hamster",
    "mint": "8kev7ciseNS6DJmxRA4DfxjR5HqKvaiCPNXCiYsrpump",
-   "age_s": 31,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,7 +4679,7 @@
    "symbol": "QUBO",
    "name": "Quant bomber",
    "mint": "v3yZRAsoWi63MMhiqr8nZa43D9fGqmgCCYouic8pump",
-   "age_s": 37,
+   "age_s": 71,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4661,7 +4697,7 @@
    "symbol": "ANT",
    "name": "ANTHROPIC",
    "mint": "AkUAJvbhREKxVTmofE55Uae3RDznbQ8ZZzxjC4xRpump",
-   "age_s": 41,
+   "age_s": 75,
    "sol_in": 0.04,
    "buys": 1,
    "sells": 0,
@@ -4679,7 +4715,7 @@
    "symbol": "BetOnBlak",
    "name": "BetOnBlack",
    "mint": "J4r2VhqSDBfFQDGi8QvkRnVTBbuMAwv6g8Sy7P1epump",
-   "age_s": 63,
+   "age_s": 97,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4697,7 +4733,7 @@
    "symbol": "Prime",
    "name": "Prime Cipher",
    "mint": "5ZW2Vi2kcnKEGutLD8ppJhDMWGtoAr7X8jJM8bE2pump",
-   "age_s": 79,
+   "age_s": 113,
    "sol_in": -1.87,
    "buys": 0,
    "sells": 2,
@@ -4715,7 +4751,7 @@
    "symbol": "STILL",
    "name": "Still Here",
    "mint": "D65dy3r7G8f6JH8vkB4KN6ew8PHSaB8jLMfJEBwtpump",
-   "age_s": 83,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4769,7 @@
    "symbol": "CHAIR1",
    "name": "Chair Force One",
    "mint": "3CVpd8SASJe6E2c8SdV3WDABSnKwrHVW3dWj3kKFCLJE",
-   "age_s": 86,
+   "age_s": 120,
    "sol_in": -0.03,
    "buys": 0,
    "sells": 1,
@@ -4751,7 +4787,7 @@
    "symbol": "CHAIR1",
    "name": "Chair Force One",
    "mint": "BXqHXPRvZHog38gKgWdywZQbrfo2Q4fGMuEvbR5TQ6HL",
-   "age_s": 122,
+   "age_s": 156,
    "sol_in": -0.03,
    "buys": 1,
    "sells": 2,
@@ -4769,7 +4805,7 @@
    "symbol": "Ligla",
    "name": "Ligla",
    "mint": "LigLxMBnoZ2LgNDWeQvrbP48qzN7aKC4esqTpFzQiRs",
-   "age_s": 135,
+   "age_s": 169,
    "sol_in": -2.14,
    "buys": 9,
    "sells": 8,
@@ -4787,7 +4823,7 @@
    "symbol": "CANT",
    "name": "I CANT TRADE",
    "mint": "BnReVfknj7WhWnLX3yyjM5MsTq4LcNndHB3e6KtYhgqi",
-   "age_s": 137,
+   "age_s": 171,
    "sol_in": -4.93,
    "buys": 1,
    "sells": 3,
@@ -4800,24 +4836,6 @@
    "web": "https://x.com/uncquant/status/2130752622198210867",
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "FERAL",
-   "name": "Feral Raccoon",
-   "mint": "Gg7FoDVVGvgxU11ZjAuBiLyQnLAZ4knbQ8CVy2vzpump",
-   "age_s": 148,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
