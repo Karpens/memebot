@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:52:50Z",
+ "updated": "2026-12-09T19:53:22Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2678,
+  "flagged": 2679,
   "checked": 0,
   "filtered": 0,
-  "lines": 4816,
+  "lines": 4819,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Non-Coin",
-   "why": "snipe",
-   "t": "2026-12-09T19:48:19Z"
-  },
   {
    "coin": "PERPETUAL",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "TUGI",
    "why": "snipe",
    "t": "2026-12-09T19:50:43Z"
+  },
+  {
+   "coin": "Ligla",
+   "why": "snipe",
+   "t": "2026-12-09T19:53:12Z"
   }
  ],
  "curve": [
-  [
-   1796809947,
-   48.9
-  ],
   [
    1796810007,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796845929,
    48.9
+  ],
+  [
+   1796845989,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T19:10:55Z",
-   "time": "20:10:55",
-   "agent": "RISK",
-   "coin": "FIAT",
-   "action": "skip",
-   "text": "no entry: last 5 min of this job: no new entries (the next job takes over)",
-   "n": 4617
-  },
-  {
-   "t": "2026-12-09T19:11:05Z",
-   "time": "20:11:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 16 rejected (snipe not bought: only to size 6, serial launcher 4, mayhem mode 3)",
-   "n": 4618
-  },
-  {
-   "t": "2026-12-09T19:12:06Z",
-   "time": "20:12:06",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.4 a minute · 0 watched · 15 rejected (snipe not bought: only to size 5, snipe not bought: last min of th 4, serial launcher 2)",
-   "n": 4619
-  },
   {
    "t": "2026-12-09T19:13:06Z",
    "time": "20:13:06",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 7.6 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 5)",
    "n": 4816
+  },
+  {
+   "t": "2026-12-09T19:53:07Z",
+   "time": "20:53:07",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 6.0 a minute · 0 watched · 7 rejected (serial launcher 4, snipe not bought: only to size 2, mayhem mode 1)",
+   "n": 4817
+  },
+  {
+   "t": "2026-12-09T19:53:12Z",
+   "time": "20:53:12",
+   "agent": "SCANNER",
+   "coin": "Ligla",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 2.9 SOL in · +19% since the create · mcap 38 SOL",
+   "n": 4818
+  },
+  {
+   "t": "2026-12-09T19:53:12Z",
+   "time": "20:53:12",
+   "agent": "SIZER",
+   "coin": "Ligla",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 4819
   }
  ],
  "nights": [
@@ -4528,24 +4528,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 346,
-    "last_event_age_s": 47.1,
+    "events": 349,
+    "last_event_age_s": 10.1,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2546,
-    "last_event_age_s": 0.5,
+    "events": 2575,
+    "last_event_age_s": 1.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 258,
-    "last_event_age_s": 46.9,
+    "events": 260,
+    "last_event_age_s": 9.9,
     "errors": 9,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4558,9 +4558,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.6,
+  "creates_per_min": 5.4,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 4074,
   "odd_coins": 604
  },
@@ -4609,28 +4609,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2342,
+   "sent": 2376,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2343,
+   "sent": 2377,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Ligla",
+   "name": "Ligla",
+   "mint": "LigLxMBnoZ2LgNDWeQvrbP48qzN7aKC4esqTpFzQiRs",
+   "age_s": 10,
+   "sol_in": 7.0,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 48.3,
+   "mcap_sol": 47.7,
+   "dev_pct": 7.2,
+   "big_sell": 1.58,
+   "x": "https://x.com/liglaxyz",
+   "tg": "https://t.me/ligla_sol",
+   "web": "https://liglatoken.io",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "CANT",
+   "name": "I CANT TRADE",
+   "mint": "BnReVfknj7WhWnLX3yyjM5MsTq4LcNndHB3e6KtYhgqi",
+   "age_s": 12,
+   "sol_in": -4.32,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -23.2,
+   "mcap_sol": 29.1,
+   "dev_pct": 15.2,
+   "big_sell": 7.78,
+   "x": "https://x.com/uncquant/status/2130752622198210867",
+   "tg": false,
+   "web": "https://x.com/uncquant/status/2130752622198210867",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "FERAL",
+   "name": "Feral Raccoon",
+   "mint": "Gg7FoDVVGvgxU11ZjAuBiLyQnLAZ4knbQ8CVy2vzpump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "TUGI",
    "name": "tugi",
    "mint": "DqaL7GFBhSie7W8BCNoyXiJRQHDEni56rqhdk1PQ5jUR",
-   "age_s": 47,
-   "sol_in": -6.93,
-   "buys": 1,
+   "age_s": 79,
+   "sol_in": -6.61,
+   "buys": 2,
    "sells": 2,
-   "rise_pct": -34.0,
-   "mcap_sol": 28.0,
+   "rise_pct": -32.6,
+   "mcap_sol": 28.6,
    "dev_pct": 20.1,
    "big_sell": 7.1,
    "x": "https://x.com/intelligentdog9/status/2130752351157756098",
@@ -4643,7 +4697,7 @@
    "symbol": "McAfee",
    "name": "doc is real",
    "mint": "AoeN4Ro8C2mYwYgpLyVwRNfSVebTH5ijyZ4f56xSpump",
-   "age_s": 86,
+   "age_s": 118,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4661,7 +4715,7 @@
    "symbol": "McAfee",
    "name": "doc is real",
    "mint": "ESnBoEwmr5L9RsoSddqUbuLKyvHfbQ1o4wh5RGFppump",
-   "age_s": 87,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4733,7 @@
    "symbol": "NEEGY",
    "name": "NEEGY",
    "mint": "4aryhALa1meExEbyhQqvujo9eA6GQVvRFWqqL6JFpump",
-   "age_s": 120,
+   "age_s": 152,
    "sol_in": -0.99,
    "buys": 0,
    "sells": 1,
@@ -4697,7 +4751,7 @@
    "symbol": "TUGI",
    "name": "Tugi",
    "mint": "71ELcXs575iWcisQKX2AymkQFkBc4g1rW5h88scks8wf",
-   "age_s": 127,
+   "age_s": 159,
    "sol_in": -4.93,
    "buys": 1,
    "sells": 2,
@@ -4708,24 +4762,6 @@
    "x": "https://x.com/i/status/2130751633843749206",
    "tg": false,
    "web": "https://trade.padre.gg/rk/moneyonsol",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PUMBA",
-   "name": "Two Face Pumba",
-   "mint": "DShAvxbSUqKV2AhfBobofoVyck5XviU2EBFC9qKUpump",
-   "age_s": 149,
-   "sol_in": 0.81,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 5.5,
-   "mcap_sol": 29.6,
-   "dev_pct": 0.3,
-   "big_sell": 0.03,
-   "x": "https://x.com/NatureClips01/status/2130431225324347591",
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
