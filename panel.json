@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:12:24Z",
+ "updated": "2026-12-09T08:12:52Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1146,
+  "flagged": 1147,
   "checked": 0,
   "filtered": 0,
-  "lines": 2087,
+  "lines": 2088,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "HUSH",
-   "why": "snipe",
-   "t": "2026-12-09T08:07:50Z"
-  },
   {
    "coin": "FUBUKI",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "VEVOA",
    "why": "snipe",
    "t": "2026-12-09T08:12:02Z"
+  },
+  {
+   "coin": "UPSETA",
+   "why": "snipe",
+   "t": "2026-12-09T08:12:35Z"
   }
  ],
  "curve": [
@@ -2277,6 +2277,10 @@
   [
    1796803887,
    48.9
+  ],
+  [
+   1796803947,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2285,15 +2289,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T07:05:43Z",
-   "time": "08:05:43",
-   "agent": "SCANNER",
-   "coin": "VIRGIN",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
-   "n": 1888
-  },
   {
    "t": "2026-12-09T07:05:58Z",
    "time": "08:05:58",
@@ -4084,6 +4079,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
    "n": 2087
+  },
+  {
+   "t": "2026-12-09T08:12:35Z",
+   "time": "09:12:35",
+   "agent": "SCANNER",
+   "coin": "UPSETA",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 2088
   }
  ],
  "nights": [
@@ -4328,7 +4332,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 958 (259 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 958 (259 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4336,24 +4340,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 87,
-    "last_event_age_s": 23.0,
+    "events": 88,
+    "last_event_age_s": 18.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1039,
-    "last_event_age_s": 0.4,
+    "events": 1070,
+    "last_event_age_s": 1.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 48,
-    "last_event_age_s": 21.4,
+    "events": 49,
+    "last_event_age_s": 16.8,
     "errors": 1,
     "last_error": "example.com: HTTP 404"
    }
@@ -4366,9 +4370,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 958,
   "odd_coins": 259
  },
@@ -4417,27 +4421,45 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1083,
+   "sent": 1112,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1083,
+   "sent": 1112,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "UPSETA",
+   "name": "Villa Upset",
+   "mint": "7gNfbSRPB8TkFAQuZVesrSUThgB5t5ULq92fwUi2pump",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://www.theguardian.com/football/live/2026/dec/08/manchester-united-rb-leipzig-aston-villa-psg-champions-league-live?mint=",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "VEVOA",
    "name": "Vevo Sign-Off",
    "mint": "67ztg45EDn8iNnTTATufnvUrHu53jyaVuc3WEqWLpump",
-   "age_s": 22,
-   "sol_in": 0.27,
-   "buys": 3,
+   "age_s": 50,
+   "sol_in": 0.29,
+   "buys": 4,
    "sells": 1,
-   "rise_pct": 1.8,
+   "rise_pct": 1.9,
    "mcap_sol": 30.4,
    "dev_pct": 3.4,
    "big_sell": 0.03,
@@ -4451,14 +4473,14 @@
    "symbol": "FNXmas",
    "name": "Rebell Yell Feliz Navidad",
    "mint": "Fpiwdi3dLEurcX25KjYvmKFGshdmb9WzHQECwJsdpump",
-   "age_s": 30,
-   "sol_in": 0.05,
+   "age_s": 58,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.1,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.05,
    "x": "https://x.com/bebuchi00/status/2130572710111772924?a=Ggre-dUxSfJ7GY5FJK4&s=20",
    "tg": false,
    "web": "https://x.com/bebuchi00/status/2130572710111772924?a=Ggre-dUxSfJ7GY5FJK4&s=20",
@@ -4469,10 +4491,10 @@
    "symbol": "XX",
    "name": "xx",
    "mint": "8QSi67ZWsRmDDRswiuY3QHdCYL9eg1rUYz3zukAVpump",
-   "age_s": 38,
+   "age_s": 66,
    "sol_in": -0.01,
-   "buys": 1,
-   "sells": 1,
+   "buys": 2,
+   "sells": 2,
    "rise_pct": -0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
@@ -4487,7 +4509,7 @@
    "symbol": "TWERKMOON",
    "name": "Twerking Moon",
    "mint": "EKWPZYy4MKU6eLxRuXijP6TbniyggLNphsbSkJLysuSh",
-   "age_s": 58,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4505,7 +4527,7 @@
    "symbol": "NANOA",
    "name": "Nano Banana 3",
    "mint": "EbWyAFxZQyEokoQSvQSdj3k173bKKsiQg6h6TRb8pump",
-   "age_s": 92,
+   "age_s": 120,
    "sol_in": -0.4,
    "buys": 2,
    "sells": 3,
@@ -4523,7 +4545,7 @@
    "symbol": "Retail",
    "name": "Retail",
    "mint": "GbAopx6f2NjBAimQ9vEhgoPuSTAHEmSBvy4ddWFJGg3e",
-   "age_s": 121,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4541,7 +4563,7 @@
    "symbol": "fg",
    "name": "falling guy",
    "mint": "Fsfvof1xnjBZe9mYpHhaneapmjDB7pqcQHxyxMobpump",
-   "age_s": 134,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4559,12 +4581,12 @@
    "symbol": "Mamdani",
    "name": "Official Zohran Mamdani",
    "mint": "6Th9XkbHi672NfmUUdRhm1zezCKL26X58TQh9q8kpump",
-   "age_s": 139,
-   "sol_in": 14.16,
-   "buys": 32,
-   "sells": 33,
-   "rise_pct": 83.6,
-   "mcap_sol": 90.7,
+   "age_s": 167,
+   "sol_in": 9.88,
+   "buys": 39,
+   "sells": 40,
+   "rise_pct": 55.7,
+   "mcap_sol": 76.9,
    "dev_pct": 26.6,
    "big_sell": 4.01,
    "x": "https://x.com/clashreport/status/2130574893209010505",
@@ -4572,24 +4594,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "fg",
-   "name": "falling guy",
-   "mint": "7DKa71NBmdab6aYVMkPkVmvrGfDkMQeK9FMsWR4wpump",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
