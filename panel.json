@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:24:34Z",
+ "updated": "2026-12-09T03:25:02Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 629,
+  "flagged": 630,
   "checked": 0,
   "filtered": 0,
-  "lines": 1159,
+  "lines": 1160,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MCINU",
-   "why": "snipe",
-   "t": "2026-12-09T03:19:11Z"
-  },
   {
    "coin": "SANTA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "THATELON",
    "why": "snipe",
    "t": "2026-12-09T03:24:33Z"
+  },
+  {
+   "coin": "POLAND",
+   "why": "snipe",
+   "t": "2026-12-09T03:24:51Z"
   }
  ],
  "curve": [
@@ -1137,15 +1137,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T02:24:15Z",
-   "time": "03:24:15",
-   "agent": "SCANNER",
-   "coin": "Xmas",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02449 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 591 odd readings from 177 coins tonight",
-   "n": 960
-  },
   {
    "t": "2026-12-09T02:24:20Z",
    "time": "03:24:20",
@@ -2936,6 +2927,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 1159
+  },
+  {
+   "t": "2026-12-09T03:24:51Z",
+   "time": "04:24:51",
+   "agent": "SCANNER",
+   "coin": "POLAND",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1160
   }
  ],
  "nights": [
@@ -3188,24 +3188,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 305,
-    "last_event_age_s": 0.8,
+    "events": 306,
+    "last_event_age_s": 11.0,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6222,
-    "last_event_age_s": 0.4,
+    "events": 6228,
+    "last_event_age_s": 5.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 199,
-    "last_event_age_s": 0.7,
+    "events": 200,
+    "last_event_age_s": 10.5,
     "errors": 9,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3218,7 +3218,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 4,
   "odd_readings": 647,
@@ -3269,28 +3269,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4435,
+   "sent": 4464,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4434,
+   "sent": 4463,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "THATELON",
-   "name": "That Elon Guy",
-   "mint": "BXTkVKh2kfGhT3g4UJ3Yk5qaTkaiFZdfU6YWGBjepump",
-   "age_s": 0,
+   "symbol": "POLAND",
+   "name": "Bison Poland",
+   "mint": "9Pn5ygXEB9ZpmYj6xXiHgz751KcyJeQbtUXNbD61jtMW",
+   "age_s": 11,
    "sol_in": 0.0,
-   "buys": 0,
+   "buys": 1,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.4,
+   "dev_pct": 0.8,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "THATELON",
+   "name": "That Elon Guy",
+   "mint": "BXTkVKh2kfGhT3g4UJ3Yk5qaTkaiFZdfU6YWGBjepump",
+   "age_s": 28,
+   "sol_in": 0.08,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.6,
+   "mcap_sol": 28.6,
    "dev_pct": 0.9,
    "big_sell": 0.0,
    "x": "https://x.com/elonmusk/status/2130122440768733588?a=KRHPqnWPQhEqvSo551U&s=20",
@@ -3303,7 +3321,7 @@
    "symbol": "NET",
    "name": "CloudFlare",
    "mint": "9BEaMkpYzKUuPkvYcqeLsrUPoT4KViZf8RMMgBqhpump",
-   "age_s": 96,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3321,7 +3339,7 @@
    "symbol": "?",
    "name": "",
    "mint": "JPLYseMGXtEGJYrkghstHSgB5g63Z2MbXqQq2UWpump",
-   "age_s": 107,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3339,7 +3357,7 @@
    "symbol": "startpup",
    "name": "startpup",
    "mint": "4C9nRfXWXiRHyQzb6i3iuDFYAbaQ3EQpgoojdy6epump",
-   "age_s": 109,
+   "age_s": 137,
    "sol_in": -0.36,
    "buys": 5,
    "sells": 14,
@@ -3357,7 +3375,7 @@
    "symbol": "BRUNO",
    "name": "All Inu",
    "mint": "G7nDYsCvHsVuzCa7PGWCFkbn7AZLJGud7ueJnMjwZRsu",
-   "age_s": 122,
+   "age_s": 150,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3375,7 +3393,7 @@
    "symbol": "EATETH",
    "name": "EAT ETH",
    "mint": "Fi1toPA6Ukb2iHHRwAm7P1p9Lu6gwXkqa7giN1k7pump",
-   "age_s": 129,
+   "age_s": 157,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3388,42 +3406,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "Barron",
-   "name": "Barron",
-   "mint": "5HR1ByDyu43brGFHcUgq6uDxjWXA7Z6qGQoCtSm2pump",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "OTTO",
-   "name": "Otto",
-   "mint": "4D1zWDgfDYazQ2yPCLoB8uxKUzV7uNcJ9gSpM1YZ6Lgc",
-   "age_s": 177,
-   "sol_in": 0.0,
-   "buys": 8,
-   "sells": 7,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/launchopsxyz",
-   "tg": false,
-   "web": "https://launch.launchops.xyz/t/e0701965-8eaf-4e95-acba-d082ca631c00",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
