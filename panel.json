@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:19:23Z",
+ "updated": "2026-12-09T13:19:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1665,
+  "flagged": 1666,
   "checked": 0,
   "filtered": 0,
-  "lines": 3070,
+  "lines": 3072,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Crack",
-   "why": "snipe",
-   "t": "2026-12-09T13:16:34Z"
-  },
   {
    "coin": "Rockstar",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "GTA6 Coin",
    "why": "snipe",
    "t": "2026-12-09T13:19:09Z"
+  },
+  {
+   "coin": "OILCRAFT",
+   "why": "snipe",
+   "t": "2026-12-09T13:19:32Z"
   }
  ],
  "curve": [
-  [
-   1796786348,
-   48.9
-  ],
   [
    1796786408,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796822307,
    48.9
+  ],
+  [
+   1796822367,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T12:29:20Z",
-   "time": "13:29:20",
-   "agent": "SCANNER",
-   "coin": "black",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.007112 is not 30 + real SOL 0.0003039 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1802 odd readings from 322 coins tonight",
-   "n": 2871
-  },
-  {
-   "t": "2026-12-09T12:29:23Z",
-   "time": "13:29:23",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.8 a minute · 0 watched · 17 rejected (serial launcher 11, snipe not bought: only to size 4, mayhem mode 1)",
-   "n": 2872
-  },
   {
    "t": "2026-12-09T12:30:13Z",
    "time": "13:30:13",
@@ -4276,6 +4258,24 @@
    "action": "migrate",
    "text": "migrated: the curve is complete (pump-amm)",
    "n": 3070
+  },
+  {
+   "t": "2026-12-09T13:19:32Z",
+   "time": "14:19:32",
+   "agent": "SCANNER",
+   "coin": "OILCRAFT",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 6.2 SOL in · +44% since the create · mcap 43 SOL",
+   "n": 3071
+  },
+  {
+   "t": "2026-12-09T13:19:47Z",
+   "time": "14:19:47",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 8, serial launcher 4)",
+   "n": 3072
   }
  ],
  "nights": [
@@ -4524,7 +4524,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 2171 (353 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 2171 (353 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4532,24 +4532,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1683,
-    "last_event_age_s": 14.4,
+    "events": 1685,
+    "last_event_age_s": 19.2,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 28703,
-    "last_event_age_s": 0.6,
+    "events": 28752,
+    "last_event_age_s": 0.5,
     "errors": 10,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 1103,
-    "last_event_age_s": 13.8,
+    "connected": true,
+    "events": 1105,
+    "last_event_age_s": 18.3,
     "errors": 94,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4564,7 +4564,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.6,
   "watching": 0,
-  "followed": 13,
+  "followed": 10,
   "odd_readings": 2171,
   "odd_coins": 353
  },
@@ -4613,28 +4613,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20683,
+   "sent": 20713,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20683,
+   "sent": 20713,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TICTACTOE",
+   "name": "TIC-TAC-TOE",
+   "mint": "CSKqxi7tfLxfGJ3nxyyLwaDa9SkEkuNwDJyQybCUE2Wc",
+   "age_s": 19,
+   "sol_in": 0.04,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 32.8,
+   "dev_pct": 8.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/pongonsoll/status/2130652625150328906?a=bBOCLVXv3qK9vbex9TM&s=46",
+   "tg": false,
+   "web": "https://tic-tac-toe-ai-62a.pages.dev/",
+   "status": "rejected: serial launcher: 26 more coins in 60 min",
+   "why": "serial launcher: 26 more coins in 60 min"
+  },
+  {
+   "symbol": "OILCRAFT",
+   "name": "Oilcraft",
+   "mint": "5iw4NPiwmELWz44yZgTnz4PeZtZmWHMRMgrDG3Enpump",
+   "age_s": 20,
+   "sol_in": -0.31,
+   "buys": 2,
+   "sells": 5,
+   "rise_pct": -2.0,
+   "mcap_sol": 29.3,
+   "dev_pct": 3.5,
+   "big_sell": 3.23,
+   "x": "https://x.com/oilcraftfun",
+   "tg": false,
+   "web": "https://www.oilcraft.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "GTA6 Coin",
    "name": "$GTA6 Coin Solana",
    "mint": "3un5mdQKH8Fa9Y3nPeBzS2yp9RYNGiTPPsrraeDWpump",
-   "age_s": 15,
-   "sol_in": 10.16,
-   "buys": 5,
+   "age_s": 43,
+   "sol_in": 10.19,
+   "buys": 6,
    "sells": 0,
-   "rise_pct": 79.2,
-   "mcap_sol": 50.1,
+   "rise_pct": 79.5,
+   "mcap_sol": 50.2,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/GTA_6_Sol",
@@ -4647,7 +4683,7 @@
    "symbol": "OFFTABLE",
    "name": "off the table",
    "mint": "FxWixBzk9JYfxoscskYScf1rQVN6neLNXb2jBRS2oVUd",
-   "age_s": 31,
+   "age_s": 59,
    "sol_in": -0.05,
    "buys": 0,
    "sells": 1,
@@ -4665,7 +4701,7 @@
    "symbol": "AVOIDCAT",
    "name": "Avoidant Cat",
    "mint": "9vX9RGeUHxfwoBZESxMnfQDew3b6JALpthPH37dapump",
-   "age_s": 83,
+   "age_s": 111,
    "sol_in": 0.17,
    "buys": 3,
    "sells": 2,
@@ -4683,11 +4719,11 @@
    "symbol": "STATRIO",
    "name": "Statrio",
    "mint": "sTATsTu6GyfpUSbMY5J6MPDScLpCKqqJwSQoHspWhv6",
-   "age_s": 98,
-   "sol_in": -0.76,
+   "age_s": 126,
+   "sol_in": -0.77,
    "buys": 7,
-   "sells": 12,
-   "rise_pct": -4.8,
+   "sells": 13,
+   "rise_pct": -4.9,
    "mcap_sol": 28.4,
    "dev_pct": 3.4,
    "big_sell": 4.97,
@@ -4701,12 +4737,12 @@
    "symbol": "ansemochio",
    "name": "ansemochio",
    "mint": "Fa5fYC1S3zHctyQWP6cgZ2XM3pfDsBKxtf83uu9Dpump",
-   "age_s": 109,
-   "sol_in": 25.46,
-   "buys": 26,
-   "sells": 19,
-   "rise_pct": 235.9,
-   "mcap_sol": 97.5,
+   "age_s": 137,
+   "sol_in": 24.74,
+   "buys": 30,
+   "sells": 25,
+   "rise_pct": 227.4,
+   "mcap_sol": 95.0,
    "dev_pct": 2.0,
    "big_sell": 2.77,
    "x": "https://x.com/ansemochio",
@@ -4719,7 +4755,7 @@
    "symbol": "MM2",
    "name": "MM2",
    "mint": "GMosPwQgXWfTMftzoEFg3CePx55hmiz3B1azmBuYNQ5j",
-   "age_s": 117,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4737,7 +4773,7 @@
    "symbol": "gae",
    "name": "개",
    "mint": "BT8FEE5jViGqLiy7MdHdhpokdwjqajwanRgDDarQpump",
-   "age_s": 136,
+   "age_s": 164,
    "sol_in": -4.72,
    "buys": 2,
    "sells": 8,
@@ -4755,7 +4791,7 @@
    "symbol": "Rockstar",
    "name": "Rockstar Games",
    "mint": "ExLQ69EsXr8bsJ75aPGyFdW7ytsKrNqssQTap355pump",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": 9.35,
    "buys": 7,
    "sells": 10,
@@ -4766,96 +4802,6 @@
    "x": "https://x.com/RockstarGames",
    "tg": false,
    "web": "https://www.rockstargames.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Inu",
-   "name": "犬",
-   "mint": "BN2gLtwerPGkNRqx9xncnbN9FkN1tgBw1kTQpkenDaFJ",
-   "age_s": 153,
-   "sol_in": -0.94,
-   "buys": 4,
-   "sells": 11,
-   "rise_pct": -5.9,
-   "mcap_sol": 28.4,
-   "dev_pct": 4.1,
-   "big_sell": 2.82,
-   "x": "https://x.com/nonanon124/status/2130652751071949284",
-   "tg": false,
-   "web": "https://x.com/dadchive/status/2130548555035410711",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "Crack",
-   "name": "Crackcoin",
-   "mint": "JDr6qHWPTaNYYSQoLbKwmxbBsYChWTkawxsjf4oog9mE",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/thealexmorgan15/status/2130651234797260932",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 25 more coins in 60 min",
-   "why": "serial launcher: 25 more coins in 60 min"
-  },
-  {
-   "symbol": "Crack",
-   "name": "Crackcoin",
-   "mint": "84BZwzhgtSNa8tAuaQNMTguGWHPHZXT6szDcuuMYSTdF",
-   "age_s": 170,
-   "sol_in": -0.28,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -1.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.0,
-   "big_sell": 0.75,
-   "x": "https://x.com/thealexmorgan15/status/2130651234797260932",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "GTA6 Coin",
-   "name": "$GTA6 Coin Solana",
-   "mint": "8AMxqvF8f8fiNUGMNCAxMXEA19hYQwHRYd5BBNMXpump",
-   "age_s": 173,
-   "sol_in": 0.47,
-   "buys": 9,
-   "sells": 5,
-   "rise_pct": 3.2,
-   "mcap_sol": 28.8,
-   "dev_pct": 0.0,
-   "big_sell": 9.88,
-   "x": "https://x.com/GTA_6_Sol",
-   "tg": "https://t.me/gta6coinsolanaCTO",
-   "web": "https://vicountdown.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TTTA",
-   "name": "Tic Tac Toe AI",
-   "mint": "9wb9pHiDGXfeFvcniLWMEjkgo94skxnU9U59tHiGpump",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 33.2,
-   "dev_pct": 8.8,
-   "big_sell": 0.0,
-   "x": "https://x.com/pongonsoll/status/2130652625150328906",
-   "tg": false,
-   "web": "https://tic-tac-toe-ai-62a.pages.dev",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
