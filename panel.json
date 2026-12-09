@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:37:10Z",
+ "updated": "2026-12-09T12:37:44Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1571,
+  "flagged": 1572,
   "checked": 0,
   "filtered": 0,
-  "lines": 2899,
+  "lines": 2901,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Rockstar",
-   "why": "snipe",
-   "t": "2026-12-09T12:32:31Z"
-  },
   {
    "coin": "AHE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "STANK",
    "why": "snipe",
    "t": "2026-12-09T12:36:59Z"
+  },
+  {
+   "coin": "Louvre",
+   "why": "snipe",
+   "t": "2026-12-09T12:37:36Z"
   }
  ],
  "curve": [
-  [
-   1796783828,
-   48.9
-  ],
   [
    1796783888,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796819787,
    48.9
+  ],
+  [
+   1796819847,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T11:38:55Z",
-   "time": "12:38:55",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, mayhem mode 4, serial launcher 2)",
-   "n": 2700
-  },
-  {
-   "t": "2026-12-09T11:39:10Z",
-   "time": "12:39:10",
-   "agent": "SCANNER",
-   "coin": "Gilbert",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.1 SOL in · +1% since the create · mcap 35 SOL",
-   "n": 2701
-  },
   {
    "t": "2026-12-09T11:39:52Z",
    "time": "12:39:52",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2899
+  },
+  {
+   "t": "2026-12-09T12:37:27Z",
+   "time": "13:37:27",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 6 rejected (serial launcher 3, snipe not bought: only to size 3)",
+   "n": 2900
+  },
+  {
+   "t": "2026-12-09T12:37:36Z",
+   "time": "13:37:36",
+   "agent": "SCANNER",
+   "coin": "Louvre",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 2901
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 51 watched · ws off · odd curve readings 1820 (328 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 1820 (328 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,15 +4531,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1446,
-    "last_event_age_s": 12.0,
+    "events": 1447,
+    "last_event_age_s": 8.7,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23460,
+    "events": 23512,
     "last_event_age_s": 0.4,
     "errors": 10,
     "last_error": "timeout after 5 s"
@@ -4547,8 +4547,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 896,
-    "last_event_age_s": 11.7,
+    "events": 897,
+    "last_event_age_s": 8.4,
     "errors": 69,
     "last_error": "qroot.fun: timeout after 2 s"
    }
@@ -4561,9 +4561,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 12,
+  "followed": 6,
   "odd_readings": 1820,
   "odd_coins": 328
  },
@@ -4612,28 +4612,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17988,
+   "sent": 18024,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17988,
+   "sent": 18024,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Louvre",
+   "name": "LT",
+   "mint": "928vfviRHL3N96K1Qc9annmvXgc5aTmjZTviDtqHpump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "STANK",
    "name": "stank",
    "mint": "Yup7jTg67WV4tkAPM7ByqHY5bL2ESkgsL5gLKvnpump",
-   "age_s": 11,
-   "sol_in": 21.66,
-   "buys": 6,
-   "sells": 6,
-   "rise_pct": 192.2,
-   "mcap_sol": 84.7,
+   "age_s": 45,
+   "sol_in": 29.97,
+   "buys": 23,
+   "sells": 17,
+   "rise_pct": 292.5,
+   "mcap_sol": 113.7,
    "dev_pct": 1.9,
    "big_sell": 4.46,
    "x": "https://x.com/stankmarkets/status/2130642812945236232",
@@ -4646,14 +4664,14 @@
    "symbol": "FRITAS",
    "name": "Papas Fritas",
    "mint": "8ns7TWNYvooHZfGRUMhJD3BtzbJTjeQJuVTztZ9UKWG7",
-   "age_s": 16,
-   "sol_in": -0.33,
+   "age_s": 50,
+   "sol_in": -2.18,
    "buys": 1,
-   "sells": 2,
-   "rise_pct": -2.0,
-   "mcap_sol": 32.1,
+   "sells": 4,
+   "rise_pct": -13.0,
+   "mcap_sol": 28.5,
    "dev_pct": 8.2,
-   "big_sell": 0.67,
+   "big_sell": 0.96,
    "x": "https://x.com/p0rsche777/status/2130642614739521648?s=46",
    "tg": false,
    "web": false,
@@ -4664,14 +4682,14 @@
    "symbol": "Rockstar",
    "name": "Rockstar Games",
    "mint": "FkA9ps5P9kEZUfamhFsYbjtCgqytEofwZ35WQgL7pump",
-   "age_s": 33,
-   "sol_in": 10.47,
-   "buys": 6,
-   "sells": 1,
-   "rise_pct": 82.0,
-   "mcap_sol": 50.9,
+   "age_s": 67,
+   "sol_in": 0.19,
+   "buys": 8,
+   "sells": 4,
+   "rise_pct": 1.2,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
-   "big_sell": 0.25,
+   "big_sell": 9.81,
    "x": "https://x.com/RockstarGames",
    "tg": false,
    "web": "https://www.rockstargames.com/",
@@ -4682,7 +4700,7 @@
    "symbol": "EMBER",
    "name": "Ember Nest",
    "mint": "69aaqvv3gyin2YPs82N5umw9cn1Hn3oakbV8BGXFYGEv",
-   "age_s": 101,
+   "age_s": 135,
    "sol_in": 0.01,
    "buys": 3,
    "sells": 0,
@@ -4700,12 +4718,12 @@
    "symbol": "QROOT",
    "name": "Qroot",
    "mint": "AxbgktWAFvRw61CZbBtsaazEw8WSYC2UZLJdYVWZviVZ",
-   "age_s": 114,
-   "sol_in": 7.91,
-   "buys": 9,
+   "age_s": 148,
+   "sol_in": 9.29,
+   "buys": 12,
    "sells": 13,
-   "rise_pct": 56.5,
-   "mcap_sol": 48.2,
+   "rise_pct": 67.8,
+   "mcap_sol": 51.7,
    "dev_pct": 5.0,
    "big_sell": 1.57,
    "x": false,
@@ -4713,132 +4731,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "cludfler",
-   "name": "cludfler",
-   "mint": "3HmkRKCQXWB2RyafJiWp4MKSsUtTgiyCUqiXPNQEX6LG",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/powl1339/status/2130641768584773683?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 9 more coins in 60 min",
-   "why": "serial launcher: 9 more coins in 60 min"
-  },
-  {
-   "symbol": "RobRun",
-   "name": "MECCACHAMELEON DEV BIGGESTGAMERN",
-   "mint": "9yfH3foQf7zr7YNZXwVjWkEmYXVydJeH2aybPg1Zpump",
-   "age_s": 165,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/robrunsolana?s=11",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "RobRun",
-   "name": "MECCACHAMELEON DEV BIGGESTGAMERN",
-   "mint": "AGSTq6eem6ymbsCdtDBjXkpTnpLBq3AsTaMVuoT5pump",
-   "age_s": 172,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/robrunsolana?s=11",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "AAPL",
-   "name": "Apple ｜ Official Team",
-   "mint": "94W3pswSAivu6Rzyr3fdtjd5dFEnFyjkCqa7dLtohbma",
-   "age_s": 177,
-   "sol_in": 0.31,
-   "buys": 7,
-   "sells": 3,
-   "rise_pct": 2.1,
-   "mcap_sol": 28.5,
-   "dev_pct": 0.0,
-   "big_sell": 2.3,
-   "x": "https://x.com/Apple",
-   "tg": false,
-   "web": "https://www.apple.com/",
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "Rockstar",
-   "name": "Rockstar Games",
-   "mint": "8tTJL97Q4y8Fa4oSu9niZnwXLTNrjoVg1DkoErnJpump",
-   "age_s": 177,
-   "sol_in": 0.49,
-   "buys": 8,
-   "sells": 2,
-   "rise_pct": 3.3,
-   "mcap_sol": 28.9,
-   "dev_pct": 0.0,
-   "big_sell": 10.02,
-   "x": "https://x.com/RockstarGames",
-   "tg": false,
-   "web": "https://www.rockstargames.com/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "RobRun",
-   "name": "MECCACHAMELEON DEV BIGGESTGAMERN",
-   "mint": "6YwjmFkx3YXu2xXYL7627Vx7EtTP5EbveGEL84bipump",
-   "age_s": 178,
-   "sol_in": -0.01,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.01,
-   "x": "https://x.com/robrunsolana?s=11",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "cludfler",
-   "name": "cludfler",
-   "mint": "3ZQ8beWU9QJoNdBuGyrrDDeTYuW1W3Jm7sn4qcj6XoVe",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/adam3us/status/2130640881078182192?a=rvlRYF-o3wNkvA8W7A0&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
   }
  ],
  "strategies": [
