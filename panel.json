@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:09:19Z",
+ "updated": "2026-12-09T03:09:53Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 601,
+  "flagged": 603,
   "checked": 0,
   "filtered": 0,
-  "lines": 1107,
+  "lines": 1109,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Nintendo",
-   "why": "snipe",
-   "t": "2026-12-09T03:03:19Z"
-  },
-  {
-   "coin": "$BROKE",
-   "why": "snipe",
-   "t": "2026-12-09T03:03:42Z"
-  },
   {
    "coin": "higher",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "LOBSTERSAL",
    "why": "snipe",
    "t": "2026-12-09T03:08:07Z"
+  },
+  {
+   "coin": "Ricardo",
+   "why": "snipe",
+   "t": "2026-12-09T03:09:32Z"
+  },
+  {
+   "coin": "BUNKER",
+   "why": "snipe",
+   "t": "2026-12-09T03:09:33Z"
   }
  ],
  "curve": [
@@ -1077,24 +1077,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T02:10:19Z",
-   "time": "03:10:19",
-   "agent": "SCANNER",
-   "coin": "📣",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1386 is not 30 + real SOL 0 (off +1356 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 584 odd readings from 171 coins tonight",
-   "n": 908
-  },
-  {
-   "t": "2026-12-09T02:10:39Z",
-   "time": "03:10:39",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.2 a minute · 0 watched · 35 rejected (serial launcher 20, snipe not bought: only to size 8, snipe not bought: last min of th 4)",
-   "n": 909
-  },
   {
    "t": "2026-12-09T02:11:31Z",
    "time": "03:11:31",
@@ -2876,6 +2858,24 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 10 rejected (serial launcher 7, snipe not bought: only to size 2, mayhem mode 1)",
    "n": 1107
+  },
+  {
+   "t": "2026-12-09T03:09:32Z",
+   "time": "04:09:32",
+   "agent": "SCANNER",
+   "coin": "Ricardo",
+   "action": "flag",
+   "text": "snipe · first reading 0.1 s after the create · 0.1 SOL in · +1% since the create · mcap 30 SOL",
+   "n": 1108
+  },
+  {
+   "t": "2026-12-09T03:09:33Z",
+   "time": "04:09:33",
+   "agent": "SCANNER",
+   "coin": "BUNKER",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 0.7 SOL in · +4% since the create · mcap 33 SOL",
+   "n": 1109
   }
  ],
  "nights": [
@@ -3120,7 +3120,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 623 (191 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 623 (191 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3128,15 +3128,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 237,
-    "last_event_age_s": 9.6,
+    "events": 240,
+    "last_event_age_s": 4.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4941,
+    "events": 5007,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3144,8 +3144,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 155,
-    "last_event_age_s": 9.5,
+    "events": 157,
+    "last_event_age_s": 20.3,
     "errors": 7,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3158,9 +3158,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.0,
   "watching": 0,
-  "followed": 9,
+  "followed": 10,
   "odd_readings": 623,
   "odd_coins": 191
  },
@@ -3209,28 +3209,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3460,
+   "sent": 3497,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3459,
+   "sent": 3496,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BUNKER",
+   "name": "Bunker",
+   "mint": "2MsMS7TQ7KJe11gzCRvfXC1N3KEMi54Fu8EQEizFpump",
+   "age_s": 20,
+   "sol_in": -1.69,
+   "buys": 1,
+   "sells": 3,
+   "rise_pct": -10.3,
+   "mcap_sol": 28.5,
+   "dev_pct": 6.6,
+   "big_sell": 1.35,
+   "x": "https://x.com/enterbunker",
+   "tg": false,
+   "web": "https://bunker.computer/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Ricardo",
+   "name": "The Quant",
+   "mint": "23dK4A8EL4ApLNbmpgTxwJcZgmvrDV6LFY3ThxGgpump",
+   "age_s": 20,
+   "sol_in": -0.42,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": -2.7,
+   "mcap_sol": 28.7,
+   "dev_pct": 2.8,
+   "big_sell": 0.8,
+   "x": "https://x.com/MarioPrezldente/status/2130499965164331219",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Ricardo",
    "name": "The Quant",
    "mint": "72f6UxLk1zdhULtCHvgdVWM15a5Nf4LCQfjNRSd2WwwS",
-   "age_s": 9,
-   "sol_in": -0.71,
-   "buys": 5,
-   "sells": 3,
-   "rise_pct": -3.7,
-   "mcap_sol": 43.0,
+   "age_s": 43,
+   "sol_in": -2.45,
+   "buys": 10,
+   "sells": 11,
+   "rise_pct": -12.5,
+   "mcap_sol": 39.1,
    "dev_pct": 22.4,
    "big_sell": 1.55,
    "x": "https://x.com/MarioPrezldente/status/2130499965164331219",
@@ -3243,7 +3279,7 @@
    "symbol": "BREAKZERO",
    "name": "BREAK CHAIN ZEROAIRE",
    "mint": "BhuCYqMX6skXtGrL2rqi8iAjCiZTNU8wbYx6vDKipump",
-   "age_s": 19,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3261,7 +3297,7 @@
    "symbol": "loooong",
    "name": "loooong horse",
    "mint": "FPDG25iXYxHUTMXSCBLffPcgrWf4j1xp4p2Q4qYyFejh",
-   "age_s": 33,
+   "age_s": 67,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3279,7 +3315,7 @@
    "symbol": "MEOW",
    "name": "MEOW",
    "mint": "GWYkwL1aqjwZKqXqKuHD4ETQF7heWobCoiQJnTL8MngP",
-   "age_s": 43,
+   "age_s": 77,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -3297,7 +3333,7 @@
    "symbol": "LOBSTERSAL",
    "name": "Lobster Salad",
    "mint": "6cycguJLMiyLg4FUf5piLAPnoRdHgFqo9HGMtApQpump",
-   "age_s": 72,
+   "age_s": 106,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -3315,7 +3351,7 @@
    "symbol": "BOGE",
    "name": "Bull + Doge",
    "mint": "BZarEcnHW61wGDgHKnSBim4tb5tew1yB8ZwfkoGTRhnW",
-   "age_s": 112,
+   "age_s": 146,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3333,7 +3369,7 @@
    "symbol": "BOGE",
    "name": "Bull Doge Coin",
    "mint": "5EBS22U5BqewHmTL66s1rkAeTyuhMVPymRskAsSc1Dpv",
-   "age_s": 140,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3351,7 +3387,7 @@
    "symbol": "OTRG",
    "name": "OUTRAGE",
    "mint": "E4sjHzng2EdxMUpxoAVCUt4vXQUADe6grK2XaC6qQYQg",
-   "age_s": 142,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3369,37 +3405,19 @@
    "symbol": "OTRG",
    "name": "OUTRAGE",
    "mint": "8hF3CHmnDEzsUuQHUgUJ1qExCd9SYxhXph2uKi14KtKz",
-   "age_s": 143,
-   "sol_in": 0.0,
+   "age_s": 177,
+   "sol_in": -0.5,
    "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
+   "sells": 1,
+   "rise_pct": -3.3,
+   "mcap_sol": 28.0,
    "dev_pct": 1.8,
-   "big_sell": 0.0,
+   "big_sell": 0.5,
    "x": "https://x.com/firstpost/status/2130499191554400299",
    "tg": false,
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "LIFE",
-   "name": "Life Without AI",
-   "mint": "XdZqnAWsgs8PgXBznTDti4KvWzds3ua9zedDXNvpump",
-   "age_s": 163,
-   "sol_in": -5.24,
-   "buys": 12,
-   "sells": 16,
-   "rise_pct": -27.4,
-   "mcap_sol": 28.2,
-   "dev_pct": 16.3,
-   "big_sell": 1.68,
-   "x": "https://x.com/bondorrrrrrrr/status/2130499298022596784",
-   "tg": false,
-   "web": "https://x.com/valuetainment/status/2129944851282383056",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
