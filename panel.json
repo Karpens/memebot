@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:54:11Z",
+ "updated": "2026-12-09T02:54:39Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 578,
+  "flagged": 579,
   "checked": 0,
   "filtered": 0,
-  "lines": 1060,
+  "lines": 1061,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "21e8",
-   "why": "snipe",
-   "t": "2026-12-09T02:47:32Z"
-  },
   {
    "coin": "TRC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "quiet",
    "why": "snipe",
    "t": "2026-12-09T02:53:48Z"
+  },
+  {
+   "coin": "Callsheet",
+   "why": "snipe",
+   "t": "2026-12-09T02:54:13Z"
   }
  ],
  "curve": [
@@ -1017,15 +1017,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T02:00:10Z",
-   "time": "03:00:10",
-   "agent": "SCANNER",
-   "coin": "FAUCAT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006931 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 571 odd readings from 160 coins tonight",
-   "n": 861
-  },
   {
    "t": "2026-12-09T02:00:18Z",
    "time": "03:00:18",
@@ -2816,6 +2807,15 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 6 rejected (serial launcher 2, odd curve reading: virtual SOL i 1, snipe not bought: only to size 1)",
    "n": 1060
+  },
+  {
+   "t": "2026-12-09T02:54:13Z",
+   "time": "03:54:13",
+   "agent": "SCANNER",
+   "coin": "Callsheet",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 14.2 SOL in · +115% since the create · mcap 62 SOL",
+   "n": 1061
   }
  ],
  "nights": [
@@ -3068,24 +3068,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 182,
-    "last_event_age_s": 22.9,
+    "events": 185,
+    "last_event_age_s": 7.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3339,
-    "last_event_age_s": 1.6,
+    "events": 3397,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 112,
-    "last_event_age_s": 22.9,
+    "events": 114,
+    "last_event_age_s": 14.0,
     "errors": 5,
     "last_error": "owned-converter-discover-nation.trycloudflare.com: HTTP 429"
    }
@@ -3098,9 +3098,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 4,
+  "followed": 5,
   "odd_readings": 605,
   "odd_coins": 185
  },
@@ -3149,28 +3149,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2494,
+   "sent": 2524,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2493,
+   "sent": 2523,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Schitköyn",
+   "name": "its called Schitköyn",
+   "mint": "FD4FsWkpox6bb7jakdBrfy5JNYQX82KoyXs6CU4epump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/ddddddd8a/status/2130493230273708153",
+   "tg": false,
+   "web": "https://giphy.com/stickers/nft-coin-schit-mlHNWySXOtTjdT65vM",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "Callsheet",
+   "name": "Callsheet",
+   "mint": "BwC73wiT57XL9fSFrLMiroBSW93qoXUha5PEkgDopump",
+   "age_s": 26,
+   "sol_in": 12.67,
+   "buys": 8,
+   "sells": 10,
+   "rise_pct": 100.1,
+   "mcap_sol": 58.0,
+   "dev_pct": 1.9,
+   "big_sell": 2.66,
+   "x": "https://x.com/callsheetfun/status/2130496059130487295",
+   "tg": false,
+   "web": "https://usecallsheet.lol",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "quiet",
    "name": "quietfund",
    "mint": "ErcjtPqpYGcPBVd9gaijkHBsfcemc5X9Lxk51eJBpump",
-   "age_s": 22,
-   "sol_in": -2.81,
-   "buys": 0,
+   "age_s": 50,
+   "sol_in": -2.74,
+   "buys": 1,
    "sells": 2,
-   "rise_pct": -16.3,
-   "mcap_sol": 28.3,
+   "rise_pct": -15.9,
+   "mcap_sol": 28.4,
    "dev_pct": 9.6,
    "big_sell": 1.41,
    "x": "https://x.com/quietdotfund",
@@ -3183,7 +3219,7 @@
    "symbol": "BO",
    "name": "Barack Obama",
    "mint": "Cu18v8yQpbLvgStDBikYUsPLf3si6758geErK3CvHumN",
-   "age_s": 70,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3201,7 +3237,7 @@
    "symbol": "DISC",
    "name": "DiscordCat",
    "mint": "DTBv8oBnnmGKPHA7YppCgHLtXNwX8DxGmBL1LFNWpump",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3219,7 +3255,7 @@
    "symbol": "ELON",
    "name": "King Elon",
    "mint": "E1LjpvByUgLnVK3FWRh4zXvWQ6ondi4i33pzKKxtHDJm",
-   "age_s": 124,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3237,7 +3273,7 @@
    "symbol": "appul",
    "name": "appul",
    "mint": "AgZpSzE8Dd2VsFzN5A4Kc5fsszHpFp5UsgtJEzSFjy2Z",
-   "age_s": 127,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3250,24 +3286,6 @@
    "web": false,
    "status": "rejected: odd curve reading: virtual SOL 1.181 is not 30 + real SOL 0.2512 (off -29.07 SOL)",
    "why": "odd curve reading: virtual SOL 1.181 is not 30 + real SOL 0.2512 (off -29.07 SOL)"
-  },
-  {
-   "symbol": "DOG",
-   "name": "DogCoin",
-   "mint": "FJLoXDdVkDbconjqk1hCw2GaTrE98zgCaQ14esUK7Aqx",
-   "age_s": 157,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/PetaIS0L/status/2130495525904351496",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 9 more coins in 60 min",
-   "why": "serial launcher: 9 more coins in 60 min"
   }
  ],
  "strategies": [
