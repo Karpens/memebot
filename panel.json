@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T20:09:42Z",
+ "updated": "2026-12-09T20:10:16Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2707,
+  "flagged": 2708,
   "checked": 0,
   "filtered": 0,
-  "lines": 4870,
+  "lines": 4873,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FREEAI",
-   "why": "snipe",
-   "t": "2026-12-09T20:05:58Z"
-  },
   {
    "coin": "REEL",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "CFINCH",
    "why": "snipe",
    "t": "2026-12-09T20:09:23Z"
+  },
+  {
+   "coin": "TPEBL",
+   "why": "snipe",
+   "t": "2026-12-09T20:10:14Z"
   }
  ],
  "curve": [
-  [
-   1796810967,
-   48.9
-  ],
   [
    1796811027,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796846949,
    48.9
+  ],
+  [
+   1796847009,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,33 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T19:23:48Z",
-   "time": "20:23:48",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 7.8 a minute · 0 watched · 27 rejected (snipe not bought: only to size 17, serial launcher 6, mayhem mode 3)",
-   "n": 4671
-  },
-  {
-   "t": "2026-12-09T19:23:56Z",
-   "time": "20:23:56",
-   "agent": "SCANNER",
-   "coin": "DI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1322 is not 30 + real SOL 0 (off +1292 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 3990 odd readings from 582 coins tonight",
-   "n": 4672
-  },
-  {
-   "t": "2026-12-09T19:24:04Z",
-   "time": "20:24:04",
-   "agent": "SCANNER",
-   "coin": "OGCUP",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 10.5 SOL in · +79% since the create · mcap 54 SOL",
-   "n": 4673
-  },
   {
    "t": "2026-12-09T19:24:19Z",
    "time": "20:24:19",
@@ -4276,6 +4249,33 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.006632 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 4078 odd readings from 608 coins tonight",
    "n": 4870
+  },
+  {
+   "t": "2026-12-09T20:10:14Z",
+   "time": "21:10:14",
+   "agent": "SCANNER",
+   "coin": "TPEBL",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 4871
+  },
+  {
+   "t": "2026-12-09T20:10:14Z",
+   "time": "21:10:14",
+   "agent": "SIZER",
+   "coin": "TPEBL",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 4872
+  },
+  {
+   "t": "2026-12-09T20:10:16Z",
+   "time": "21:10:16",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.6 a minute · 0 watched · 10 rejected (snipe not bought: only to size 5, serial launcher 2, mayhem mode 2)",
+   "n": 4873
   }
  ],
  "nights": [
@@ -4520,7 +4520,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 4078 (608 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 4078 (608 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4528,26 +4528,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 419,
-    "last_event_age_s": 2.3,
+    "events": 421,
+    "last_event_age_s": 0.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3715,
+    "events": 3732,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 306,
-    "last_event_age_s": 0.7,
-    "errors": 12,
-    "last_error": "arweave.net: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
+    "connected": false,
+    "events": 307,
+    "last_event_age_s": 1.0,
+    "errors": 13,
+    "last_error": "arweave.net: HTTP 302"
    }
   ],
   "strategies": [
@@ -4558,7 +4558,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 3.6,
   "watching": 0,
   "followed": 7,
   "odd_readings": 4078,
@@ -4609,23 +4609,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3419,
+   "sent": 3456,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3420,
+   "sent": 3457,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MAGNUS",
+   "name": "The Chud Shark",
+   "mint": "2VNqxU1ie7gPhvBpJXQkWeGnDtjYP8t3MhstiCSJ5tvC",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "TPEBL",
+   "name": "Tidal Pebble",
+   "mint": "9p7Nv8tLtgdQofYaHswKAGFZN3xn2HdHgSkvpDiYGasX",
+   "age_s": 1,
+   "sol_in": 0.13,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.9,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "MCAFEE",
    "name": "John McAfee Coin",
    "mint": "3rfYEoZZzGnJ9HakbZiwhe9fzwYTQHoisSujwSA2JZME",
-   "age_s": 2,
+   "age_s": 36,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4643,14 +4679,14 @@
    "symbol": "CFINCH",
    "name": "Copper Finch",
    "mint": "DDLx9mRFke7Fmc37MNNce1GvrujNjq2EjdV82pxRgHKa",
-   "age_s": 18,
-   "sol_in": 0.11,
+   "age_s": 52,
+   "sol_in": 0.08,
    "buys": 1,
-   "sells": 5,
-   "rise_pct": 0.7,
-   "mcap_sol": 28.2,
+   "sells": 6,
+   "rise_pct": 0.5,
+   "mcap_sol": 28.1,
    "dev_pct": 0.1,
-   "big_sell": 0.02,
+   "big_sell": 0.03,
    "x": false,
    "tg": false,
    "web": false,
@@ -4661,7 +4697,7 @@
    "symbol": "NoPaper",
    "name": "NoPaper",
    "mint": "CUG6shfshGNYoxkzzfhC71WvvbYQCeca1igvnhxapump",
-   "age_s": 20,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4715,7 @@
    "symbol": "Acre",
    "name": "Acre",
    "mint": "GpoP3MubdKtPwVpSyEVwFXPwn5ShTQbZFjq1eW14Acre",
-   "age_s": 66,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4697,7 +4733,7 @@
    "symbol": "MOSSL",
    "name": "Moss Lantern",
    "mint": "DZYN39Zi326zKneNw6nVnwHdh5S62ZsoWYYZWHqvvBvQ",
-   "age_s": 69,
+   "age_s": 103,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 5,
@@ -4715,7 +4751,7 @@
    "symbol": "EMC2",
    "name": "E=mc2",
    "mint": "5rftTJT2WrjTndENbU9vMdJioqAhmBgjZ9bwHKMGpump",
-   "age_s": 97,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4769,7 @@
    "symbol": "TopP",
    "name": "Top Pedo",
    "mint": "DzXL1mp3bo3EyrLwsG9WsqVArjFFfzwfirt2SK5mpump",
-   "age_s": 115,
+   "age_s": 149,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4751,7 +4787,7 @@
    "symbol": "HALIEN",
    "name": "HALIEN",
    "mint": "DjmFhu5ogxHzkbcp3nzgSZPrWvuQoWNjYnabjtaNpump",
-   "age_s": 117,
+   "age_s": 151,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4764,24 +4800,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "IGSTORIES",
-   "name": "IG Stories",
-   "mint": "7qRcMijjh8eGwiYKdMJx4P91XWxfHmNmF3RJSsx8pump",
-   "age_s": 151,
-   "sol_in": -0.59,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -3.8,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.1,
-   "big_sell": 0.59,
-   "x": "https://x.com/haljordan1102/status/2130756071895785745",
-   "tg": false,
-   "web": "https://ig-stories-downloader.pages.dev/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
