@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:35:27Z",
+ "updated": "2026-12-09T13:36:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1690,
+  "flagged": 1691,
   "checked": 0,
   "filtered": 0,
-  "lines": 3116,
+  "lines": 3122,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MOSS",
-   "why": "snipe",
-   "t": "2026-12-09T13:27:33Z"
-  },
   {
    "coin": "Whopper",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Banf",
    "why": "snipe",
    "t": "2026-12-09T13:30:22Z"
+  },
+  {
+   "coin": "NTEST",
+   "why": "snipe",
+   "t": "2026-12-09T13:36:00Z"
   }
  ],
  "curve": [
-  [
-   1796787308,
-   48.9
-  ],
   [
    1796787368,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796823267,
    48.9
+  ],
+  [
+   1796823349,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,60 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T12:40:58Z",
-   "time": "13:40:58",
-   "agent": "SCANNER",
-   "coin": "Kumar",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 7.8 SOL in · +58% since the create · mcap 46 SOL",
-   "n": 2917
-  },
-  {
-   "t": "2026-12-09T12:41:07Z",
-   "time": "13:41:07",
-   "agent": "SCANNER",
-   "coin": "in2026q4",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.2 SOL in · +1% since the create · mcap 32 SOL",
-   "n": 2918
-  },
-  {
-   "t": "2026-12-09T12:41:29Z",
-   "time": "13:41:29",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.2 a minute · 0 watched · 21 rejected (serial launcher 11, snipe not bought: only to size 9, no bonding curve key 1)",
-   "n": 2919
-  },
-  {
-   "t": "2026-12-09T12:41:48Z",
-   "time": "13:41:48",
-   "agent": "SCANNER",
-   "coin": "y=mx+b",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 4.0 SOL in · +26% since the create · mcap 43 SOL",
-   "n": 2920
-  },
-  {
-   "t": "2026-12-09T12:42:12Z",
-   "time": "13:42:12",
-   "agent": "SCANNER",
-   "coin": "MOGMATH",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · -0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2921
-  },
-  {
-   "t": "2026-12-09T12:42:12Z",
-   "time": "13:42:12",
-   "agent": "SIZER",
-   "coin": "MOGMATH",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2922
-  },
   {
    "t": "2026-12-09T12:42:22Z",
    "time": "13:42:22",
@@ -4276,6 +4222,60 @@
    "action": "scan",
    "text": "new pairs · 5.6 a minute · 1 watched · 15 rejected (snipe not bought: last min of th 9, serial launcher 5, no symbol or name 1) · closest UEI: no curve reading yet",
    "n": 3116
+  },
+  {
+   "t": "2026-12-09T13:35:49Z",
+   "time": "14:35:49",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 3117
+  },
+  {
+   "t": "2026-12-09T13:35:49Z",
+   "time": "14:35:49",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 3118
+  },
+  {
+   "t": "2026-12-09T13:36:00Z",
+   "time": "14:36:00",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 0.2 a minute · 1 watched · 0 rejected · closest NTEST: no curve reading yet",
+   "n": 3119
+  },
+  {
+   "t": "2026-12-09T13:36:00Z",
+   "time": "14:36:00",
+   "agent": "LEARNER",
+   "coin": null,
+   "action": "snipe",
+   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+   "n": 3120
+  },
+  {
+   "t": "2026-12-09T13:36:00Z",
+   "time": "14:36:00",
+   "agent": "SCANNER",
+   "coin": "NTEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3121
+  },
+  {
+   "t": "2026-12-09T13:36:00Z",
+   "time": "14:36:00",
+   "agent": "SIZER",
+   "coin": "NTEST",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 3122
   }
  ],
  "nights": [
@@ -4506,11 +4506,7 @@
    "scans": 0
   }
  ],
- "errors": [
-  "https://api.rugcheck.xyz/v1/tokens/BPKuiXT58dg5imJNREyokFB2uRTeEkZvWWBKWtwTHmLu/report: HTTP 400",
-  "https://api.rugcheck.xyz/v1/tokens/HmYMCH7fJNtmjVJpu8PWw1t6oh2FaEoTBnXH59dBiWER/report: HTTP 400",
-  "https://lite-api.jup.ag/price/v3: The read operation timed out"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -4524,34 +4520,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 58 watched · ws off · odd curve readings 2210 (355 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 1 watched · ws off · odd curve readings 2210 (355 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 1779,
-    "last_event_age_s": 2.8,
-    "errors": 7,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "connected": true,
+    "events": 1,
+    "last_event_age_s": 4.3,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
-    "connected": false,
-    "events": 30821,
-    "last_event_age_s": 0.5,
-    "errors": 10,
-    "last_error": "timeout after 5 s"
+    "connected": true,
+    "events": 3,
+    "last_event_age_s": 2.0,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1187,
-    "last_event_age_s": 2.5,
-    "errors": 109,
-    "last_error": "ipfs.io: HTTP 403"
+    "events": 1,
+    "last_event_age_s": 4.2,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4562,9 +4558,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.4,
+  "creates_per_min": 0.2,
   "watching": 0,
-  "followed": 22,
+  "followed": 1,
   "odd_readings": 2210,
   "odd_coins": 355
  },
@@ -4613,332 +4609,26 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21667,
-   "errors": 2,
-   "last_error": "TimeoutError: The write operation timed out"
+   "sent": 16,
+   "errors": 0,
+   "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21709,
+   "sent": 15,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "BitJesus",
-   "name": "Adam Interacted Again",
-   "mint": "CqLarZytWfxr1JCDSqE2y5cypt4GfJnRWrgY23iopump",
-   "age_s": 2,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/seanmikesteve/status/2130654676362432675?a=XA22CJ3nW_URDmz-L7I&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "BitJesus",
-   "name": "Adam Interacted Again",
-   "mint": "ueHu3tARhkZW39fRFQTciHpKvkLNaHKkvAH7A3wpump",
-   "age_s": 5,
-   "sol_in": -0.0,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/seanmikesteve/status/2130654676362432675?a=XA22CJ3nW_URDmz-L7I&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "look at search, so viral",
-   "mint": "DH44DUZNVj9UPwuBomZTqoBYghy1QPb3MURk2nBiJpxP",
-   "age_s": 6,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "look at search, so viral",
-   "mint": "2QAZchCtw2Gt8u84t8rNuczBiG3G7RZQMjtr4GWUcRC4",
-   "age_s": 7,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "BitJesus",
-   "name": "Adam Interacted Again",
-   "mint": "7cUsXX6o7cdBydLyBDy2DfNdMdaLuCT8tqEiUuArpump",
-   "age_s": 9,
-   "sol_in": -0.0,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/seanmikesteve/status/2130654676362432675?a=XA22CJ3nW_URDmz-L7I&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "PEPE",
-   "name": "PE+PE=",
-   "mint": "CdmQMT6rTRwz4J9id1eP6Z1TRLEJrvGWij9pvqT7jP3C",
-   "age_s": 11,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 32.8,
-   "dev_pct": 8.2,
-   "big_sell": 0.0,
-   "x": "https://x.com/MarioPrezldente/status/2130657296300830852",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 21 more coins in 60 min",
-   "why": "serial launcher: 21 more coins in 60 min"
-  },
-  {
-   "symbol": "PC",
-   "name": "PensionCoin",
-   "mint": "GCrEqx9E3Bim54ELixxpWSgiwMSwJvEmfLwnRYyYpump",
-   "age_s": 29,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "Missing W?",
-   "mint": "3mjqqSXRnddJ46vuta8Csp6E5vSQjMYdBBrkrRWtpump",
-   "age_s": 31,
-   "sol_in": 0.02,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/i/status/2130657120190382389",
-   "tg": false,
-   "web": "https://archive.4plebs.org/_/search/text/walruse/page/1/",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "UEI",
-   "name": "Universal Epic Income",
-   "mint": "6Kf91H7aZ7AqM8xBiQhUK8GUe2Cfdaz5HaBbijx8R3a7",
-   "age_s": 36,
-   "sol_in": 0.59,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": 3.9,
-   "mcap_sol": 29.3,
-   "dev_pct": 0.4,
-   "big_sell": 0.15,
-   "x": "https://x.com/elonmusk/status/2130391088187982112",
-   "tg": false,
-   "web": "https://universalepicincome.lol",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "BitJesus",
-   "name": "Adam Interacted Again",
-   "mint": "DbZLHFF9GabqAwyRLnoVpRorAggS8Ezc1wfarQjBpump",
-   "age_s": 45,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/seanmikesteve/status/2130654676362432675?a=XA22CJ3nW_URDmz-L7I&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "look at search, so viral",
-   "mint": "J2PH9yrVaXjpyknraD9yWz36BYRJNk7auC6zhUEMUa8L",
-   "age_s": 48,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "look at search, so viral",
-   "mint": "Wyy21VBcC1cy1dPkJRrsmkcu2PPV7DC7Nir4akiZjAo",
-   "age_s": 48,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "look at search, so viral",
-   "mint": "EmgWZ9gCsENqy5TsPBkCbmxN9un6PaW7BLvhMAyhw2oF",
-   "age_s": 48,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "BitJesus",
-   "name": "Adam Interacted Again",
-   "mint": "8m9HipWQruDCYFRjfYxkaYncQRBVvbSumeKKSSN1pump",
-   "age_s": 53,
-   "sol_in": -0.0,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.78,
-   "x": "https://x.com/seanmikesteve/status/2130654676362432675?a=XA22CJ3nW_URDmz-L7I&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "P=PE",
-   "name": "P=PE",
-   "mint": "Hn5gbDkZQXk5hW1CBd8kwMXbRToATJSiRT4MJybooEj6",
-   "age_s": 67,
-   "sol_in": 27.51,
-   "buys": 28,
-   "sells": 33,
-   "rise_pct": 219.5,
-   "mcap_sol": 121.2,
-   "dev_pct": 15.2,
-   "big_sell": 3.07,
-   "x": "https://x.com/MarioPrezldente/status/2130657296300830852",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "Clawdepump",
-   "name": "Clawdeonpump",
-   "mint": "3GN5sButEkjGKcLCjwEHVERc86Qt3GQNhTpnGPaypump",
-   "age_s": 79,
-   "sol_in": 0.79,
-   "buys": 21,
-   "sells": 7,
-   "rise_pct": 5.3,
-   "mcap_sol": 29.5,
-   "dev_pct": 0.1,
-   "big_sell": 0.08,
-   "x": "https://x.com/jonhsmithtmg",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "SHIT",
-   "name": "shit",
-   "mint": "4Yyxoy8LAxJ6hSveayCGwsKfqFCD53jwnMADFpCapump",
-   "age_s": 106,
+   "symbol": "NTEST",
+   "name": "Noctis Test",
+   "mint": "3jEw3oaYQxTGV1QS9176piGE3h3mFSAMK3NsxLp6pump",
+   "age_s": 4,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 1,
-   "rise_pct": 0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "84sJGm8VpVdyQwnEi8hJjYeiwpPAg1DvSayk69Nw8JS5",
-   "age_s": 107,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
@@ -4946,44 +4636,8 @@
    "x": false,
    "tg": false,
    "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "Walrusecoin",
-   "mint": "BS2TeqXQSMTjgvMHbqjR1oSeebKCj5HMprGZErFppbiB",
-   "age_s": 129,
-   "sol_in": -2.96,
-   "buys": 3,
-   "sells": 7,
-   "rise_pct": -17.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 9.6,
-   "big_sell": 3.14,
-   "x": "https://x.com/fearonchain/status/2130656852375486947",
-   "tg": false,
-   "web": "https://archive.4plebs.org/_/search/text/walruse/page/1/",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "WALRUSE",
-   "name": "Walrusecoin",
-   "mint": "3qCcNbvvdAC4WtE4mzzqT44bukpYnbgNnh3W3EC9KCPT",
-   "age_s": 143,
-   "sol_in": -0.35,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -2.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.2,
-   "big_sell": 0.26,
-   "x": "https://x.com/fearonchain/status/2130656852375486947",
-   "tg": false,
-   "web": "https://archive.4plebs.org/_/search/text/walruse/page/1/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
