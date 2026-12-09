@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T19:17:59Z",
+ "updated": "2026-12-09T19:18:32Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2559,
+  "flagged": 2561,
   "checked": 0,
   "filtered": 0,
-  "lines": 4633,
+  "lines": 4635,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "FED",
-   "why": "snipe",
-   "t": "2026-12-09T19:09:29Z"
-  },
   {
    "coin": "STEADY",
    "why": "snipe",
@@ -66,14 +61,15 @@
   {
    "coin": "ARC",
    "why": "snipe",
-   "t": "2026-12-09T19:17:58Z"
+   "t": "2026-12-09T19:18:11Z"
+  },
+  {
+   "coin": "JLJR",
+   "why": "snipe",
+   "t": "2026-12-09T19:18:16Z"
   }
  ],
  "curve": [
-  [
-   1796807847,
-   48.9
-  ],
   [
    1796807907,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796843829,
    48.9
+  ],
+  [
+   1796843889,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T18:25:45Z",
-   "time": "19:25:45",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 8.4 a minute · 0 watched · 19 rejected (serial launcher 6, mayhem mode 5, snipe not bought: only to size 4)",
-   "n": 4434
-  },
-  {
-   "t": "2026-12-09T18:25:52Z",
-   "time": "19:25:52",
-   "agent": "SCANNER",
-   "coin": "EASYSOL",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · -0.0 SOL in · +0% since the create · mcap 34 SOL",
-   "n": 4435
-  },
   {
    "t": "2026-12-09T18:26:27Z",
    "time": "19:26:27",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.2 s after the create · 1.7 SOL in · +12% since the create · mcap 31 SOL",
    "n": 4633
+  },
+  {
+   "t": "2026-12-09T19:18:11Z",
+   "time": "20:18:11",
+   "agent": "SCANNER",
+   "coin": "ARC",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 4634
+  },
+  {
+   "t": "2026-12-09T19:18:16Z",
+   "time": "20:18:16",
+   "agent": "SCANNER",
+   "coin": "JLJR",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 4635
   }
  ],
  "nights": [
@@ -4520,7 +4520,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 4 watched · ws off · odd curve readings 3988 (580 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 6 watched · ws off · odd curve readings 3988 (580 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4528,26 +4528,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 5,
-    "last_event_age_s": 0.8,
+    "events": 9,
+    "last_event_age_s": 13.3,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14,
-    "last_event_age_s": 0.8,
+    "events": 23,
+    "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 4,
-    "last_event_age_s": 0.9,
-    "errors": 0,
-    "last_error": null
+    "connected": false,
+    "events": 6,
+    "last_event_age_s": 16.3,
+    "errors": 1,
+    "last_error": "no uri"
    }
   ],
   "strategies": [
@@ -4558,9 +4558,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 0.8,
+  "creates_per_min": 1.6,
   "watching": 0,
-  "followed": 4,
+  "followed": 6,
   "odd_readings": 3988,
   "odd_coins": 580
  },
@@ -4609,41 +4609,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 117,
+   "sent": 152,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 118,
+   "sent": 153,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "ARC",
-   "name": "Arclabs",
-   "mint": "EAU92Emo8q7XrkrnMyqiDgBnabXzoNEBeVbUNWyKkkje",
-   "age_s": 1,
-   "sol_in": 1.71,
-   "buys": 1,
+   "symbol": "beer",
+   "name": "beer",
+   "mint": "EhrgK3yENTVoHkmKWUoV2xDGJ344vnHkFrp5TdLPpump",
+   "age_s": 13,
+   "sol_in": 0.0,
+   "buys": 0,
    "sells": 0,
-   "rise_pct": 11.7,
-   "mcap_sol": 31.2,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "JLJR",
+   "name": "Jacky Liang Jr",
+   "mint": "8hjSyyJCk5tJU2LiHkLRafuB712gMwgJXEZwSVbxKzQT",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
-   "x": "https://x.com/arclabsapp",
+   "x": false,
    "tg": false,
-   "web": "https://arclabs.fun/",
+   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   },
   {
    "symbol": "orange man",
    "name": "orange",
-   "mint": "6Gumfq2jeFwhCtZMHUGrSoQy13gDEEc26j7NUxwPpump",
-   "age_s": 4,
+   "mint": "3PrCwyP5rvTPVWix1Duu4tZMfCJN9zmNTpnCbJnMpump",
+   "age_s": 17,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4654,6 +4672,60 @@
    "x": false,
    "tg": false,
    "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "ARC",
+   "name": "Arclabs",
+   "mint": "4eApsy9QDH5umG26qmYXgzFn6LJDPGDNXgzH38mnx7S3",
+   "age_s": 21,
+   "sol_in": 0.89,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 6.0,
+   "mcap_sol": 29.6,
+   "dev_pct": 0.0,
+   "big_sell": 0.31,
+   "x": "https://x.com/arclabsapp",
+   "tg": false,
+   "web": "https://arclabs.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "ARC",
+   "name": "Arclabs",
+   "mint": "EAU92Emo8q7XrkrnMyqiDgBnabXzoNEBeVbUNWyKkkje",
+   "age_s": 34,
+   "sol_in": 1.44,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 9.8,
+   "mcap_sol": 30.7,
+   "dev_pct": 0.0,
+   "big_sell": 0.32,
+   "x": "https://x.com/arclabsapp",
+   "tg": false,
+   "web": "https://arclabs.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "orange man",
+   "name": "orange",
+   "mint": "6Gumfq2jeFwhCtZMHUGrSoQy13gDEEc26j7NUxwPpump",
+   "age_s": 37,
+   "sol_in": -0.06,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -0.4,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.2,
+   "big_sell": 0.06,
+   "x": false,
+   "tg": false,
+   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   },
@@ -4661,7 +4733,7 @@
    "symbol": "MATRIX",
    "name": "Escape The Matrix",
    "mint": "EYriUKdcPzwn27VBSo3H61C4k7Mvai594nywyqDMpump",
-   "age_s": 66,
+   "age_s": 99,
    "sol_in": -0.1,
    "buys": 2,
    "sells": 4,
@@ -4679,11 +4751,11 @@
    "symbol": "Llama",
    "name": "Llama Coin",
    "mint": "8AwKJbb1yckssC3c4HxC6xVEb15Z1gWoTGCFmVLYpump",
-   "age_s": 75,
-   "sol_in": 1.02,
+   "age_s": 108,
+   "sol_in": 0.99,
    "buys": 2,
-   "sells": 4,
-   "rise_pct": 6.7,
+   "sells": 5,
+   "rise_pct": 6.5,
    "mcap_sol": 31.8,
    "dev_pct": 3.4,
    "big_sell": 0.08,
