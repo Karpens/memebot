@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:24:36Z",
+ "updated": "2026-12-09T16:25:04Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 2092,
+  "flagged": 2094,
   "checked": 0,
   "filtered": 0,
-  "lines": 3855,
+  "lines": 3857,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MOSSL",
-   "why": "snipe",
-   "t": "2026-12-09T16:21:19Z"
-  },
-  {
-   "coin": "Sonic",
-   "why": "snipe",
-   "t": "2026-12-09T16:21:52Z"
-  },
   {
    "coin": "ZENITH",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "FATF",
    "why": "snipe",
    "t": "2026-12-09T16:24:25Z"
+  },
+  {
+   "coin": "Rockstar",
+   "why": "snipe",
+   "t": "2026-12-09T16:24:40Z"
+  },
+  {
+   "coin": "JPM",
+   "why": "snipe",
+   "t": "2026-12-09T16:24:53Z"
   }
  ],
  "curve": [
-  [
-   1796797448,
-   48.9
-  ],
   [
    1796797508,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796833429,
    48.9
+  ],
+  [
+   1796833489,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T15:38:40Z",
-   "time": "16:38:40",
-   "agent": "SCANNER",
-   "coin": "dogwifpoke",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 28.63 is not 30 + real SOL 4.226 (off -5.592 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3502 odd readings from 453 coins tonight",
-   "n": 3656
-  },
-  {
-   "t": "2026-12-09T15:38:40Z",
-   "time": "16:38:40",
-   "agent": "SCANNER",
-   "coin": "dogwifpoke",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 28.33 is not 30 + real SOL 0 (off -1.668 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 3503 odd readings from 454 coins tonight",
-   "n": 3657
-  },
   {
    "t": "2026-12-09T15:38:41Z",
    "time": "16:38:41",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 6.2 a minute · 0 watched · 13 rejected (snipe not bought: only to size 7, serial launcher 2, no symbol or name 2)",
    "n": 3855
+  },
+  {
+   "t": "2026-12-09T16:24:40Z",
+   "time": "17:24:40",
+   "agent": "SCANNER",
+   "coin": "Rockstar",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 9.9 SOL in · +77% since the create · mcap 49 SOL",
+   "n": 3856
+  },
+  {
+   "t": "2026-12-09T16:24:53Z",
+   "time": "17:24:53",
+   "agent": "SCANNER",
+   "coin": "JPM",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 3857
   }
  ],
  "nights": [
@@ -4531,24 +4531,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1202,
-    "last_event_age_s": 12.0,
+    "events": 1204,
+    "last_event_age_s": 11.9,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21775,
-    "last_event_age_s": 0.4,
+    "events": 21807,
+    "last_event_age_s": 1.4,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 784,
-    "last_event_age_s": 11.5,
+    "events": 786,
+    "last_event_age_s": 11.9,
     "errors": 71,
     "last_error": "turbo-gateway.com: too slow (over 2 s)"
    }
@@ -4561,7 +4561,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
+  "creates_per_min": 5.8,
   "watching": 0,
   "followed": 10,
   "odd_readings": 3741,
@@ -4612,28 +4612,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10778,
+   "sent": 10808,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10777,
+   "sent": 10807,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "FATF",
-   "name": "FATFUCK",
-   "mint": "4hqh8BUtSJF81RuGEgpjSzBKg27L2EC9eibZqfJvkbwV",
-   "age_s": 12,
+   "symbol": "JPM",
+   "name": "JPM",
+   "mint": "F9tcnfEknp1NimELBGPXiNSwuyRmQktA5959CxE5jZYF",
+   "age_s": 11,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
+   "big_sell": 0.0,
+   "x": "https://twitter.com/StockMKTNewz/status/2130699653469589752",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Rockstar",
+   "name": "Rockstar Games",
+   "mint": "AdeaN266go8KAkJxhfaztqCyr6Y9Q7QK8Ryv8ynnpump",
+   "age_s": 24,
+   "sol_in": 10.16,
+   "buys": 6,
+   "sells": 0,
+   "rise_pct": 79.2,
+   "mcap_sol": 50.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/RockstarGames",
+   "tg": false,
+   "web": "https://www.rockstargames.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "FATF",
+   "name": "FATFUCK",
+   "mint": "4hqh8BUtSJF81RuGEgpjSzBKg27L2EC9eibZqfJvkbwV",
+   "age_s": 40,
+   "sol_in": 0.12,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.8,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4646,7 +4682,7 @@
    "symbol": "?",
    "name": "",
    "mint": "6fpv4YHdJQKMAdLJqt83Sy35KKAbhrNnxUMYMjpKpump",
-   "age_s": 14,
+   "age_s": 42,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4664,7 +4700,7 @@
    "symbol": "Plushify",
    "name": "Plushification",
    "mint": "D1ohmGDjLfUChoDmtypnZaH6ruXNqAZyAcTQ1MFgF39B",
-   "age_s": 23,
+   "age_s": 51,
    "sol_in": -1.98,
    "buys": 2,
    "sells": 5,
@@ -4682,14 +4718,14 @@
    "symbol": "STARKX",
    "name": "StarkX",
    "mint": "4jt7VXamV9AvcyjCSUQVKGCNwCmdtQXDbaQGjUnUpump",
-   "age_s": 25,
-   "sol_in": 30.73,
-   "buys": 11,
-   "sells": 11,
-   "rise_pct": 302.3,
-   "mcap_sol": 116.6,
+   "age_s": 53,
+   "sol_in": 31.71,
+   "buys": 19,
+   "sells": 20,
+   "rise_pct": 315.4,
+   "mcap_sol": 120.4,
    "dev_pct": 1.9,
-   "big_sell": 2.89,
+   "big_sell": 2.99,
    "x": "https://x.com/StarkXAG",
    "tg": false,
    "web": "https://starkx.xyz",
@@ -4700,7 +4736,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8gKVAz2AYbF8ChgjCD1aP36t3EwywXJQYiTKLv3rDNTW",
-   "age_s": 70,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4718,7 +4754,7 @@
    "symbol": "CFINCH",
    "name": "Copper Finch",
    "mint": "J2UL4zSAzYfd2TfYJFatFt1YTamS5A928etk1FYZJLxx",
-   "age_s": 71,
+   "age_s": 99,
    "sol_in": 0.42,
    "buys": 2,
    "sells": 0,
@@ -4736,7 +4772,7 @@
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "EZE53LXc6v62nBajhbagiovqUVZTSAC36rMzmtVUpump",
-   "age_s": 104,
+   "age_s": 132,
    "sol_in": 9.62,
    "buys": 6,
    "sells": 4,
@@ -4754,7 +4790,7 @@
    "symbol": "FFIJ",
    "name": "FixedFloat Is Jewish",
    "mint": "6PyxgkfCJkcEd2taK141t7W6tG8zCHTdN2D3zSUnpump",
-   "age_s": 111,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4772,14 +4808,14 @@
    "symbol": "NOPASSA",
    "name": "No Walking Past",
    "mint": "5dehsU1qDaybpL6TitaterwfrxvJKQTMcxgbYUgDpump",
-   "age_s": 112,
-   "sol_in": 0.28,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 1.9,
-   "mcap_sol": 29.4,
+   "age_s": 140,
+   "sol_in": 0.78,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 5.2,
+   "mcap_sol": 30.4,
    "dev_pct": 1.8,
-   "big_sell": 0.0,
+   "big_sell": 0.28,
    "x": false,
    "tg": false,
    "web": "https://www.irishnews.com/news/northern-ireland/loyalists-threaten-to-stop-cliftonville-supporters-walking-to-windsor-park-when-club-takes-on-linfield-PXVOGJXMSZDSRNZAANXJUGYTIQ/?mint=",
@@ -4790,7 +4826,7 @@
    "symbol": "TEST",
    "name": "test",
    "mint": "Gkdjrz1aadYsjgzRApH8F7vQspBbmwCnC6EqEyM9pump",
-   "age_s": 143,
+   "age_s": 171,
    "sol_in": -0.02,
    "buys": 0,
    "sells": 5,
@@ -4808,7 +4844,7 @@
    "symbol": "ZENITH",
    "name": "Zenith",
    "mint": "31uvMEfkyhxbwvhN5BokhboNpeoFDHDutandotPYpump",
-   "age_s": 144,
+   "age_s": 172,
    "sol_in": 0.06,
    "buys": 21,
    "sells": 25,
@@ -4821,42 +4857,6 @@
    "web": "https://zenithchain.fun",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Sonic",
-   "name": "Sonic The Hedgehog",
-   "mint": "3xym6AoWVeCRqgf8ZC2cNSHWPt77Hina2qFUUW9Wpump",
-   "age_s": 165,
-   "sol_in": 5.84,
-   "buys": 47,
-   "sells": 88,
-   "rise_pct": 41.6,
-   "mcap_sol": 41.5,
-   "dev_pct": 2.5,
-   "big_sell": 20.57,
-   "x": "https://x.com/i/status/2130698875120054583",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "ZENITH",
-   "name": "Zenith",
-   "mint": "CZevsSPTyCmp8R7U5hquQesuyKd8rp8BAJQA1Mdipump",
-   "age_s": 174,
-   "sol_in": -4.49,
-   "buys": 2,
-   "sells": 7,
-   "rise_pct": -24.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 14.0,
-   "big_sell": 3.77,
-   "x": "https://x.com/launchonzenith",
-   "tg": false,
-   "web": "https://zenithchain.fun",
-   "status": "rejected: dump: 3.8 SOL sold",
-   "why": "dump: 3.8 SOL sold"
   }
  ],
  "strategies": [
