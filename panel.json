@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:47:45Z",
+ "updated": "2026-12-09T16:48:18Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 2155,
   "checked": 0,
   "filtered": 0,
-  "lines": 3958,
+  "lines": 3959,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796798828,
-   48.9
-  ],
   [
    1796798888,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796834809,
    48.9
+  ],
+  [
+   1796834869,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T16:01:51Z",
-   "time": "17:01:51",
-   "agent": "SCANNER",
-   "coin": "MARC",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3759
-  },
   {
    "t": "2026-12-09T16:01:58Z",
    "time": "17:01:58",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 6 rejected (serial launcher 3, snipe not bought: only to size 3)",
    "n": 3958
+  },
+  {
+   "t": "2026-12-09T16:48:07Z",
+   "time": "17:48:07",
+   "agent": "SCANNER",
+   "coin": "QST",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 47.54 is not 30 + real SOL 0 (off +17.54 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 3775 odd readings from 496 coins tonight",
+   "n": 3959
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 3774 (495 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 3775 (496 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,15 +4531,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1353,
-    "last_event_age_s": 27.0,
+    "events": 1356,
+    "last_event_age_s": 12.0,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 24892,
+    "events": 24928,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -4547,8 +4547,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 893,
-    "last_event_age_s": 27.0,
+    "events": 894,
+    "last_event_age_s": 11.9,
     "errors": 82,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4561,11 +4561,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 3774,
-  "odd_coins": 495
+  "followed": 7,
+  "odd_readings": 3775,
+  "odd_coins": 496
  },
  "learner": {
   "samples": 182,
@@ -4612,30 +4612,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12256,
+   "sent": 12292,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12255,
+   "sent": 12291,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QST",
+   "name": "Quantum Safe Token",
+   "mint": "Ad4h7obbjeG9e1RKo4GBddd6yLtLuBE5Mzajhdrf7woH",
+   "age_s": 12,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/phantom/status/2130705934515327051",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 25 more coins in 60 min",
+   "why": "serial launcher: 25 more coins in 60 min"
+  },
+  {
+   "symbol": "ch",
+   "name": "chair",
+   "mint": "8jTnRds3R861y23fM1F9mKJJ5UphjusEYpd3AsLWpump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "SpaceX",
    "name": "SpaceX",
    "mint": "A8zfh5zebktQUzFEBarta8j3R21vsc3ozTFkmLwhpump",
-   "age_s": 27,
-   "sol_in": 10.13,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 78.9,
-   "mcap_sol": 50.0,
+   "age_s": 60,
+   "sol_in": 9.73,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 75.4,
+   "mcap_sol": 49.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.47,
    "x": "https://x.com/SpaceX",
    "tg": false,
    "web": "http://spacex.com/",
@@ -4646,7 +4682,7 @@
    "symbol": "JACKS",
    "name": "Jacks",
    "mint": "66XUCY4vByfa4BVZLcvQjKRTw3ajWpBdEVKADhEVWttE",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": -0.24,
    "buys": 0,
    "sells": 3,
@@ -4664,12 +4700,12 @@
    "symbol": "Magnus",
    "name": "Magnus",
    "mint": "ZnBcgwurNHKd7k4aNnJe1uD5VuBwmennKY3Dt8kpump",
-   "age_s": 61,
-   "sol_in": 10.55,
-   "buys": 18,
-   "sells": 44,
-   "rise_pct": 63.4,
-   "mcap_sol": 72.9,
+   "age_s": 94,
+   "sol_in": 7.28,
+   "buys": 29,
+   "sells": 62,
+   "rise_pct": 42.1,
+   "mcap_sol": 63.4,
    "dev_pct": 22.4,
    "big_sell": 3.92,
    "x": "https://x.com/Sizeyon/status/2130705689110614336",
@@ -4682,7 +4718,7 @@
    "symbol": "Dugs",
    "name": "New Dogs",
    "mint": "5HzNS5ukd7QEXxbrMXbVaJwS1dMG3hFaN1q5jMdTvamW",
-   "age_s": 71,
+   "age_s": 104,
    "sol_in": -1.98,
    "buys": 0,
    "sells": 1,
@@ -4700,7 +4736,7 @@
    "symbol": "P=NIS",
    "name": "p=nis",
    "mint": "ADjXy5pS6FzcqzQGMi6ivU5QTk2LPn46asx6cSzchK1A",
-   "age_s": 74,
+   "age_s": 107,
    "sol_in": -2.42,
    "buys": 5,
    "sells": 2,
@@ -4718,7 +4754,7 @@
    "symbol": "birb",
    "name": "birb",
    "mint": "H8pSCeyKQ2Y4vyMnVTHuK3ff4n9K3wH1LwrYgULzVZs8",
-   "age_s": 136,
+   "age_s": 169,
    "sol_in": -4.94,
    "buys": 0,
    "sells": 1,
