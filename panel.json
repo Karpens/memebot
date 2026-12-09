@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T11:04:03Z",
+ "updated": "2026-12-09T11:04:35Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1404,
   "checked": 0,
   "filtered": 0,
-  "lines": 2581,
+  "lines": 2582,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796778240,
-   48.9
-  ],
   [
    1796778300,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796814207,
    48.9
+  ],
+  [
+   1796814267,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T10:02:58Z",
-   "time": "11:02:58",
-   "agent": "SCANNER",
-   "coin": "AAPL",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 2.3 SOL in · +16% since the create · mcap 32 SOL",
-   "n": 2382
-  },
   {
    "t": "2026-12-09T10:03:05Z",
    "time": "11:03:05",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2581
+  },
+  {
+   "t": "2026-12-09T11:04:22Z",
+   "time": "12:04:22",
+   "agent": "SCANNER",
+   "coin": "MAME",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.03056 is not 30 + real SOL 0.005747 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1281 odd readings from 289 coins tonight",
+   "n": 2582
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1280 (288 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 1294 (289 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,26 +4531,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 944,
-    "last_event_age_s": 0.1,
+    "events": 946,
+    "last_event_age_s": 7.5,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15737,
-    "last_event_age_s": 3.5,
+    "events": 15769,
+    "last_event_age_s": 0.5,
     "errors": 10,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 537,
-    "last_event_age_s": 20.3,
-    "errors": 44,
-    "last_error": "gateway.irys.xyz: timeout after 2 s"
+    "connected": false,
+    "events": 538,
+    "last_event_age_s": 13.9,
+    "errors": 45,
+    "last_error": "ipfs.io: HTTP 403"
    }
   ],
   "strategies": [
@@ -4561,11 +4561,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.2,
   "watching": 0,
   "followed": 5,
-  "odd_readings": 1280,
-  "odd_coins": 288
+  "odd_readings": 1294,
+  "odd_coins": 289
  },
  "learner": {
   "samples": 182,
@@ -4612,23 +4612,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12042,
+   "sent": 12077,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12042,
+   "sent": 12077,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MAME",
+   "name": "Mamecoin",
+   "mint": "4EnCPzCvQs6tnaAePZRNP352bdDD2qiHjYJYgLZBycBT",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "MAME",
+   "name": "Mamecoin",
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
    "symbol": "$BROKE",
    "name": "Broke Cat",
    "mint": "7B28Ppt7nrm4Q1uNSfEHmL29gNagDEDQS7FLKWtnpump",
-   "age_s": 0,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4646,7 +4682,7 @@
    "symbol": "debtdog",
    "name": "debtdog",
    "mint": "Gsbpp6qRMABVnoA46xaCvjTF8o87ZH3vBNqSTupCtUxa",
-   "age_s": 9,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4664,7 +4700,7 @@
    "symbol": "KYOKA",
    "name": "京香 OG 9 MONTHS",
    "mint": "AP4aVbv21iR9ptJwMgbLVM7EZzy7hZ2GaWhWiVWKb9eX",
-   "age_s": 20,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4682,7 +4718,7 @@
    "symbol": "$CAT",
    "name": "CATECOIN",
    "mint": "DgTmDzJZ7Syo32JQCKkvCDSyrQJUgtLZrX3wPUTopump",
-   "age_s": 23,
+   "age_s": 55,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4700,7 +4736,7 @@
    "symbol": "QLTC",
    "name": "Quiet Lattice",
    "mint": "B6b95Vikkc1FZVVmW9fcA1xKM1NmkmGpD3TVBcruKKQQ",
-   "age_s": 75,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4718,14 +4754,14 @@
    "symbol": "BBN",
    "name": "BABOON",
    "mint": "ApdRpuNAk8UAAembYwjzi2V4U3aiPZu3bUVYZ7w5pump",
-   "age_s": 89,
-   "sol_in": 0.29,
+   "age_s": 121,
+   "sol_in": 0.27,
    "buys": 3,
-   "sells": 0,
-   "rise_pct": 1.9,
-   "mcap_sol": 28.8,
+   "sells": 1,
+   "rise_pct": 1.8,
+   "mcap_sol": 28.7,
    "dev_pct": 0.5,
-   "big_sell": 0.0,
+   "big_sell": 0.02,
    "x": false,
    "tg": false,
    "web": false,
@@ -4736,7 +4772,7 @@
    "symbol": "OG WENT 200K",
    "name": "Nigga Pig IS NAME",
    "mint": "2SpMfGZevYQhHxezmMnnCiVtLcLMwepUdNbS4NAwe9tH",
-   "age_s": 94,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4754,7 +4790,7 @@
    "symbol": "IF",
    "name": "What if",
    "mint": "BSt7sdkcVDtby5a69vZpQ81N4kkuaeEoSEWGaTuPNfqq",
-   "age_s": 130,
+   "age_s": 162,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4772,7 +4808,7 @@
    "symbol": "杏香",
    "name": "Ako The Red Panda",
    "mint": "9Kq78WobSpEfvbXDY9M3cwzRGJDQ1mjV8U86rMcupump",
-   "age_s": 143,
+   "age_s": 175,
    "sol_in": -0.01,
    "buys": 1,
    "sells": 2,
@@ -4781,42 +4817,6 @@
    "dev_pct": 0.0,
    "big_sell": 0.01,
    "x": "https://x.com/non_hoi_park/status/2130576844529553470?a=ouGkYE_zt3tpRhFxogU&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MACRON",
-   "name": "Justice For Emmanuel Macron",
-   "mint": "2Uji4KcCWkeFejUHoau4q28sN9geS5grJpiQ2JkXz7aY",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "I",
-   "name": "implementation",
-   "mint": "FAMqnaPA6DXt7ojmQQ7YkLAdJgDcBarWGkraj1QdBcwN",
-   "age_s": 176,
-   "sol_in": -17.35,
-   "buys": 4,
-   "sells": 5,
-   "rise_pct": -58.5,
-   "mcap_sol": 30.7,
-   "dev_pct": 41.3,
-   "big_sell": 16.3,
-   "x": "https://x.com/tribunephl/status/2130618692824076518",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
