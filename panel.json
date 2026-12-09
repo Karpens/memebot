@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T23:48:56Z",
+ "updated": "2026-12-09T23:49:23Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 169,
   "checked": 0,
   "filtered": 0,
-  "lines": 259,
+  "lines": 260,
   "last_rug": null
  },
  "flags": [
@@ -265,6 +265,10 @@
   [
    1796860080,
    48.9
+  ],
+  [
+   1796860140,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -273,15 +277,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T23:09:06Z",
-   "time": "00:09:06",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 11.2 a minute · 0 watched · 39 rejected (snipe not bought: only to size 21, mayhem mode 11, serial launcher 3)",
-   "n": 60
-  },
   {
    "t": "2026-12-09T23:10:01Z",
    "time": "00:10:01",
@@ -2072,6 +2067,15 @@
    "action": "scan",
    "text": "new pairs · 6.6 a minute · 0 watched · 11 rejected (mayhem mode 7, serial launcher 2, snipe not bought: only to size 2)",
    "n": 259
+  },
+  {
+   "t": "2026-12-09T23:48:59Z",
+   "time": "00:48:59",
+   "agent": "SCANNER",
+   "coin": "qFROG",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006556 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 87 odd readings from 29 coins tonight",
+   "n": 260
   }
  ],
  "nights": [
@@ -2334,7 +2338,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 86 (28 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 87 (29 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2342,25 +2346,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2377,
-    "last_event_age_s": 0.1,
+    "events": 2379,
+    "last_event_age_s": 21.0,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 35661,
+    "events": 35725,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1475,
-    "last_event_age_s": 34.0,
-    "errors": 211,
+    "connected": false,
+    "events": 1477,
+    "last_event_age_s": 19.5,
+    "errors": 212,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -2372,11 +2376,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.6,
+  "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 86,
-  "odd_coins": 28
+  "followed": 5,
+  "odd_readings": 87,
+  "odd_coins": 29
  },
  "learner": {
   "samples": 182,
@@ -2423,31 +2427,67 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17418,
+   "sent": 17447,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17419,
+   "sent": 17448,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "FSD",
-   "name": "FSD",
-   "mint": "9V1Vnn1uGT2BhxprjNZgn8C9o6Nfbadrf69FwkJppump",
-   "age_s": 0,
+   "symbol": "ANNOYED",
+   "name": "Annoyed Coin",
+   "mint": "75J2pUu7bsdJyspCBc5icyQbYUhnY5qTW14LDPA2pump",
+   "age_s": 21,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
+   "mcap_sol": 29.2,
+   "dev_pct": 2.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "qFROG",
+   "name": "Quantum Frog",
+   "mint": "DbYPCuyn5hc9pAgoF397ybEKAK9YXsCnTQQhSN5H6DPo",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 16 more coins in 60 min",
+   "why": "serial launcher: 16 more coins in 60 min"
+  },
+  {
+   "symbol": "FSD",
+   "name": "FSD",
+   "mint": "9V1Vnn1uGT2BhxprjNZgn8C9o6Nfbadrf69FwkJppump",
+   "age_s": 27,
+   "sol_in": 0.03,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 0.2,
    "mcap_sol": 29.1,
    "dev_pct": 2.1,
    "big_sell": 0.0,
-   "x": false,
+   "x": "https://x.com/Tesla/status/2130810759110369508",
    "tg": false,
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
@@ -2457,7 +2497,7 @@
    "symbol": "LITTLEKO",
    "name": "Little Koala",
    "mint": "3QtaiUQizUUvunp7ffQgUBuHKvBtLd7SJNJMk3jUtD6q",
-   "age_s": 29,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2475,7 +2515,7 @@
    "symbol": "QBTC",
    "name": "Quantum Resistant Bitcoin",
    "mint": "Ebmm9n6NKxnar1YthssrSghUkamAdDd5U89bQHXme59J",
-   "age_s": 34,
+   "age_s": 61,
    "sol_in": 0.35,
    "buys": 9,
    "sells": 4,
@@ -2493,7 +2533,7 @@
    "symbol": "NEYMARGIM",
    "name": "Neymar Gimmick",
    "mint": "2EBhmyhUBSpxdxWXmtK6dupf1PZ2AyTwuKn8A1Nypump",
-   "age_s": 74,
+   "age_s": 101,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -2511,7 +2551,7 @@
    "symbol": "HI",
    "name": "Homeless Inu",
    "mint": "UF7ubf1LgmFNb1GoANSPSA6rE4Q9z1osE7t9D3Gpump",
-   "age_s": 91,
+   "age_s": 118,
    "sol_in": -4.99,
    "buys": 13,
    "sells": 16,
@@ -2529,7 +2569,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "3SMAZVSgY7ePhq2qxNkGbsy7ioqLcbjRkNd2EQBypump",
-   "age_s": 98,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2547,7 +2587,7 @@
    "symbol": "HYPERPEN",
    "name": "Hyper Penguin",
    "mint": "7CS16CfJgNWgikvivaaYW4gkaRgcYTk5MY5WqWjoEfSt",
-   "age_s": 99,
+   "age_s": 126,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2565,7 +2605,7 @@
    "symbol": "ANNOYED",
    "name": "Annoyed Coin",
    "mint": "DJMzCEY9C1J7TqTA7378bkyD8N9WAhqunmpDNTJpump",
-   "age_s": 127,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2583,7 +2623,7 @@
    "symbol": "Comeandsee",
    "name": "The Chosen",
    "mint": "GNX5pnGY46YhUCm2we4sMUXRDGU5Q5xw3jDz6xbvpump",
-   "age_s": 140,
+   "age_s": 167,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
