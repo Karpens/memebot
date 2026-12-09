@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:35:17Z",
+ "updated": "2026-12-09T08:35:51Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1178,
+  "flagged": 1179,
   "checked": 0,
   "filtered": 0,
-  "lines": 2153,
+  "lines": 2154,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CBALL",
-   "why": "snipe",
-   "t": "2026-12-09T08:27:42Z"
-  },
   {
    "coin": "Rizomas",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Qualt",
    "why": "snipe",
    "t": "2026-12-09T08:33:52Z"
+  },
+  {
+   "coin": "TEST",
+   "why": "snipe",
+   "t": "2026-12-09T08:35:48Z"
   }
  ],
  "curve": [
@@ -2369,6 +2369,10 @@
   [
    1796805267,
    48.9
+  ],
+  [
+   1796805327,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2377,15 +2381,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T07:27:54Z",
-   "time": "08:27:54",
-   "agent": "SCANNER",
-   "coin": "🟠",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006935 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 953 odd readings from 257 coins tonight",
-   "n": 1954
-  },
   {
    "t": "2026-12-09T07:28:00Z",
    "time": "08:28:00",
@@ -4176,6 +4171,15 @@
    "action": "scan",
    "text": "new pairs · 2.6 a minute · 0 watched · 9 rejected (serial launcher 4, snipe not bought: only to size 3, mayhem mode 2)",
    "n": 2153
+  },
+  {
+   "t": "2026-12-09T08:35:48Z",
+   "time": "09:35:48",
+   "agent": "SCANNER",
+   "coin": "TEST",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.1 SOL in · +1% since the create · mcap 28 SOL",
+   "n": 2154
   }
  ],
  "nights": [
@@ -4420,7 +4424,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 963 (264 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 963 (264 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4428,26 +4432,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 177,
-    "last_event_age_s": 54.4,
+    "events": 180,
+    "last_event_age_s": 3.6,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2622,
+    "events": 2651,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 107,
-    "last_event_age_s": 54.6,
-    "errors": 10,
-    "last_error": "example.com: HTTP 404"
+    "connected": false,
+    "events": 108,
+    "last_event_age_s": 1.5,
+    "errors": 11,
+    "last_error": "socialcard.fun: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4458,7 +4462,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.6,
+  "creates_per_min": 2.8,
   "watching": 0,
   "followed": 7,
   "odd_readings": 963,
@@ -4509,28 +4513,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2544,
+   "sent": 2580,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2544,
+   "sent": 2580,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TEST",
+   "name": "test",
+   "mint": "4TNJVfHAJXkZheUEY54ouPRKFSTpw7tzihRo1gGGVgY2",
+   "age_s": 3,
+   "sol_in": 0.1,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DOOB",
+   "name": "DOOBIE",
+   "mint": "HomgPqZzUi23hA2CWnhoqAy6F96VrehgPXesjAfepump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "丁未",
    "name": "Fire Goat Coin",
    "mint": "EBC7SKSHrLVUz1ggWWFKpiRi4E27je3nLyqx1EjPpump",
-   "age_s": 54,
-   "sol_in": 3.47,
+   "age_s": 88,
+   "sol_in": 3.16,
    "buys": 5,
-   "sells": 14,
-   "rise_pct": 22.2,
-   "mcap_sol": 41.2,
+   "sells": 15,
+   "rise_pct": 20.1,
+   "mcap_sol": 40.5,
    "dev_pct": 9.6,
    "big_sell": 1.16,
    "x": "https://x.com/AxTrades32/status/2130581776619700265?a=_mcBafXogz586r0pNps&s=20",
@@ -4543,7 +4583,7 @@
    "symbol": "Stomping",
    "name": "Stomping",
    "mint": "6LWPG2MMyXpp7k9GVndvr4xS8QM4Lcvhn6JvRYQBpump",
-   "age_s": 60,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4561,7 +4601,7 @@
    "symbol": "E3S",
    "name": "E3S 2026-12-09T08:33",
    "mint": "BMaWUCRRZW2jL5ei7Z32ugo7uWzU5V6GrzveuFdcD7QL",
-   "age_s": 83,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4579,7 +4619,7 @@
    "symbol": "Qualt",
    "name": "The Quantum Vault",
    "mint": "6FEzcRyiQQjz4FU877kzpHQffu1phNaWYSLhM87Upump",
-   "age_s": 85,
+   "age_s": 119,
    "sol_in": -0.44,
    "buys": 8,
    "sells": 22,
@@ -4597,7 +4637,7 @@
    "symbol": "ZERO",
    "name": "Zero",
    "mint": "CTkug9Di1EhAcsBV3tABeKiVyqvdidAGuDPfKjCAzero",
-   "age_s": 104,
+   "age_s": 138,
    "sol_in": 1.93,
    "buys": 1,
    "sells": 2,
@@ -4615,7 +4655,7 @@
    "symbol": "Qualt",
    "name": "The Quantum Vault",
    "mint": "J7FTejTAHKZW2gRLjqYFLSZXULufLEm9QaePnCgYpump",
-   "age_s": 118,
+   "age_s": 152,
    "sol_in": -1.54,
    "buys": 1,
    "sells": 2,
@@ -4633,7 +4673,7 @@
    "symbol": "E3S",
    "name": "E3S 2026-12-09T08:32",
    "mint": "GXff48DBzihYuWnXcjaSo7aVRRfTGyDZ3VdywB7J4ukt",
-   "age_s": 127,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 0,
@@ -4646,42 +4686,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "Qualt",
-   "name": "The Quantum Vault",
-   "mint": "88hjErEtmAJU2hmeBx1htLzfjYuB8rqmW5BCvt5vpump",
-   "age_s": 149,
-   "sol_in": 8.5,
-   "buys": 31,
-   "sells": 41,
-   "rise_pct": 57.3,
-   "mcap_sol": 54.7,
-   "dev_pct": 11.1,
-   "big_sell": 5.23,
-   "x": "https://x.com/lj8253000325647/status/2130581060354281541",
-   "tg": false,
-   "web": "https://github.com/HerbertSim",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "$WTF",
-   "name": "PURPLE SKIES",
-   "mint": "59vJGFyBsLwisrfkVfafy9TQJD9ygUAcskTSws6vpump",
-   "age_s": 170,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
