@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T09:29:24Z",
+ "updated": "2026-12-09T09:29:57Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1243,
+  "flagged": 1244,
   "checked": 0,
   "filtered": 0,
-  "lines": 2299,
+  "lines": 2301,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "AAPL",
-   "why": "snipe",
-   "t": "2026-12-09T09:21:01Z"
-  },
   {
    "coin": "PQC",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SPCX",
    "why": "snipe",
    "t": "2026-12-09T09:29:16Z"
+  },
+  {
+   "coin": "VODKAT",
+   "why": "snipe",
+   "t": "2026-12-09T09:29:42Z"
   }
  ],
  "curve": [
-  [
-   1796772540,
-   48.9
-  ],
   [
    1796772600,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796808507,
    48.9
+  ],
+  [
+   1796808567,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T08:16:53Z",
-   "time": "09:16:53",
-   "agent": "SIZER",
-   "coin": "Guizmo",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2100
-  },
-  {
-   "t": "2026-12-09T08:17:05Z",
-   "time": "09:17:05",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 5, serial launcher 3, mayhem mode 2)",
-   "n": 2101
-  },
   {
    "t": "2026-12-09T08:18:06Z",
    "time": "09:18:06",
@@ -4276,6 +4258,24 @@
    "action": "skip",
    "text": "only $4.89 left to size",
    "n": 2299
+  },
+  {
+   "t": "2026-12-09T09:29:42Z",
+   "time": "10:29:42",
+   "agent": "SCANNER",
+   "coin": "VODKAT",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 1.4 SOL in · +9% since the create · mcap 32 SOL",
+   "n": 2300
+  },
+  {
+   "t": "2026-12-09T09:29:45Z",
+   "time": "10:29:45",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, serial launcher 3, mayhem mode 1)",
+   "n": 2301
   }
  ],
  "nights": [
@@ -4520,7 +4520,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1187 (279 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 24 watched · ws off · odd curve readings 1201 (279 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4528,15 +4528,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 388,
-    "last_event_age_s": 8.9,
+    "events": 392,
+    "last_event_age_s": 1.5,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6747,
+    "events": 6812,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4544,8 +4544,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 248,
-    "last_event_age_s": 8.7,
+    "events": 250,
+    "last_event_age_s": 1.3,
     "errors": 23,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4558,10 +4558,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.6,
   "watching": 0,
-  "followed": 9,
-  "odd_readings": 1187,
+  "followed": 10,
+  "odd_readings": 1201,
   "odd_coins": 279
  },
  "learner": {
@@ -4609,30 +4609,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 5999,
+   "sent": 6034,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 5999,
+   "sent": 6034,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$POMP",
+   "name": "pompcoin",
+   "mint": "5YY1cnD9o1oknBpRL6iPtwdZLQ7xvpULrBK7vVRypump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/TryPompFun",
+   "tg": false,
+   "web": "https://pomp.fun/fairness",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "Iphone 18",
+   "name": "Iphone 18",
+   "mint": "Gwe43ozw4tAuVHeJ8Q1uneqv7q6xTkAghFpXe614pump",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "VODKAT",
+   "name": "Vodkat",
+   "mint": "GJ4woyJxcM1m7PBZ6fQtLd9usbJCcgKmM9Y1sbiDpump",
+   "age_s": 16,
+   "sol_in": 0.26,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 1.7,
+   "mcap_sol": 30.0,
+   "dev_pct": 2.8,
+   "big_sell": 1.29,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SPCX",
    "name": "SpaceX - Backpack Securities",
    "mint": "AyRvJPCTVrhbUjcKABN7ZTXwyrKnexJBtKvMSDoGpump",
-   "age_s": 8,
-   "sol_in": 5.19,
-   "buys": 6,
-   "sells": 0,
-   "rise_pct": 37.6,
-   "mcap_sol": 38.5,
+   "age_s": 41,
+   "sol_in": 72.36,
+   "buys": 11,
+   "sells": 2,
+   "rise_pct": 1064.2,
+   "mcap_sol": 325.5,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.09,
    "x": "https://x.com/SpaceX",
    "tg": false,
    "web": "http://spacex.com/",
@@ -4643,14 +4697,14 @@
    "symbol": "NOLAN",
    "name": "official Nolan Koblischke Coin",
    "mint": "BpokrfPrAH6EpTx464whjsY4PcnKttq8xtMTMh64pump",
-   "age_s": 12,
-   "sol_in": 2.2,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": 15.1,
-   "mcap_sol": 32.6,
+   "age_s": 45,
+   "sol_in": 0.9,
+   "buys": 3,
+   "sells": 7,
+   "rise_pct": 6.0,
+   "mcap_sol": 30.0,
    "dev_pct": 0.7,
-   "big_sell": 0.24,
+   "big_sell": 0.5,
    "x": "https://x.com/ashthebonder/status/2130595608117342218",
    "tg": false,
    "web": false,
@@ -4661,7 +4715,7 @@
    "symbol": "Qork",
    "name": "Quantum Migration Framework",
    "mint": "CE5UrUqDyUYNRegsW1VY7h1enMGAWNr7wcGr7auwpump",
-   "age_s": 20,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4679,7 +4733,7 @@
    "symbol": "$WIFI",
    "name": "Freewifi",
    "mint": "HxJE93oGFdUB9saZVdAu1dZHS1SbFpNBTGn17nKApump",
-   "age_s": 34,
+   "age_s": 67,
    "sol_in": 0.15,
    "buys": 2,
    "sells": 1,
@@ -4697,7 +4751,7 @@
    "symbol": "Unemployed",
    "name": "The Unemployed",
    "mint": "FJkjP3rJE2sLCsgziMaPid15g4BhoJFoqxyWLX43PsH8",
-   "age_s": 51,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4715,7 +4769,7 @@
    "symbol": "TESSTNO-2",
    "name": "The Dwarf Planet",
    "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
-   "age_s": 77,
+   "age_s": 110,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4733,7 +4787,7 @@
    "symbol": "Ely",
    "name": "Elysinu",
    "mint": "Fty9i15H4Bn2KTXhN5p7eMysm85g99jDjCKwypyaCNwZ",
-   "age_s": 114,
+   "age_s": 147,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -4751,12 +4805,12 @@
    "symbol": "WINTER",
    "name": "Winter Arc",
    "mint": "BXYhLw466Ugpcm1348spAWYevZ6GtnisBZwTQd5Mpump",
-   "age_s": 126,
-   "sol_in": 56.4,
-   "buys": 69,
-   "sells": 52,
-   "rise_pct": 635.0,
-   "mcap_sol": 248.1,
+   "age_s": 159,
+   "sol_in": 51.91,
+   "buys": 79,
+   "sells": 70,
+   "rise_pct": 563.0,
+   "mcap_sol": 223.8,
    "dev_pct": 9.6,
    "big_sell": 7.15,
    "x": "https://x.com/Milsaftermils/status/2130595131539488985",
@@ -4764,42 +4818,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Vival",
-   "name": "Vival",
-   "mint": "HX4Ka7VvXbvNHe1udfJPxV8m7GiCwDJreQmeJxPmpump",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.3,
-   "dev_pct": 0.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Cheeseburger",
-   "name": "Cheeseburgercat",
-   "mint": "Ep2SftxMrW2CUNXJFwMihwoCpinFR3LSx7fuQYhRpump",
-   "age_s": 159,
-   "sol_in": -2.95,
-   "buys": 14,
-   "sells": 20,
-   "rise_pct": -16.2,
-   "mcap_sol": 31.8,
-   "dev_pct": 15.2,
-   "big_sell": 2.98,
-   "x": "https://x.com/herrdevs/status/2130594962832257189?a=KRZUojrf8Mv_6TZLw7I&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
