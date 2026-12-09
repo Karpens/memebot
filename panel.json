@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:21:23Z",
+ "updated": "2026-12-09T13:21:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1668,
+  "flagged": 1669,
   "checked": 0,
   "filtered": 0,
-  "lines": 3076,
+  "lines": 3078,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "MM2",
-   "why": "snipe",
-   "t": "2026-12-09T13:17:27Z"
-  },
   {
    "coin": "ansemochio",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "RF3",
    "why": "snipe",
    "t": "2026-12-09T13:21:07Z"
+  },
+  {
+   "coin": "test",
+   "why": "snipe",
+   "t": "2026-12-09T13:21:39Z"
   }
  ],
  "curve": [
-  [
-   1796786468,
-   48.9
-  ],
   [
    1796786528,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796822427,
    48.9
+  ],
+  [
+   1796822487,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T12:31:15Z",
-   "time": "13:31:15",
-   "agent": "SIZER",
-   "coin": "cludfler",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2877
-  },
-  {
-   "t": "2026-12-09T12:31:20Z",
-   "time": "13:31:20",
-   "agent": "SCANNER",
-   "coin": "cludfler",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.009784 is not 30 + real SOL 0.0005775 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1807 odd readings from 324 coins tonight",
-   "n": 2878
-  },
   {
    "t": "2026-12-09T12:31:24Z",
    "time": "13:31:24",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 4.1 SOL in · +17% since the create · mcap 90 SOL",
    "n": 3076
+  },
+  {
+   "t": "2026-12-09T13:21:39Z",
+   "time": "14:21:39",
+   "agent": "SCANNER",
+   "coin": "test",
+   "action": "flag",
+   "text": "snipe · first reading 1.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 3077
+  },
+  {
+   "t": "2026-12-09T13:21:47Z",
+   "time": "14:21:47",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 12 rejected (serial launcher 7, snipe not bought: only to size 5)",
+   "n": 3078
   }
  ],
  "nights": [
@@ -4524,7 +4524,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 2173 (354 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 2175 (354 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4532,15 +4532,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1692,
-    "last_event_age_s": 17.0,
+    "events": 1693,
+    "last_event_age_s": 17.8,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 28946,
+    "events": 29016,
     "last_event_age_s": 0.6,
     "errors": 10,
     "last_error": "timeout after 5 s"
@@ -4548,8 +4548,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1112,
-    "last_event_age_s": 16.1,
+    "events": 1113,
+    "last_event_age_s": 17.2,
     "errors": 94,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4562,10 +4562,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 3.6,
   "watching": 0,
   "followed": 11,
-  "odd_readings": 2173,
+  "odd_readings": 2175,
   "odd_coins": 354
  },
  "learner": {
@@ -4613,23 +4613,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20811,
+   "sent": 20845,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20811,
+   "sent": 20845,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "test",
+   "name": "test",
+   "mint": "3aTxUhYP3yNNJBkwA3ZZrAwdCB8FiiyQaYneyyEcpump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DOTPLOT",
    "name": "dot plot dog",
    "mint": "8UE99Y9p3sVBvMpgkghMnvakEE5tmigZBcyGxpNZBWnE",
-   "age_s": 16,
+   "age_s": 48,
    "sol_in": -0.05,
    "buys": 0,
    "sells": 1,
@@ -4647,12 +4665,12 @@
    "symbol": "RF3",
    "name": "RF3 COiN",
    "mint": "2AASaHFWxYxbdakEC5gYCSJG9rZXEt7FazAUPcF7pump",
-   "age_s": 17,
-   "sol_in": 3.6,
-   "buys": 6,
-   "sells": 3,
-   "rise_pct": 15.0,
-   "mcap_sol": 88.4,
+   "age_s": 49,
+   "sol_in": 5.13,
+   "buys": 17,
+   "sells": 10,
+   "rise_pct": 21.7,
+   "mcap_sol": 93.6,
    "dev_pct": 42.6,
    "big_sell": 2.4,
    "x": false,
@@ -4665,7 +4683,7 @@
    "symbol": "CSI",
    "name": "Cyber Security Inu",
    "mint": "5N9HwQmXzFvbLCEMHoe5idXqm13DrCHqzmPmpGiijK1Z",
-   "age_s": 21,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4683,14 +4701,14 @@
    "symbol": "Rockstar",
    "name": "Rockstar Games",
    "mint": "HjF6Wf4kYHfsAJnFpyviZQZb97ckzniaFRyQuQz7pump",
-   "age_s": 28,
-   "sol_in": 10.28,
-   "buys": 8,
-   "sells": 1,
-   "rise_pct": 80.2,
-   "mcap_sol": 50.4,
+   "age_s": 60,
+   "sol_in": 10.05,
+   "buys": 9,
+   "sells": 3,
+   "rise_pct": 78.2,
+   "mcap_sol": 49.8,
    "dev_pct": 0.0,
-   "big_sell": 0.08,
+   "big_sell": 0.42,
    "x": "https://x.com/RockstarGames",
    "tg": false,
    "web": "https://www.rockstargames.com/",
@@ -4701,12 +4719,12 @@
    "symbol": "백구",
    "name": "baegku",
    "mint": "3bTRxXdp8EjFzML3xgWZvvZaZCgUS41bp64sffxfPGFQ",
-   "age_s": 30,
-   "sol_in": -0.86,
+   "age_s": 62,
+   "sol_in": -1.96,
    "buys": 5,
-   "sells": 9,
-   "rise_pct": -5.1,
-   "mcap_sol": 32.0,
+   "sells": 12,
+   "rise_pct": -11.6,
+   "mcap_sol": 29.9,
    "dev_pct": 9.6,
    "big_sell": 4.28,
    "x": "https://x.com/arlenellaban/status/2130653905574932794",
@@ -4719,12 +4737,12 @@
    "symbol": "RANKD",
    "name": "Rankd",
    "mint": "Cm3mDrWGJVWiWXAbdGNC7PNuCP9UpoMz3zDHJRppump",
-   "age_s": 36,
-   "sol_in": 2.72,
-   "buys": 1,
+   "age_s": 68,
+   "sol_in": 3.21,
+   "buys": 2,
    "sells": 4,
-   "rise_pct": 18.6,
-   "mcap_sol": 34.5,
+   "rise_pct": 22.1,
+   "mcap_sol": 35.5,
    "dev_pct": 2.1,
    "big_sell": 2.2,
    "x": "https://x.com/TryRankd/status/2130653366284087591?a=kcjDBOnfNe7rWeohNZg&s=20",
@@ -4737,7 +4755,7 @@
    "symbol": "Crack",
    "name": "Crackcoin",
    "mint": "GjNJdsLoEa6tqCaLsZdGxfWCnscCTRv4MvfFyt91FPTq",
-   "age_s": 70,
+   "age_s": 102,
    "sol_in": 0.22,
    "buys": 1,
    "sells": 6,
@@ -4755,7 +4773,7 @@
    "symbol": "TICTACTOE",
    "name": "TIC-TAC-TOE",
    "mint": "CSKqxi7tfLxfGJ3nxyyLwaDa9SkEkuNwDJyQybCUE2Wc",
-   "age_s": 111,
+   "age_s": 143,
    "sol_in": -2.44,
    "buys": 1,
    "sells": 2,
@@ -4773,7 +4791,7 @@
    "symbol": "OILCRAFT",
    "name": "Oilcraft",
    "mint": "5iw4NPiwmELWz44yZgTnz4PeZtZmWHMRMgrDG3Enpump",
-   "age_s": 112,
+   "age_s": 144,
    "sol_in": -1.0,
    "buys": 2,
    "sells": 8,
@@ -4791,7 +4809,7 @@
    "symbol": "GTA6 Coin",
    "name": "$GTA6 Coin Solana",
    "mint": "3un5mdQKH8Fa9Y3nPeBzS2yp9RYNGiTPPsrraeDWpump",
-   "age_s": 135,
+   "age_s": 167,
    "sol_in": 9.81,
    "buys": 9,
    "sells": 5,
@@ -4804,24 +4822,6 @@
    "web": "https://vicountdown.com/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "OFFTABLE",
-   "name": "off the table",
-   "mint": "FxWixBzk9JYfxoscskYScf1rQVN6neLNXb2jBRS2oVUd",
-   "age_s": 151,
-   "sol_in": -0.05,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -0.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.2,
-   "big_sell": 0.05,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 16 more coins in 60 min",
-   "why": "serial launcher: 16 more coins in 60 min"
   }
  ],
  "strategies": [
