@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:12:09Z",
+ "updated": "2026-12-09T05:12:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 865,
   "checked": 0,
   "filtered": 0,
-  "lines": 1556,
+  "lines": 1558,
   "last_rug": null
  },
  "flags": [
@@ -1569,24 +1569,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T04:20:46Z",
-   "time": "05:20:46",
-   "agent": "SCANNER",
-   "coin": "SI",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1357
-  },
-  {
-   "t": "2026-12-09T04:20:47Z",
-   "time": "05:20:47",
-   "agent": "SCANNER",
-   "coin": "Bond",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 1358
-  },
   {
    "t": "2026-12-09T04:20:48Z",
    "time": "05:20:48",
@@ -3368,6 +3350,24 @@
    "action": "migrate",
    "text": "migrated: the curve is complete (pump-amm)",
    "n": 1556
+  },
+  {
+   "t": "2026-12-09T05:12:17Z",
+   "time": "06:12:17",
+   "agent": "SCANNER",
+   "coin": "XChan",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.0313 is not 30 + real SOL 0.006483 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 838 odd readings from 231 coins tonight",
+   "n": 1557
+  },
+  {
+   "t": "2026-12-09T05:12:23Z",
+   "time": "06:12:23",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.4 a minute · 0 watched · 7 rejected (serial launcher 4, no symbol or name 2, snipe not bought: only to size 1)",
+   "n": 1558
   }
  ],
  "nights": [
@@ -3614,7 +3614,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 837 (230 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 30 watched · ws off · odd curve readings 847 (231 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3622,25 +3622,25 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 925,
-    "last_event_age_s": 6.2,
+    "events": 927,
+    "last_event_age_s": 5.7,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 19168,
-    "last_event_age_s": 0.5,
+    "events": 19187,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 566,
-    "last_event_age_s": 37.0,
-    "errors": 24,
+    "connected": false,
+    "events": 567,
+    "last_event_age_s": 22.7,
+    "errors": 25,
     "last_error": "ipfs.io: HTTP 403"
    }
   ],
@@ -3652,11 +3652,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 837,
-  "odd_coins": 230
+  "followed": 3,
+  "odd_readings": 847,
+  "odd_coins": 231
  },
  "learner": {
   "samples": 182,
@@ -3703,23 +3703,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11304,
+   "sent": 11338,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11303,
+   "sent": 11337,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "?",
+   "name": "",
+   "mint": "8eEmgjSjnRe5hSYikWcQjm8YKNj9mD3bRQmBHvMaL2hU",
+   "age_s": 5,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.1,
+   "dev_pct": 2.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no symbol or name",
+   "why": "no symbol or name"
+  },
+  {
+   "symbol": "XChan",
+   "name": "XChan",
+   "mint": "HTAnznc5U6hrePAYLKkKVTVY6tPSXQP4Yo1sCk4ipJNx",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "BCAT",
    "name": "BURGER CAT",
    "mint": "BCATTvnhHsivP6hvteRh5Ae8jjawCi91JYETc1dydNvb",
-   "age_s": 38,
+   "age_s": 69,
    "sol_in": 2.07,
    "buys": 2,
    "sells": 0,
@@ -3737,7 +3773,7 @@
    "symbol": "LMQA",
    "name": "LuckyMoon QA",
    "mint": "CLDTJhkQJ4ZVfjytKFH6DJ6MTbH97jMxV3fRiz4wpump",
-   "age_s": 69,
+   "age_s": 100,
    "sol_in": -0.15,
    "buys": 1,
    "sells": 2,
@@ -3755,7 +3791,7 @@
    "symbol": "?",
    "name": "",
    "mint": "GVMzpLbvyRnPcm9U6cnRXodK59d4uw5fqZiKMzdRUbZC",
-   "age_s": 78,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3773,7 +3809,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8dqXJCHvHbaurEQgkonp8tkoma2ukSgUXtQrHzFipump",
-   "age_s": 148,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3786,42 +3822,6 @@
    "web": false,
    "status": "rejected: no symbol or name",
    "why": "no symbol or name"
-  },
-  {
-   "symbol": "Spotify",
-   "name": "Spotify Wrapped",
-   "mint": "GEBRmWpW2AKbxyBKxg4ZPP6yAtgTM6RPZZSBHcx3veWw",
-   "age_s": 149,
-   "sol_in": 3.91,
-   "buys": 4,
-   "sells": 0,
-   "rise_pct": 27.8,
-   "mcap_sol": 35.7,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Spotify",
-   "tg": false,
-   "web": "https://open.spotify.com/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "NSFW",
-   "name": "never stop fucking winning",
-   "mint": "4ENoFvWC3AoAiRJzqTnxqi4J1TSEZ3QF46fbwKfxZrLp",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/fadoorr/status/2130530114337378436",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 15 more coins in 60 min",
-   "why": "serial launcher: 15 more coins in 60 min"
   }
  ],
  "strategies": [
