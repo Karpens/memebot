@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:26:40Z",
+ "updated": "2026-12-09T03:27:07Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 633,
+  "flagged": 634,
   "checked": 0,
   "filtered": 0,
-  "lines": 1165,
+  "lines": 1166,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ZENITH",
-   "why": "snipe",
-   "t": "2026-12-09T03:20:26Z"
-  },
   {
    "coin": "gbcyvj44",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DrawLine",
    "why": "snipe",
    "t": "2026-12-09T03:25:35Z"
+  },
+  {
+   "coin": "PLUTO",
+   "why": "snipe",
+   "t": "2026-12-09T03:26:41Z"
   }
  ],
  "curve": [
@@ -1145,15 +1145,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T02:25:31Z",
-   "time": "03:25:31",
-   "agent": "SCANNER",
-   "coin": "BRETT",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 0.2 SOL in · +1% since the create · mcap 34 SOL",
-   "n": 966
-  },
   {
    "t": "2026-12-09T02:25:31Z",
    "time": "03:25:31",
@@ -2944,6 +2935,15 @@
    "action": "scan",
    "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, serial launcher 1, no bonding curve key 1)",
    "n": 1165
+  },
+  {
+   "t": "2026-12-09T03:26:41Z",
+   "time": "04:26:41",
+   "agent": "SCANNER",
+   "coin": "PLUTO",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1166
   }
  ],
  "nights": [
@@ -3188,7 +3188,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 647 (197 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 647 (197 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3196,15 +3196,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 313,
-    "last_event_age_s": 24.4,
+    "events": 315,
+    "last_event_age_s": 0.2,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6368,
+    "events": 6402,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -3212,8 +3212,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 204,
-    "last_event_age_s": 64.8,
+    "events": 206,
+    "last_event_age_s": 0.1,
     "errors": 9,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3226,9 +3226,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
-  "watching": 0,
-  "followed": 6,
+  "creates_per_min": 3.0,
+  "watching": 1,
+  "followed": 8,
   "odd_readings": 647,
   "odd_coins": 197
  },
@@ -3277,23 +3277,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4569,
+   "sent": 4597,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4568,
+   "sent": 4596,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Gemini",
+   "name": "Google Gemini",
+   "mint": "AKXzEtj1675Z1yUsHN5B6NHFjHPcnuFpHb8be1k9pump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/GeminiApp",
+   "tg": false,
+   "web": "https://gemini.google.com/",
+   "status": "watching",
+   "why": "no curve reading yet"
+  },
+  {
+   "symbol": "PLUTO",
+   "name": "Pluto",
+   "mint": "GzedMKuVh2XLpgfCfJQym6vAToB3WLc9GSFT8tJZpump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/pluto_camp",
+   "tg": false,
+   "web": "https://plutoads.ai/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "NOT A SCAM",
    "name": "DEFINITELY NOT A SCAM",
    "mint": "FbgtgEb7kwpNqyF9xecTypqNye5c7qUNuXDdJCLBpump",
-   "age_s": 42,
+   "age_s": 69,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3311,7 +3347,7 @@
    "symbol": "DrawLine",
    "name": "DrawLine Pad",
    "mint": "3rzXUtgAdBZHtmU4R5pF1Saq64FskuPcA1tmLCVuoa9o",
-   "age_s": 64,
+   "age_s": 91,
    "sol_in": -0.24,
    "buys": 2,
    "sells": 3,
@@ -3329,7 +3365,7 @@
    "symbol": "$MCLAUS",
    "name": "Melania Claus",
    "mint": "Bcaw6CvTCsT7SoCiW4pLc8AUYugGReznfDtCNhgHFXP",
-   "age_s": 72,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3347,7 +3383,7 @@
    "symbol": "$MCLAUS",
    "name": "Melania Claus",
    "mint": "6pz5LkJgqDakssTzFHPvLrpnG9grjbCSPAjiFUgMixGF",
-   "age_s": 72,
+   "age_s": 99,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3365,12 +3401,12 @@
    "symbol": "PELO$I",
    "name": "Pelosi-Chan",
    "mint": "6pzXFvZhJmEs5jhqzyt7nnQpGoTeyXdcYrLuR1gjpump",
-   "age_s": 82,
-   "sol_in": 0.01,
-   "buys": 3,
-   "sells": 14,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
+   "age_s": 109,
+   "sol_in": 0.04,
+   "buys": 5,
+   "sells": 17,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.1,
    "dev_pct": 0.0,
    "big_sell": 0.03,
    "x": false,
@@ -3383,12 +3419,12 @@
    "symbol": "topblast",
    "name": "topblast",
    "mint": "5Eq2pwUew2GkxNUtkMESoTK4J4ztgkm8NunVSbSBpump",
-   "age_s": 93,
-   "sol_in": 65.36,
-   "buys": 51,
-   "sells": 39,
-   "rise_pct": 883.5,
-   "mcap_sol": 286.1,
+   "age_s": 120,
+   "sol_in": 74.01,
+   "buys": 65,
+   "sells": 52,
+   "rise_pct": 1068.8,
+   "mcap_sol": 340.0,
    "dev_pct": 2.1,
    "big_sell": 17.07,
    "x": "https://x.com/hencol0x/status/2130503826566230239?a=EHyb8cutkoTNgKPDoPc&s=20",
@@ -3401,7 +3437,7 @@
    "symbol": "POLAND",
    "name": "Bison Poland",
    "mint": "9Pn5ygXEB9ZpmYj6xXiHgz751KcyJeQbtUXNbD61jtMW",
-   "age_s": 109,
+   "age_s": 136,
    "sol_in": 0.02,
    "buys": 3,
    "sells": 1,
@@ -3419,7 +3455,7 @@
    "symbol": "THATELON",
    "name": "That Elon Guy",
    "mint": "BXTkVKh2kfGhT3g4UJ3Yk5qaTkaiFZdfU6YWGBjepump",
-   "age_s": 126,
+   "age_s": 153,
    "sol_in": 1.39,
    "buys": 2,
    "sells": 2,
