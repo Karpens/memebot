@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:04:54Z",
+ "updated": "2026-12-09T12:05:26Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1507,
+  "flagged": 1508,
   "checked": 0,
   "filtered": 0,
-  "lines": 2781,
+  "lines": 2784,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "8C1FA1",
-   "why": "snipe",
-   "t": "2026-12-09T11:59:02Z"
-  },
   {
    "coin": "BIGP",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "SAT",
    "why": "snipe",
    "t": "2026-12-09T12:02:23Z"
+  },
+  {
+   "coin": "GIF",
+   "why": "snipe",
+   "t": "2026-12-09T12:04:58Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-09T11:04:22Z",
-   "time": "12:04:22",
-   "agent": "SCANNER",
-   "coin": "MAME",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.03056 is not 30 + real SOL 0.005747 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1281 odd readings from 289 coins tonight",
-   "n": 2582
-  },
-  {
-   "t": "2026-12-09T11:04:39Z",
-   "time": "12:04:39",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.2 a minute · 0 watched · 11 rejected (mayhem mode 6, snipe not bought: only to size 4, serial launcher 1)",
-   "n": 2583
-  },
-  {
-   "t": "2026-12-09T11:05:39Z",
-   "time": "12:05:39",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 8 rejected (mayhem mode 5, snipe not bought: only to size 2, serial launcher 1)",
-   "n": 2584
-  },
-  {
    "t": "2026-12-09T11:06:37Z",
    "time": "12:06:37",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 4.6 a minute · 0 watched · 13 rejected (serial launcher 7, odd curve reading: virtual SOL i 2, snipe not bought: only to size 2)",
    "n": 2781
+  },
+  {
+   "t": "2026-12-09T12:04:58Z",
+   "time": "13:04:58",
+   "agent": "SCANNER",
+   "coin": "GIF",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 17.2 SOL in · +143% since the create · mcap 72 SOL",
+   "n": 2782
+  },
+  {
+   "t": "2026-12-09T12:04:58Z",
+   "time": "13:04:58",
+   "agent": "SIZER",
+   "coin": "GIF",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2783
+  },
+  {
+   "t": "2026-12-09T12:05:09Z",
+   "time": "13:05:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 3, serial launcher 3, mayhem mode 2)",
+   "n": 2784
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 1778 (313 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1778 (313 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,24 +4531,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1271,
-    "last_event_age_s": 50.6,
+    "events": 1274,
+    "last_event_age_s": 1.6,
     "errors": 7,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20316,
-    "last_event_age_s": 0.1,
+    "events": 20345,
+    "last_event_age_s": 1.1,
     "errors": 10,
     "last_error": "timeout after 5 s"
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 765,
-    "last_event_age_s": 50.5,
+    "events": 767,
+    "last_event_age_s": 15.7,
     "errors": 64,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4561,7 +4561,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.2,
   "watching": 0,
   "followed": 5,
   "odd_readings": 1778,
@@ -4612,28 +4612,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15927,
+   "sent": 15962,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15927,
+   "sent": 15962,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TRUST",
+   "name": "Mayhem Farmer",
+   "mint": "3r3Gnjcwcm8ZimaZ4K3RStgiNvdtAsWK4VZJwpscpump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Lucky CaT",
+   "name": "Maneki-neko | 招き猫",
+   "mint": "6mubjqTFJURLGFmdAxYVoH7r4NsKHeh21xwWFryspump",
+   "age_s": 15,
+   "sol_in": 0.05,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.3,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "GIF",
+   "name": "GIF",
+   "mint": "C7EGUSXG9TQJwVFXt657i5FtYidUtD3FZKu5Rc66pump",
+   "age_s": 29,
+   "sol_in": 12.95,
+   "buys": 8,
+   "sells": 10,
+   "rise_pct": 101.6,
+   "mcap_sol": 59.6,
+   "dev_pct": 2.9,
+   "big_sell": 2.35,
+   "x": "https://x.com/quietdeployer/status/2130634733046333699",
+   "tg": false,
+   "web": "https://thegif.art",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "fomo",
    "name": "fomo",
    "mint": "J3nDLrR2kyudyiG67CVjvfEKaDigJ3xzFXFTmw2spump",
-   "age_s": 50,
-   "sol_in": 9.92,
+   "age_s": 82,
+   "sol_in": 9.55,
    "buys": 8,
-   "sells": 2,
-   "rise_pct": 77.1,
-   "mcap_sol": 49.5,
+   "sells": 4,
+   "rise_pct": 73.8,
+   "mcap_sol": 48.6,
    "dev_pct": 0.0,
    "big_sell": 0.49,
    "x": "https://x.com/fomo",
@@ -4646,7 +4700,7 @@
    "symbol": "YOUNES",
    "name": "YOUNES",
    "mint": "8nA6Ty5qFTXRufja7sAa4GJr87zGvcYoDAEiZbkLpump",
-   "age_s": 69,
+   "age_s": 101,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4664,7 +4718,7 @@
    "symbol": "TRUST",
    "name": "Mayhem Farmer",
    "mint": "HjjSvTLkyF9Q4mWTED8g6k8m3H7q598WM1h2DcjKpump",
-   "age_s": 77,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4682,7 +4736,7 @@
    "symbol": "daisy",
    "name": "daisy",
    "mint": "ArB6jobctKNHXTy8S3BPSyyuHHd7PCXn86n3A1m1q6YQ",
-   "age_s": 115,
+   "age_s": 147,
    "sol_in": -5.63,
    "buys": 3,
    "sells": 6,
@@ -4700,7 +4754,7 @@
    "symbol": "daisy",
    "name": "daisy",
    "mint": "2wyVgqeSnKk6Ty6dRdpzLjpFYi4f1BZrnzh4yMvyhukz",
-   "age_s": 144,
+   "age_s": 176,
    "sol_in": -5.0,
    "buys": 12,
    "sells": 22,
@@ -4713,42 +4767,6 @@
    "web": false,
    "status": "rejected: serial launcher: 7 more coins in 60 min",
    "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "SAT",
-   "name": "SATOSHIT",
-   "mint": "51W9MjLAG86ausPMbj5xzdStn557SDfWfTdvUf5Ppump",
-   "age_s": 151,
-   "sol_in": -0.02,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.02,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "DD6F9B",
-   "name": "NLS::DD6F.9BDA",
-   "mint": "6mPEaZRF7NhSg2TC7jyRGkVbJ7ztWZVAZ5DftcVUCsFc",
-   "age_s": 157,
-   "sol_in": 18.82,
-   "buys": 28,
-   "sells": 13,
-   "rise_pct": 164.8,
-   "mcap_sol": 74.0,
-   "dev_pct": 0.0,
-   "big_sell": 4.76,
-   "x": false,
-   "tg": false,
-   "web": "https://neuralese.fun/token/6mPEaZRF7NhSg2TC7jyRGkVbJ7ztWZVAZ5DftcVUCsFc",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
