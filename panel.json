@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:43:12Z",
+ "updated": "2026-12-09T06:43:41Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1002,
+  "flagged": 1003,
   "checked": 0,
   "filtered": 0,
-  "lines": 1818,
+  "lines": 1819,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "VIEWPAY",
-   "why": "snipe",
-   "t": "2026-12-09T06:37:08Z"
-  },
   {
    "coin": "LLAMA",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "FUCKYOU",
    "why": "snipe",
    "t": "2026-12-09T06:42:46Z"
+  },
+  {
+   "coin": "TINY",
+   "why": "snipe",
+   "t": "2026-12-09T06:43:40Z"
   }
  ],
  "curve": [
@@ -1934,15 +1934,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-09T05:31:33Z",
-   "time": "06:31:33",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.0 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, serial launcher 2, mayhem mode 1)",
-   "n": 1619
-  },
-  {
    "t": "2026-12-09T05:31:39Z",
    "time": "06:31:39",
    "agent": "SCANNER",
@@ -3732,6 +3723,15 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, mayhem mode 3, serial launcher 2)",
    "n": 1818
+  },
+  {
+   "t": "2026-12-09T06:43:40Z",
+   "time": "07:43:40",
+   "agent": "SCANNER",
+   "coin": "TINY",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 1.3 SOL in · +8% since the create · mcap 31 SOL",
+   "n": 1819
   }
  ],
  "nights": [
@@ -3986,15 +3986,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1321,
-    "last_event_age_s": 3.1,
+    "events": 1323,
+    "last_event_age_s": 1.7,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27080,
+    "events": 27110,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4002,8 +4002,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 808,
-    "last_event_age_s": 26.7,
+    "events": 809,
+    "last_event_age_s": 0.9,
     "errors": 38,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4016,9 +4016,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 886,
   "odd_coins": 245
  },
@@ -4067,23 +4067,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17118,
+   "sent": 17149,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17117,
+   "sent": 17148,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TINY",
+   "name": "Tiny Coin",
+   "mint": "5y7SLP8aHfc3YsJx91L1LTUVq5BzhyacCYq7F2eNpump",
+   "age_s": 1,
+   "sol_in": 1.26,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 8.4,
+   "mcap_sol": 31.1,
+   "dev_pct": 1.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/ashthebonder/status/2130553948306092406",
+   "tg": false,
+   "web": "https://github.com/JeremyRubin/tinycoin/blob/master/README.md",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "foooooooop",
+   "name": "fooooooooop",
+   "mint": "Ff9UunkiGvhMDu1J44Tm4qxbNqkkovroRmp68Q1Jpump",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "H9j51aGuagTHU4nfA63C6rHGioxG2p2n6cPum3T6pump",
-   "age_s": 3,
+   "age_s": 32,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4101,14 +4137,14 @@
    "symbol": "FUCKYOU",
    "name": "FUCK YOU",
    "mint": "5qVFd4ncoQ642ePSS6qPYhq36piKYtedN8JyE9Hupump",
-   "age_s": 26,
-   "sol_in": 0.63,
+   "age_s": 55,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 4.2,
-   "mcap_sol": 29.2,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.1,
-   "big_sell": 0.0,
+   "big_sell": 0.63,
    "x": false,
    "tg": false,
    "web": false,
@@ -4119,7 +4155,7 @@
    "symbol": "WINCOIN",
    "name": "WINCOIN",
    "mint": "CKRF9pthnzsxThYRwgWmNaE25ZaPqPRiEfuoSAPqxKpF",
-   "age_s": 62,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4137,7 +4173,7 @@
    "symbol": "sol",
    "name": "goku coin",
    "mint": "58KPBJRG2zAx7DRiYBGWarSaNjRNJ6btwRY49fGfpump",
-   "age_s": 73,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4155,7 +4191,7 @@
    "symbol": "WINNING",
    "name": "winning",
    "mint": "2tFCPhDB7tqxd4X1ZknvMWwxMpi52ZDHn5HmnwSPerhu",
-   "age_s": 76,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4173,12 +4209,12 @@
    "symbol": "DIH",
    "name": "quantum DIH",
    "mint": "8mnnj1TxTNCtf3cawjWZ8NTQKqFuFVTS2Pdtipbvpump",
-   "age_s": 79,
-   "sol_in": -3.32,
-   "buys": 29,
-   "sells": 34,
-   "rise_pct": -16.4,
-   "mcap_sol": 39.3,
+   "age_s": 108,
+   "sol_in": -4.58,
+   "buys": 30,
+   "sells": 42,
+   "rise_pct": -22.1,
+   "mcap_sol": 36.6,
    "dev_pct": 24.5,
    "big_sell": 4.64,
    "x": "https://x.com/Fidenzaguy/status/2130553382096306228",
@@ -4191,7 +4227,7 @@
    "symbol": "Bruno",
    "name": "Justice For Bruno",
    "mint": "4H6sYbnyQvouSKVepFfGp5e6bCD4MFiQ4w8ujHFMpump",
-   "age_s": 103,
+   "age_s": 132,
    "sol_in": -2.04,
    "buys": 0,
    "sells": 1,
@@ -4209,7 +4245,7 @@
    "symbol": "Bruno",
    "name": "Justice For Bruno",
    "mint": "8CgWQPoxgfq4BKC9pmT5R9i9L7iZ9uQpkxtLL8xWobzE",
-   "age_s": 125,
+   "age_s": 154,
    "sol_in": -5.37,
    "buys": 8,
    "sells": 13,
@@ -4227,7 +4263,7 @@
    "symbol": "LaMisery",
    "name": "La Misery",
    "mint": "Gf16gGhiW8f2B7LRTJyShz4UVXm43czYV8EBpZiwpump",
-   "age_s": 126,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4245,7 +4281,7 @@
    "symbol": "?",
    "name": "",
    "mint": "6xbxdPPu7NiGBRbbzk6HwjGgFMoWrAc5yzRcoh1jqxCJ",
-   "age_s": 136,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
