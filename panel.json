@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T05:56:05Z",
+ "updated": "2026-12-09T05:56:33Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 941,
+  "flagged": 942,
   "checked": 0,
   "filtered": 0,
-  "lines": 1690,
+  "lines": 1691,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SICHE",
-   "why": "snipe",
-   "t": "2026-12-09T05:51:14Z"
-  },
   {
    "coin": "MrBeast",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "RETAIL",
    "why": "snipe",
    "t": "2026-12-09T05:55:29Z"
+  },
+  {
+   "coin": "BOTTOM",
+   "why": "snipe",
+   "t": "2026-12-09T05:56:30Z"
   }
  ],
  "curve": [
@@ -1733,6 +1733,10 @@
   [
    1796795708,
    48.9
+  ],
+  [
+   1796795768,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1741,15 +1745,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-09T04:56:08Z",
-   "time": "05:56:08",
-   "agent": "SCANNER",
-   "coin": "UI",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02482 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 832 odd readings from 227 coins tonight",
-   "n": 1491
-  },
   {
    "t": "2026-12-09T04:56:13Z",
    "time": "05:56:13",
@@ -3540,6 +3535,15 @@
    "action": "scan",
    "text": "new pairs · 3.8 a minute · 0 watched · 13 rejected (serial launcher 6, snipe not bought: only to size 5, mayhem mode 2)",
    "n": 1690
+  },
+  {
+   "t": "2026-12-09T05:56:30Z",
+   "time": "06:56:30",
+   "agent": "SCANNER",
+   "coin": "BOTTOM",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 19.2 SOL in · +166% since the create · mcap 77 SOL",
+   "n": 1691
   }
  ],
  "nights": [
@@ -3794,24 +3798,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1134,
-    "last_event_age_s": 0.8,
+    "events": 1135,
+    "last_event_age_s": 3.5,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23333,
-    "last_event_age_s": 0.1,
+    "events": 23379,
+    "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 706,
-    "last_event_age_s": 24.4,
+    "connected": true,
+    "events": 707,
+    "last_event_age_s": 3.2,
     "errors": 34,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3824,9 +3828,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 11,
+  "followed": 9,
   "odd_readings": 863,
   "odd_coins": 236
  },
@@ -3875,23 +3879,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14109,
+   "sent": 14139,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 14108,
+   "sent": 14138,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BOTTOM",
+   "name": "calling bottom",
+   "mint": "A4a1WN98Ljt4UYHG5khmRy1XEF8Aw7dEYJ8dBDwCpump",
+   "age_s": 3,
+   "sol_in": 17.97,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 153.0,
+   "mcap_sol": 72.7,
+   "dev_pct": 1.5,
+   "big_sell": 2.7,
+   "x": "https://x.com/callingbottom/status/2130541995135471824?a=AvIwxidlPQVSA08_ZDQ&s=20",
+   "tg": false,
+   "web": "https://callingbottom.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SICHE",
    "name": "SICHE R3",
    "mint": "Dy6q14oqDPw6f1H6fYA4EmGdLkTcne3SyJjegNLZKJRj",
-   "age_s": 24,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3909,7 +3931,7 @@
    "symbol": "GNOME",
    "name": "Gnome coin",
    "mint": "4f49Z18HCjLFK1D2aWLjsQKZzBHykZWkEgS8T4UrNap2",
-   "age_s": 31,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3927,14 +3949,14 @@
    "symbol": "RETAIL",
    "name": "Retail Coin",
    "mint": "Hx31pj51M5M5f3gGy682ymhdUbaJrG8gJEW8ioivpump",
-   "age_s": 37,
-   "sol_in": 13.64,
-   "buys": 14,
-   "sells": 18,
-   "rise_pct": 109.3,
-   "mcap_sol": 60.7,
+   "age_s": 65,
+   "sol_in": 3.59,
+   "buys": 20,
+   "sells": 33,
+   "rise_pct": 24.9,
+   "mcap_sol": 36.2,
    "dev_pct": 1.9,
-   "big_sell": 4.77,
+   "big_sell": 5.97,
    "x": "https://x.com/TrenchDame/status/2130541507191132503?s=20",
    "tg": false,
    "web": "https://www.twitch.tv/dameweb3",
@@ -3945,7 +3967,7 @@
    "symbol": "STARE",
    "name": "quant chad",
    "mint": "G2UwHB5rLPWm5s121fkh6RGbNLHXLyte8DFnMLMxQqaT",
-   "age_s": 64,
+   "age_s": 92,
    "sol_in": -0.05,
    "buys": 0,
    "sells": 1,
@@ -3963,7 +3985,7 @@
    "symbol": "H99T1",
    "name": "H99 TEST 1",
    "mint": "DgdqzY8PN2ezkUNUMmbN4BWpDBt3WYqareFedWNrpump",
-   "age_s": 73,
+   "age_s": 101,
    "sol_in": -0.02,
    "buys": 1,
    "sells": 1,
@@ -3981,7 +4003,7 @@
    "symbol": "FARM",
    "name": "MAYHEM FAST UP",
    "mint": "DtnuvDAW5W3b1QYTVD47CTeT4JjfuNGhS6BJ8X3Gpump",
-   "age_s": 115,
+   "age_s": 143,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3999,7 +4021,7 @@
    "symbol": "QUEEN",
    "name": "SAVETHEQUEEN",
    "mint": "A6XLdKLCGvEzGv7R8HMEY8M2YQva35p6EJE6E1Eppump",
-   "age_s": 124,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4017,11 +4039,11 @@
    "symbol": "RINK",
    "name": "Rink Rising",
    "mint": "R6FcFWzLeeEQRaMfoFgM32dDmTa6x7Senncmc7iUFpR",
-   "age_s": 144,
-   "sol_in": -0.1,
-   "buys": 0,
+   "age_s": 172,
+   "sol_in": -0.07,
+   "buys": 1,
    "sells": 2,
-   "rise_pct": -0.7,
+   "rise_pct": -0.5,
    "mcap_sol": 28.0,
    "dev_pct": 0.4,
    "big_sell": 0.05,
@@ -4035,7 +4057,7 @@
    "symbol": "PCLV",
    "name": "Pale Clover",
    "mint": "AHfhydZY8RHRmbLdh3hJJotcZfz4iqTXgpQkgB7Wrtsh",
-   "age_s": 148,
+   "age_s": 176,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4053,7 +4075,7 @@
    "symbol": "MVTC",
    "name": "Mild Vetch",
    "mint": "9G9SSViYyYTL1UGHZ9y5eBRNNvYMcY82ow8JD7YgDzTU",
-   "age_s": 151,
+   "age_s": 179,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 0,
@@ -4066,60 +4088,6 @@
    "web": "https://is.gd/kmBXaw",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SGLD",
-   "name": "Soft Glade",
-   "mint": "4cbFJxEa9kBL92V4QPrPj2Hpfqgsqnd5YrM239DKwP89",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://is.gd/FPWpZJ",
-   "tg": "https://is.gd/LU3SaV",
-   "web": "https://is.gd/CqiXhQ",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "chef",
-   "name": "chef",
-   "mint": "AhVAyo3nXT3mCTpASVMti5SSD1ZyzTwH38W6Xvhipump",
-   "age_s": 172,
-   "sol_in": 1.05,
-   "buys": 6,
-   "sells": 12,
-   "rise_pct": 7.1,
-   "mcap_sol": 30.5,
-   "dev_pct": 1.0,
-   "big_sell": 3.0,
-   "x": "https://x.com/chefonpf/status/2130540854343356533",
-   "tg": false,
-   "web": "https://x.com/chefonpf",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MAPLE",
-   "name": "Maple Pond",
-   "mint": "HnQgQ4L7L6WzTY2dr1fwuWV4twpopFyd7Jgaon3DTXh1",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 3,
-   "sells": 3,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/lowtidemint",
-   "tg": false,
-   "web": "https://launch.launchops.xyz/t/728d81b4-cb30-435e-89d3-ef69b5d67168",
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
   }
  ],
  "strategies": [
