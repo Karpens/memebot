@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:38:34Z",
+ "updated": "2026-12-09T10:39:03Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-08T23:00:00Z",
   "scans": 0,
-  "flagged": 1365,
+  "flagged": 1366,
   "checked": 0,
   "filtered": 0,
-  "lines": 2507,
+  "lines": 2509,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BEARS",
-   "why": "snipe",
-   "t": "2026-12-09T10:32:26Z"
-  },
   {
    "coin": "PACKLY",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Mio",
    "why": "snipe",
    "t": "2026-12-09T10:36:06Z"
+  },
+  {
+   "coin": "$BTC2",
+   "why": "snipe",
+   "t": "2026-12-09T10:38:55Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-09T09:33:47Z",
-   "time": "10:33:47",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 8 rejected (mayhem mode 5, serial launcher 2, snipe not bought: only to size 1)",
-   "n": 2308
-  },
-  {
-   "t": "2026-12-09T09:33:52Z",
-   "time": "10:33:52",
-   "agent": "SCANNER",
-   "coin": "KAITO",
-   "action": "flag",
-   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 2309
-  },
-  {
    "t": "2026-12-09T09:34:48Z",
    "time": "10:34:48",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 11 rejected (serial launcher 5, mayhem mode 4, snipe not bought: only to size 2)",
    "n": 2507
+  },
+  {
+   "t": "2026-12-09T10:38:55Z",
+   "time": "11:38:55",
+   "agent": "SCANNER",
+   "coin": "$BTC2",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2508
+  },
+  {
+   "t": "2026-12-09T10:38:55Z",
+   "time": "11:38:55",
+   "agent": "SIZER",
+   "coin": "$BTC2",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 2509
   }
  ],
  "nights": [
@@ -4523,7 +4523,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 1246 (284 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 1246 (284 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4531,15 +4531,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 817,
-    "last_event_age_s": 14.7,
+    "events": 819,
+    "last_event_age_s": 8.9,
     "errors": 5,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 13905,
+    "events": 13950,
     "last_event_age_s": 1.0,
     "errors": 10,
     "last_error": "timeout after 5 s"
@@ -4547,8 +4547,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 463,
-    "last_event_age_s": 14.5,
+    "events": 464,
+    "last_event_age_s": 8.7,
     "errors": 39,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4561,7 +4561,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 4.2,
   "watching": 0,
   "followed": 5,
   "odd_readings": 1246,
@@ -4612,30 +4612,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10415,
+   "sent": 10446,
    "errors": 1,
    "last_error": "MemeError: the broker closed the connection"
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10415,
+   "sent": 10446,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$BTC2",
+   "name": "BITCOIN 2",
+   "mint": "EuYc64qmSeDJ8gh5qwFTCtxqPsLyGjyKSUPZ5AC4pump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.7,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "vibeshift",
+   "name": "vibe shift",
+   "mint": "5Sqc1gm5kmucpAfVYciyJM7Xu2qc632oq2BpaokTv1u9",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "FOX",
    "name": "Foxcoin",
    "mint": "6X4mUKLaB6KqbN9csZZMv33gKBKsVFC5xhWo12Xs3QGw",
-   "age_s": 14,
-   "sol_in": 5.99,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 41.7,
-   "mcap_sol": 43.6,
+   "age_s": 43,
+   "sol_in": -0.66,
+   "buys": 5,
+   "sells": 10,
+   "rise_pct": -4.1,
+   "mcap_sol": 29.5,
    "dev_pct": 5.0,
-   "big_sell": 2.06,
+   "big_sell": 2.29,
    "x": "https://x.com/StepCoinsol8/status/2130612978722431306",
    "tg": false,
    "web": false,
@@ -4646,7 +4682,7 @@
    "symbol": "KYOKA",
    "name": "京香 OG 9 MONTHS OLD",
    "mint": "7u1PochD37DbxcPjr5hoeLqZBaaN2LjYsx8ddZjDqvT4",
-   "age_s": 73,
+   "age_s": 102,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4664,7 +4700,7 @@
    "symbol": "TREND",
    "name": "Trending",
    "mint": "Fm359kKxtzYEZLqUeHzfELVfRC84Wh7JfWrDeWLZpump",
-   "age_s": 78,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4682,7 +4718,7 @@
    "symbol": "MARS",
    "name": "Or Mars",
    "mint": "2tY5pjVdpeeiXn7kTN8U8jhugU826QMTBHSBc7CtZsDP",
-   "age_s": 88,
+   "age_s": 117,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4700,7 +4736,7 @@
    "symbol": "KYOKA",
    "name": "京香 OG 9 MONTHS OLD",
    "mint": "BQ5ramjgVmXjuoMYCsctPpT8WpMP9QfYMYVEd6m3bMDp",
-   "age_s": 135,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4718,7 +4754,7 @@
    "symbol": "Mio",
    "name": "Felfelmio",
    "mint": "8hmk2hdpX8VfGc3fr5WhkYjmyfqZDZb8qGhLKdiWpump",
-   "age_s": 148,
+   "age_s": 177,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4731,60 +4767,6 @@
    "web": "https://www.instagram.com/p/DgOlT6ACG9_/?dmpr=MWQ1dmF4OGgwMmY1MA==",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "杏香",
-   "name": "Ako The Panda",
-   "mint": "BE9r3z6STkAb3hg3eV7af9nih9wbdry9BHrZ8pHUeSLd",
-   "age_s": 165,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.5,
-   "dev_pct": 1.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "AlterSend",
-   "name": "AlterSend",
-   "mint": "34iUHt7hSXUxbXrSEd7zC8Lv9yZcJGdLQRBqh5AZpump",
-   "age_s": 168,
-   "sol_in": 0.25,
-   "buys": 2,
-   "sells": 3,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.8,
-   "dev_pct": 0.7,
-   "big_sell": 0.51,
-   "x": "https://x.com/altersend_app",
-   "tg": false,
-   "web": "https://github.com/denislupookov/altersend",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "$HIPER",
-   "name": "BTC2 HiPER",
-   "mint": "92YJWJp9AetM6swq7HX3vqBbGVQ1CpmvRQKpCjbgpump",
-   "age_s": 179,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
