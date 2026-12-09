@@ -237,51 +237,6 @@
   "started": "2026-12-08T23:00:00Z",
   "decisions": [
    {
-    "t": "2026-12-09T00:06:00Z",
-    "time": "01:06:00",
-    "agent": "SCANNER",
-    "coin": "Clownflare",
-    "action": "flag",
-    "text": "snipe · first reading 0.9 s after the create · 14.5 SOL in · +88% since the create · mcap 89 SOL",
-    "n": 316
-   },
-   {
-    "t": "2026-12-09T00:06:14Z",
-    "time": "01:06:14",
-    "agent": "SCANNER",
-    "coin": "haileyl4y",
-    "action": "flag",
-    "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-    "n": 317
-   },
-   {
-    "t": "2026-12-09T00:06:30Z",
-    "time": "01:06:30",
-    "agent": "SCANNER",
-    "coin": "cluodflare",
-    "action": "odd",
-    "text": "odd curve reading: virtual SOL 0.008893 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 157 odd readings from 48 coins tonight",
-    "n": 318
-   },
-   {
-    "t": "2026-12-09T00:06:34Z",
-    "time": "01:06:34",
-    "agent": "SCANNER",
-    "coin": "CALLMAS",
-    "action": "odd",
-    "text": "odd curve reading: virtual SOL 1386 is not 30 + real SOL 0 (off +1356 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 158 odd readings from 49 coins tonight",
-    "n": 319
-   },
-   {
-    "t": "2026-12-09T00:06:36Z",
-    "time": "01:06:36",
-    "agent": "SCANNER",
-    "coin": null,
-    "action": "scan",
-    "text": "new pairs · 7.6 a minute · 0 watched · 29 rejected (serial launcher 10, mayhem mode 6, snipe not bought: only to size 5)",
-    "n": 320
-   },
-   {
     "t": "2026-12-09T00:06:49Z",
     "time": "01:06:49",
     "agent": "SCANNER",
@@ -5635,6 +5590,51 @@
     "action": "scan",
     "text": "new pairs · 6.0 a minute · 0 watched · 12 rejected (snipe not bought: last min of th 5, serial launcher 4, mayhem mode 3)",
     "n": 915
+   },
+   {
+    "t": "2026-12-09T02:15:08Z",
+    "time": "03:15:08",
+    "agent": "SCANNER",
+    "coin": null,
+    "action": "feed",
+    "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+    "n": 916
+   },
+   {
+    "t": "2026-12-09T02:15:08Z",
+    "time": "03:15:08",
+    "agent": "LOGGER",
+    "coin": null,
+    "action": "tape",
+    "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+    "n": 917
+   },
+   {
+    "t": "2026-12-09T02:15:17Z",
+    "time": "03:15:17",
+    "agent": "LEARNER",
+    "coin": null,
+    "action": "snipe",
+    "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
+    "n": 918
+   },
+   {
+    "t": "2026-12-09T02:15:17Z",
+    "time": "03:15:17",
+    "agent": "SCANNER",
+    "coin": "0Block",
+    "action": "flag",
+    "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 84 SOL",
+    "n": 919
+   },
+   {
+    "t": "2026-12-09T02:15:17Z",
+    "time": "03:15:17",
+    "agent": "SIZER",
+    "coin": "0Block",
+    "action": "skip",
+    "text": "only $4.89 left to size",
+    "n": 920
    }
   ],
   "trades": [],
@@ -5642,16 +5642,11 @@
   "streak": 0,
   "cooldown_until": 0,
   "scans": 0,
-  "flagged": 496,
+  "flagged": 497,
   "checked": 0,
   "filtered": 0,
-  "lines": 915,
+  "lines": 920,
   "flags": [
-   {
-    "coin": "33fries",
-    "why": "snipe",
-    "t": "2026-12-09T02:05:42Z"
-   },
    {
     "coin": "oke",
     "why": "snipe",
@@ -5686,6 +5681,11 @@
     "coin": "TEST",
     "why": "snipe",
     "t": "2026-12-09T02:09:35Z"
+   },
+   {
+    "coin": "0Block",
+    "why": "snipe",
+    "t": "2026-12-09T02:15:17Z"
    }
   ],
   "curve": [
@@ -6468,6 +6468,10 @@
    [
     1796782440,
     48.9
+   ],
+   [
+    1796782508,
+    48.9
    ]
   ],
   "last_rug": null,
@@ -6654,7 +6658,7 @@
   },
   "sizer_said": {
    "why": "cash",
-   "at": 1796782048.903435
+   "at": 1796782517.303253
   },
   "risk_said": {
    "why": "last 5 min of this job: no new entries (the next job takes over)",
