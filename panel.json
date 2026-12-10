@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:49:21Z",
+ "updated": "2026-12-10T08:49:56Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1228,
+  "flagged": 1229,
   "checked": 0,
   "filtered": 0,
-  "lines": 2176,
+  "lines": 2178,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BONDR",
-   "why": "snipe",
-   "t": "2026-12-10T08:38:00Z"
-  },
   {
    "coin": "CBS",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "NOV",
    "why": "snipe",
    "t": "2026-12-10T08:48:56Z"
+  },
+  {
+   "coin": "qc",
+   "why": "snipe",
+   "t": "2026-12-10T08:49:55Z"
   }
  ],
  "curve": [
@@ -2438,24 +2438,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T07:43:20Z",
-   "time": "08:43:20",
-   "agent": "SCANNER",
-   "coin": "inscribe",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1977
-  },
-  {
-   "t": "2026-12-10T07:43:26Z",
-   "time": "08:43:26",
-   "agent": "SCANNER",
-   "coin": "J&L",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.01375 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1003 odd readings from 198 coins tonight",
-   "n": 1978
-  },
-  {
    "t": "2026-12-10T07:43:35Z",
    "time": "08:43:35",
    "agent": "SCANNER",
@@ -4236,6 +4218,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
    "n": 2176
+  },
+  {
+   "t": "2026-12-10T08:49:31Z",
+   "time": "09:49:31",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.4 a minute · 0 watched · 12 rejected (mayhem mode 6, serial launcher 4, snipe not bought: only to size 2)",
+   "n": 2177
+  },
+  {
+   "t": "2026-12-10T08:49:55Z",
+   "time": "09:49:55",
+   "agent": "SCANNER",
+   "coin": "qc",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 1.7 SOL in · +9% since the create · mcap 46 SOL",
+   "n": 2178
   }
  ],
  "nights": [
@@ -4494,7 +4494,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 1200 (227 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 20 watched · ws off · odd curve readings 1200 (227 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4502,24 +4502,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 678,
-    "last_event_age_s": 25.7,
+    "events": 681,
+    "last_event_age_s": 1.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 14078,
-    "last_event_age_s": 3.5,
+    "events": 14110,
+    "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 483,
-    "last_event_age_s": 25.6,
+    "events": 485,
+    "last_event_age_s": 1.3,
     "errors": 20,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4532,9 +4532,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 1200,
   "odd_coins": 227
  },
@@ -4583,23 +4583,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 8449,
+   "sent": 8486,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 8454,
+   "sent": 8491,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "qc",
+   "name": "Quantum CAT",
+   "mint": "8BeymK6hRxNPvAueMftJwVtcAejavx17ATqgCTsRpump",
+   "age_s": 1,
+   "sol_in": 1.7,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 9.4,
+   "mcap_sol": 46.3,
+   "dev_pct": 20.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/BondingCoins/status/2130947413565423858?a=qdilhq0Q0BzdUSrhcq0&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "STARSHIP",
+   "name": "STARSHIP",
+   "mint": "XHcby3xQxt1sTzfw8K2b7HEmZYs8EtKAFM85nSZpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 71 more coins in 60 min",
+   "why": "serial launcher: 71 more coins in 60 min"
+  },
+  {
+   "symbol": "qc",
+   "name": "Quantum Coin",
+   "mint": "AAbtpFKqGHPZBXGfzT3R3Y2NBnPhYEtHH4zHpFvPJz6P",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.9,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "NOV",
    "name": "NOVY Protocol",
    "mint": "6FJDt3TwkcEaEyvfjnU1KEZX51atA5HsWgVgbFJepump",
-   "age_s": 25,
+   "age_s": 60,
    "sol_in": 0.25,
    "buys": 1,
    "sells": 0,
@@ -4617,14 +4671,14 @@
    "symbol": "qCATS",
    "name": "Quantum Cats",
    "mint": "62FkkE8V9wJGHjGqGT94WFkr98z2KrVMQWwPDdKqCATS",
-   "age_s": 27,
-   "sol_in": 2.77,
+   "age_s": 62,
+   "sol_in": 1.52,
    "buys": 2,
-   "sells": 2,
-   "rise_pct": 18.7,
-   "mcap_sol": 35.4,
+   "sells": 4,
+   "rise_pct": 10.0,
+   "mcap_sol": 32.8,
    "dev_pct": 3.4,
-   "big_sell": 0.51,
+   "big_sell": 0.91,
    "x": "https://x.com/QuantumCatsNFTs/status/2130947825370644980?a=7UfBwnxODe1U6foykxw&s=20",
    "tg": false,
    "web": "https://qcats.lol/",
@@ -4635,7 +4689,7 @@
    "symbol": "Hawkish",
    "name": "Hawk + Fish",
    "mint": "J3EMfxJp7ekxLtxnskhrjGjDjLpQzkCDtqqb3Zg1wQVk",
-   "age_s": 41,
+   "age_s": 76,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4653,7 +4707,7 @@
    "symbol": "Hawkish",
    "name": "Hawk + Fish",
    "mint": "6CM2UMqquSSmdGYiWHAZrk5v1wKwcHrzscVbXhcexas1",
-   "age_s": 52,
+   "age_s": 87,
    "sol_in": -5.63,
    "buys": 3,
    "sells": 6,
@@ -4671,7 +4725,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "QKWV2vjYNSY4E484gKSQceuJ2ftQJMXNfPeoPLSpump",
-   "age_s": 57,
+   "age_s": 92,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4689,7 +4743,7 @@
    "symbol": "DEBTCAT",
    "name": "Debtcat",
    "mint": "BF87sy865nGVzpbfp5qynRxKVfUS39h7RtLnUYcBDoe2",
-   "age_s": 73,
+   "age_s": 108,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4707,7 +4761,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "P1mtof2LL4narPEQmYxnVyv9fZHqkY3NnLNq7gYpump",
-   "age_s": 83,
+   "age_s": 118,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4725,7 +4779,7 @@
    "symbol": "SP",
    "name": "Super Shark",
    "mint": "AvfkP9UdiQqmkjitqVwEZfACJWtw2J2vy3GQFpFopump",
-   "age_s": 93,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4743,7 +4797,7 @@
    "symbol": "HeLn",
    "name": "Pump to million daddy",
    "mint": "97KYiMVVzTUKrWCYkLukiZJiMsjhXVBYoK8ArtnVhfFA",
-   "age_s": 107,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4756,42 +4810,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "DI",
-   "name": "Debt Inu",
-   "mint": "9FvBi4VWw4STFSm91KVNusVfa1wKc5BnJEAaUfp34uV2",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.9,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "DI",
-   "name": "Debt Inu",
-   "mint": "2BE1aa7tibWH2Qjp2roTEtfDPmzivgptTJ97TSYGSKaV",
-   "age_s": 162,
-   "sol_in": -7.9,
-   "buys": 5,
-   "sells": 10,
-   "rise_pct": -37.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 22.4,
-   "big_sell": 5.17,
-   "x": "https://x.com/MarioPrezldente/status/2130947283701334088",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
   }
  ],
  "strategies": [
