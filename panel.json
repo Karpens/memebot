@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:16:58Z",
+ "updated": "2026-12-10T12:17:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1643,
   "checked": 0,
   "filtered": 0,
-  "lines": 2888,
+  "lines": 2890,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796869020,
-   48.9
-  ],
   [
    1796869080,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796904960,
    48.9
+  ],
+  [
+   1796905036,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T11:19:57Z",
-   "time": "12:19:57",
-   "agent": "SCANNER",
-   "coin": "QWG",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 2.4 SOL in · +16% since the create · mcap 33 SOL",
-   "n": 2689
-  },
-  {
-   "t": "2026-12-10T11:20:53Z",
-   "time": "12:20:53",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.4 a minute · 0 watched · 15 rejected (snipe not bought: only to size 8, serial launcher 5, mayhem mode 2)",
-   "n": 2690
-  },
   {
    "t": "2026-12-10T11:21:08Z",
    "time": "12:21:08",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 10 rejected (serial launcher 3, snipe not bought: last min of th 3, mayhem mode 3)",
    "n": 2888
+  },
+  {
+   "t": "2026-12-10T12:17:16Z",
+   "time": "13:17:16",
+   "agent": "LOGGER",
+   "coin": null,
+   "action": "tape",
+   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
+   "n": 2889
+  },
+  {
+   "t": "2026-12-10T12:17:17Z",
+   "time": "13:17:17",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "feed",
+   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
+   "n": 2890
   }
  ],
  "nights": [
@@ -4518,10 +4518,7 @@
    "scans": 0
   }
  ],
- "errors": [
-  "https://lite-api.jup.ag/price/v3: The read operation timed out",
-  "https://api.rugcheck.xyz/v1/tokens/BdF6qEwj1CBaiGMub7375ncJ2pgqd2ewxfjmvoE4M2Zf/report: HTTP 400"
- ],
+ "errors": [],
  "stream": {
   "topic": "memebot/00ade2c3a60b7da8",
   "enabled": true,
@@ -4535,34 +4532,34 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal down · curve poll failing · 33 watched · ws off · odd curve readings 1575 (272 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 0 watched · ws off · odd curve readings 1575 (272 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
-    "connected": false,
-    "events": 1796,
-    "last_event_age_s": 8.8,
-    "errors": 4,
-    "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
+    "connected": true,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": false,
-    "events": 39647,
-    "last_event_age_s": 0.8,
+    "events": 0,
+    "last_event_age_s": null,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1305,
-    "last_event_age_s": 8.6,
-    "errors": 49,
-    "last_error": "72.61.18.133:9502: timeout after 2 s"
+    "connected": false,
+    "events": 0,
+    "last_event_age_s": null,
+    "errors": 0,
+    "last_error": null
    }
   ],
   "strategies": [
@@ -4573,9 +4570,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 0.0,
   "watching": 0,
-  "followed": 6,
+  "followed": 0,
   "odd_readings": 1575,
   "odd_coins": 272
  },
@@ -4624,181 +4621,18 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21705,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21710,
+   "sent": 16,
    "errors": 0,
    "last_error": null
   }
  },
- "watch": [
-  {
-   "symbol": "APES",
-   "name": "Apes Together Strong",
-   "mint": "139fb7HSh7JCijT88gt7QBfb1Ap2ZQuACkaAWRiTpump",
-   "age_s": 8,
-   "sol_in": 0.01,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
-   "mcap_sol": 37.8,
-   "dev_pct": 15.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/MemeHunter1919/status/2131000071256670558?a=Bnk3jZFeZp2FM4xBaFU&s=20",
-   "tg": false,
-   "web": "https://knowyourmeme.com/memes/apes-together-strong",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "FIGHT",
-   "name": "FIGHT",
-   "mint": "EbwXYQeUTLf4dgY2cvCtDL2AM4o7utHBUXtnS71opump",
-   "age_s": 19,
-   "sol_in": 10.19,
-   "buys": 4,
-   "sells": 0,
-   "rise_pct": 79.5,
-   "mcap_sol": 50.2,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/JoinFightId",
-   "tg": false,
-   "web": "https://app.fight.id/",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "MAYHEM",
-   "name": "Freedom Mayhem",
-   "mint": "6dBDeSrPHVEToPFzJWixkrnxoCjtyUT34YBuEuUipump",
-   "age_s": 20,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.8,
-   "dev_pct": 6.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "SATOSHI",
-   "name": "Len Sassaman",
-   "mint": "2X7LCdn5VTVciDSEno2h4bXUKnXzd4Y26iC4mYpDhigh",
-   "age_s": 41,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.7,
-   "dev_pct": 1.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
-  },
-  {
-   "symbol": "THIMBLE",
-   "name": "Thimbledrop",
-   "mint": "GR7dQLf4x4kWcGF4RXqFnNpyEU9ZKQLzMTpo6GvDpump",
-   "age_s": 99,
-   "sol_in": -0.57,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": -3.7,
-   "mcap_sol": 28.0,
-   "dev_pct": 2.0,
-   "big_sell": 9.13,
-   "x": "https://x.com/thimbledropfun/status/2130999662202990703",
-   "tg": false,
-   "web": "https://thimbledrop.fun",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "CLAIMED!!!",
-   "name": "The Quantum Protocol",
-   "mint": "AHU17kZzrakFmsYPW6NUfyArnA39BXj3fVc1ntB3pump",
-   "age_s": 116,
-   "sol_in": -0.02,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.03,
-   "x": "https://x.com/0xfeet__/status/2130999491780087960",
-   "tg": false,
-   "web": "https://x.com/0xfeet__/status/2130999491780087960",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Hybrid",
-   "name": "Solana Hybrid PQ Vault",
-   "mint": "7awyjTmADxRmqLVejvK7pg9CobHUdFsEJXnfcM5Dpump",
-   "age_s": 122,
-   "sol_in": 0.21,
-   "buys": 2,
-   "sells": 12,
-   "rise_pct": 1.4,
-   "mcap_sol": 29.3,
-   "dev_pct": 1.8,
-   "big_sell": 0.88,
-   "x": "https://x.com/ImCryptoGag/status/2130929657880912088?a=xe5cg5nkupRuq5uV7Io&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "WEN",
-   "name": "WENCOIN",
-   "mint": "CK8fNjQiRUqUgVG5Jo81rcDyjRKWB9PvmGZS88DYpump",
-   "age_s": 138,
-   "sol_in": -2.37,
-   "buys": 4,
-   "sells": 6,
-   "rise_pct": -13.9,
-   "mcap_sol": 29.0,
-   "dev_pct": 9.5,
-   "big_sell": 2.65,
-   "x": "https://x.com/Combo3690/status/2130999601381757181",
-   "tg": false,
-   "web": "https://github.com/solana-labs/solana",
-   "status": "rejected: snipe not bought: last 5 min of this job: no new entries (the next job takes over)",
-   "why": "snipe not bought: last 5 min of this job: no new entries (the next job takes over)"
-  },
-  {
-   "symbol": "DOOB",
-   "name": "DOOBIE",
-   "mint": "G6wg6cTejTXRZyoE7YmBr4CXEzWH2s6JgiSn1Bh8pump",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.6,
-   "dev_pct": 1.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  }
- ],
+ "watch": [],
  "strategies": [
   "new_pairs"
  ],
