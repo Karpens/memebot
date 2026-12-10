@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:54:17Z",
+ "updated": "2026-12-10T07:54:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1154,
+  "flagged": 1156,
   "checked": 0,
   "filtered": 0,
-  "lines": 2012,
+  "lines": 2014,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "dwog",
-   "why": "snipe",
-   "t": "2026-12-10T07:49:41Z"
-  },
-  {
-   "coin": "SHRINCS",
-   "why": "snipe",
-   "t": "2026-12-10T07:49:55Z"
-  },
   {
    "coin": "$Pepi",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "QMAP",
    "why": "snipe",
    "t": "2026-12-10T07:53:00Z"
+  },
+  {
+   "coin": "ANIMAL",
+   "why": "snipe",
+   "t": "2026-12-10T07:54:17Z"
+  },
+  {
+   "coin": "QTC",
+   "why": "snipe",
+   "t": "2026-12-10T07:54:44Z"
   }
  ],
  "curve": [
@@ -2218,24 +2218,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T06:50:11Z",
-   "time": "07:50:11",
-   "agent": "SCANNER",
-   "coin": "INCSCAT",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1813
-  },
-  {
-   "t": "2026-12-10T06:50:24Z",
-   "time": "07:50:24",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 9 rejected (snipe not bought: only to size 7, mayhem mode 2)",
-   "n": 1814
-  },
-  {
    "t": "2026-12-10T06:50:34Z",
    "time": "07:50:34",
    "agent": "SCANNER",
@@ -4016,6 +3998,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (serial launcher 7, snipe not bought: only to size 4)",
    "n": 2012
+  },
+  {
+   "t": "2026-12-10T07:54:17Z",
+   "time": "08:54:17",
+   "agent": "SCANNER",
+   "coin": "ANIMAL",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 7.1 SOL in · +47% since the create · mcap 51 SOL",
+   "n": 2013
+  },
+  {
+   "t": "2026-12-10T07:54:44Z",
+   "time": "08:54:44",
+   "agent": "SCANNER",
+   "coin": "QTC",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 5.6 SOL in · +31% since the create · mcap 59 SOL",
+   "n": 2014
   }
  ],
  "nights": [
@@ -4272,7 +4272,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1077 (205 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1077 (205 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4280,15 +4280,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 365,
-    "last_event_age_s": 0.2,
+    "events": 367,
+    "last_event_age_s": 6.0,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 7954,
+    "events": 8013,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -4296,8 +4296,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 273,
-    "last_event_age_s": 0.1,
+    "events": 274,
+    "last_event_age_s": 5.1,
     "errors": 13,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4310,9 +4310,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
-  "watching": 1,
-  "followed": 13,
+  "creates_per_min": 3.8,
+  "watching": 0,
+  "followed": 11,
   "odd_readings": 1077,
   "odd_coins": 205
  },
@@ -4361,41 +4361,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4932,
+   "sent": 4967,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4937,
+   "sent": 4972,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QTC",
+   "name": "Quantumcoin",
+   "mint": "ANBuWPE8eAMe9erZYvBNhy9KR3N32YecWckomBHFpump",
+   "age_s": 5,
+   "sol_in": 4.72,
+   "buys": 4,
+   "sells": 2,
+   "rise_pct": 26.4,
+   "mcap_sol": 56.4,
+   "dev_pct": 22.4,
+   "big_sell": 1.73,
+   "x": "https://x.com/ZzzzzSol/status/2130934222906917021",
+   "tg": false,
+   "web": "https://github.com/quantumcoin/quantumcoin",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ANIMAL",
    "name": "Animalcoin",
    "mint": "5wjDjNrTR7o19AuHtNdbkzqpgBQGocdFcGvH3hUJpump",
-   "age_s": 0,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 34.8,
+   "age_s": 33,
+   "sol_in": 5.37,
+   "buys": 11,
+   "sells": 13,
+   "rise_pct": 34.6,
+   "mcap_sol": 46.8,
    "dev_pct": 11.1,
-   "big_sell": 0.0,
+   "big_sell": 2.99,
    "x": "https://x.com/AxTrades32/status/2130934057924178346?a=ITA09FF6LTXethLV4rk&s=20",
    "tg": false,
    "web": false,
-   "status": "watching",
-   "why": "no curve reading yet"
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
   },
   {
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "EFVmbjRYgQKKBwHoaJUjm52ehpTJDWgzptnXSYfpump",
-   "age_s": 13,
+   "age_s": 46,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4413,7 +4431,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "a76dqzRRnEKc3nJbMnguteqEomMv6xcFAYudnp8pump",
-   "age_s": 65,
+   "age_s": 98,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4431,7 +4449,7 @@
    "symbol": "QMAP",
    "name": "Quantum Map",
    "mint": "DpjY4thCFjttzvCB9XG2smZ9gRxq8vAiBiPQFLGRpump",
-   "age_s": 76,
+   "age_s": 109,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4449,12 +4467,12 @@
    "symbol": "MT8848",
    "name": "MT8848",
    "mint": "GgGSJA6CqiFhpa7U8saLZd8LC96VuPjnYeDoyNE2pump",
-   "age_s": 80,
-   "sol_in": 1.35,
+   "age_s": 113,
+   "sol_in": 0.21,
    "buys": 1,
-   "sells": 1,
-   "rise_pct": 9.1,
-   "mcap_sol": 31.1,
+   "sells": 2,
+   "rise_pct": 1.4,
+   "mcap_sol": 28.9,
    "dev_pct": 1.1,
    "big_sell": 2.22,
    "x": false,
@@ -4467,7 +4485,7 @@
    "symbol": "SSC",
    "name": "Super Schrödinger Cat",
    "mint": "3bnmZAKuQ65Yui2Bf7GFTmkgcGkgZFo4JnJv77jKBmt6",
-   "age_s": 87,
+   "age_s": 120,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4485,7 +4503,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "UBPswCoj6iiqC6PN3qjT8rp75xjErCiWteAzSJJpump",
-   "age_s": 90,
+   "age_s": 123,
    "sol_in": 0.07,
    "buys": 2,
    "sells": 1,
@@ -4503,7 +4521,7 @@
    "symbol": "SADANT",
    "name": "Sad Ant",
    "mint": "928sjVYgrjZZwmoE8fyTXY4mXaxEzi8VfWZwCRSXpump",
-   "age_s": 101,
+   "age_s": 134,
    "sol_in": 1.36,
    "buys": 10,
    "sells": 9,
@@ -4521,7 +4539,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "kHsYRvMw2jWYBhStoCBKViWMZrJDr7o3VJjuwEnpump",
-   "age_s": 122,
+   "age_s": 155,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4539,7 +4557,7 @@
    "symbol": "Troll",
    "name": "Trollface",
    "mint": "6Ds4nNCti4zP86BnrzGNH7aTjyuYht96duDk5C7FvtQU",
-   "age_s": 145,
+   "age_s": 178,
    "sol_in": 0.73,
    "buys": 2,
    "sells": 4,
@@ -4552,60 +4570,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "ARD",
-   "name": "Animal Rights Day",
-   "mint": "AFZKj5mzXsSvnNfADZDi2MkuDgV4qMnWtmYsnKPSF576",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": "https://x.com/earthcurated/status/2130921370175623270",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "STOSHI",
-   "name": "SATOSHI",
-   "mint": "5fek8a4guFHFrQ8bwYzDK51kUHmMZ9s7qiy1Cvhnpump",
-   "age_s": 156,
-   "sol_in": -0.03,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": -0.2,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.07,
-   "x": "https://x.com/aureljpeg/status/2130638743304274305?a=kGRWC7vHsvknzMQk4Pw&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "SC",
-   "name": "Schrödinger Cat",
-   "mint": "3EBhPdV6QvJyoXnju7qM6TXSZeeKvhiew22EE5NY1Hnc",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/cutiepieyv/status/2130930899764093014",
-   "tg": false,
-   "web": "https://www.spacex.com/spacexsi/supercomputers",
-   "status": "rejected: serial launcher: 9 more coins in 60 min",
-   "why": "serial launcher: 9 more coins in 60 min"
   }
  ],
  "strategies": [
