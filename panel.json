@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:33:27Z",
+ "updated": "2026-12-10T04:33:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 826,
+  "flagged": 827,
   "checked": 0,
   "filtered": 0,
-  "lines": 1392,
+  "lines": 1393,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "lil",
-   "why": "snipe",
-   "t": "2026-12-10T04:29:10Z"
-  },
   {
    "coin": "DWDWDW",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "ARCHI",
    "why": "snipe",
    "t": "2026-12-10T04:33:09Z"
+  },
+  {
+   "coin": "QPENIS",
+   "why": "snipe",
+   "t": "2026-12-10T04:33:39Z"
   }
  ],
  "curve": [
@@ -1413,15 +1413,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T03:33:37Z",
-   "time": "04:33:37",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 16 rejected (serial launcher 9, snipe not bought: only to size 3, mayhem mode 3)",
-   "n": 1193
-  },
   {
    "t": "2026-12-10T03:33:47Z",
    "time": "04:33:47",
@@ -3212,6 +3203,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 14 rejected (snipe not bought: only to size 6, mayhem mode 3, odd curve reading: virtual SOL i 2)",
    "n": 1392
+  },
+  {
+   "t": "2026-12-10T04:33:39Z",
+   "time": "05:33:39",
+   "agent": "SCANNER",
+   "coin": "QPENIS",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 11.7 SOL in · +93% since the create · mcap 54 SOL",
+   "n": 1393
   }
  ],
  "nights": [
@@ -3474,7 +3474,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 721 (156 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 721 (156 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3482,15 +3482,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1808,
-    "last_event_age_s": 3.6,
+    "events": 1810,
+    "last_event_age_s": 4.4,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 22769,
+    "events": 22814,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -3498,8 +3498,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 890,
-    "last_event_age_s": 18.1,
+    "events": 891,
+    "last_event_age_s": 16.1,
     "errors": 40,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3512,9 +3512,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 9,
+  "followed": 8,
   "odd_readings": 721,
   "odd_coins": 156
  },
@@ -3563,23 +3563,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 13847,
+   "sent": 13876,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 13847,
+   "sent": 13876,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$QMUSK",
+   "name": "Quantum Sheikh Musk",
+   "mint": "EDvXo7Buoqh8ULaZ8dkXxrKpp34MRX43DQjufaXqpump",
+   "age_s": 4,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QPENIS",
+   "name": "Quantum Penis",
+   "mint": "G5RQ51MDMJCQmqqQNW8MdRFHvWrmL4xbua7X3Pkwpump",
+   "age_s": 16,
+   "sol_in": 19.53,
+   "buys": 9,
+   "sells": 7,
+   "rise_pct": 171.9,
+   "mcap_sol": 76.5,
+   "dev_pct": 0.4,
+   "big_sell": 4.85,
+   "x": "https://x.com/ramentrade/status/2130883527050977429",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "5QFLgVt1vArbEeTP2UwKr1qtfhbGgvfc16aFCDAZpump",
-   "age_s": 3,
+   "age_s": 31,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3597,7 +3633,7 @@
    "symbol": "ARCHI",
    "name": "Archi",
    "mint": "4GUZsyXEYMKv465Yzs3CvEyTqTUbCwqpwSuNcKnQpump",
-   "age_s": 18,
+   "age_s": 46,
    "sol_in": 1.82,
    "buys": 1,
    "sells": 0,
@@ -3615,7 +3651,7 @@
    "symbol": "BTC2",
    "name": "Homomorphic Bitcoin",
    "mint": "5UgFic1792zwVGTX7p2enJgbPz9hDpHvKERboNqrpump",
-   "age_s": 36,
+   "age_s": 64,
    "sol_in": -1.48,
    "buys": 2,
    "sells": 3,
@@ -3633,7 +3669,7 @@
    "symbol": "BaroniaFun",
    "name": "BaroniaFun",
    "mint": "rC89Gr6DRNcX7mPYJc8fZ2oKkYwqLZCMVCdFENnpump",
-   "age_s": 55,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3651,7 +3687,7 @@
    "symbol": "MOOTOO",
    "name": "MOOTOO",
    "mint": "zbSVahCVzb9RvCoszqXK957Wt5bi6kjVw6ESjuWpump",
-   "age_s": 60,
+   "age_s": 88,
    "sol_in": -2.04,
    "buys": 7,
    "sells": 6,
@@ -3669,7 +3705,7 @@
    "symbol": "GPU",
    "name": "COME AND TAKE IT",
    "mint": "E2ynYxgg9LjQ6F3wyYc89nKTqDuLA7uwQJTH7p67Rj44",
-   "age_s": 69,
+   "age_s": 97,
    "sol_in": -11.87,
    "buys": 3,
    "sells": 5,
@@ -3687,7 +3723,7 @@
    "symbol": "HANKO",
    "name": "Hanko",
    "mint": "4qEtyT9ZQAUFApxXJSm4TYRApbrLHthHJ1JKywwUpump",
-   "age_s": 79,
+   "age_s": 107,
    "sol_in": -0.86,
    "buys": 3,
    "sells": 3,
@@ -3705,7 +3741,7 @@
    "symbol": "$LT",
    "name": "LunarTech",
    "mint": "CaS2U8dVm4tT3KmQr4FuL3ftoAfpbKvsiL8diMmopump",
-   "age_s": 106,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3723,7 +3759,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FwAJX1wQVkmQXkuAFY7LgjxSoNs6Zvjkr3kMHN3hpump",
-   "age_s": 114,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3741,7 +3777,7 @@
    "symbol": "STOCKING",
    "name": "christmas bonus",
    "mint": "8aUKLU2cX54j6ftjcGnUfEZTLhk9aE1C1i1tKfL7pump",
-   "age_s": 135,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3759,7 +3795,7 @@
    "symbol": "GRU",
    "name": "INVERSE GRU",
    "mint": "2hjqEZWkbJUj2GAbxZ6wxPtndK99jAEekSh2UCCZpump",
-   "age_s": 136,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3772,60 +3808,6 @@
    "web": "https://www.tiktok.com/@verklebt_/video/7717280405317078305",
    "status": "rejected: odd curve reading: virtual SOL 2.684 is not 30 + real SOL 0.2224 (off -27.54 SOL)",
    "why": "odd curve reading: virtual SOL 2.684 is not 30 + real SOL 0.2224 (off -27.54 SOL)"
-  },
-  {
-   "symbol": "mmrich",
-   "name": "makemerich",
-   "mint": "7ARP18ruATNhV9WxvG2GM6Tj9HfPdw6F9Hkhogwipump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "lil",
-   "name": "lil",
-   "mint": "rJ5d138nMdAvc9gJJxZ8n5aWizySFLWJ2XGTVPnc7HB",
-   "age_s": 172,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/bbaoo777/status/2130844607629963575",
-   "tg": false,
-   "web": "https://pump.fun/coin/AqwpLaAAxyXoGWBNDB82EnjHTwURRqSWNhhV2fCApump",
-   "status": "rejected: odd curve reading: virtual SOL 1323 is not 30 + real SOL 0 (off +1293 SOL)",
-   "why": "odd curve reading: virtual SOL 1323 is not 30 + real SOL 0 (off +1293 SOL)"
-  },
-  {
-   "symbol": "h'morphic",
-   "name": "Homomorphic Bitcoin",
-   "mint": "3iksr7vZvB6Tmb3u6KxaVjipBjkJFrWip2NnN2QWpump",
-   "age_s": 176,
-   "sol_in": -1.18,
-   "buys": 4,
-   "sells": 12,
-   "rise_pct": -7.4,
-   "mcap_sol": 28.7,
-   "dev_pct": 5.4,
-   "big_sell": 2.31,
-   "x": "https://x.com/Nostalgicgareth/status/2130882703918526921?a=mQu_MHAUtdSMhCioQjE&s=20",
-   "tg": false,
-   "web": "https://homomorphic.site/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
