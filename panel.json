@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:42:40Z",
+ "updated": "2026-12-10T01:43:08Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 450,
+  "flagged": 451,
   "checked": 0,
   "filtered": 0,
-  "lines": 756,
+  "lines": 757,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "UI",
-   "why": "snipe",
-   "t": "2026-12-10T01:37:32Z"
-  },
   {
    "coin": "STONK",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "GTA6 Coin",
    "why": "snipe",
    "t": "2026-12-10T01:41:40Z"
+  },
+  {
+   "coin": "TEST",
+   "why": "snipe",
+   "t": "2026-12-10T01:42:42Z"
   }
  ],
  "curve": [
@@ -721,6 +721,10 @@
   [
    1796866920,
    48.9
+  ],
+  [
+   1796866980,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -729,15 +733,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T00:57:00Z",
-   "time": "01:57:00",
-   "agent": "SCANNER",
-   "coin": "NUKE",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.9 SOL in · +6% since the create · mcap 30 SOL",
-   "n": 557
-  },
   {
    "t": "2026-12-10T00:57:00Z",
    "time": "01:57:00",
@@ -2528,6 +2523,15 @@
    "action": "scan",
    "text": "new pairs · 4.6 a minute · 0 watched · 10 rejected (serial launcher 3, snipe not bought: only to size 3, mayhem mode 3)",
    "n": 756
+  },
+  {
+   "t": "2026-12-10T01:42:42Z",
+   "time": "02:42:42",
+   "agent": "SCANNER",
+   "coin": "TEST",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 757
   }
  ],
  "nights": [
@@ -2786,7 +2790,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 433 (102 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 433 (102 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -2794,15 +2798,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 604,
-    "last_event_age_s": 26.7,
+    "events": 605,
+    "last_event_age_s": 26.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4070,
+    "events": 4124,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -2810,8 +2814,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 196,
-    "last_event_age_s": 24.4,
+    "events": 197,
+    "last_event_age_s": 26.3,
     "errors": 12,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2824,9 +2828,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 7,
+  "followed": 5,
   "odd_readings": 433,
   "odd_coins": 102
  },
@@ -2875,23 +2879,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2941,
+   "sent": 2971,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2941,
+   "sent": 2971,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TEST",
+   "name": "test",
+   "mint": "BJQRDoVasnPncrjqaL3ieda92FZbuEAe9vAarKGDpump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "vibeshift",
    "name": "vibeshift",
    "mint": "2etmiqHSkHwCapncmrBuruxdKhcxd1krYPFR8hjsPA4Y",
-   "age_s": 26,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2909,7 +2931,7 @@
    "symbol": "MELFI",
    "name": "Melfi Coin",
    "mint": "CeYuMWDd7Pfw2fxiW2w65Ze4JdKdd7PEcKyz2CYwpump",
-   "age_s": 30,
+   "age_s": 58,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2927,14 +2949,14 @@
    "symbol": "GTA6 Coin",
    "name": "GTA6 Coin Solana",
    "mint": "G7g6C7t9rJM6eNEDiXiHzZBV8iiNNys1eTbqv2xLpump",
-   "age_s": 59,
-   "sol_in": 5.31,
-   "buys": 5,
-   "sells": 1,
-   "rise_pct": 38.5,
-   "mcap_sol": 38.7,
+   "age_s": 87,
+   "sol_in": 0.51,
+   "buys": 8,
+   "sells": 4,
+   "rise_pct": 3.4,
+   "mcap_sol": 28.9,
    "dev_pct": 0.0,
-   "big_sell": 0.02,
+   "big_sell": 5.01,
    "x": "https://x.com/GTA_6_Sol",
    "tg": "https://telegram.me/gta6coinsolanaCTO",
    "web": "https://vicountdown.com/",
@@ -2945,12 +2967,12 @@
    "symbol": "Jarang",
    "name": "Jarang",
    "mint": "FimrJ8V4TNzepd5uyMxAuLRhxGmBFqkaX49TGVahpump",
-   "age_s": 66,
-   "sol_in": 30.58,
-   "buys": 29,
-   "sells": 34,
-   "rise_pct": 277.1,
-   "mcap_sol": 123.5,
+   "age_s": 94,
+   "sol_in": 36.21,
+   "buys": 42,
+   "sells": 46,
+   "rise_pct": 347.5,
+   "mcap_sol": 146.6,
    "dev_pct": 8.2,
    "big_sell": 4.55,
    "x": "https://x.com/Polinkaii/status/2130840290499977613",
@@ -2963,7 +2985,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "BMmvb1Xo36Rtor14xCspW8BUXd54afnTZr8SE73spump",
-   "age_s": 107,
+   "age_s": 135,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2981,7 +3003,7 @@
    "symbol": "Underwear",
    "name": "Underwear Coin",
    "mint": "3PiwayjbATteQBzycp67YzZjYBsaDAm2rBq8gxgcpump",
-   "age_s": 136,
+   "age_s": 164,
    "sol_in": -65.59,
    "buys": 6,
    "sells": 4,
@@ -2994,78 +3016,6 @@
    "web": false,
    "status": "rejected: dev bought 73.7% (max 70%)",
    "why": "dev bought 73.7% (max 70%)"
-  },
-  {
-   "symbol": "VAB",
-   "name": "vibes are back",
-   "mint": "bUUHo9gW7Maev2ZrpvsW156qDQhwEcP6nKZCANRvCxC",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Pumpfun/status/2130839884948795456",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 11 more coins in 60 min",
-   "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "GTA6 Coin",
-   "name": "GTA6 Coin Solana",
-   "mint": "3feFYUwdMSnr3Y56uHZXLB9SG7i8ZZkazpZm52u4pump",
-   "age_s": 161,
-   "sol_in": 0.44,
-   "buys": 7,
-   "sells": 4,
-   "rise_pct": 2.9,
-   "mcap_sol": 28.8,
-   "dev_pct": 0.0,
-   "big_sell": 5.03,
-   "x": "https://x.com/GTA_6_Sol",
-   "tg": "https://telegram.me/gta6coinsolanaCTO",
-   "web": "https://vicountdown.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "FEET",
-   "name": "feet fauci",
-   "mint": "BJV9QEQa8dXGPqSVXJf4qJpNXA2FiyddQnwTxub8pump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.8,
-   "dev_pct": 6.6,
-   "big_sell": 0.0,
-   "x": "https://x.com/alx/status/2130839744972230909",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "fg",
-   "name": "falling guy",
-   "mint": "5Wxnt3iz3earoyHATDmmDrogUxDHo6UeGFgJv9Brpump",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 35.8,
-   "dev_pct": 12.5,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
