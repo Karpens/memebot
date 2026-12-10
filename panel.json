@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:21:54Z",
+ "updated": "2026-12-10T09:22:27Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1291,
+  "flagged": 1292,
   "checked": 0,
   "filtered": 0,
-  "lines": 2284,
+  "lines": 2286,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ARC",
-   "why": "snipe",
-   "t": "2026-12-10T09:17:49Z"
-  },
   {
    "coin": "SNOWBALL",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "STOPTHERUG",
    "why": "snipe",
    "t": "2026-12-10T09:21:51Z"
+  },
+  {
+   "coin": "Aurark",
+   "why": "snipe",
+   "t": "2026-12-10T09:21:56Z"
   }
  ],
  "curve": [
-  [
-   1796858520,
-   48.9
-  ],
   [
    1796858580,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796894460,
    48.9
+  ],
+  [
+   1796894520,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T08:16:12Z",
-   "time": "09:16:12",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 15 rejected (serial launcher 9, snipe not bought: only to size 6)",
-   "n": 2085
-  },
-  {
-   "t": "2026-12-10T08:17:13Z",
-   "time": "09:17:13",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.0 a minute · 0 watched · 16 rejected (serial launcher 11, snipe not bought: only to size 4, no symbol or name 1)",
-   "n": 2086
-  },
   {
    "t": "2026-12-10T08:17:17Z",
    "time": "09:17:17",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, mayhem mode 3, serial launcher 2)",
    "n": 2284
+  },
+  {
+   "t": "2026-12-10T09:21:56Z",
+   "time": "10:21:56",
+   "agent": "SCANNER",
+   "coin": "Aurark",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 6.0 SOL in · +44% since the create · mcap 41 SOL",
+   "n": 2285
+  },
+  {
+   "t": "2026-12-10T09:22:12Z",
+   "time": "10:22:12",
+   "agent": "SCANNER",
+   "coin": "MAN",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.0239 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1205 odd readings from 232 coins tonight",
+   "n": 2286
   }
  ],
  "nights": [
@@ -4534,7 +4534,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 40 watched · ws off · odd curve readings 1204 (231 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1205 (232 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4542,24 +4542,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 823,
-    "last_event_age_s": 3.5,
+    "events": 826,
+    "last_event_age_s": 8.9,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20225,
-    "last_event_age_s": 1.2,
+    "events": 20283,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 577,
-    "last_event_age_s": 1.9,
+    "events": 579,
+    "last_event_age_s": 15.6,
     "errors": 24,
     "last_error": "sajad.my: timeout after 2 s"
    }
@@ -4572,11 +4572,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 1204,
-  "odd_coins": 231
+  "followed": 10,
+  "odd_readings": 1205,
+  "odd_coins": 232
  },
  "learner": {
   "samples": 182,
@@ -4623,30 +4623,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 10527,
+   "sent": 10562,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 10532,
+   "sent": 10567,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "MAN",
+   "name": "The Last Man Standing",
+   "mint": "DoZMKYaSN7ZMtKpKYjdvQvNubSLt8p61c8M5ch9Rvahm",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/elonmusk/status/2130956191945965614",
+   "tg": false,
+   "web": "https://quillette.com/2026/11/20/the-evolution-of-the-patriarchy/",
+   "status": "rejected: serial launcher: 4 more coins in 60 min",
+   "why": "serial launcher: 4 more coins in 60 min"
+  },
+  {
+   "symbol": "Aurark",
+   "name": "Aurark",
+   "mint": "EBfGLzgDXp9WRpCzR87Gd7FqmwAuSb1LqzCL1KQwpump",
+   "age_s": 31,
+   "sol_in": 0.19,
+   "buys": 10,
+   "sells": 7,
+   "rise_pct": 1.3,
+   "mcap_sol": 28.8,
+   "dev_pct": 0.9,
+   "big_sell": 8.99,
+   "x": "https://x.com/aurarks",
+   "tg": false,
+   "web": "https://aurark.com/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "STOPTHERUG",
    "name": "NORUG",
    "mint": "7oFSBMuVLwFbboyxLTK1c8KjjPwyB8gM9fCxAiiQpump",
-   "age_s": 3,
-   "sol_in": 0.01,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
+   "age_s": 36,
+   "sol_in": 0.02,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.2,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.01,
    "x": false,
    "tg": false,
    "web": false,
@@ -4657,14 +4693,14 @@
    "symbol": "NUPU",
    "name": "NUPU",
    "mint": "Gh4FRzJKUKfzJLfxQ3Eyy3C54TGWyPb7PC2SEgDrpump",
-   "age_s": 6,
-   "sol_in": 0.09,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.5,
-   "mcap_sol": 38.1,
+   "age_s": 39,
+   "sol_in": 0.47,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 2.7,
+   "mcap_sol": 38.9,
    "dev_pct": 15.2,
-   "big_sell": 0.02,
+   "big_sell": 0.03,
    "x": "https://x.com/ZzzzzSol/status/2130954664522780879?a=GSdLtSrzaqe40-Ux9Cg&s=20",
    "tg": false,
    "web": false,
@@ -4675,7 +4711,7 @@
    "symbol": "BaroniaFun",
    "name": "BaroniaFun",
    "mint": "BV5uujcSBNZqdeFvibJBvW5nr7qNyUWP8qVj1ksBpump",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4693,7 +4729,7 @@
    "symbol": "4STRANGER",
    "name": "$FOURSTRANGERS",
    "mint": "2uwLQjptSEaSoAYEpBLYbw1JsrzcyhYxLGNH8UWApump",
-   "age_s": 29,
+   "age_s": 62,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4711,11 +4747,11 @@
    "symbol": "EIGHTPUMPS",
    "name": "Eight Pumps",
    "mint": "8MtoRQ24G6hNiD4HYQKmJpAnC2R3m8MC8w4Nbrzdpump",
-   "age_s": 52,
-   "sol_in": 0.52,
+   "age_s": 85,
+   "sol_in": 0.51,
    "buys": 3,
-   "sells": 1,
-   "rise_pct": 3.4,
+   "sells": 2,
+   "rise_pct": 3.3,
    "mcap_sol": 30.2,
    "dev_pct": 2.3,
    "big_sell": 0.46,
@@ -4729,12 +4765,12 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "AkRkohmmQf5PqW3uB1Y9Tgknq3yw5oXUJ1qMP4QFpump",
-   "age_s": 59,
-   "sol_in": 10.09,
+   "age_s": 92,
+   "sol_in": 10.04,
    "buys": 8,
-   "sells": 4,
-   "rise_pct": 78.5,
-   "mcap_sol": 49.9,
+   "sells": 5,
+   "rise_pct": 78.1,
+   "mcap_sol": 49.8,
    "dev_pct": 0.0,
    "big_sell": 0.58,
    "x": "https://x.com/bot",
@@ -4747,14 +4783,14 @@
    "symbol": "DUMO",
    "name": "Dumo",
    "mint": "8Sa85HXVLwXQWSRP3aBfbpFr2SEhV4HCJYF5PMpnpump",
-   "age_s": 66,
-   "sol_in": 0.21,
+   "age_s": 99,
+   "sol_in": 0.01,
    "buys": 5,
-   "sells": 1,
-   "rise_pct": 1.4,
-   "mcap_sol": 28.4,
+   "sells": 2,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.2,
    "x": "https://x.com/NikolaiHauckx/status/2130955878568214922",
    "tg": false,
    "web": "https://boards.4chan.org/biz/thread/63046161/made-a-new-meme",
@@ -4765,7 +4801,7 @@
    "symbol": "GOBBY",
    "name": "Goblin Mode",
    "mint": "iHi1GbcHAEL8bL3jvG1LuAJwGZ2x66AxJqqNQz2pump",
-   "age_s": 104,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4783,7 +4819,7 @@
    "symbol": "mmrich",
    "name": "makemerich",
    "mint": "5pU4rvZ1smHGZXkWUBhRsoJNSoXbWaLAc6VB9Xhbpump",
-   "age_s": 119,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4801,7 +4837,7 @@
    "symbol": "SD",
    "name": "Super Dog",
    "mint": "7AGtRQMFR5EoSLV8KuDhsUFBH8SSKbdHUrsaaUsfpump",
-   "age_s": 132,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4819,7 +4855,7 @@
    "symbol": "NOMADS",
    "name": "American Nomads",
    "mint": "EteQhmVzR1WUUjCnxr2MKrwjtNsK8RKsNKDed5Apump",
-   "age_s": 135,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
