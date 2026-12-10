@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:07:07Z",
+ "updated": "2026-12-10T07:07:40Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1072,
+  "flagged": 1073,
   "checked": 0,
   "filtered": 0,
-  "lines": 1859,
+  "lines": 1861,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "SATOESHI",
-   "why": "snipe",
-   "t": "2026-12-10T07:03:18Z"
-  },
   {
    "coin": "satoshi",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "noki",
    "why": "snipe",
    "t": "2026-12-10T07:06:48Z"
+  },
+  {
+   "coin": "QEPE",
+   "why": "snipe",
+   "t": "2026-12-10T07:07:17Z"
   }
  ],
  "curve": [
@@ -2030,24 +2030,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T06:00:58Z",
-   "time": "07:00:58",
-   "agent": "SIZER",
-   "coin": "Barron",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1660
-  },
-  {
-   "t": "2026-12-10T06:01:00Z",
-   "time": "07:01:00",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.4 a minute · 0 watched · 6 rejected (snipe not bought: only to size 5, odd curve reading: virtual SOL i 1)",
-   "n": 1661
-  },
-  {
    "t": "2026-12-10T06:02:00Z",
    "time": "07:02:00",
    "agent": "SCANNER",
@@ -3828,6 +3810,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 7.4 SOL in · +53% since the create · mcap 46 SOL",
    "n": 1859
+  },
+  {
+   "t": "2026-12-10T07:07:17Z",
+   "time": "08:07:17",
+   "agent": "SCANNER",
+   "coin": "QEPE",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 4.4 SOL in · +30% since the create · mcap 41 SOL",
+   "n": 1860
+  },
+  {
+   "t": "2026-12-10T07:07:34Z",
+   "time": "08:07:34",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.2 a minute · 0 watched · 7 rejected (snipe not bought: only to size 3, serial launcher 2, mayhem mode 2)",
+   "n": 1861
   }
  ],
  "nights": [
@@ -4084,7 +4084,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 847 (189 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 847 (189 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4092,24 +4092,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 116,
-    "last_event_age_s": 18.6,
+    "events": 118,
+    "last_event_age_s": 10.3,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3773,
-    "last_event_age_s": 1.8,
+    "events": 3797,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 73,
-    "last_event_age_s": 19.2,
+    "events": 74,
+    "last_event_age_s": 23.4,
     "errors": 7,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -4122,9 +4122,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 847,
   "odd_coins": 189
  },
@@ -4173,30 +4173,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1921,
+   "sent": 1956,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1926,
+   "sent": 1961,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RAC",
+   "name": "Raccoon Coin",
+   "mint": "Dtm7xRKRxqMb1DvatqBxWNLJT6HKi4NXufg6dR7q8J4k",
+   "age_s": 10,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "QEPE",
+   "name": "Quantum Pepe",
+   "mint": "CP1J6QLxRx7ov3RMbpyuYV1y55T6HDmkkKXMLCcKLaeQ",
+   "age_s": 23,
+   "sol_in": 1.01,
+   "buys": 1,
+   "sells": 4,
+   "rise_pct": 6.4,
+   "mcap_sol": 33.8,
+   "dev_pct": 6.6,
+   "big_sell": 1.1,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "noki",
    "name": "noki",
    "mint": "97vdBGBXwLgrTq5djCGs4mpB1kxWM4wynGBhFPBxpump",
-   "age_s": 19,
-   "sol_in": 2.57,
-   "buys": 4,
-   "sells": 8,
-   "rise_pct": 17.3,
-   "mcap_sol": 35.0,
+   "age_s": 52,
+   "sol_in": 0.79,
+   "buys": 8,
+   "sells": 12,
+   "rise_pct": 5.2,
+   "mcap_sol": 31.4,
    "dev_pct": 3.4,
-   "big_sell": 1.15,
+   "big_sell": 2.19,
    "x": "https://x.com/nokipf/status/2130922120486031405",
    "tg": false,
    "web": "https://x.com/nokipf",
@@ -4207,7 +4243,7 @@
    "symbol": "PEPE",
    "name": "Pepe",
    "mint": "3y5mT287ysY4xrGDwaBn4DgyZMKKhagjRuVT7qrYCVhA",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": -0.03,
    "buys": 0,
    "sells": 2,
@@ -4225,7 +4261,7 @@
    "symbol": "BOB",
    "name": "Bitcoin Bob",
    "mint": "CvGL5ne4R1abRmjfeyz1MLNgLNxp9958nXzqtvpaHk6C",
-   "age_s": 90,
+   "age_s": 123,
    "sol_in": 1.23,
    "buys": 4,
    "sells": 4,
@@ -4243,7 +4279,7 @@
    "symbol": "GTQ",
    "name": "Giwadex the Qobo",
    "mint": "6ZWpdbicBKuwH2HefVx1xSo2n4Hb8pDmqc4EbtkafUeM",
-   "age_s": 132,
+   "age_s": 165,
    "sol_in": -0.03,
    "buys": 0,
    "sells": 1,
@@ -4261,7 +4297,7 @@
    "symbol": "ELE",
    "name": "Electric Wolf Network",
    "mint": "3K1DHtCgzhyMw5E7FGNrgiAcCKuD72MksYHEFDrpNd7Z",
-   "age_s": 139,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4274,60 +4310,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "THU",
-   "name": "Thunder Kong",
-   "mint": "A54At8YKLCb7aTk5YAxsGYDDriRLijFnp32SBzbraCMP",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "MrBeast",
-   "name": "MrBeast",
-   "mint": "DiuwY8yzTYbXisGtLuAGzppB67CnU4eMcezR64Enpump",
-   "age_s": 173,
-   "sol_in": 8.75,
-   "buys": 7,
-   "sells": 9,
-   "rise_pct": 66.9,
-   "mcap_sol": 46.7,
-   "dev_pct": 0.0,
-   "big_sell": 0.39,
-   "x": "https://x.com/MrBeast",
-   "tg": false,
-   "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "QB2",
-   "name": "Quantum Bobo 2",
-   "mint": "Gbt3g7TqyuBRUe69U4UyPpWSA6U2fY3bZnphv6Tsnwtk",
-   "age_s": 176,
-   "sol_in": -0.03,
-   "buys": 0,
-   "sells": 4,
-   "rise_pct": -0.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.01,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
