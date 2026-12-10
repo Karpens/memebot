@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:04:16Z",
+ "updated": "2026-12-10T17:04:50Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 2434,
+  "flagged": 2435,
   "checked": 0,
   "filtered": 0,
-  "lines": 4207,
+  "lines": 4208,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "z0",
-   "why": "snipe",
-   "t": "2026-12-10T17:00:34Z"
-  },
   {
    "coin": "OBSIDIAN",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "UP",
    "why": "snipe",
    "t": "2026-12-10T17:02:03Z"
+  },
+  {
+   "coin": "Looksmaxx",
+   "why": "snipe",
+   "t": "2026-12-10T17:04:21Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T16:19:36Z",
-   "time": "17:19:36",
-   "agent": "SCANNER",
-   "coin": "DROPMAS",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1373 is not 30 + real SOL 34.08 (off +1309 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 2547 odd readings from 411 coins tonight",
-   "n": 4008
-  },
-  {
    "t": "2026-12-10T16:19:49Z",
    "time": "17:19:49",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 6.4 a minute · 0 watched · 15 rejected (serial launcher 7, snipe not bought: only to size 4, mayhem mode 4)",
    "n": 4207
+  },
+  {
+   "t": "2026-12-10T17:04:21Z",
+   "time": "18:04:21",
+   "agent": "SCANNER",
+   "coin": "Looksmaxx",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 2.7 SOL in · +14% since the create · mcap 56 SOL",
+   "n": 4208
   }
  ],
  "nights": [
@@ -4535,23 +4535,23 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 2603 (442 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 2603 (442 coins, never a price) · live 1s",
   "last_scan_ms": null,
-  "watch_ms": 1,
+  "watch_ms": 0,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2772,
-    "last_event_age_s": 30.0,
+    "events": 2774,
+    "last_event_age_s": 23.9,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 36040,
+    "events": 36103,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -4559,8 +4559,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1728,
-    "last_event_age_s": 36.7,
+    "events": 1730,
+    "last_event_age_s": 23.7,
     "errors": 117,
     "last_error": "xgqigphrzeycycnjqwfu.supabase.co: timeout after 2 s"
    }
@@ -4575,7 +4575,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 6.4,
   "watching": 0,
-  "followed": 11,
+  "followed": 9,
   "odd_readings": 2603,
   "odd_coins": 442
  },
@@ -4624,23 +4624,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 18327,
+   "sent": 18364,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 18327,
+   "sent": 18364,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TWO",
+   "name": "Two Strangers",
+   "mint": "48hvPS4Bt4rmSTFaKBQPzyMxb2VB69UoDzm2AB7Npump",
+   "age_s": 23,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/BillionQuestFun",
+   "tg": "https://t.me/BillionQuestFun",
+   "web": "https://billionquest.fun/",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "Looksmaxx",
+   "name": "Looksmaxx Coin",
+   "mint": "6vPjHhm8BnLtMJjejJLCEnrzrcp7mQeDd9WicMSDpump",
+   "age_s": 30,
+   "sol_in": 13.04,
+   "buys": 12,
+   "sells": 11,
+   "rise_pct": 76.1,
+   "mcap_sol": 87.0,
+   "dev_pct": 26.6,
+   "big_sell": 5.81,
+   "x": "https://x.com/i/status/2131072042514715088",
+   "tg": false,
+   "web": "https://axiom.trade/pulse?chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "NRhoLm24e3DhN6J8uagsqCwZVt7v4coheRCKugZpump",
-   "age_s": 36,
+   "age_s": 70,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4658,7 +4694,7 @@
    "symbol": "ATTENTION",
    "name": "Attention",
    "mint": "3Ys3U8AioiQAs1MAsdYcRA4V8k5iRJnLPRoVwYYAAdde",
-   "age_s": 41,
+   "age_s": 75,
    "sol_in": -5.27,
    "buys": 5,
    "sells": 9,
@@ -4676,7 +4712,7 @@
    "symbol": "LOOKSMAXXING",
    "name": "LOOKSMAXXING",
    "mint": "GStZMPff2nfPRcHEbgqemH7LQuqpBSQsKFK8JQWQUXM4",
-   "age_s": 43,
+   "age_s": 77,
    "sol_in": -6.93,
    "buys": 1,
    "sells": 2,
@@ -4694,7 +4730,7 @@
    "symbol": "CHIBL",
    "name": "Chibelle",
    "mint": "A21NXzzf2qiuduyDfTiPDmLupVh1vDHTbXgyRnHFpump",
-   "age_s": 51,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4712,7 +4748,7 @@
    "symbol": "CHIBL",
    "name": "Chibelle",
    "mint": "6Ze1iAuvg9kXraQ4Z2ryyWXUuhS4YD1ifKtGZdGWpump",
-   "age_s": 89,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4730,7 +4766,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "g3TFk6S2Wo8A6z9UsnWDtSyVMF8twt8bjwMGUeLpump",
-   "age_s": 96,
+   "age_s": 130,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4748,7 +4784,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "zSLHQgCHrxcDLs9Qm1rqvwgEtDpTiEBSZzJ7nS2pump",
-   "age_s": 109,
+   "age_s": 143,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4766,7 +4802,7 @@
    "symbol": "DERP",
    "name": "DERPCAT",
    "mint": "B4u3itooNTv7F4AgRHb6S9WQZKk4QFM1EkKBpCuCpump",
-   "age_s": 120,
+   "age_s": 154,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4784,7 +4820,7 @@
    "symbol": "UP",
    "name": "up up and away",
    "mint": "Futxp9UXMuvT3rer1nhQS8FAAZCTxX1qxEq2fRxLpump",
-   "age_s": 133,
+   "age_s": 167,
    "sol_in": 0.04,
    "buys": 7,
    "sells": 4,
@@ -4802,7 +4838,7 @@
    "symbol": "CHIBL",
    "name": "Chibelle",
    "mint": "2gCYX4GTjkys6miyev5FmNWLK7Bc4tPr2sH4HiFdpump",
-   "age_s": 141,
+   "age_s": 175,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4820,7 +4856,7 @@
    "symbol": "HO HO HOLD",
    "name": "HO HO HOLD",
    "mint": "CbX8yfB9U986v7DZLT9VBhPp7jTNeXzaSxnJX77upump",
-   "age_s": 143,
+   "age_s": 177,
    "sol_in": 5.89,
    "buys": 7,
    "sells": 5,
@@ -4833,78 +4869,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "reply",
-   "name": "reply guy",
-   "mint": "5noy2WkYG3j585uuiNTVBikbz5pHHsSbJDsfA84Wpump",
-   "age_s": 149,
-   "sol_in": -0.99,
-   "buys": 1,
-   "sells": 5,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 7.37,
-   "x": "https://x.com/replyguy_sol_",
-   "tg": false,
-   "web": "https://thereplyguy.fun/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "STARSHIP",
-   "name": "STARSHIP",
-   "mint": "bNWbFALcEEEQUt7D58DQBo92R5DXK6an3Qs9Evgpump",
-   "age_s": 158,
-   "sol_in": -0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 62 more coins in 60 min",
-   "why": "serial launcher: 62 more coins in 60 min"
-  },
-  {
-   "symbol": "DOOMBOX",
-   "name": "DOOMBOX",
-   "mint": "Am2D4k9seZ74i4RsHGpVQLRiAcw7Qr542tUBNHafpump",
-   "age_s": 169,
-   "sol_in": 0.23,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 1.5,
-   "mcap_sol": 28.6,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": "https://x.com/Dexerto/status/2131071555400499214",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CHAN",
-   "name": "Chan",
-   "mint": "3iH1fryAryAtgnfZcTPDfKsnyeK8WGnDrZY7TKWEpump",
-   "age_s": 179,
-   "sol_in": -0.99,
-   "buys": 1,
-   "sells": 7,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 8.19,
-   "x": "https://x.com/Agency_Chan",
-   "tg": false,
-   "web": "https://www.agencypad.fun/coin/Bf2fvm4yiM7sm6M6tgT8nPAwgyCUUVrm4qjuGP9V5JjX",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
