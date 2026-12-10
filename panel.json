@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T03:01:28Z",
+ "updated": "2026-12-10T03:01:55Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 651,
+  "flagged": 652,
   "checked": 0,
   "filtered": 0,
-  "lines": 1079,
+  "lines": 1081,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "GTA6 Coin",
-   "why": "snipe",
-   "t": "2026-12-10T02:56:28Z"
-  },
   {
    "coin": "WMODEM",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "FOAMFIGHT",
    "why": "snipe",
    "t": "2026-12-10T03:00:55Z"
+  },
+  {
+   "coin": "BaroniaFun",
+   "why": "snipe",
+   "t": "2026-12-10T03:01:54Z"
   }
  ],
  "curve": [
@@ -1045,24 +1045,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T02:11:22Z",
-   "time": "03:11:22",
-   "agent": "SCANNER",
-   "coin": "qFART",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 60.36 is not 30 + real SOL 3.141 (off +27.22 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 488 odd readings from 114 coins tonight",
-   "n": 880
-  },
-  {
-   "t": "2026-12-10T02:11:33Z",
-   "time": "03:11:33",
-   "agent": "SCANNER",
-   "coin": "PQA",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 3.2 SOL in · +22% since the create · mcap 34 SOL",
-   "n": 881
-  },
   {
    "t": "2026-12-10T02:11:51Z",
    "time": "03:11:51",
@@ -2844,6 +2826,24 @@
    "action": "scan",
    "text": "new pairs · 5.8 a minute · 0 watched · 15 rejected (mayhem mode 7, snipe not bought: only to size 4, serial launcher 3)",
    "n": 1079
+  },
+  {
+   "t": "2026-12-10T03:01:54Z",
+   "time": "04:01:54",
+   "agent": "SCANNER",
+   "coin": "BaroniaFun",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1080
+  },
+  {
+   "t": "2026-12-10T03:01:54Z",
+   "time": "04:01:54",
+   "agent": "SIZER",
+   "coin": "BaroniaFun",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1081
   }
  ],
  "nights": [
@@ -3105,7 +3105,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 45 watched · ws off · odd curve readings 642 (128 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 44 watched · ws off · odd curve readings 642 (128 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3113,16 +3113,16 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1283,
-    "last_event_age_s": 16.6,
+    "events": 1284,
+    "last_event_age_s": 1.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 15028,
-    "last_event_age_s": 0.8,
+    "events": 15053,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
@@ -3130,7 +3130,7 @@
     "name": "metadata",
     "connected": true,
     "events": 532,
-    "last_event_age_s": 32.3,
+    "last_event_age_s": 59.3,
     "errors": 26,
     "last_error": "www.raydium.earth: not JSON"
    }
@@ -3143,7 +3143,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 5.4,
+  "creates_per_min": 4.8,
   "watching": 0,
   "followed": 7,
   "odd_readings": 642,
@@ -3194,23 +3194,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 7972,
+   "sent": 8001,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 7972,
+   "sent": 8001,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BaroniaFun",
+   "name": "PlayBaronia",
+   "mint": "mEmd1JwPUXmQL3w3izeFocqbBGWYKcZzroFQ2arpump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SCHNAP",
    "name": "Schnapy Coin",
    "mint": "AYiMjp8UH2ZtB5xCMMVXMJfUHiJ6guxppWivcBDrpump",
-   "age_s": 16,
+   "age_s": 43,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3228,7 +3246,7 @@
    "symbol": "FOAMFIGHT",
    "name": "Foam Fight Club",
    "mint": "6qibHgXfBHyV7ndieTgWSWCyMDyRusTHg3cthCkodZaa",
-   "age_s": 33,
+   "age_s": 60,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3246,7 +3264,7 @@
    "symbol": "SCHNAP",
    "name": "Schnapy Coin",
    "mint": "9PMfJoXgSVo4hAKQNWr7orMfEB3mk8qd9CwDpQWpump",
-   "age_s": 58,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3264,7 +3282,7 @@
    "symbol": "GANG",
    "name": "Gang Gang",
    "mint": "FJUPLyoKyBU2ox3TpZgbgrXtxkq6PXDAmUCUKRoLpump",
-   "age_s": 58,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3282,7 +3300,7 @@
    "symbol": "Gemini",
    "name": "Google Gemini",
    "mint": "4RrmYvFN6o4A87FnwREJD1WKBBCKty4TDax6i2TKpump",
-   "age_s": 76,
+   "age_s": 103,
    "sol_in": 4.88,
    "buys": 6,
    "sells": 1,
@@ -3300,7 +3318,7 @@
    "symbol": "DOWN",
    "name": "Down But UP",
    "mint": "G182aT4oF5GnGsrs9nWH1MQL1cwCZEPbbJBZWJnnpump",
-   "age_s": 76,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3318,12 +3336,12 @@
    "symbol": "QUANTICULAR",
    "name": "Quanticular",
    "mint": "5y72HFBiDhtY68cPM4bcUAKvyNkrWr683MMD45jrpump",
-   "age_s": 79,
-   "sol_in": 1.51,
+   "age_s": 106,
+   "sol_in": 1.49,
    "buys": 11,
-   "sells": 5,
-   "rise_pct": 3.1,
-   "mcap_sol": 312.2,
+   "sells": 6,
+   "rise_pct": 3.0,
+   "mcap_sol": 312.1,
    "dev_pct": 74.7,
    "big_sell": 0.11,
    "x": "https://x.com/worshipbitcoin/status/2130742394869948538",
@@ -3336,12 +3354,12 @@
    "symbol": "WALRUSE",
    "name": "Walrusecoin",
    "mint": "Hyn7yd4JxjRA59TiYaY1Q19sYY4zL7XiJWFSMwV6pump",
-   "age_s": 94,
-   "sol_in": 4.9,
-   "buys": 39,
+   "age_s": 121,
+   "sol_in": 4.98,
+   "buys": 41,
    "sells": 39,
-   "rise_pct": 34.1,
-   "mcap_sol": 40.0,
+   "rise_pct": 34.7,
+   "mcap_sol": 40.2,
    "dev_pct": 3.4,
    "big_sell": 41.95,
    "x": "https://x.com/Meruem_0_0/status/2130859797792870595?a=AF_bEDTrbrZkBWjGiSQ&s=20",
@@ -3354,7 +3372,7 @@
    "symbol": "NOBELL",
    "name": "No Bell Coin",
    "mint": "FeH8hGmqfRXFmcmY65Pd7DU5iirypTEQGqsSMBRypump",
-   "age_s": 98,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3372,7 +3390,7 @@
    "symbol": "DONOTBUY",
    "name": "PlayBaronia",
    "mint": "9e5Mf3MgHCmLMvAnFHCczyVWxfHyZbFfFrSBiNdfpump",
-   "age_s": 101,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3390,7 +3408,7 @@
    "symbol": "RICK",
    "name": "Gucci Rick",
    "mint": "6bL9fAHXMWuHWUHX6QACCQxT5ijkmQDNoZExiunDpump",
-   "age_s": 125,
+   "age_s": 152,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3408,7 +3426,7 @@
    "symbol": "UP",
    "name": "Up Together",
    "mint": "8rCCugqbs8WfnHXP5M1zEq2XLdtgCw6TzUPAuAX7pump",
-   "age_s": 129,
+   "age_s": 156,
    "sol_in": -2.95,
    "buys": 6,
    "sells": 9,
@@ -3426,7 +3444,7 @@
    "symbol": "GANG",
    "name": "Gang Gang",
    "mint": "2TZvesH5aQyEaCPCz7Bbz9MuCDHdwz5GBv4zj7xWpump",
-   "age_s": 146,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3439,24 +3457,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "8",
-   "name": "8 coin",
-   "mint": "3NFw9PDZAaKmY59vEUYmtHHpGQ6RQb9pM8dAMR2spump",
-   "age_s": 178,
-   "sol_in": 6.34,
-   "buys": 46,
-   "sells": 38,
-   "rise_pct": 45.1,
-   "mcap_sol": 43.3,
-   "dev_pct": 3.4,
-   "big_sell": 43.4,
-   "x": "https://x.com/early404/status/2130859183469695398",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
