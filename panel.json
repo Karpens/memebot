@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:20:06Z",
+ "updated": "2026-12-10T17:20:39Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 2469,
+  "flagged": 2470,
   "checked": 0,
   "filtered": 0,
-  "lines": 4266,
+  "lines": 4268,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Geekedward",
-   "why": "snipe",
-   "t": "2026-12-10T17:14:35Z"
-  },
   {
    "coin": "Freakbob",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "squid",
    "why": "snipe",
    "t": "2026-12-10T17:19:40Z"
+  },
+  {
+   "coin": "PLAGUE",
+   "why": "snipe",
+   "t": "2026-12-10T17:20:17Z"
   }
  ],
  "curve": [
-  [
-   1796887200,
-   48.9
-  ],
   [
    1796887260,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796923156,
    48.9
+  ],
+  [
+   1796923216,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T16:32:56Z",
-   "time": "17:32:56",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 9.8 a minute · 0 watched · 36 rejected (serial launcher 20, snipe not bought: only to size 10, mayhem mode 4)",
-   "n": 4067
-  },
-  {
-   "t": "2026-12-10T16:33:46Z",
-   "time": "17:33:46",
-   "agent": "SCANNER",
-   "coin": "KIT",
-   "action": "flag",
-   "text": "snipe · first reading 1.2 s after the create · -1.6 SOL in · -10% since the create · mcap 31 SOL",
-   "n": 4068
-  },
   {
    "t": "2026-12-10T16:33:47Z",
    "time": "17:33:47",
@@ -4276,6 +4258,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 1339 is not 30 + real SOL 0 (off +1309 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2640 odd readings from 448 coins tonight",
    "n": 4266
+  },
+  {
+   "t": "2026-12-10T17:20:17Z",
+   "time": "18:20:17",
+   "agent": "SCANNER",
+   "coin": "PLAGUE",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.6 SOL in · +4% since the create · mcap 29 SOL",
+   "n": 4267
+  },
+  {
+   "t": "2026-12-10T17:20:20Z",
+   "time": "18:20:20",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.8 a minute · 0 watched · 22 rejected (serial launcher 9, snipe not bought: only to size 6, mayhem mode 4)",
+   "n": 4268
   }
  ],
  "nights": [
@@ -4535,7 +4535,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 48 watched · ws off · odd curve readings 2642 (448 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 2658 (448 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4543,24 +4543,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2913,
-    "last_event_age_s": 11.7,
+    "events": 2915,
+    "last_event_age_s": 22.4,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 37843,
-    "last_event_age_s": 4.9,
+    "events": 37901,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1821,
-    "last_event_age_s": 11.4,
+    "events": 1822,
+    "last_event_age_s": 19.8,
     "errors": 120,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4573,10 +4573,10 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.4,
+  "creates_per_min": 7.8,
   "watching": 0,
-  "followed": 17,
-  "odd_readings": 2642,
+  "followed": 13,
+  "odd_readings": 2658,
   "odd_coins": 448
  },
  "learner": {
@@ -4624,23 +4624,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19339,
+   "sent": 19374,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19339,
+   "sent": 19374,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PLAGUE",
+   "name": "plague coin",
+   "mint": "8Zz7ZghSQGRQx7L5pMJFfRH5n8RZdTqosyA4vgKVAjto",
+   "age_s": 22,
+   "sol_in": 4.77,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 34.3,
+   "mcap_sol": 37.6,
+   "dev_pct": 0.0,
+   "big_sell": 2.23,
+   "x": false,
+   "tg": false,
+   "web": "https://looptech.trade/token/sol/8Zz7ZghSQGRQx7L5pMJFfRH5n8RZdTqosyA4vgKVAjto",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "TB",
+   "name": "top blasting",
+   "mint": "6TfXyma2NxcSmZEdAttjbNHN2t3ZXiCyhQ2ig8R1PzeZ",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 45.7,
+   "dev_pct": 23.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: no bonding curve key",
+   "why": "no bonding curve key"
+  },
+  {
    "symbol": "call",
    "name": "apeandcall",
    "mint": "BJ9ZmEJCwQaMMpX3Jg7MGPiAj62BAyURbEFCxTo4czL5",
-   "age_s": 11,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4658,12 +4694,12 @@
    "symbol": "chill",
    "name": "just a chill baby",
    "mint": "Dx4cLwDHVWk63vb5v158DEFxKmCGhaKu2H1vqi9r2FEK",
-   "age_s": 25,
-   "sol_in": -4.99,
-   "buys": 4,
-   "sells": 9,
-   "rise_pct": -25.2,
-   "mcap_sol": 31.7,
+   "age_s": 58,
+   "sol_in": -5.07,
+   "buys": 6,
+   "sells": 12,
+   "rise_pct": -25.6,
+   "mcap_sol": 31.5,
    "dev_pct": 20.1,
    "big_sell": 4.53,
    "x": false,
@@ -4676,7 +4712,7 @@
    "symbol": "squid",
    "name": "squid",
    "mint": "FKHCF99rukUXQojr4mdFHWi9Bj57TxzmrqiAKvj2pump",
-   "age_s": 26,
+   "age_s": 59,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4694,12 +4730,12 @@
    "symbol": "GETRICH",
    "name": "GET RICH",
    "mint": "8acUHSHCmejWT65ghF6Rrija9mFeGvPPGwU3NSempump",
-   "age_s": 29,
-   "sol_in": 0.1,
-   "buys": 2,
+   "age_s": 62,
+   "sol_in": 0.17,
+   "buys": 6,
    "sells": 0,
-   "rise_pct": 0.7,
-   "mcap_sol": 28.2,
+   "rise_pct": 1.2,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4712,7 +4748,7 @@
    "symbol": "QOMP",
    "name": "qomp",
    "mint": "AbPDfurHfzke7k9ATunoEzw7Sn5MF6WSmwd7FZP7BvU1",
-   "age_s": 42,
+   "age_s": 75,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4730,7 +4766,7 @@
    "symbol": "CCR",
    "name": "Christmas Competition Runner",
    "mint": "6c3LcKEHz6HZNUBqcPHdu9odTFKYzqk9mqAQhDckpump",
-   "age_s": 45,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4748,7 +4784,7 @@
    "symbol": "CALLGUY",
    "name": "Just a call guy",
    "mint": "HtywSPCdTybb13f9mQ9AHEqswsLWirZJqsFTuNoHpump",
-   "age_s": 60,
+   "age_s": 93,
    "sol_in": 0.05,
    "buys": 2,
    "sells": 3,
@@ -4766,7 +4802,7 @@
    "symbol": "AGENT47",
    "name": "Special Agent 47",
    "mint": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
-   "age_s": 62,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4784,7 +4820,7 @@
    "symbol": "maxxing",
    "name": "maxxing",
    "mint": "HMkmMd6oV6xF9ZMd72NH4d2ZwcMS6t5kZyZPWyKGpump",
-   "age_s": 62,
+   "age_s": 95,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4802,7 +4838,7 @@
    "symbol": "$MPM",
    "name": "MAYHEM PARTY MODE",
    "mint": "Amv23qULo8AP5sY2ddADTiGfFLvWq9Jhhw8qye1Lpump",
-   "age_s": 75,
+   "age_s": 108,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4820,7 +4856,7 @@
    "symbol": "$JESTER",
    "name": "Jester",
    "mint": "GAgkbYApxHkwZxk6wUohK7a3pmMyVQwvRynGd3fipump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.34,
    "buys": 4,
    "sells": 1,
@@ -4838,7 +4874,7 @@
    "symbol": "cursed",
    "name": "OG PLANKTON DEV ATH 2M",
    "mint": "DZ4K1taJedwd2Tb7QMTACGJ9Dq7HbdzrRUtfJWkV1mB",
-   "age_s": 105,
+   "age_s": 138,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4856,7 +4892,7 @@
    "symbol": "cursed",
    "name": "OG PLANKTON DEV ATH 2M",
    "mint": "Bzwn7QbDmhaH4QQPM7iBc7WAKBuN5NDKdmUwrv1Up9fU",
-   "age_s": 106,
+   "age_s": 139,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4874,7 +4910,7 @@
    "symbol": "cursed",
    "name": "OG PLANKTON DEV ATH 2M",
    "mint": "FYvVXkTGzPUr9qMPTamRDB2G21q3j2h1WAw6xh8TFdyi",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4892,7 +4928,7 @@
    "symbol": "cursed",
    "name": "OG PLANKTON DEV ATH 2M",
    "mint": "4q1iqYgKjmJQtX3SeMwsAAAMHf6j8k26HDf84wUutazE",
-   "age_s": 109,
+   "age_s": 142,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4910,7 +4946,7 @@
    "symbol": "WH",
    "name": "white house",
    "mint": "QnrCKMEHuyynHBwBgVXZVaCusfuyCghMnLHXbWMpump",
-   "age_s": 138,
+   "age_s": 171,
    "sol_in": -0.03,
    "buys": 1,
    "sells": 1,
@@ -4923,78 +4959,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "GARLIC",
-   "name": "Garlicpad",
-   "mint": "FaDDwZ6dbefSU4oUhMucvWhj2838F62XNcLo5JShpump",
-   "age_s": 155,
-   "sol_in": -4.72,
-   "buys": 12,
-   "sells": 17,
-   "rise_pct": -25.2,
-   "mcap_sol": 28.2,
-   "dev_pct": 15.0,
-   "big_sell": 16.12,
-   "x": "https://x.com/garlic_pad",
-   "tg": false,
-   "web": "https://garlicpad.live",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PATRICK",
-   "name": "Sad Patrick",
-   "mint": "D64XxsUwu3vZ9cCL4jJEim8rJs88TZN462veKgyYpump",
-   "age_s": 160,
-   "sol_in": 23.37,
-   "buys": 59,
-   "sells": 49,
-   "rise_pct": 178.5,
-   "mcap_sol": 105.6,
-   "dev_pct": 15.2,
-   "big_sell": 11.04,
-   "x": "https://x.com/kkaivenn/status/2131075816205205599",
-   "tg": false,
-   "web": "https://x.com/StephenOjukoma/status/2130798903243002236?a=LRlfH0NYdqXzEWcSAjU&s=20",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "ButtCoin",
-   "name": "ButtCoin",
-   "mint": "2vs57irjzUgqWutevT2CN62aMNnuoY6tskLzXgYEpump",
-   "age_s": 163,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.9,
-   "dev_pct": 1.8,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Popdog",
-   "name": "Popdog",
-   "mint": "EvVo5HyAHSZYykxY6je4HbmxgU38NRzJ3B1ewiMApump",
-   "age_s": 165,
-   "sol_in": -9.21,
-   "buys": 14,
-   "sells": 26,
-   "rise_pct": -40.8,
-   "mcap_sol": 29.2,
-   "dev_pct": 26.6,
-   "big_sell": 10.06,
-   "x": "https://x.com/Xavierbfb",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
