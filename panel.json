@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:02:14Z",
+ "updated": "2026-12-10T06:02:47Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 967,
+  "flagged": 968,
   "checked": 0,
   "filtered": 0,
-  "lines": 1662,
+  "lines": 1664,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "que",
-   "why": "snipe",
-   "t": "2026-12-10T05:53:39Z"
-  },
   {
    "coin": "FIGHT",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Barron",
    "why": "snipe",
    "t": "2026-12-10T06:00:58Z"
+  },
+  {
+   "coin": "Inkborn",
+   "why": "snipe",
+   "t": "2026-12-10T06:02:32Z"
   }
  ],
  "curve": [
@@ -1769,24 +1769,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T04:52:52Z",
-   "time": "05:52:52",
-   "agent": "SIZER",
-   "coin": "quant",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1463
-  },
-  {
-   "t": "2026-12-10T04:53:20Z",
-   "time": "05:53:20",
-   "agent": "SCANNER",
-   "coin": "HASHWALL",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 2.4 SOL in · +15% since the create · mcap 40 SOL",
-   "n": 1464
-  },
   {
    "t": "2026-12-10T04:53:23Z",
    "time": "05:53:23",
@@ -3568,6 +3550,24 @@
    "action": "scan",
    "text": "new pairs · 1.8 a minute · 0 watched · 5 rejected (snipe not bought: only to size 2, odd curve reading: virtual SOL i 1, serial launcher 1)",
    "n": 1662
+  },
+  {
+   "t": "2026-12-10T06:02:19Z",
+   "time": "07:02:19",
+   "agent": "SCANNER",
+   "coin": "SATOSHI",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.007011 is not 30 + real SOL 0.000288 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 816 odd readings from 178 coins tonight",
+   "n": 1663
+  },
+  {
+   "t": "2026-12-10T06:02:32Z",
+   "time": "07:02:32",
+   "agent": "SCANNER",
+   "coin": "Inkborn",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1664
   }
  ],
  "nights": [
@@ -3830,7 +3830,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 18 watched · ws off · odd curve readings 815 (177 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 19 watched · ws off · odd curve readings 816 (178 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3838,24 +3838,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2206,
-    "last_event_age_s": 19.3,
+    "events": 2209,
+    "last_event_age_s": 0.9,
     "errors": 4,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 32758,
-    "last_event_age_s": 0.1,
+    "events": 32791,
+    "last_event_age_s": 1.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 1161,
-    "last_event_age_s": 34.9,
+    "events": 1163,
+    "last_event_age_s": 15.5,
     "errors": 74,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3868,11 +3868,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 1.8,
+  "creates_per_min": 2.0,
   "watching": 0,
-  "followed": 4,
-  "odd_readings": 815,
-  "odd_coins": 177
+  "followed": 5,
+  "odd_readings": 816,
+  "odd_coins": 178
  },
  "learner": {
   "samples": 182,
@@ -3919,23 +3919,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 19516,
+   "sent": 19551,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 19516,
+   "sent": 19551,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Inkborn",
+   "name": "SUPPLY LOCKED!! TEK WORKS!!",
+   "mint": "9mbrSWeeuwyxMXCY3JAKdDBZ8kaEoXG21VxtKvgypump",
+   "age_s": 15,
+   "sol_in": 0.03,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/inkborndotxyz/status/2130905548443062346?a=LocrnRuZ6G6GmQdm0T0&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "SATOSHI",
+   "name": "Adam Back",
+   "mint": "6FMNHpVudVgiLBHAbzBfQKdXj46c48PwDaXV2iJSWxcC",
+   "age_s": 29,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/TrenchingView/status/2130905909106782630",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 12 more coins in 60 min",
+   "why": "serial launcher: 12 more coins in 60 min"
+  },
+  {
    "symbol": "d",
    "name": "d",
    "mint": "7LVoHvUH5J14ppw42Ai8pZws9DCdMQeMDqLcwiL9pump",
-   "age_s": 19,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3953,7 +3989,7 @@
    "symbol": "LOL",
    "name": "Land of Light",
    "mint": "4e1pj1WbVR7QkHnapTNH99uCotUBf9oebGmx56kJpump",
-   "age_s": 37,
+   "age_s": 70,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3971,12 +4007,12 @@
    "symbol": "Barron",
    "name": "Official Barron Trump",
    "mint": "CMFjHNKzup6nDEaBQ1ZKj6V7GvuF69uCogwN25t8pump",
-   "age_s": 76,
-   "sol_in": 1.54,
-   "buys": 5,
-   "sells": 2,
-   "rise_pct": 7.9,
-   "mcap_sol": 53.3,
+   "age_s": 109,
+   "sol_in": 4.0,
+   "buys": 6,
+   "sells": 3,
+   "rise_pct": 21.1,
+   "mcap_sol": 59.8,
    "dev_pct": 26.6,
    "big_sell": 0.36,
    "x": "https://x.com/BARRONTRUMP",
@@ -3989,7 +4025,7 @@
    "symbol": "MDMF",
    "name": "MDMF",
    "mint": "Eobn89sXxJUrsVbTj8vdp3nG9DsH6wP8j9QRwkzvpump",
-   "age_s": 123,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4002,24 +4038,6 @@
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "AC",
-   "name": "Artificial Chimp",
-   "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
-   "age_s": 147,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: odd curve reading: virtual SOL 3.136 is not 30 + real SOL 0.6741 (off -27.54 SOL)",
-   "why": "odd curve reading: virtual SOL 3.136 is not 30 + real SOL 0.6741 (off -27.54 SOL)"
   }
  ],
  "strategies": [
