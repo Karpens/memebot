@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:37:02Z",
+ "updated": "2026-12-10T04:37:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 833,
+  "flagged": 834,
   "checked": 0,
   "filtered": 0,
-  "lines": 1403,
+  "lines": 1406,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "BTC2",
-   "why": "snipe",
-   "t": "2026-12-10T04:32:51Z"
-  },
   {
    "coin": "ARCHI",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "DUMB",
    "why": "snipe",
    "t": "2026-12-10T04:36:40Z"
+  },
+  {
+   "coin": "QOST",
+   "why": "snipe",
+   "t": "2026-12-10T04:37:30Z"
   }
  ],
  "curve": [
@@ -1429,33 +1429,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T03:35:38Z",
-   "time": "04:35:38",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 5.6 a minute · 0 watched · 17 rejected (snipe not bought: only to size 7, mayhem mode 4, serial launcher 3)",
-   "n": 1204
-  },
-  {
-   "t": "2026-12-10T03:35:49Z",
-   "time": "04:35:49",
-   "agent": "SCANNER",
-   "coin": "MAXX",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 1.4 SOL in · +10% since the create · mcap 31 SOL",
-   "n": 1205
-  },
-  {
-   "t": "2026-12-10T03:35:57Z",
-   "time": "04:35:57",
-   "agent": "SCANNER",
-   "coin": "misty_creek_g",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1303 is not 30 + real SOL 0.00782 (off +1273 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 702 odd readings from 146 coins tonight",
-   "n": 1206
-  },
   {
    "t": "2026-12-10T03:36:39Z",
    "time": "04:36:39",
@@ -3228,6 +3201,33 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 1403
+  },
+  {
+   "t": "2026-12-10T04:37:14Z",
+   "time": "05:37:14",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 11 rejected (snipe not bought: only to size 6, serial launcher 2, mayhem mode 2)",
+   "n": 1404
+  },
+  {
+   "t": "2026-12-10T04:37:23Z",
+   "time": "05:37:23",
+   "agent": "SCANNER",
+   "coin": "RUMORS",
+   "action": "migrate",
+   "text": "migrated: the curve is complete (pump-amm)",
+   "n": 1405
+  },
+  {
+   "t": "2026-12-10T04:37:30Z",
+   "time": "05:37:30",
+   "agent": "SCANNER",
+   "coin": "QOST",
+   "action": "flag",
+   "text": "snipe · first reading 1.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1406
   }
  ],
  "nights": [
@@ -3490,7 +3490,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 721 (156 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 721 (156 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3498,24 +3498,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1822,
-    "last_event_age_s": 23.0,
+    "events": 1825,
+    "last_event_age_s": 6.9,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23098,
-    "last_event_age_s": 10.9,
+    "events": 23109,
+    "last_event_age_s": 5.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 899,
-    "last_event_age_s": 22.8,
+    "events": 901,
+    "last_event_age_s": 6.7,
     "errors": 41,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3528,7 +3528,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 3.6,
   "watching": 0,
   "followed": 8,
   "odd_readings": 721,
@@ -3579,23 +3579,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14075,
+   "sent": 14112,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 14075,
+   "sent": 14112,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QOST",
+   "name": "Quantum Ostrich",
+   "mint": "GJ6B2DsLry3szzayf2VZezrh61HSWijL9T4ac6wrpump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "DUMB",
    "name": "Dumb",
    "mint": "H2bGwc49yQ63pAuzWLVMecd2rtT8Cd9enLQQf6Uz2ywA",
-   "age_s": 22,
+   "age_s": 56,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3613,7 +3631,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FBVZ8HKCj5YLdjimguFPe9Hi7AGv7cYBtjqV7kdtpump",
-   "age_s": 30,
+   "age_s": 64,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3631,7 +3649,7 @@
    "symbol": "TIKO",
    "name": "TIKO DOME PIECE TO THE MOON",
    "mint": "DwhsSG78GE3G26kiXgLFakCMCmxkZ7Jq5ko4Wfkspump",
-   "age_s": 49,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3649,7 +3667,7 @@
    "symbol": "BOXJURY",
    "name": "Boxjury",
    "mint": "AicFvP6CYgXBZVN9TmBJ8ZCpRz5W78Ztq2XTPiPouicu",
-   "age_s": 54,
+   "age_s": 88,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -3667,7 +3685,7 @@
    "symbol": "kitty",
    "name": "kitty",
    "mint": "3qZFKW3b9KzoupXWXC83JbiX66tAMT2PkoMSADrTpump",
-   "age_s": 65,
+   "age_s": 99,
    "sol_in": 0.74,
    "buys": 6,
    "sells": 4,
@@ -3685,7 +3703,7 @@
    "symbol": "SEPE",
    "name": "Quantum Solana Pepe",
    "mint": "DbegczoykLd58734oWeFRNh8bdMHTPNgUR9rc7iqpump",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -3703,7 +3721,7 @@
    "symbol": "Juanma",
    "name": "The TikTok Chicken",
    "mint": "GGYz6hAZATbtgrZuZLcHUFrZSWrQXmb5uTxSTFL4pump",
-   "age_s": 99,
+   "age_s": 133,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3721,7 +3739,7 @@
    "symbol": "SEPE",
    "name": "Solana Pepe",
    "mint": "7F5M2xjJaW1DuTRKyY9BoaFUzfjLp5ifVA1JJeEQTt5K",
-   "age_s": 101,
+   "age_s": 135,
    "sol_in": -3.02,
    "buys": 9,
    "sells": 6,
@@ -3739,12 +3757,12 @@
    "symbol": "goap",
    "name": "goap",
    "mint": "GoAPhtD4VMU5Gn9t3VC8jjCokhx7jZY9b8m4uUuqutr3",
-   "age_s": 133,
-   "sol_in": 0.35,
+   "age_s": 167,
+   "sol_in": -0.69,
    "buys": 17,
-   "sells": 12,
-   "rise_pct": 2.2,
-   "mcap_sol": 30.5,
+   "sells": 14,
+   "rise_pct": -4.4,
+   "mcap_sol": 28.5,
    "dev_pct": 3.4,
    "big_sell": 2.31,
    "x": "https://x.com/iamgoap/status/2130883885055856721?a=OY-TW2Cc2Mxjz2N7Y1A&s=20",
@@ -3757,7 +3775,7 @@
    "symbol": "WOBL",
    "name": "Wobblenutt",
    "mint": "DQnXpyGUuG9oZ9eMSkuWaY8vyXkL4fdQkkqVAjGcpump",
-   "age_s": 136,
+   "age_s": 170,
    "sol_in": 0.04,
    "buys": 4,
    "sells": 0,
@@ -3770,24 +3788,6 @@
    "web": false,
    "status": "rejected: serial launcher: 3 more coins in 60 min",
    "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "REFUNDTROP",
-   "name": "Refund Trophy",
-   "mint": "DZFgxzuqhHmuuqddR6C5mSZjeMwyQGDDkycPavA8tWUZ",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": "https://x.com/MarioNawfal/status/2130880582380904736",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
