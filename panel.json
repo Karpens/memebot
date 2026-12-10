@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:43:53Z",
+ "updated": "2026-12-10T12:44:21Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1714,
+  "flagged": 1715,
   "checked": 0,
   "filtered": 0,
-  "lines": 3006,
+  "lines": 3008,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DD",
-   "why": "snipe",
-   "t": "2026-12-10T12:40:26Z"
-  },
   {
    "coin": "SNAPS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "$QBIRD",
    "why": "snipe",
    "t": "2026-12-10T12:43:20Z"
+  },
+  {
+   "coin": "Spark",
+   "why": "snipe",
+   "t": "2026-12-10T12:44:16Z"
   }
  ],
  "curve": [
-  [
-   1796870640,
-   48.9
-  ],
   [
    1796870700,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796906596,
    48.9
+  ],
+  [
+   1796906656,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T11:52:44Z",
-   "time": "12:52:44",
-   "agent": "SCANNER",
-   "coin": "NOUGAT",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02728 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1531 odd readings from 261 coins tonight",
-   "n": 2807
-  },
-  {
-   "t": "2026-12-10T11:52:54Z",
-   "time": "12:52:54",
-   "agent": "SCANNER",
-   "coin": "CLUMP",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
-   "n": 2808
-  },
   {
    "t": "2026-12-10T11:53:09Z",
    "time": "12:53:09",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 12 rejected (snipe not bought: only to size 6, serial launcher 4, odd curve reading: virtual SOL i 1)",
    "n": 3006
+  },
+  {
+   "t": "2026-12-10T12:44:16Z",
+   "time": "13:44:16",
+   "agent": "SCANNER",
+   "coin": "Spark",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.1 SOL in · +0% since the create · mcap 105 SOL",
+   "n": 3007
+  },
+  {
+   "t": "2026-12-10T12:44:16Z",
+   "time": "13:44:16",
+   "agent": "SIZER",
+   "coin": "Spark",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 3008
   }
  ],
  "nights": [
@@ -4532,7 +4532,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 1741 (284 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 49 watched · ws off · odd curve readings 1769 (284 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4540,15 +4540,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 142,
-    "last_event_age_s": 23.8,
+    "events": 144,
+    "last_event_age_s": 5.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 2561,
+    "events": 2631,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4556,8 +4556,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 110,
-    "last_event_age_s": 20.4,
+    "events": 111,
+    "last_event_age_s": 5.3,
     "errors": 8,
     "last_error": "meta.changpengzhaotracker.com: HTTP 404"
    }
@@ -4573,7 +4573,7 @@
   "creates_per_min": 4.0,
   "watching": 0,
   "followed": 9,
-  "odd_readings": 1741,
+  "odd_readings": 1769,
   "odd_coins": 284
  },
  "learner": {
@@ -4621,23 +4621,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1700,
+   "sent": 1730,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1700,
+   "sent": 1730,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Spark",
+   "name": "Spark",
+   "mint": "AXrnVwbDn7VwNDbz74bLm1B8bYyMgPBuoAzKRmfEQroj",
+   "age_s": 5,
+   "sol_in": 0.74,
+   "buys": 4,
+   "sells": 0,
+   "rise_pct": 2.6,
+   "mcap_sol": 107.2,
+   "dev_pct": 51.8,
+   "big_sell": 0.0,
+   "x": "https://x.com/Spark_solona",
+   "tg": false,
+   "web": "https://httpss.lol/spark/#rules",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Christmax",
+   "name": "Christmax",
+   "mint": "Bjdwfda4ukhk1GFXWscFZaeQA4W1x4Br75rZZ2qZpump",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.2,
+   "dev_pct": 0.5,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "DARIO",
    "name": "Person of the Year",
    "mint": "6VFHEsRYNerDeEbn5uAcXmRyyocohRZUrM43BwQpy3De",
-   "age_s": 23,
+   "age_s": 51,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,9 +4691,9 @@
    "symbol": "$QBIRD",
    "name": "QUANTUM BIRD",
    "mint": "GjvkhQM99QpeMfeLXCKqXgHaR14XsYBDMrMWtJ6Wpump",
-   "age_s": 33,
+   "age_s": 61,
    "sol_in": 0.0,
-   "buys": 0,
+   "buys": 1,
    "sells": 0,
    "rise_pct": 0.0,
    "mcap_sol": 28.0,
@@ -4673,7 +4709,7 @@
    "symbol": "Fauci",
    "name": "Doctor Death",
    "mint": "9smnWZiPpFa86gDkwXsnMC7DLE5jAgBpqcNngmpbpump",
-   "age_s": 52,
+   "age_s": 80,
    "sol_in": -1.92,
    "buys": 2,
    "sells": 14,
@@ -4691,7 +4727,7 @@
    "symbol": "Dario",
    "name": "Be Like Dario",
    "mint": "GxCnfvoUvXxZSiyynXt45BeUB6iVdjezJYYvmvKsoyeY",
-   "age_s": 56,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4745,7 @@
    "symbol": "Dario",
    "name": "Be Like Dario",
    "mint": "GHzuxcn2bjnz982JNJ4MaY6skLfMV1asV3ZwA1shGt6i",
-   "age_s": 59,
+   "age_s": 87,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,14 +4763,14 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "6vmi7ky4GDkTCR21xX2UdER9GsCn56jSkbxWgr3Dpump",
-   "age_s": 78,
-   "sol_in": 75.07,
-   "buys": 13,
-   "sells": 6,
-   "rise_pct": 1126.7,
-   "mcap_sol": 343.0,
+   "age_s": 106,
+   "sol_in": 73.56,
+   "buys": 29,
+   "sells": 10,
+   "rise_pct": 1091.5,
+   "mcap_sol": 333.1,
    "dev_pct": 0.0,
-   "big_sell": 0.3,
+   "big_sell": 1.75,
    "x": "https://x.com/Starknet",
    "tg": false,
    "web": "https://www.starknet.io/",
@@ -4745,7 +4781,7 @@
    "symbol": "NOGE",
    "name": "Nigga Doge",
    "mint": "E7KCtynFxmJBjDZXiqYzSNZHEYnRtz1AmsqKoBUgUo5Q",
-   "age_s": 106,
+   "age_s": 134,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,12 +4799,12 @@
    "symbol": "Bola",
    "name": "Official Bola Coin",
    "mint": "BmQQH6abpuqVDzgbSFe5AMhcYowURH9S4D2L9rRbGfPK",
-   "age_s": 120,
-   "sol_in": 2.05,
+   "age_s": 148,
+   "sol_in": 1.94,
    "buys": 32,
-   "sells": 23,
-   "rise_pct": 12.7,
-   "mcap_sol": 38.6,
+   "sells": 24,
+   "rise_pct": 12.0,
+   "mcap_sol": 38.3,
    "dev_pct": 10.3,
    "big_sell": 3.93,
    "x": "https://x.com/nonanon124/status/2131006460570095712",
@@ -4781,7 +4817,7 @@
    "symbol": "YRUG",
    "name": "y r u ga",
    "mint": "BjvUUSi5pTsXmBxB8KSoFk3z3a6Q5Qwa6K7hLKbqpump",
-   "age_s": 146,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4794,24 +4830,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "FIGHT",
-   "name": "FIGHT",
-   "mint": "ADNJRWHQQUzaDnMLnvCr1B5XTb1c3YrryvrdAu2kpump",
-   "age_s": 168,
-   "sol_in": 9.93,
-   "buys": 14,
-   "sells": 5,
-   "rise_pct": 77.2,
-   "mcap_sol": 49.5,
-   "dev_pct": 0.0,
-   "big_sell": 0.4,
-   "x": "https://x.com/JoinFightId",
-   "tg": "https://telegram.me/fightfiofficial",
-   "web": "https://fight.id/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
