@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:22:45Z",
+ "updated": "2026-12-10T05:23:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 914,
+  "flagged": 915,
   "checked": 0,
   "filtered": 0,
-  "lines": 1555,
+  "lines": 1556,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ACT",
-   "why": "snipe",
-   "t": "2026-12-10T05:15:42Z"
-  },
   {
    "coin": "QOJAK",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "lamport",
    "why": "snipe",
    "t": "2026-12-10T05:22:44Z"
+  },
+  {
+   "coin": "RPT",
+   "why": "snipe",
+   "t": "2026-12-10T05:23:09Z"
   }
  ],
  "curve": [
@@ -1601,6 +1601,10 @@
   [
    1796880120,
    48.9
+  ],
+  [
+   1796880180,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1609,15 +1613,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T04:23:04Z",
-   "time": "05:23:04",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.8 a minute · 0 watched · 6 rejected (snipe not bought: only to size 4, mayhem mode 2)",
-   "n": 1356
-  },
   {
    "t": "2026-12-10T04:23:11Z",
    "time": "05:23:11",
@@ -3408,6 +3403,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 4.9 SOL in · +30% since the create · mcap 49 SOL",
    "n": 1555
+  },
+  {
+   "t": "2026-12-10T05:23:09Z",
+   "time": "06:23:09",
+   "agent": "SCANNER",
+   "coin": "RPT",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1556
   }
  ],
  "nights": [
@@ -3670,7 +3674,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 791 (171 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 25 watched · ws off · odd curve readings 791 (171 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3678,15 +3682,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2083,
-    "last_event_age_s": 0.8,
+    "events": 2084,
+    "last_event_age_s": 8.4,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 29011,
+    "events": 29081,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3694,8 +3698,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1077,
-    "last_event_age_s": 0.4,
+    "events": 1078,
+    "last_event_age_s": 7.2,
     "errors": 68,
     "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
@@ -3710,7 +3714,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 12,
+  "followed": 6,
   "odd_readings": 791,
   "odd_coins": 171
  },
@@ -3759,30 +3763,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16995,
+   "sent": 17029,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16995,
+   "sent": 17029,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "RPT",
+   "name": "Rage Port",
+   "mint": "B1PVzzh7vomFizbM5KgLret6u2mUTRtBj4XTiNAspump",
+   "age_s": 8,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/theguh1256",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "lamport",
    "name": "lamport",
    "mint": "FLvky7quXwx8x5iPh9i9x6LXcHqJhck6RuzUocQQwE4n",
-   "age_s": 0,
-   "sol_in": 4.93,
-   "buys": 1,
-   "sells": 0,
-   "rise_pct": 30.2,
-   "mcap_sol": 49.4,
+   "age_s": 32,
+   "sol_in": -2.52,
+   "buys": 7,
+   "sells": 9,
+   "rise_pct": -13.9,
+   "mcap_sol": 32.7,
    "dev_pct": 15.2,
-   "big_sell": 0.0,
+   "big_sell": 2.34,
    "x": "https://x.com/cented/status/2130895854567362566",
    "tg": false,
    "web": false,
@@ -3793,7 +3815,7 @@
    "symbol": "mmrich",
    "name": "makemerich",
    "mint": "4sKNtZBtXVNP44RfWhncam7sMgzMSwR5jgFYWzUKpump",
-   "age_s": 5,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3811,7 +3833,7 @@
    "symbol": "Qsmile",
    "name": "Quantum Computer Smile",
    "mint": "FDEEJY1mRibLVwRkC9NSPhZtqbFhjDXi57dgWEzj535q",
-   "age_s": 36,
+   "age_s": 68,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3829,7 +3851,7 @@
    "symbol": "toshi",
    "name": "satoshi",
    "mint": "8YcsWxaCGMTRaBetLf8KJxoQ2XEcGTqJicWCJDFxpump",
-   "age_s": 109,
+   "age_s": 141,
    "sol_in": -0.1,
    "buys": 5,
    "sells": 1,
@@ -3847,7 +3869,7 @@
    "symbol": "Vaults",
    "name": "Post Quantum Vaults",
    "mint": "5sVafd1j41cndpWMzCXHi2PXerNyYmq1ZjpBPFHYpump",
-   "age_s": 132,
+   "age_s": 164,
    "sol_in": -0.8,
    "buys": 16,
    "sells": 23,
@@ -3865,7 +3887,7 @@
    "symbol": "FCAT",
    "name": "FARMCAT",
    "mint": "2v8kPHZPAee7c5ZVZGcr3GnX9fh7PTf1kr2WwiZJHeT7",
-   "age_s": 136,
+   "age_s": 168,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3878,132 +3900,6 @@
    "web": false,
    "status": "rejected: odd curve reading: virtual SOL 0.006723 is not 30 + real SOL 0 (off -29.99 SOL)",
    "why": "odd curve reading: virtual SOL 0.006723 is not 30 + real SOL 0 (off -29.99 SOL)"
-  },
-  {
-   "symbol": "graveyard",
-   "name": "TWEETED CA",
-   "mint": "9DVD1SEfxy2PqJiCkojq4o3CrBEneWiFR78f7tFgpump",
-   "age_s": 150,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
-   "tg": false,
-   "web": "https://graveyardbtc.com/",
-   "status": "rejected: serial launcher: 8 more coins in 60 min",
-   "why": "serial launcher: 8 more coins in 60 min"
-  },
-  {
-   "symbol": "graveyard",
-   "name": "TWEETED CA",
-   "mint": "DKRVL4pvC6EC9wHd9DMKhpLUc8PQpnKpcQJfKrx7pump",
-   "age_s": 159,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
-   "tg": false,
-   "web": "https://graveyardbtc.com/",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "graveyard",
-   "name": "TWEETED CA",
-   "mint": "H4BdTrcXyC4KKsJEp7BQKaF2wahKSyCokqQB9e1Wpump",
-   "age_s": 160,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
-   "tg": false,
-   "web": "https://graveyardbtc.com/",
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "graveyard",
-   "name": "TWEETED CA",
-   "mint": "6rr4NsXmDF4h1MGEkjeNogdLMBE2f6Egv2BC3TwLpump",
-   "age_s": 162,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
-   "tg": false,
-   "web": "https://graveyardbtc.com/",
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "BTCX",
-   "name": "Bitcoin2X",
-   "mint": "D7JhQphZ3iGSDMFeHbK77q9PUMWtp5gmKqj2AChYpump",
-   "age_s": 163,
-   "sol_in": -0.16,
-   "buys": 4,
-   "sells": 10,
-   "rise_pct": -1.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.7,
-   "big_sell": 1.8,
-   "x": "https://x.com/ashthebonder/status/2130895291683401805",
-   "tg": false,
-   "web": "https://bitcoin2x.org/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "SAT",
-   "name": "Satoshi Cat",
-   "mint": "2yjr29kXQ3DJrNciXyLZSt2jfyFvLaobJqQrnk3mBBos",
-   "age_s": 174,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/dv3333333/status/2130895199186382909",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 12 more coins in 60 min",
-   "why": "serial launcher: 12 more coins in 60 min"
-  },
-  {
-   "symbol": "sat",
-   "name": "sat",
-   "mint": "CqMKYjHM25K2KyfiCR9yUSiKozMtXo7tbLdby7Vpump",
-   "age_s": 177,
-   "sol_in": -0.99,
-   "buys": 0,
-   "sells": 4,
-   "rise_pct": -6.3,
-   "mcap_sol": 28.0,
-   "dev_pct": 3.4,
-   "big_sell": 0.84,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
