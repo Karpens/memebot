@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:08:01Z",
+ "updated": "2026-12-10T04:08:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 779,
+  "flagged": 780,
   "checked": 0,
   "filtered": 0,
-  "lines": 1312,
+  "lines": 1313,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CatSquared",
-   "why": "snipe",
-   "t": "2026-12-10T04:03:58Z"
-  },
   {
    "coin": "bitcoin",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QBTC",
    "why": "snipe",
    "t": "2026-12-10T04:07:36Z"
+  },
+  {
+   "coin": "FIGHT",
+   "why": "snipe",
+   "t": "2026-12-10T04:08:17Z"
   }
  ],
  "curve": [
@@ -1313,15 +1313,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T03:10:59Z",
-   "time": "04:10:59",
-   "agent": "SCANNER",
-   "coin": "1",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 4.292 is not 30 + real SOL 5e-09 (off -25.71 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 647 odd readings from 132 coins tonight",
-   "n": 1113
-  },
   {
    "t": "2026-12-10T03:11:16Z",
    "time": "04:11:16",
@@ -3112,6 +3103,15 @@
    "action": "scan",
    "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (snipe not bought: only to size 6, no symbol or name 2, mayhem mode 2)",
    "n": 1312
+  },
+  {
+   "t": "2026-12-10T04:08:17Z",
+   "time": "05:08:17",
+   "agent": "SCANNER",
+   "coin": "FIGHT",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1313
   }
  ],
  "nights": [
@@ -3374,7 +3374,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 715 (153 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 715 (153 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3382,24 +3382,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1697,
-    "last_event_age_s": 8.5,
+    "events": 1699,
+    "last_event_age_s": 7.8,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20407,
-    "last_event_age_s": 1.1,
+    "events": 20413,
+    "last_event_age_s": 7.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 830,
-    "last_event_age_s": 25.2,
+    "events": 831,
+    "last_event_age_s": 13.5,
     "errors": 39,
     "last_error": "pump.fun: HTTP 403"
    }
@@ -3412,9 +3412,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.6,
   "watching": 0,
-  "followed": 6,
+  "followed": 7,
   "odd_readings": 715,
   "odd_coins": 153
  },
@@ -3463,23 +3463,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12223,
+   "sent": 12253,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12223,
+   "sent": 12253,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "JENSEN",
+   "name": "Jensen",
+   "mint": "GXwSYhjdZH8zXodeo4fBKy6ekvxs1TPYL7SvCCo4pump",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "mint": "BoMvg3tZW71Sdy52v44YtRcbm9QbzkUsbK2CRnBgpump",
+   "age_s": 14,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": "https://x.com/JoinFightID",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "PUPPIES",
    "name": "Boink",
    "mint": "AsFZEKC6EGE9rwx8Ju27gkUVHUjhwprwjurPfriVpump",
-   "age_s": 8,
+   "age_s": 37,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3497,7 +3533,7 @@
    "symbol": "kittylick",
    "name": "Freaky ah",
    "mint": "ChhC1rziSbKx1JTvyt7QZLPvauSkQRwcfUo4LeZxpump",
-   "age_s": 10,
+   "age_s": 39,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3515,7 +3551,7 @@
    "symbol": "QBTC",
    "name": "Quantum BTC",
    "mint": "HKiTQT9yzwUhi48vjKcvnEccMNW8dALVgjE4LYGypump",
-   "age_s": 25,
+   "age_s": 54,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3533,14 +3569,14 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "JAs6z3XR9TzoR6im2QMXaycxnskBFGTiGwt5ddFSpump",
-   "age_s": 65,
-   "sol_in": 5.58,
+   "age_s": 94,
+   "sol_in": 0.49,
    "buys": 7,
-   "sells": 2,
-   "rise_pct": 40.6,
-   "mcap_sol": 39.3,
+   "sells": 4,
+   "rise_pct": 3.3,
+   "mcap_sol": 28.9,
    "dev_pct": 0.0,
-   "big_sell": 0.03,
+   "big_sell": 5.04,
    "x": "https://x.com/Starknet",
    "tg": false,
    "web": "https://starknet.io/",
@@ -3551,7 +3587,7 @@
    "symbol": "?",
    "name": "",
    "mint": "8ScnkW3dH9VBgQcBfNGkcwxhYHtczLGnb9bwuCj8pump",
-   "age_s": 77,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3569,7 +3605,7 @@
    "symbol": "Supercoin",
    "name": "Supercoin",
    "mint": "6cbSmmYmASisjsxBCYCCR4oZo9AVFj7rDU9bEUG5pump",
-   "age_s": 93,
+   "age_s": 122,
    "sol_in": -0.2,
    "buys": 3,
    "sells": 10,
@@ -3587,7 +3623,7 @@
    "symbol": "MUSE",
    "name": "MUSE COIN",
    "mint": "4ymFNG3XZmX1nrGWLTCfYmoREiHNYN8cATMdE2B8pump",
-   "age_s": 115,
+   "age_s": 144,
    "sol_in": 0.02,
    "buys": 2,
    "sells": 1,
@@ -3605,12 +3641,12 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "GZnp13MJzEXvex3UL3kMfrLTiBJAsJzhFVDMEPTXpump",
-   "age_s": 124,
-   "sol_in": 0.26,
+   "age_s": 153,
+   "sol_in": 0.23,
    "buys": 7,
-   "sells": 6,
-   "rise_pct": 1.8,
-   "mcap_sol": 28.5,
+   "sells": 7,
+   "rise_pct": 1.5,
+   "mcap_sol": 28.4,
    "dev_pct": 0.0,
    "big_sell": 5.02,
    "x": "https://x.com/Starknet",
@@ -3623,7 +3659,7 @@
    "symbol": "?",
    "name": "",
    "mint": "95PY9VaqBhaZaGJCpwpvXYXRvzwzQdR68DD4VxRSpump",
-   "age_s": 145,
+   "age_s": 174,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3641,7 +3677,7 @@
    "symbol": "QBog",
    "name": "QBog",
    "mint": "7GZAXvjehLp4c7oQtWNb2XYHBFyG1DTToj6K7kpgpump",
-   "age_s": 150,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
