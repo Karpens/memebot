@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:03:00Z",
+ "updated": "2026-12-10T09:03:33Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1246,
+  "flagged": 1247,
   "checked": 0,
   "filtered": 0,
-  "lines": 2214,
+  "lines": 2215,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ARC",
-   "why": "snipe",
-   "t": "2026-12-10T08:58:00Z"
-  },
   {
    "coin": "Gepe",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "TTS",
    "why": "snipe",
    "t": "2026-12-10T09:01:51Z"
+  },
+  {
+   "coin": "NBDC2B",
+   "why": "snipe",
+   "t": "2026-12-10T09:03:23Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T07:55:02Z",
-   "time": "08:55:02",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.4 a minute · 0 watched · 10 rejected (serial launcher 5, snipe not bought: only to size 5)",
-   "n": 2015
-  },
-  {
    "t": "2026-12-10T07:56:02Z",
    "time": "08:56:02",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 5, serial launcher 1, no bonding curve key 1)",
    "n": 2214
+  },
+  {
+   "t": "2026-12-10T09:03:23Z",
+   "time": "10:03:23",
+   "agent": "SCANNER",
+   "coin": "NBDC2B",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2215
   }
  ],
  "nights": [
@@ -4534,7 +4534,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 22 watched · ws off · odd curve readings 1203 (230 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 23 watched · ws off · odd curve readings 1203 (230 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4542,15 +4542,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 726,
-    "last_event_age_s": 59.2,
+    "events": 728,
+    "last_event_age_s": 9.5,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16289,
+    "events": 16350,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -4558,8 +4558,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 511,
-    "last_event_age_s": 68.6,
+    "events": 512,
+    "last_event_age_s": 9.4,
     "errors": 20,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4574,7 +4574,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 4,
+  "followed": 3,
   "odd_readings": 1203,
   "odd_coins": 230
  },
@@ -4623,23 +4623,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9321,
+   "sent": 9356,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9326,
+   "sent": 9361,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "NBDC2B",
+   "name": "1.5810 1.2992 3.1894 -2.1711",
+   "mint": "7i6GUzKZwzBVKWwbjtJZG8r6aPsV2U5oBN6rBUWRKaG1",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QEPE",
    "name": "Quantum Pepe",
    "mint": "H4y5pYPGMM9881yjd13rNL28zDSaPcBYKfdYViJSpump",
-   "age_s": 59,
+   "age_s": 92,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4657,11 +4675,11 @@
    "symbol": "TTS",
    "name": "talk to strangers",
    "mint": "BGUh8UGVX15No6JvfgqoboygtsDkUkmfu5522osqpump",
-   "age_s": 68,
-   "sol_in": 0.0,
-   "buys": 0,
+   "age_s": 101,
+   "sol_in": 0.02,
+   "buys": 1,
    "sells": 0,
-   "rise_pct": 0.0,
+   "rise_pct": 0.1,
    "mcap_sol": 28.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
@@ -4675,7 +4693,7 @@
    "symbol": "MAXXINU",
    "name": "Maxxinu",
    "mint": "ByEWrsxkKmx6dtLBKbvivoBEaCZ8yJuf6YyXLJRApump",
-   "age_s": 104,
+   "age_s": 137,
    "sol_in": -0.02,
    "buys": 2,
    "sells": 5,
@@ -4688,60 +4706,6 @@
    "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "HYPOTH",
-   "name": "HYPOTH",
-   "mint": "BsCTT2NznfonmCjvL19Cz3sQwjGbpGc7ogL2bU463q7T",
-   "age_s": 148,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": "https://x.com/feral_charts/status/2130950736704110748",
-   "tg": false,
-   "web": "https://www.theguardian.com/sport/2026/dec/08/the-seven-time-formula-one-world-champion-said-he-accepted-scrutiny-of-his-own-wealth-and-urged-people-to-keep-the-focus-on-children-going-hungry-in-gaza",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BAGCAT",
-   "name": "BAGCAT",
-   "mint": "HWTqHwfikWyv6UrfKX2TdrsuhHDPJH4rVdxE84QtuQCg",
-   "age_s": 163,
-   "sol_in": -0.49,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -3.2,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.7,
-   "big_sell": 0.49,
-   "x": "https://x.com/i/status/2130950469413703863",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MOLD",
-   "name": "mario slenderman",
-   "mint": "49uWkZGxuFR7xEYokA5cVAvW2j3or1Y7bkkEsK8cTRiX",
-   "age_s": 168,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 36.7,
-   "dev_pct": 13.7,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
