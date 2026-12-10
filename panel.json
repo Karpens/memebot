@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:59:03Z",
+ "updated": "2026-12-10T12:59:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1737,
   "checked": 0,
   "filtered": 0,
-  "lines": 3056,
+  "lines": 3057,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796871540,
-   48.9
-  ],
   [
    1796871600,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796907496,
    48.9
+  ],
+  [
+   1796907556,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T12:03:20Z",
-   "time": "13:03:20",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 16 rejected (snipe not bought: only to size 11, mayhem mode 4, serial launcher 1)",
-   "n": 2857
-  },
   {
    "t": "2026-12-10T12:03:47Z",
    "time": "13:03:47",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, odd curve reading: virtual SOL i 1, mayhem mode 1)",
    "n": 3056
+  },
+  {
+   "t": "2026-12-10T12:59:14Z",
+   "time": "13:59:14",
+   "agent": "SCANNER",
+   "coin": "Dogfood",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 1316 is not 30 + real SOL 0 (off +1286 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1878 odd readings from 294 coins tonight",
+   "n": 3057
   }
  ],
  "nights": [
@@ -4532,7 +4532,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1877 (293 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1882 (294 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4540,15 +4540,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 196,
-    "last_event_age_s": 31.4,
+    "events": 198,
+    "last_event_age_s": 23.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 4140,
+    "events": 4220,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4556,8 +4556,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 152,
-    "last_event_age_s": 43.9,
+    "events": 153,
+    "last_event_age_s": 22.8,
     "errors": 9,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4570,11 +4570,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.8,
   "watching": 0,
-  "followed": 6,
-  "odd_readings": 1877,
-  "odd_coins": 293
+  "followed": 7,
+  "odd_readings": 1882,
+  "odd_coins": 294
  },
  "learner": {
   "samples": 182,
@@ -4621,28 +4621,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2668,
+   "sent": 2703,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2668,
+   "sent": 2703,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Dogfood",
+   "name": "DogFood Coin",
+   "mint": "H6xiD1jtZaPeVev18Rppzrp4tTFkXf5xrDJtB3YUcGps",
+   "age_s": 22,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/ITWILLRUN/status/2131010839771512886",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 8 more coins in 60 min",
+   "why": "serial launcher: 8 more coins in 60 min"
+  },
+  {
+   "symbol": "QuantBULL",
+   "name": "QuantBULL",
+   "mint": "8fXH1csqXEu69UEPGgjPfWf97PCiSN5EYpoxJ9wppump",
+   "age_s": 26,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "REPLY",
    "name": "Reply",
    "mint": "2h8N8nL26n6xPguGUSFENxJ6NyTzpojGTn8JjyD5pump",
-   "age_s": 44,
-   "sol_in": 5.7,
-   "buys": 15,
-   "sells": 19,
-   "rise_pct": 34.2,
-   "mcap_sol": 53.8,
+   "age_s": 77,
+   "sol_in": 7.87,
+   "buys": 20,
+   "sells": 25,
+   "rise_pct": 48.6,
+   "mcap_sol": 59.6,
    "dev_pct": 17.7,
    "big_sell": 3.08,
    "x": "https://x.com/replypf/status/2131010531985093025",
@@ -4655,7 +4691,7 @@
    "symbol": "QuantBULL",
    "name": "QuantBULL",
    "mint": "6bARTKb2RJmUH4Q7QYXM2kBEcmFc29cXb77AbxQipump",
-   "age_s": 48,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,7 +4709,7 @@
    "symbol": "QEPE",
    "name": "Quantum pepe",
    "mint": "4EXn7XUC6QNvU36qQP1b6pmMuAnKe44bXYHRa8ihpump",
-   "age_s": 70,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4727,7 @@
    "symbol": "BINU",
    "name": "BITCOIN INU",
    "mint": "HLyeEcD6Emve5kc6Jxe9ftyUBnwgi8fqdKLcWihKpump",
-   "age_s": 87,
+   "age_s": 120,
    "sol_in": -0.28,
    "buys": 1,
    "sells": 2,
@@ -4709,12 +4745,12 @@
    "symbol": "Buck",
    "name": "Buck The Bull",
    "mint": "8ATMfCb4Tf1b8sgKXiQygf54Nm6HHVg1gsyBwpSSpump",
-   "age_s": 106,
-   "sol_in": -5.47,
+   "age_s": 139,
+   "sol_in": -5.59,
    "buys": 15,
-   "sells": 26,
-   "rise_pct": -26.8,
-   "mcap_sol": 32.7,
+   "sells": 27,
+   "rise_pct": -27.3,
+   "mcap_sol": 32.4,
    "dev_pct": 22.4,
    "big_sell": 3.89,
    "x": "https://x.com/ZzzzzSol/status/2131010360740127036",
@@ -4727,12 +4763,12 @@
    "symbol": "MOGGY",
    "name": "Moggy",
    "mint": "4N7TqXX7HSa29V14DWK85Jt8wakdNe3wwrcK5Ht4pump",
-   "age_s": 128,
-   "sol_in": 14.29,
-   "buys": 35,
-   "sells": 40,
-   "rise_pct": 101.2,
-   "mcap_sol": 72.8,
+   "age_s": 161,
+   "sol_in": 20.33,
+   "buys": 42,
+   "sells": 45,
+   "rise_pct": 154.6,
+   "mcap_sol": 92.2,
    "dev_pct": 13.0,
    "big_sell": 2.53,
    "x": "https://x.com/moggydotfun",
@@ -4745,7 +4781,7 @@
    "symbol": "DerekMcFaripp",
    "name": "Joined Pois Worldwide",
    "mint": "CGXPceg27yCXfLkunDTuXw3PhphHjCcjP1fbBVR38Qd5",
-   "age_s": 128,
+   "age_s": 161,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
