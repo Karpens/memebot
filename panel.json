@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:34:31Z",
+ "updated": "2026-12-10T09:35:05Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1320,
+  "flagged": 1321,
   "checked": 0,
   "filtered": 0,
-  "lines": 2329,
+  "lines": 2331,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "REBOX",
-   "why": "snipe",
-   "t": "2026-12-10T09:30:37Z"
-  },
   {
    "coin": "HORSE",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "RESTOCKED",
    "why": "snipe",
    "t": "2026-12-10T09:34:18Z"
+  },
+  {
+   "coin": "DAEMON",
+   "why": "snipe",
+   "t": "2026-12-10T09:34:50Z"
   }
  ],
  "curve": [
-  [
-   1796859300,
-   48.9
-  ],
   [
    1796859360,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796895240,
    48.9
+  ],
+  [
+   1796895300,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T08:31:17Z",
-   "time": "09:31:17",
-   "agent": "SCANNER",
-   "coin": "TWO",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 1.0 SOL in · +7% since the create · mcap 31 SOL",
-   "n": 2130
-  },
-  {
-   "t": "2026-12-10T08:31:17Z",
-   "time": "09:31:17",
-   "agent": "SIZER",
-   "coin": "TWO",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2131
-  },
   {
    "t": "2026-12-10T08:31:21Z",
    "time": "09:31:21",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 10.3 SOL in · +79% since the create · mcap 52 SOL",
    "n": 2329
+  },
+  {
+   "t": "2026-12-10T09:34:50Z",
+   "time": "10:34:50",
+   "agent": "SCANNER",
+   "coin": "DAEMON",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 8.0 SOL in · +52% since the create · mcap 56 SOL",
+   "n": 2330
+  },
+  {
+   "t": "2026-12-10T09:34:59Z",
+   "time": "10:34:59",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 5.8 a minute · 0 watched · 17 rejected (serial launcher 8, snipe not bought: only to size 7, mayhem mode 2)",
+   "n": 2331
   }
  ],
  "nights": [
@@ -4542,15 +4542,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 898,
-    "last_event_age_s": 12.8,
+    "events": 899,
+    "last_event_age_s": 15.1,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 21700,
+    "events": 21787,
     "last_event_age_s": 0.4,
     "errors": 0,
     "last_error": null
@@ -4558,8 +4558,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 637,
-    "last_event_age_s": 12.7,
+    "events": 638,
+    "last_event_age_s": 15.0,
     "errors": 24,
     "last_error": "sajad.my: timeout after 2 s"
    }
@@ -4572,9 +4572,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
+  "creates_per_min": 5.6,
   "watching": 0,
-  "followed": 14,
+  "followed": 13,
   "odd_readings": 1206,
   "odd_coins": 233
  },
@@ -4623,30 +4623,48 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 11333,
+   "sent": 11369,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 11338,
+   "sent": 11374,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DAEMON",
+   "name": "Daemon",
+   "mint": "GNGEgyS6pogTMAnyTxCHmgNnDgX7zfeAKwedvEapump",
+   "age_s": 15,
+   "sol_in": 12.55,
+   "buys": 7,
+   "sells": 3,
+   "rise_pct": 85.9,
+   "mcap_sol": 68.8,
+   "dev_pct": 14.0,
+   "big_sell": 1.62,
+   "x": "https://x.com/daemonquery",
+   "tg": false,
+   "web": "https://daemonquery.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "RESTOCKED",
    "name": "restocked",
    "mint": "9nknbUQR9qUbCnKc2ESUDHGDKc8XopVxV88jKyQpump",
-   "age_s": 12,
-   "sol_in": 11.02,
-   "buys": 4,
-   "sells": 5,
-   "rise_pct": 85.0,
-   "mcap_sol": 53.8,
+   "age_s": 46,
+   "sol_in": 7.91,
+   "buys": 12,
+   "sells": 9,
+   "rise_pct": 58.4,
+   "mcap_sol": 46.1,
    "dev_pct": 2.1,
-   "big_sell": 3.13,
+   "big_sell": 3.84,
    "x": "https://x.com/tryrestocked/status/2130958777176526912?a=jxO7w_zLhgx8Z4utrns&s=20",
    "tg": false,
    "web": "https://restockd.lol/",
@@ -4657,10 +4675,10 @@
    "symbol": "HULKED",
    "name": "HULK FUCKS",
    "mint": "4Yhr96Smoy4GMpe2M6xEnn1zCrqQfhwVGbSnzVBft8wr",
-   "age_s": 18,
-   "sol_in": -2.36,
+   "age_s": 52,
+   "sol_in": -2.37,
    "buys": 5,
-   "sells": 2,
+   "sells": 3,
    "rise_pct": -14.0,
    "mcap_sol": 28.5,
    "dev_pct": 8.8,
@@ -4675,14 +4693,14 @@
    "symbol": "tsundere",
    "name": "hmphh",
    "mint": "BVpYZiQVT3YQT2FZPmm2BDtwY55WgVne35DZSGz7pump",
-   "age_s": 25,
-   "sol_in": 0.02,
+   "age_s": 59,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.1,
+   "sells": 1,
+   "rise_pct": 0.0,
    "mcap_sol": 28.1,
    "dev_pct": 0.2,
-   "big_sell": 0.0,
+   "big_sell": 0.02,
    "x": false,
    "tg": false,
    "web": false,
@@ -4693,12 +4711,12 @@
    "symbol": "Kogata",
    "name": "小型",
    "mint": "EpiUnRmeYLtB8s7WHyxnudpa22YVGjcz7cNFcnUmBbJx",
-   "age_s": 58,
-   "sol_in": 11.73,
-   "buys": 30,
-   "sells": 19,
-   "rise_pct": 83.2,
-   "mcap_sol": 62.7,
+   "age_s": 92,
+   "sol_in": 0.86,
+   "buys": 39,
+   "sells": 36,
+   "rise_pct": 5.2,
+   "mcap_sol": 36.0,
    "dev_pct": 10.3,
    "big_sell": 3.13,
    "x": "https://x.com/nonanon124/status/2130959066948309108",
@@ -4711,7 +4729,7 @@
    "symbol": "SD",
    "name": "Super Dog",
    "mint": "ALetqYa2jXVaTsQdz2Ev9c4WctoGH8MQHFvKmaobpump",
-   "age_s": 73,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4729,7 +4747,7 @@
    "symbol": "HULKED",
    "name": "HULK FUCKS",
    "mint": "EphWeqcbbinN6vRvUJSM8efueQVddkDxHJTdZTSD6fcH",
-   "age_s": 86,
+   "age_s": 120,
    "sol_in": 0.29,
    "buys": 3,
    "sells": 0,
@@ -4747,7 +4765,7 @@
    "symbol": "NVFILES",
    "name": "The Nvidia Files",
    "mint": "5deVYGXxj5zvhVW5W7L2J6Wt3tKY7ecyPg9MmJiNCGZc",
-   "age_s": 93,
+   "age_s": 127,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4765,7 +4783,7 @@
    "symbol": "walrusе",
    "name": "PERFECT BETA",
    "mint": "DJPwYVab8w3o2RS1mRmQ93WVBqUoUiAxDoEhJwcTZKNQ",
-   "age_s": 97,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4783,7 +4801,7 @@
    "symbol": "walrusе",
    "name": "PERFECT BETA",
    "mint": "3Gv8pHKTzryzjZo4tb6QABGZo2pzrvrZL9gUB46DhZvw",
-   "age_s": 97,
+   "age_s": 131,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4801,7 +4819,7 @@
    "symbol": "human",
    "name": "human",
    "mint": "HUMANWEt2h98m1PCc4iyPWApT5N9dSvaj5gYBMYyANZE",
-   "age_s": 104,
+   "age_s": 138,
    "sol_in": -0.21,
    "buys": 6,
    "sells": 9,
@@ -4819,7 +4837,7 @@
    "symbol": "Tehc",
    "name": "Tehc",
    "mint": "4JhWnDuTQdnfto7tdPTeu2UVnKbW8fsFk9MREXkVpump",
-   "age_s": 110,
+   "age_s": 144,
    "sol_in": 0.95,
    "buys": 8,
    "sells": 15,
@@ -4837,7 +4855,7 @@
    "symbol": "WOLF",
    "name": "Wolf",
    "mint": "76YCaxrqHaKNfgf3fHEK8VEdzosbSFMdETAJcnQ7pump",
-   "age_s": 110,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4855,7 +4873,7 @@
    "symbol": "nihilism",
    "name": "nihilism.",
    "mint": "2UAzrgkuMUPCNPdBEv9aUxvePDZVYn2RHdydyQYgpump",
-   "age_s": 115,
+   "age_s": 149,
    "sol_in": -0.05,
    "buys": 2,
    "sells": 2,
@@ -4873,7 +4891,7 @@
    "symbol": "Wisdom",
    "name": "Wisdom",
    "mint": "bb32sAmtjnusm9mXKnfbsYZ14fUGQJr3yfsYgXupump",
-   "age_s": 131,
+   "age_s": 165,
    "sol_in": -3.05,
    "buys": 13,
    "sells": 17,
@@ -4884,42 +4902,6 @@
    "x": false,
    "tg": false,
    "web": "https://www.instagram.com/p/Dgu7KMVMyT3/",
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "HULKED",
-   "name": "HULK FUCKS",
-   "mint": "RkzntUb3ax5bG9A4eKFFQgg7aNjXK6XLL9zTgTGswFH",
-   "age_s": 147,
-   "sol_in": 0.29,
-   "buys": 3,
-   "sells": 1,
-   "rise_pct": 1.8,
-   "mcap_sol": 33.8,
-   "dev_pct": 8.8,
-   "big_sell": 0.03,
-   "x": "https://x.com/hulkedonsolana",
-   "tg": false,
-   "web": "https://linktr.ee/hulkedonsolana",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "walrusе",
-   "name": "walrusе",
-   "mint": "GrwJHUcH1VufHMTYAFiEZ6eT3FC7Q8tSNZZxixtWpJrL",
-   "age_s": 148,
-   "sol_in": -0.13,
-   "buys": 23,
-   "sells": 24,
-   "rise_pct": -0.8,
-   "mcap_sol": 33.5,
-   "dev_pct": 9.6,
-   "big_sell": 6.87,
-   "x": "https://x.com/arlenellaban/status/2130958662814298463?a=6gQMRwWOSNygU2iLg3E&s=20",
-   "tg": false,
-   "web": false,
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
   }
