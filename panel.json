@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:42:02Z",
+ "updated": "2026-12-10T16:42:31Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 2380,
+  "flagged": 2382,
   "checked": 0,
   "filtered": 0,
-  "lines": 4123,
+  "lines": 4125,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "bbCоin",
-   "why": "snipe",
-   "t": "2026-12-10T16:39:23Z"
-  },
-  {
-   "coin": "FAILURE",
-   "why": "snipe",
-   "t": "2026-12-10T16:39:25Z"
-  },
   {
    "coin": "Senatra",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "TWOTRENCH",
    "why": "snipe",
    "t": "2026-12-10T16:41:50Z"
+  },
+  {
+   "coin": "BGK",
+   "why": "snipe",
+   "t": "2026-12-10T16:42:10Z"
+  },
+  {
+   "coin": "Voice",
+   "why": "snipe",
+   "t": "2026-12-10T16:42:11Z"
   }
  ],
  "curve": [
-  [
-   1796884920,
-   48.9
-  ],
   [
    1796884980,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796920876,
    48.9
+  ],
+  [
+   1796920936,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T16:02:06Z",
-   "time": "17:02:06",
-   "agent": "SCANNER",
-   "coin": "QPM",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006909 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2537 odd readings from 401 coins tonight",
-   "n": 3924
-  },
-  {
-   "t": "2026-12-10T16:02:08Z",
-   "time": "17:02:08",
-   "agent": "SCANNER",
-   "coin": "DUG",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.1 SOL in · +1% since the create · mcap 43 SOL",
-   "n": 3925
-  },
   {
    "t": "2026-12-10T16:02:37Z",
    "time": "17:02:37",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 13.2 a minute · 0 watched · 42 rejected (serial launcher 32, snipe not bought: only to size 8, mayhem mode 2)",
    "n": 4123
+  },
+  {
+   "t": "2026-12-10T16:42:10Z",
+   "time": "17:42:10",
+   "agent": "SCANNER",
+   "coin": "BGK",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 1.2 SOL in · +8% since the create · mcap 30 SOL",
+   "n": 4124
+  },
+  {
+   "t": "2026-12-10T16:42:11Z",
+   "time": "17:42:11",
+   "agent": "SCANNER",
+   "coin": "Voice",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 1.5 SOL in · +10% since the create · mcap 33 SOL",
+   "n": 4125
   }
  ],
  "nights": [
@@ -4535,7 +4535,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 84 watched · ws off · odd curve readings 2601 (440 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 67 watched · ws off · odd curve readings 2601 (440 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4543,15 +4543,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2531,
-    "last_event_age_s": 4.2,
+    "events": 2533,
+    "last_event_age_s": 21.0,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 33786,
+    "events": 33829,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
@@ -4559,8 +4559,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1553,
-    "last_event_age_s": 11.3,
+    "events": 1555,
+    "last_event_age_s": 20.7,
     "errors": 103,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4573,9 +4573,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 13.2,
+  "creates_per_min": 12.0,
   "watching": 0,
-  "followed": 40,
+  "followed": 23,
   "odd_readings": 2601,
   "odd_coins": 440
  },
@@ -4624,23 +4624,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16907,
+   "sent": 16938,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16907,
+   "sent": 16938,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Voice",
+   "name": "Hi Voice",
+   "mint": "HALoqnRBv5NsmGUZwQsKqcCD7paHX65az7nmuL13pump",
+   "age_s": 20,
+   "sol_in": 0.93,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 6.0,
+   "mcap_sol": 31.8,
+   "dev_pct": 3.7,
+   "big_sell": 0.77,
+   "x": "https://x.com/playhivoice",
+   "tg": false,
+   "web": "https://hivoice.xyz/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "BGK",
+   "name": "BagK",
+   "mint": "D7qshF4GGm9tuBMCPK1ZzZPzKijrRLJ3sAs1jz1spump",
+   "age_s": 22,
+   "sol_in": 0.24,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 1.6,
+   "mcap_sol": 28.6,
+   "dev_pct": 0.4,
+   "big_sell": 0.99,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "CCR",
    "name": "Christmas Competition Runner",
    "mint": "9mgU6AtugcjyHw7DbLdQBxs98dr2WDvL5B2ZaW8ipump",
-   "age_s": 4,
+   "age_s": 33,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4658,7 +4694,7 @@
    "symbol": "YHCTE",
    "name": "YHCTE",
    "mint": "7akQkRxsyuVAJTYBagNhai3ALtvFgy2Wa38jpxrFnrwR",
-   "age_s": 11,
+   "age_s": 40,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4676,7 +4712,7 @@
    "symbol": "TWOTRENCH",
    "name": "TwoTrenchers",
    "mint": "6SyKb9FQFxFsKyUehqpYfxu19mbn2DAj4MSsw3Ykpump",
-   "age_s": 12,
+   "age_s": 41,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 1,
@@ -4694,12 +4730,12 @@
    "symbol": "Satoimo",
    "name": "さといも",
    "mint": "AqZCtEr3VoKFHEFCs36U8qx7KAzTtPxAgufhRZyvpump",
-   "age_s": 14,
-   "sol_in": -6.03,
-   "buys": 4,
-   "sells": 9,
+   "age_s": 43,
+   "sol_in": -6.04,
+   "buys": 5,
+   "sells": 10,
    "rise_pct": -29.3,
-   "mcap_sol": 31.6,
+   "mcap_sol": 31.5,
    "dev_pct": 22.4,
    "big_sell": 3.91,
    "x": "https://x.com/barnsrebirth0/status/2131060620758020469?s=20",
@@ -4712,7 +4748,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "LcFGtHjqonQVbr4Y73FEUFbRmDdjmymg49QhA2Bpump",
-   "age_s": 21,
+   "age_s": 50,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4730,7 +4766,7 @@
    "symbol": "HO HO HOLD",
    "name": "HO HO HOLD",
    "mint": "AtMn72mNjDXQijebmR6i9XR7izi12YeTRefYVmK9pump",
-   "age_s": 27,
+   "age_s": 56,
    "sol_in": 6.23,
    "buys": 4,
    "sells": 1,
@@ -4748,12 +4784,12 @@
    "symbol": "CHAINZY",
    "name": "Chainzy Exchange",
    "mint": "BPVzmCpCkyiWNUona43gh5FrEJkeKkAdnjhCwwz1pump",
-   "age_s": 34,
-   "sol_in": 3.59,
-   "buys": 7,
+   "age_s": 63,
+   "sol_in": 4.47,
+   "buys": 8,
    "sells": 9,
-   "rise_pct": 24.6,
-   "mcap_sol": 37.0,
+   "rise_pct": 31.0,
+   "mcap_sol": 38.9,
    "dev_pct": 3.2,
    "big_sell": 1.01,
    "x": "https://x.com/chainzyexchange",
@@ -4766,7 +4802,7 @@
    "symbol": "nietzschea",
    "name": "nietzschean deployer",
    "mint": "4LN5u3FSw4s2rh84CErhRiYEFV144uQFtcNFPjEDpump",
-   "age_s": 43,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4784,7 +4820,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "mEBugTMoxZZr4DJQX55rZQXRgrjieAayNudsLLdpump",
-   "age_s": 53,
+   "age_s": 82,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4802,7 +4838,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "8MHdSFed7kLaVvgCMDNRCGNieeoYWAHL6e5mtpWpump",
-   "age_s": 76,
+   "age_s": 105,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 2,
@@ -4820,7 +4856,7 @@
    "symbol": "Senatra",
    "name": "Senatra",
    "mint": "73K7SnQkG6WQDFmxbkuF6LspzCkzKmWNqKr2A6fVpump",
-   "age_s": 99,
+   "age_s": 128,
    "sol_in": -0.97,
    "buys": 2,
    "sells": 2,
@@ -4838,12 +4874,12 @@
    "symbol": "STAKE",
    "name": "Stake",
    "mint": "7VFvi7EmxwNWEWNwA4CzAa6CbpFDaFrCc6eDGxDXpump",
-   "age_s": 99,
-   "sol_in": 16.17,
-   "buys": 25,
-   "sells": 29,
-   "rise_pct": 114.2,
-   "mcap_sol": 80.9,
+   "age_s": 128,
+   "sol_in": 18.22,
+   "buys": 33,
+   "sells": 33,
+   "rise_pct": 131.7,
+   "mcap_sol": 87.6,
    "dev_pct": 15.0,
    "big_sell": 1.92,
    "x": "https://x.com/playstakefun",
@@ -4856,7 +4892,7 @@
    "symbol": "100% REAL",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "5FAu654ox3TuuqrDaFVP3ddsNe12tyz4dDRYAL2dLH46",
-   "age_s": 99,
+   "age_s": 128,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4874,7 +4910,7 @@
    "symbol": "100% REAL",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "6ZPY8V476umqFUnxdSCZ7BM4aQJKRiwHRkWpFE2ES7g3",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4892,7 +4928,7 @@
    "symbol": "100% REAL",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "Ba6JCRyvXVKRFdDkPKkvrYCKMCQ8htJxHPnSfGggn9k",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4910,7 +4946,7 @@
    "symbol": "100% REAL",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "CFWXN7TnuGCRxxvvMUcSkZDnhEXEc36r3yw7dBqGvjkU",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4928,7 +4964,7 @@
    "symbol": "100% REAL",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "3e2sAotCxwbRfcNSbXZTt6jekgEqv8GW9r3S6a1oSZuA",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4946,7 +4982,7 @@
    "symbol": "100% REAL",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "B9rBQ8xbazAPJ9PPFmFxciiNwcUJuNjBiiMPs7vhBMsp",
-   "age_s": 100,
+   "age_s": 129,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4959,42 +4995,6 @@
    "web": false,
    "status": "rejected: serial launcher: 74 more coins in 60 min",
    "why": "serial launcher: 74 more coins in 60 min"
-  },
-  {
-   "symbol": "100% REAL",
-   "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
-   "mint": "AZzEAJ2jgQhLMTNK8QghUYrpnnXX1HxPFawBHpyDgVpZ",
-   "age_s": 100,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/carrypools/status/2131063419642028285?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 73 more coins in 60 min",
-   "why": "serial launcher: 73 more coins in 60 min"
-  },
-  {
-   "symbol": "100% REAL",
-   "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
-   "mint": "At1AH7C3JfmH7nRfBacEWkSfExwdYLQqH3Hj9e36qpTj",
-   "age_s": 101,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/carrypools/status/2131063419642028285?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 72 more coins in 60 min",
-   "why": "serial launcher: 72 more coins in 60 min"
   }
  ],
  "strategies": [
