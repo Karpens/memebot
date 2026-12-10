@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:40:38Z",
+ "updated": "2026-12-10T07:41:11Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1133,
+  "flagged": 1135,
   "checked": 0,
   "filtered": 0,
-  "lines": 1964,
+  "lines": 1967,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Claude AI",
-   "why": "snipe",
-   "t": "2026-12-10T07:34:55Z"
-  },
-  {
-   "coin": "SATOSHIPAD",
-   "why": "snipe",
-   "t": "2026-12-10T07:35:41Z"
-  },
   {
    "coin": "WOBL",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "SHRIMPS",
    "why": "snipe",
    "t": "2026-12-10T07:40:35Z"
+  },
+  {
+   "coin": "Haji",
+   "why": "snipe",
+   "t": "2026-12-10T07:40:43Z"
+  },
+  {
+   "coin": "OPCAT",
+   "why": "snipe",
+   "t": "2026-12-10T07:40:55Z"
   }
  ],
  "curve": [
@@ -2153,6 +2153,10 @@
   [
    1796888400,
    48.9
+  ],
+  [
+   1796888460,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2161,33 +2165,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T06:36:58Z",
-   "time": "07:36:58",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 1765
-  },
-  {
-   "t": "2026-12-10T06:36:59Z",
-   "time": "07:36:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 1766
-  },
-  {
-   "t": "2026-12-10T06:37:06Z",
-   "time": "07:37:06",
-   "agent": "LEARNER",
-   "coin": null,
-   "action": "snipe",
-   "text": "snipe mode: every coin that passes the cheap checks is bought on its first reading at the SIZER's size, none skipped or resized · it learns from each closed snipe in a memory of its own (memory_snipe.json: the momentum entry's memory.json never sees a snipe)",
-   "n": 1767
-  },
   {
    "t": "2026-12-10T06:37:06Z",
    "time": "07:37:06",
@@ -3960,6 +3937,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 1.0 SOL in · +6% since the create · mcap 42 SOL",
    "n": 1964
+  },
+  {
+   "t": "2026-12-10T07:40:43Z",
+   "time": "08:40:43",
+   "agent": "SCANNER",
+   "coin": "Haji",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 4.0 SOL in · +27% since the create · mcap 39 SOL",
+   "n": 1965
+  },
+  {
+   "t": "2026-12-10T07:40:51Z",
+   "time": "08:40:51",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 6.4 a minute · 0 watched · 24 rejected (serial launcher 19, snipe not bought: only to size 4, mayhem mode 1)",
+   "n": 1966
+  },
+  {
+   "t": "2026-12-10T07:40:55Z",
+   "time": "08:40:55",
+   "agent": "SCANNER",
+   "coin": "OPCAT",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 1.3 SOL in · +9% since the create · mcap 33 SOL",
+   "n": 1967
   }
  ],
  "nights": [
@@ -4216,32 +4220,32 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 45 watched · ws off · odd curve readings 891 (194 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 46 watched · ws off · odd curve readings 891 (194 coins, never a price) · live 1s",
   "last_scan_ms": null,
-  "watch_ms": 0,
+  "watch_ms": 1,
   "scans_per_min": 0,
   "feeds": [
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 260,
-    "last_event_age_s": 3.1,
+    "events": 262,
+    "last_event_age_s": 16.1,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 6942,
-    "last_event_age_s": 0.8,
+    "events": 6977,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": false,
-    "events": 181,
-    "last_event_age_s": 2.5,
+    "connected": true,
+    "events": 183,
+    "last_event_age_s": 16.0,
     "errors": 11,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4305,28 +4309,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 4061,
+   "sent": 4096,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 4066,
+   "sent": 4101,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "OPCAT",
+   "name": "OP_CAT",
+   "mint": "Coz9yb1U686XPDMavqhcaum25gY3E8QfE7CHhPs777JH",
+   "age_s": 16,
+   "sol_in": 1.87,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": 12.3,
+   "mcap_sol": 34.2,
+   "dev_pct": 4.4,
+   "big_sell": 0.29,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Haji",
+   "name": "Nietzschean Cat",
+   "mint": "5YpsVaAdPhkNECHjTZUyYwoehdpKTs7oBxcTu5GWpump",
+   "age_s": 28,
+   "sol_in": -1.48,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": -9.2,
+   "mcap_sol": 28.0,
+   "dev_pct": 5.0,
+   "big_sell": 2.94,
+   "x": "https://x.com/jvkapps/status/2130930689961054276",
+   "tg": false,
+   "web": "https://v.douyin.com/O1UR9Tm2jnk/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "DRUouGyyAvcU5qypc21Js2nAVY37oSUrUWUjz9wF1ddS",
-   "age_s": 3,
-   "sol_in": -5.43,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -28.0,
-   "mcap_sol": 28.9,
+   "age_s": 36,
+   "sol_in": -5.91,
+   "buys": 2,
+   "sells": 3,
+   "rise_pct": -30.2,
+   "mcap_sol": 28.0,
    "dev_pct": 17.7,
    "big_sell": 6.11,
    "x": false,
@@ -4339,7 +4379,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "28p7vT497matYnXPeiEw6btCFR4BZ2Ycqp157Za3SZef",
-   "age_s": 13,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4357,7 +4397,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "DZumRELhqVwZ9XdAGKyLQ3nT3PF5xL7Q9ASG6Hxsutt",
-   "age_s": 13,
+   "age_s": 46,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4375,7 +4415,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "ANCecXg4q4stET5d5kmcD5WeFmb3KJNbv34oS3tZdSd3",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4393,7 +4433,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "5VrwoXtYhg3G6vCuECvjui45chXRMbUJH1swcjX7g31c",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4411,7 +4451,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "2zgmY7FbFZ75STfeu8X6cLWfjYg69t2e1B33yLuCYFPg",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4429,7 +4469,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "85FrDBV6okFzyJNFyTy1VsL2gQTHiLevzbQPCUx92KNR",
-   "age_s": 14,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4447,7 +4487,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "FqVeJJaLoeXbSAhm4tZsFMk1yYzyGfoVT5pt4YFjKzjB",
-   "age_s": 15,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4465,7 +4505,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "8WAb8VR5EbpFtdRnqa7ifnJqcXL53nqhZR6qFp1Mz4wh",
-   "age_s": 15,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4483,7 +4523,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "NLrbdwwGqukunis1vSgXdv9S4qBHJSDMtM51vqjd2BR",
-   "age_s": 15,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4501,7 +4541,7 @@
    "symbol": "SHRIMPS",
    "name": "schrincs mascot",
    "mint": "A7wNMdGRArGwTytnH4twC88NUEbkoT9mA3y5X4VK8bDx",
-   "age_s": 15,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4519,7 +4559,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "b7msoib35aNhiyvNYSoJWurfjZ7KSNEY8ar7nbopump",
-   "age_s": 19,
+   "age_s": 52,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4537,7 +4577,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "88YnsVeDqbHfNL74yYsaWYR79mZgnxaKvo7K753pump",
-   "age_s": 37,
+   "age_s": 70,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 2,
@@ -4555,7 +4595,7 @@
    "symbol": "QBTC",
    "name": "Quantum Resistant Bitcoin",
    "mint": "BdBMwGJGKxNJ8C6JoN5zckiBjp9JzTZWA3qAvu8FHygn",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": 2.95,
    "buys": 5,
    "sells": 1,
@@ -4573,7 +4613,7 @@
    "symbol": "Satoshi",
    "name": "David Schwartz",
    "mint": "GJEMNHaipfFTDFuyA117LiAzCq5cnvmFydxhk86Fpump",
-   "age_s": 51,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4591,7 +4631,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "6XMKvfFzLxWzS1qnbR1VTznipnWEYaLn2d7VGFCpump",
-   "age_s": 55,
+   "age_s": 88,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4609,12 +4649,12 @@
    "symbol": "QG",
    "name": "Quantum Goose",
    "mint": "54mAw63AH5MyGraac3BFqHF4SH5zZtHYN5xdvU72pump",
-   "age_s": 78,
-   "sol_in": 9.61,
-   "buys": 14,
-   "sells": 26,
-   "rise_pct": 73.5,
-   "mcap_sol": 49.4,
+   "age_s": 111,
+   "sol_in": 10.67,
+   "buys": 21,
+   "sells": 31,
+   "rise_pct": 82.9,
+   "mcap_sol": 52.1,
    "dev_pct": 1.0,
    "big_sell": 3.05,
    "x": false,
@@ -4627,7 +4667,7 @@
    "symbol": "STARSHIP",
    "name": "STARSHIP",
    "mint": "ndt27fbqABV8hz7aNdEmKGXoLyN2SfHkSWewAfUpump",
-   "age_s": 83,
+   "age_s": 116,
    "sol_in": -0.0,
    "buys": 1,
    "sells": 1,
@@ -4640,42 +4680,6 @@
    "web": false,
    "status": "rejected: serial launcher: 17 more coins in 60 min",
    "why": "serial launcher: 17 more coins in 60 min"
-  },
-  {
-   "symbol": "STARSHIP",
-   "name": "STARSHIP",
-   "mint": "hH8PYEo1jid2jNQBjpVFSotxauHRwHhdLPBfCJdpump",
-   "age_s": 98,
-   "sol_in": -0.0,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 18 more coins in 60 min",
-   "why": "serial launcher: 18 more coins in 60 min"
-  },
-  {
-   "symbol": "DAVID",
-   "name": "Satoshi Nakamoto",
-   "mint": "HrXPSZMvCFChc9X5BkFwjrN422s8SA6XzwvM8QqGpump",
-   "age_s": 98,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Cointelegraph/status/2130929838147932669",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
