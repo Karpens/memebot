@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T07:09:45Z",
+ "updated": "2026-12-10T07:10:19Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1077,
+  "flagged": 1078,
   "checked": 0,
   "filtered": 0,
-  "lines": 1867,
+  "lines": 1869,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DON",
-   "why": "snipe",
-   "t": "2026-12-10T07:03:48Z"
-  },
   {
    "coin": "QB2",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "QEMPLOYEE",
    "why": "snipe",
    "t": "2026-12-10T07:08:47Z"
+  },
+  {
+   "coin": "SATOSHI",
+   "why": "snipe",
+   "t": "2026-12-10T07:09:47Z"
   }
  ],
  "curve": [
@@ -2029,6 +2029,10 @@
   [
    1796886540,
    48.9
+  ],
+  [
+   1796886600,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2037,24 +2041,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T06:05:03Z",
-   "time": "07:05:03",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 2.0 a minute · 0 watched · 6 rejected (serial launcher 2, snipe not bought: only to size 2, no bonding curve key 1)",
-   "n": 1668
-  },
-  {
-   "t": "2026-12-10T06:06:03Z",
-   "time": "07:06:03",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 1.6 a minute · 0 watched · 4 rejected (serial launcher 1, snipe not bought: only to size 1, no bonding curve key 1)",
-   "n": 1669
-  },
   {
    "t": "2026-12-10T06:06:52Z",
    "time": "07:06:52",
@@ -3836,6 +3822,24 @@
    "action": "scan",
    "text": "new pairs · 2.4 a minute · 0 watched · 8 rejected (snipe not bought: only to size 6, mayhem mode 2)",
    "n": 1867
+  },
+  {
+   "t": "2026-12-10T07:09:47Z",
+   "time": "08:09:47",
+   "agent": "SCANNER",
+   "coin": "SATOSHI",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 1868
+  },
+  {
+   "t": "2026-12-10T07:09:47Z",
+   "time": "08:09:47",
+   "agent": "SIZER",
+   "coin": "SATOSHI",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1869
   }
  ],
  "nights": [
@@ -4092,7 +4096,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 847 (189 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 847 (189 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4100,24 +4104,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 123,
-    "last_event_age_s": 58.4,
+    "events": 124,
+    "last_event_age_s": 32.0,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 3904,
-    "last_event_age_s": 0.7,
+    "events": 3931,
+    "last_event_age_s": 1.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 78,
-    "last_event_age_s": 57.8,
+    "events": 79,
+    "last_event_age_s": 31.9,
     "errors": 7,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -4130,9 +4134,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.2,
   "watching": 0,
-  "followed": 6,
+  "followed": 5,
   "odd_readings": 847,
   "odd_coins": 189
  },
@@ -4181,28 +4185,46 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 2089,
+   "sent": 2125,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 2094,
+   "sent": 2130,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "SATOSHI",
+   "name": "Satoshi",
+   "mint": "3HTpss2i6XX8CpWbAuDZHtyAvw6Y85U4RRiD5kxFwReC",
+   "age_s": 32,
+   "sol_in": 1.47,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 10.0,
+   "mcap_sol": 30.8,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": "https://satoshipad.io/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "QEMPLOYEE",
    "name": "Quantum Employee",
    "mint": "6y8eTqiWSoJ5Ez4WqATK1EDKax9EFUGYt8vjZHvbpump",
-   "age_s": 58,
-   "sol_in": 5.82,
-   "buys": 15,
-   "sells": 14,
-   "rise_pct": 38.4,
-   "mcap_sol": 46.8,
+   "age_s": 92,
+   "sol_in": 13.18,
+   "buys": 22,
+   "sells": 18,
+   "rise_pct": 96.0,
+   "mcap_sol": 66.2,
    "dev_pct": 9.7,
    "big_sell": 2.66,
    "x": "https://x.com/WoeMinji/status/2130922496358781318",
@@ -4215,7 +4237,7 @@
    "symbol": "DIA",
    "name": "Diamond Raccoon DAO",
    "mint": "5d8yxF6Tsp1QsVRKevN6WYkkpZXpgQE8jtxdDo9Rnx35",
-   "age_s": 66,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4233,12 +4255,12 @@
    "symbol": "MINT",
    "name": "MintedCard",
    "mint": "sygrnpCGN4KocMXG5fA1Yti2UP1XYE3F373aMb9pump",
-   "age_s": 67,
-   "sol_in": 1.45,
-   "buys": 4,
-   "sells": 11,
-   "rise_pct": 9.7,
-   "mcap_sol": 31.9,
+   "age_s": 101,
+   "sol_in": 0.44,
+   "buys": 6,
+   "sells": 15,
+   "rise_pct": 2.9,
+   "mcap_sol": 29.9,
    "dev_pct": 2.1,
    "big_sell": 1.83,
    "x": "https://x.com/MintedCard/status/2130922350430605797?a=_vBm-PsrHEb_W13IXBM&s=20",
@@ -4251,7 +4273,7 @@
    "symbol": "GOOFYPRICK",
    "name": "Goofy Prick",
    "mint": "Ee8QC9EhJWCVW9r4CAHbWQNQkfKEPDf59kgYUxuApump",
-   "age_s": 102,
+   "age_s": 136,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4269,7 +4291,7 @@
    "symbol": "QEPE",
    "name": "Quantum Pepe",
    "mint": "HwrzwhGfDvacumf91wk1AuoxHbaeK3U6rRYis8yCYDVB",
-   "age_s": 111,
+   "age_s": 145,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 1,
@@ -4287,7 +4309,7 @@
    "symbol": "RAC",
    "name": "Raccoon Coin",
    "mint": "Dtm7xRKRxqMb1DvatqBxWNLJT6HKi4NXufg6dR7q8J4k",
-   "age_s": 135,
+   "age_s": 169,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4300,42 +4322,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "QEPE",
-   "name": "Quantum Pepe",
-   "mint": "CP1J6QLxRx7ov3RMbpyuYV1y55T6HDmkkKXMLCcKLaeQ",
-   "age_s": 148,
-   "sol_in": 1.5,
-   "buys": 2,
-   "sells": 4,
-   "rise_pct": 9.6,
-   "mcap_sol": 34.8,
-   "dev_pct": 6.6,
-   "big_sell": 1.1,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "noki",
-   "name": "noki",
-   "mint": "97vdBGBXwLgrTq5djCGs4mpB1kxWM4wynGBhFPBxpump",
-   "age_s": 177,
-   "sol_in": 0.22,
-   "buys": 11,
-   "sells": 15,
-   "rise_pct": 1.4,
-   "mcap_sol": 30.2,
-   "dev_pct": 3.4,
-   "big_sell": 2.19,
-   "x": "https://x.com/nokipf/status/2130922120486031405",
-   "tg": false,
-   "web": "https://x.com/nokipf",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
