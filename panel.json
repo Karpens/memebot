@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:20:16Z",
+ "updated": "2026-12-10T10:20:48Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1397,
+  "flagged": 1399,
   "checked": 0,
   "filtered": 0,
-  "lines": 2471,
+  "lines": 2474,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "WIF",
-   "why": "snipe",
-   "t": "2026-12-10T10:15:28Z"
-  },
-  {
-   "coin": "TAPPR",
-   "why": "snipe",
-   "t": "2026-12-10T10:16:21Z"
-  },
   {
    "coin": "TWO",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "DOOM",
    "why": "snipe",
    "t": "2026-12-10T10:19:17Z"
+  },
+  {
+   "coin": "TOLL",
+   "why": "snipe",
+   "t": "2026-12-10T10:20:27Z"
+  },
+  {
+   "coin": "Z",
+   "why": "snipe",
+   "t": "2026-12-10T10:20:32Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T09:18:00Z",
-   "time": "10:18:00",
-   "agent": "SCANNER",
-   "coin": "NUPU",
-   "action": "migrate",
-   "text": "migrated: the curve is complete (pump-amm)",
-   "n": 2272
-  },
-  {
-   "t": "2026-12-10T09:18:05Z",
-   "time": "10:18:05",
-   "agent": "SCANNER",
-   "coin": "SNOWBALL",
-   "action": "flag",
-   "text": "snipe · first reading 0.3 s after the create · 6.6 SOL in · +49% since the create · mcap 42 SOL",
-   "n": 2273
-  },
-  {
-   "t": "2026-12-10T09:18:50Z",
-   "time": "10:18:50",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 11 rejected (serial launcher 5, snipe not bought: only to size 3, mayhem mode 3)",
-   "n": 2274
-  },
-  {
    "t": "2026-12-10T09:19:39Z",
    "time": "10:19:39",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "scan",
    "text": "new pairs · 4.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 7, serial launcher 5)",
    "n": 2471
+  },
+  {
+   "t": "2026-12-10T10:20:20Z",
+   "time": "11:20:20",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.8 a minute · 0 watched · 9 rejected (serial launcher 5, snipe not bought: only to size 4)",
+   "n": 2472
+  },
+  {
+   "t": "2026-12-10T10:20:27Z",
+   "time": "11:20:27",
+   "agent": "SCANNER",
+   "coin": "TOLL",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
+   "n": 2473
+  },
+  {
+   "t": "2026-12-10T10:20:32Z",
+   "time": "11:20:32",
+   "agent": "SCANNER",
+   "coin": "Z",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 0.5 SOL in · +3% since the create · mcap 29 SOL",
+   "n": 2474
   }
  ],
  "nights": [
@@ -4534,7 +4534,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1358 (242 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 41 watched · ws off · odd curve readings 1376 (242 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4542,24 +4542,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1077,
-    "last_event_age_s": 7.4,
+    "events": 1079,
+    "last_event_age_s": 16.2,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 25383,
-    "last_event_age_s": 3.0,
+    "events": 25447,
+    "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 774,
-    "last_event_age_s": 7.1,
+    "events": 776,
+    "last_event_age_s": 16.0,
     "errors": 27,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -4574,8 +4574,8 @@
   "launch_to_entry_s": null,
   "creates_per_min": 3.8,
   "watching": 0,
-  "followed": 10,
-  "odd_readings": 1358,
+  "followed": 8,
+  "odd_readings": 1376,
   "odd_coins": 242
  },
  "learner": {
@@ -4623,28 +4623,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14254,
+   "sent": 14288,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 14259,
+   "sent": 14293,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Z",
+   "name": "Z",
+   "mint": "2VywKtiJgkVRopDzRNAykgYdN4TZjRKRtEnFn7d8pump",
+   "age_s": 16,
+   "sol_in": 0.02,
+   "buys": 2,
+   "sells": 2,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.4,
+   "dev_pct": 0.8,
+   "big_sell": 0.5,
+   "x": "https://z.com",
+   "tg": false,
+   "web": "https://z.com",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "TOLL",
+   "name": "Toll Booth",
+   "mint": "3GJ2HuZCJVykZbVEgWprZXjVEitQwBRX7QBJCk8rpump",
+   "age_s": 21,
+   "sol_in": 0.03,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.2,
+   "mcap_sol": 28.3,
+   "dev_pct": 0.6,
+   "big_sell": 0.0,
+   "x": "https://x.com/TechFlowPost/status/2130970657962004756",
+   "tg": "https://t.me/Yougotpaidinmemes",
+   "web": "https://yougotpaidinmemes.com/toll",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "J7xW4TQA3LcarFJmiF4sKaq9nYPeYYDFBtg5d9Etpump",
-   "age_s": 7,
-   "sol_in": 11.19,
-   "buys": 3,
+   "age_s": 39,
+   "sol_in": 11.3,
+   "buys": 6,
    "sells": 0,
-   "rise_pct": 88.5,
-   "mcap_sol": 52.7,
+   "rise_pct": 89.5,
+   "mcap_sol": 53.0,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/bot",
@@ -4657,7 +4693,7 @@
    "symbol": "DOOM",
    "name": "Doctor Doom",
    "mint": "AhFf8vzmje5AKX2Yq2hhh7N4zeAHux4CrXXviZfupump",
-   "age_s": 59,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 2,
@@ -4675,7 +4711,7 @@
    "symbol": "RUGGINU",
    "name": "Rugginu",
    "mint": "4LmzK86mNDoQdrfYeLDW5dVRk5nobPPNyPMiF6zkpump",
-   "age_s": 65,
+   "age_s": 97,
    "sol_in": 1.87,
    "buys": 1,
    "sells": 1,
@@ -4693,12 +4729,12 @@
    "symbol": "MrBeast",
    "name": "MrBeast",
    "mint": "4p4kL3dEpJm5q4QwSeBhEAv4k4s9pnEXpWGEaDr3pump",
-   "age_s": 75,
-   "sol_in": 9.7,
-   "buys": 4,
-   "sells": 2,
-   "rise_pct": 75.1,
-   "mcap_sol": 49.0,
+   "age_s": 107,
+   "sol_in": 9.68,
+   "buys": 5,
+   "sells": 3,
+   "rise_pct": 74.9,
+   "mcap_sol": 48.9,
    "dev_pct": 0.0,
    "big_sell": 0.29,
    "x": "https://x.com/MrBeast",
@@ -4711,7 +4747,7 @@
    "symbol": "BaroniaFun",
    "name": "BaroniaFun",
    "mint": "CX6HQEQQ3XoaTgmf95mtrdiN4cJNwXvzTpCG9Uyopump",
-   "age_s": 93,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4729,7 +4765,7 @@
    "symbol": "Anthropic",
    "name": "Anthropic | Official Team",
    "mint": "9QxuP4grQwZ1jzfLhXB1zB1sEm5CouQccDtdcVhwe9MV",
-   "age_s": 140,
+   "age_s": 172,
    "sol_in": 2.53,
    "buys": 7,
    "sells": 0,
@@ -4742,78 +4778,6 @@
    "web": "https://www.instagram.com/AnthropicAI",
    "status": "rejected: serial launcher: 2 more coins in 60 min",
    "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "ouif",
-   "name": "ouif",
-   "mint": "34MJC4bLX9GZ3eyueUZgH7Jnn2XB1c4xkvDmP6nURmGm",
-   "age_s": 151,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/nonanon124/status/2130970169656877534",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 6 more coins in 60 min",
-   "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "ouif",
-   "name": "ouif",
-   "mint": "43Z1krYydNMbyvNoCVtLF7t3W7BncWc1gF2k7qWMWqdb",
-   "age_s": 153,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 31.3,
-   "dev_pct": 5.9,
-   "big_sell": 0.0,
-   "x": "https://x.com/nonanon124/status/2130970169656877534",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Grok Bot",
-   "name": "Grok Bot",
-   "mint": "HJpm1GMzAf33kRrsYf1ffWcWy8s9LpzLg17fgAJcpump",
-   "age_s": 158,
-   "sol_in": 0.45,
-   "buys": 10,
-   "sells": 4,
-   "rise_pct": 3.0,
-   "mcap_sol": 28.8,
-   "dev_pct": 0.0,
-   "big_sell": 10.46,
-   "x": "https://x.com/bot",
-   "tg": false,
-   "web": "https://x.ai/bot",
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
-  },
-  {
-   "symbol": "Anthropic",
-   "name": "Anthropic | Official Team",
-   "mint": "BZTnaRy3WBxvyYLRyUMCJ1evf7YYSxb8ZVCwpcKQ3sAM",
-   "age_s": 177,
-   "sol_in": 0.25,
-   "buys": 8,
-   "sells": 3,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 2.32,
-   "x": "https://x.com/AnthropicAI",
-   "tg": false,
-   "web": "https://www.instagram.com/AnthropicAI",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
