@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:33:51Z",
+ "updated": "2026-12-10T12:34:24Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1685,
+  "flagged": 1686,
   "checked": 0,
   "filtered": 0,
-  "lines": 2956,
+  "lines": 2958,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "JENSEN",
-   "why": "snipe",
-   "t": "2026-12-10T12:30:19Z"
-  },
   {
    "coin": "Barron",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "DAEMON",
    "why": "snipe",
    "t": "2026-12-10T12:33:37Z"
+  },
+  {
+   "coin": "Rocket",
+   "why": "snipe",
+   "t": "2026-12-10T12:34:23Z"
   }
  ],
  "curve": [
-  [
-   1796870040,
-   48.9
-  ],
   [
    1796870100,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796905996,
    48.9
+  ],
+  [
+   1796906056,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T11:38:32Z",
-   "time": "12:38:32",
-   "agent": "SCANNER",
-   "coin": "FACTS",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 3.2 SOL in · +22% since the create · mcap 35 SOL",
-   "n": 2757
-  },
-  {
-   "t": "2026-12-10T11:38:32Z",
-   "time": "12:38:32",
-   "agent": "SIZER",
-   "coin": "FACTS",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 2758
-  },
   {
    "t": "2026-12-10T11:38:56Z",
    "time": "12:38:56",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 3.6 a minute · 0 watched · 7 rejected (snipe not bought: only to size 7)",
    "n": 2956
+  },
+  {
+   "t": "2026-12-10T12:34:09Z",
+   "time": "13:34:09",
+   "agent": "SCANNER",
+   "coin": "Bitrocket",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006815 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · never bought: rejected for good · 1580 odd readings from 275 coins tonight",
+   "n": 2957
+  },
+  {
+   "t": "2026-12-10T12:34:23Z",
+   "time": "13:34:23",
+   "agent": "SCANNER",
+   "coin": "Rocket",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 2958
   }
  ],
  "nights": [
@@ -4532,7 +4532,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 1579 (274 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1580 (275 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4540,26 +4540,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 67,
-    "last_event_age_s": 14.7,
+    "events": 70,
+    "last_event_age_s": 1.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1201,
+    "events": 1274,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 46,
-    "last_event_age_s": 14.6,
-    "errors": 5,
-    "last_error": "example.org: HTTP 404"
+    "connected": false,
+    "events": 48,
+    "last_event_age_s": 1.3,
+    "errors": 6,
+    "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
   ],
   "strategies": [
@@ -4570,11 +4570,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.2,
   "watching": 0,
   "followed": 7,
-  "odd_readings": 1579,
-  "odd_coins": 274
+  "odd_readings": 1580,
+  "odd_coins": 275
  },
  "learner": {
   "samples": 182,
@@ -4621,28 +4621,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 1059,
+   "sent": 1094,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 1059,
+   "sent": 1094,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Rocket",
+   "name": "Rocketcoin",
+   "mint": "GFdHiHWVSnqq8erKHAh8BA6gy4Kk5eweMuJC4yhXpump",
+   "age_s": 1,
+   "sol_in": 0.0,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Bitrocket",
+   "name": "Bitrocket",
+   "mint": "BCQeFr9R6eapSwKSAX5dtGZcTrgoktFGNT15L86crjWR",
+   "age_s": 15,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/saylor/status/2131004491939901531",
+   "tg": false,
+   "web": false,
+   "status": "rejected: odd curve reading: virtual SOL 0.006815 is not 30 + real SOL 0 (off -29.99 SOL)",
+   "why": "odd curve reading: virtual SOL 0.006815 is not 30 + real SOL 0 (off -29.99 SOL)"
+  },
+  {
    "symbol": "DAEMON",
    "name": "Daemon",
    "mint": "2X5jrzyaDxz4eGjt8qRSbgQUkiMwWGyAwRjhPVzKpump",
-   "age_s": 14,
-   "sol_in": -1.01,
-   "buys": 6,
-   "sells": 6,
-   "rise_pct": -5.8,
-   "mcap_sol": 34.1,
+   "age_s": 47,
+   "sol_in": -4.01,
+   "buys": 7,
+   "sells": 19,
+   "rise_pct": -22.1,
+   "mcap_sol": 28.2,
    "dev_pct": 13.0,
    "big_sell": 11.86,
    "x": "https://x.com/daemonquery/status/2131003733735526708",
@@ -4655,7 +4691,7 @@
    "symbol": "KASHMOSCOW",
    "name": "Kash In Moscow",
    "mint": "6YAZZ1kQ4XyMLPRapvWQfZ3W1udHmrJiP4b1JnBG8BiH",
-   "age_s": 67,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,12 +4709,12 @@
    "symbol": "chris",
    "name": "chris",
    "mint": "91ibTsLcHtTU6eaS5FAZPFgpYo8hDLdZJjHJmS9mpump",
-   "age_s": 125,
-   "sol_in": 17.15,
-   "buys": 59,
-   "sells": 54,
-   "rise_pct": 131.2,
-   "mcap_sol": 78.0,
+   "age_s": 158,
+   "sol_in": 18.46,
+   "buys": 71,
+   "sells": 64,
+   "rise_pct": 143.4,
+   "mcap_sol": 82.1,
    "dev_pct": 9.6,
    "big_sell": 5.8,
    "x": "https://x.com/onchainmidas_/status/2131003937771622848",
@@ -4691,7 +4727,7 @@
    "symbol": "Nigger",
    "name": "Doorbell Nigger",
    "mint": "G3TmkRpSEQWmg1jqjU4a3B43cyXvZxPYCJ4sxVfkGH6V",
-   "age_s": 144,
+   "age_s": 177,
    "sol_in": -2.54,
    "buys": 4,
    "sells": 12,
@@ -4709,7 +4745,7 @@
    "symbol": "P",
    "name": "Peecoin",
    "mint": "FiNsfxFdWiS2szr65ViAKRT94H6gHHTBWvgvoyuGpump",
-   "age_s": 146,
+   "age_s": 179,
    "sol_in": 0.71,
    "buys": 14,
    "sells": 30,
@@ -4718,42 +4754,6 @@
    "dev_pct": 8.2,
    "big_sell": 7.33,
    "x": "https://x.com/Peecoinpf/status/2131003778451288441",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "DAEMON",
-   "name": "Daemon",
-   "mint": "3TtmRSfWUwFLAte8T84XpmMnRDmNjxRLRp4iCkM4pump",
-   "age_s": 158,
-   "sol_in": -4.1,
-   "buys": 4,
-   "sells": 8,
-   "rise_pct": -22.6,
-   "mcap_sol": 28.0,
-   "dev_pct": 13.0,
-   "big_sell": 12.37,
-   "x": "https://x.com/daemonquery/status/2131003733735526708",
-   "tg": false,
-   "web": "https://daemonquery.fun",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MISSED",
-   "name": "Missed Original",
-   "mint": "C5DRNwrZEWsY1h5AoDGiAijZy3cgoZVuqsC52qqir4XB",
-   "age_s": 164,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/i/web/status/2130994644804583769",
    "tg": false,
    "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
