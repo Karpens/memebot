@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:33:23Z",
+ "updated": "2026-12-10T10:33:58Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1421,
+  "flagged": 1422,
   "checked": 0,
   "filtered": 0,
-  "lines": 2512,
+  "lines": 2514,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LOSS",
-   "why": "snipe",
-   "t": "2026-12-10T10:29:52Z"
-  },
   {
    "coin": "BALUN",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "cit",
    "why": "snipe",
    "t": "2026-12-10T10:33:17Z"
+  },
+  {
+   "coin": "INGOT",
+   "why": "snipe",
+   "t": "2026-12-10T10:33:41Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T09:30:26Z",
-   "time": "10:30:26",
-   "agent": "SCANNER",
-   "coin": "TWIN",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 8.5 SOL in · +63% since the create · mcap 49 SOL",
-   "n": 2313
-  },
-  {
-   "t": "2026-12-10T09:30:37Z",
-   "time": "10:30:37",
-   "agent": "SCANNER",
-   "coin": "REBOX",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 1.4 SOL in · +10% since the create · mcap 32 SOL",
-   "n": 2314
-  },
-  {
    "t": "2026-12-10T09:30:42Z",
    "time": "10:30:42",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2512
+  },
+  {
+   "t": "2026-12-10T10:33:28Z",
+   "time": "11:33:28",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 2.6 a minute · 0 watched · 7 rejected (snipe not bought: only to size 6, serial launcher 1)",
+   "n": 2513
+  },
+  {
+   "t": "2026-12-10T10:33:41Z",
+   "time": "11:33:41",
+   "agent": "SCANNER",
+   "coin": "INGOT",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 5.0 SOL in · +34% since the create · mcap 42 SOL",
+   "n": 2514
   }
  ],
  "nights": [
@@ -4534,7 +4534,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 1386 (244 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 1386 (244 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4542,26 +4542,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1268,
-    "last_event_age_s": 6.7,
+    "events": 1270,
+    "last_event_age_s": 13.1,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 27442,
-    "last_event_age_s": 0.9,
+    "events": 27538,
+    "last_event_age_s": 1.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 956,
-    "last_event_age_s": 6.3,
-    "errors": 29,
-    "last_error": "localhost:4190: ConnectionRefusedError: [Errno 111] Connection refused"
+    "events": 958,
+    "last_event_age_s": 12.9,
+    "errors": 30,
+    "last_error": "ingot.one: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4572,9 +4572,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.8,
+  "creates_per_min": 3.0,
   "watching": 0,
-  "followed": 7,
+  "followed": 9,
   "odd_readings": 1386,
   "odd_coins": 244
  },
@@ -4623,28 +4623,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15092,
+   "sent": 15129,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15097,
+   "sent": 15134,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TTS",
+   "name": "talk to strangers",
+   "mint": "6jdBzNSoUAgm9EY7njhw7nEn6gYCtVoX1tb5Y7zwpump",
+   "age_s": 13,
+   "sol_in": -0.0,
+   "buys": 0,
+   "sells": 1,
+   "rise_pct": -0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/tomo_stream/status/2130947612471878054",
+   "tg": false,
+   "web": "https://talktostrangers.fun/",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "INGOT",
+   "name": "INGOT",
+   "mint": "Pxpag2pB74JcaTJ48BocFSpbpKWNeWntrS2C5vc7Gjs",
+   "age_s": 17,
+   "sol_in": 8.1,
+   "buys": 5,
+   "sells": 6,
+   "rise_pct": 57.5,
+   "mcap_sol": 49.4,
+   "dev_pct": 5.9,
+   "big_sell": 0.83,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "cit",
    "name": "cat in hat",
    "mint": "rhk2rH7GdkFTU3wVjrEDy42moDnYjVR3UCfFfqPpump",
-   "age_s": 6,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
+   "age_s": 41,
+   "sol_in": 0.08,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.5,
+   "mcap_sol": 28.3,
    "dev_pct": 0.4,
    "big_sell": 0.0,
    "x": false,
@@ -4657,7 +4693,7 @@
    "symbol": "Grok Bot",
    "name": "Grok Bot",
    "mint": "3jE6jNP9wrkwZ4zwo6h3o7buPD3P6hAAQhJ1kkybpump",
-   "age_s": 66,
+   "age_s": 101,
    "sol_in": 11.25,
    "buys": 3,
    "sells": 2,
@@ -4675,12 +4711,12 @@
    "symbol": "HOT",
    "name": "Horse on Tree",
    "mint": "5psSY2Twjq2HmHsLpogHLijfWttBkAX3iFysMCF6pump",
-   "age_s": 66,
-   "sol_in": 32.15,
-   "buys": 33,
-   "sells": 33,
-   "rise_pct": 228.4,
-   "mcap_sol": 159.8,
+   "age_s": 101,
+   "sol_in": 31.65,
+   "buys": 44,
+   "sells": 50,
+   "rise_pct": 223.9,
+   "mcap_sol": 157.6,
    "dev_pct": 26.0,
    "big_sell": 3.33,
    "x": "https://x.com/Wrizzy_/status/2130973753098330468?a=z0fVq0IxyhvWV0Oh5Q4&s=20",
@@ -4693,7 +4729,7 @@
    "symbol": "EDITS",
    "name": "Edits",
    "mint": "DnxCnE1Nybq4BC5zcequ5D5JXUgpvutduNMSqhtsAxMx",
-   "age_s": 89,
+   "age_s": 124,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 8,
@@ -4711,12 +4747,12 @@
    "symbol": "X2",
    "name": "Justice For AGIBOT X2",
    "mint": "5Qzrtm8j58fEfhxd4ERV7KdqiwhFhjWBmSrmBYzbpump",
-   "age_s": 101,
-   "sol_in": -1.22,
+   "age_s": 136,
+   "sol_in": -1.59,
    "buys": 15,
-   "sells": 25,
-   "rise_pct": -7.1,
-   "mcap_sol": 33.3,
+   "sells": 26,
+   "rise_pct": -9.2,
+   "mcap_sol": 32.5,
    "dev_pct": 12.5,
    "big_sell": 5.52,
    "x": "https://x.com/Zeeko__Dev/status/2130973697427063152",
@@ -4729,14 +4765,14 @@
    "symbol": "TEDDY",
    "name": "Teddy",
    "mint": "gJVMri5y7phJKjtxvr8izCVwzut33QGqMsHdmfXpump",
-   "age_s": 110,
-   "sol_in": 0.58,
-   "buys": 25,
-   "sells": 39,
-   "rise_pct": 3.1,
-   "mcap_sol": 46.0,
+   "age_s": 145,
+   "sol_in": -4.41,
+   "buys": 28,
+   "sells": 47,
+   "rise_pct": -21.9,
+   "mcap_sol": 34.8,
    "dev_pct": 22.4,
-   "big_sell": 3.71,
+   "big_sell": 5.19,
    "x": "https://x.com/ZzzzzSol/status/2130973684181410196",
    "tg": false,
    "web": "https://www.youtube.com/watch?v=ysG-_9QB1AY&t=87s",
@@ -4747,7 +4783,7 @@
    "symbol": "ᶻ 𝗓 𐰁",
    "name": "ᶻ 𝗓 𐰁",
    "mint": "JCptwAMPK4sHbZ8c4Ypr2aYrANxCdqjjD97qN8QDpump",
-   "age_s": 127,
+   "age_s": 162,
    "sol_in": -1.98,
    "buys": 6,
    "sells": 9,
