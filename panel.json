@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:41:13Z",
+ "updated": "2026-12-10T04:41:46Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 841,
+  "flagged": 842,
   "checked": 0,
   "filtered": 0,
-  "lines": 1416,
+  "lines": 1419,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "DUMB",
-   "why": "snipe",
-   "t": "2026-12-10T04:36:40Z"
-  },
   {
    "coin": "QOST",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "WT2P",
    "why": "snipe",
    "t": "2026-12-10T04:39:38Z"
+  },
+  {
+   "coin": "Degenmas",
+   "why": "snipe",
+   "t": "2026-12-10T04:41:33Z"
   }
  ],
  "curve": [
@@ -1445,33 +1445,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T03:38:40Z",
-   "time": "04:38:40",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 12 rejected (snipe not bought: only to size 9, serial launcher 1, mayhem mode 1)",
-   "n": 1217
-  },
-  {
-   "t": "2026-12-10T03:38:58Z",
-   "time": "04:38:58",
-   "agent": "SCANNER",
-   "coin": "P=MEME",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.02779 is not 30 + real SOL 0 (off -29.97 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 703 odd readings from 147 coins tonight",
-   "n": 1218
-  },
-  {
-   "t": "2026-12-10T03:39:13Z",
-   "time": "04:39:13",
-   "agent": "SCANNER",
-   "coin": "Dead Fresh",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1219
-  },
   {
    "t": "2026-12-10T03:39:18Z",
    "time": "04:39:18",
@@ -3244,6 +3217,33 @@
    "action": "scan",
    "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 8, mayhem mode 3)",
    "n": 1416
+  },
+  {
+   "t": "2026-12-10T04:41:16Z",
+   "time": "05:41:16",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 3.0 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, mayhem mode 3, serial launcher 1)",
+   "n": 1417
+  },
+  {
+   "t": "2026-12-10T04:41:33Z",
+   "time": "05:41:33",
+   "agent": "SCANNER",
+   "coin": "Degenmas",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 22.6 SOL in · +207% since the create · mcap 86 SOL",
+   "n": 1418
+  },
+  {
+   "t": "2026-12-10T04:41:33Z",
+   "time": "05:41:33",
+   "agent": "SIZER",
+   "coin": "Degenmas",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1419
   }
  ],
  "nights": [
@@ -3506,7 +3506,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 33 watched · ws off · odd curve readings 721 (156 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 35 watched · ws off · odd curve readings 721 (156 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3514,24 +3514,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1838,
-    "last_event_age_s": 52.6,
+    "events": 1843,
+    "last_event_age_s": 13.2,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23272,
-    "last_event_age_s": 9.8,
+    "events": 23294,
+    "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 909,
-    "last_event_age_s": 52.4,
+    "events": 912,
+    "last_event_age_s": 13.0,
     "errors": 41,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -3544,9 +3544,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.0,
+  "creates_per_min": 3.4,
   "watching": 0,
-  "followed": 6,
+  "followed": 8,
   "odd_readings": 721,
   "odd_coins": 156
  },
@@ -3595,23 +3595,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 14343,
+   "sent": 14378,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 14343,
+   "sent": 14378,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Degenmas",
+   "name": "Degenmas",
+   "mint": "7Xcd3ia6nWFb6hZhhx87EzYuWNpueU9oXeC6hhGGpump",
+   "age_s": 13,
+   "sol_in": 36.56,
+   "buys": 8,
+   "sells": 5,
+   "rise_pct": 391.2,
+   "mcap_sol": 137.8,
+   "dev_pct": 0.2,
+   "big_sell": 2.42,
+   "x": "https://x.com/wizcooker/status/2130885481043046573?a=S00HfsE1B5FGrUsssHQ&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "Merh",
+   "name": "Merhdafaq",
+   "mint": "7ST6izNsRZ23RpvW14PAX5DqKRrfrCKBFweHxGnxpump",
+   "age_s": 17,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "BFF",
+   "name": "BFF",
+   "mint": "EV3oa1YA9iY91ARCjN3DNuNKRYETF9bLcgbwBknNkbEN",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/SammySendsIt/status/2130885517168582785",
+   "tg": false,
+   "web": "https://www.gulte.com/overseas/447219/trump-and-epsteins-best-friends-forever-statue-in-ny",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "QUBITBOX",
+   "name": "Qubit Box",
+   "mint": "7mXkh8zjRajaxGKbqQZo9TGYt7Yuhuz1Pt5PNRQDZg1u",
+   "age_s": 28,
+   "sol_in": 1.52,
+   "buys": 2,
+   "sells": 0,
+   "rise_pct": 10.4,
+   "mcap_sol": 30.9,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
    "symbol": "BaroniaFun",
    "name": "BaroniaFun",
    "mint": "57eDU2XvjDHbteYmmCcSvnYan6338EYcmAL32xPapump",
-   "age_s": 52,
+   "age_s": 85,
    "sol_in": 0.09,
    "buys": 3,
    "sells": 0,
@@ -3629,7 +3701,7 @@
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "8rybv6LsvarSgK7yeSzPr1WDEQYmh6ikjKiLHzYwpump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3647,14 +3719,14 @@
    "symbol": "WT2P",
    "name": "Walmart tap2pay",
    "mint": "HpeWMYKsZLgybWYVEYaLP95WhMW56vVvikGLKJ69pump",
-   "age_s": 95,
-   "sol_in": 0.05,
+   "age_s": 128,
+   "sol_in": -0.05,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 0.3,
-   "mcap_sol": 28.2,
+   "sells": 1,
+   "rise_pct": -0.3,
+   "mcap_sol": 28.0,
    "dev_pct": 0.4,
-   "big_sell": 0.0,
+   "big_sell": 0.1,
    "x": false,
    "tg": false,
    "web": false,
@@ -3665,7 +3737,7 @@
    "symbol": "SI",
    "name": "Solana Inu",
    "mint": "HzyWdjYqtJgbQ8be7Fzow8DW1dvgvGkaPScmYWvHFpzw",
-   "age_s": 103,
+   "age_s": 136,
    "sol_in": -3.65,
    "buys": 5,
    "sells": 6,
@@ -3683,7 +3755,7 @@
    "symbol": "SCRVAN",
    "name": "Screaming Vandal",
    "mint": "FZgVJxSyZMU8xJKpn4qUByY89ZtEBDrvGsYjMYF9pump",
-   "age_s": 104,
+   "age_s": 137,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3701,7 +3773,7 @@
    "symbol": "SEPE",
    "name": "Solana Pepe",
    "mint": "DyK6beTEGP73USgPenTMXzphpCZ2piLWKqWd5tsCpump",
-   "age_s": 107,
+   "age_s": 140,
    "sol_in": -0.1,
    "buys": 13,
    "sells": 10,
@@ -3719,7 +3791,7 @@
    "symbol": "VEXO",
    "name": "Vexen Moor",
    "mint": "225kSJxkkPgXE98Wt2kKHN5BZ8KrG2ZoSDvYgiKQ4SE3",
-   "age_s": 139,
+   "age_s": 172,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 3,
@@ -3732,42 +3804,6 @@
    "web": "https://vexoszc.fun/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CRN",
-   "name": "CHRONOS AI",
-   "mint": "DMURtAK2PhHiWHty1pmz4f6yNypzLCzedeFBRi1Vpump",
-   "age_s": 153,
-   "sol_in": 17.25,
-   "buys": 27,
-   "sells": 37,
-   "rise_pct": 143.5,
-   "mcap_sol": 71.7,
-   "dev_pct": 2.8,
-   "big_sell": 2.73,
-   "x": "https://x.com/CHRONOSAIEVO/status/2130884455300534682?a=5gJkiFTEpkmov9fqvzU&s=20",
-   "tg": false,
-   "web": "https://getchronosevo.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "larp",
-   "name": "LARP",
-   "mint": "2KetFboTxS4VLYqMqVU991Crpx2zuBGuyArt9pr8pump",
-   "age_s": 166,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
