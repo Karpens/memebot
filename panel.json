@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:19:38Z",
+ "updated": "2026-12-10T05:20:12Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 911,
+  "flagged": 912,
   "checked": 0,
   "filtered": 0,
-  "lines": 1545,
+  "lines": 1548,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "ACT:Q",
-   "why": "snipe",
-   "t": "2026-12-10T05:14:43Z"
-  },
   {
    "coin": "wely",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "OMURA",
    "why": "snipe",
    "t": "2026-12-10T05:19:36Z"
+  },
+  {
+   "coin": "sat",
+   "why": "snipe",
+   "t": "2026-12-10T05:19:48Z"
   }
  ],
  "curve": [
@@ -1589,6 +1589,10 @@
   [
    1796879940,
    48.9
+  ],
+  [
+   1796880000,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1597,33 +1601,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T04:19:42Z",
-   "time": "05:19:42",
-   "agent": "SIZER",
-   "coin": "pqchain",
-   "action": "skip",
-   "text": "only $4.89 left to size",
-   "n": 1346
-  },
-  {
-   "t": "2026-12-10T04:19:55Z",
-   "time": "05:19:55",
-   "agent": "SCANNER",
-   "coin": "Qoomer",
-   "action": "flag",
-   "text": "snipe · first reading 0.8 s after the create · 9.1 SOL in · +67% since the create · mcap 50 SOL",
-   "n": 1347
-  },
-  {
-   "t": "2026-12-10T04:20:00Z",
-   "time": "05:20:00",
-   "agent": "SCANNER",
-   "coin": "QUANTUM",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 3.0 SOL in · +19% since the create · mcap 40 SOL",
-   "n": 1348
-  },
   {
    "t": "2026-12-10T04:20:03Z",
    "time": "05:20:03",
@@ -3396,6 +3373,33 @@
    "action": "scan",
    "text": "new pairs · 4.2 a minute · 0 watched · 12 rejected (serial launcher 4, snipe not bought: only to size 4, mayhem mode 4)",
    "n": 1545
+  },
+  {
+   "t": "2026-12-10T05:19:48Z",
+   "time": "06:19:48",
+   "agent": "SCANNER",
+   "coin": "sat",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 1546
+  },
+  {
+   "t": "2026-12-10T05:19:48Z",
+   "time": "06:19:48",
+   "agent": "SIZER",
+   "coin": "sat",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1547
+  },
+  {
+   "t": "2026-12-10T05:19:51Z",
+   "time": "06:19:51",
+   "agent": "SCANNER",
+   "coin": "SAT",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006723 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 788 odd readings from 169 coins tonight",
+   "n": 1548
   }
  ],
  "nights": [
@@ -3658,7 +3662,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 26 watched · ws off · odd curve readings 787 (168 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 788 (169 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3666,15 +3670,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2069,
-    "last_event_age_s": 1.9,
+    "events": 2075,
+    "last_event_age_s": 6.3,
     "errors": 3,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 28541,
+    "events": 28635,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
@@ -3682,10 +3686,10 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1065,
-    "last_event_age_s": 1.6,
-    "errors": 67,
-    "last_error": "tmpfiles.org: timeout after 2 s"
+    "events": 1071,
+    "last_event_age_s": 6.1,
+    "errors": 68,
+    "last_error": "195.26.231.33: SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)"
    }
   ],
   "strategies": [
@@ -3696,11 +3700,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 787,
-  "odd_coins": 168
+  "followed": 13,
+  "odd_readings": 788,
+  "odd_coins": 169
  },
  "learner": {
   "samples": 182,
@@ -3747,30 +3751,138 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 16796,
+   "sent": 16832,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 16796,
+   "sent": 16832,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "graveyard",
+   "name": "TWEETED CA",
+   "mint": "DKRVL4pvC6EC9wHd9DMKhpLUc8PQpnKpcQJfKrx7pump",
+   "age_s": 6,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
+   "tg": false,
+   "web": "https://graveyardbtc.com/",
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  },
+  {
+   "symbol": "graveyard",
+   "name": "TWEETED CA",
+   "mint": "H4BdTrcXyC4KKsJEp7BQKaF2wahKSyCokqQB9e1Wpump",
+   "age_s": 7,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
+   "tg": false,
+   "web": "https://graveyardbtc.com/",
+   "status": "rejected: serial launcher: 6 more coins in 60 min",
+   "why": "serial launcher: 6 more coins in 60 min"
+  },
+  {
+   "symbol": "graveyard",
+   "name": "TWEETED CA",
+   "mint": "6rr4NsXmDF4h1MGEkjeNogdLMBE2f6Egv2BC3TwLpump",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/graveyardbtc/status/2130894900711346303",
+   "tg": false,
+   "web": "https://graveyardbtc.com/",
+   "status": "rejected: serial launcher: 5 more coins in 60 min",
+   "why": "serial launcher: 5 more coins in 60 min"
+  },
+  {
+   "symbol": "BTCX",
+   "name": "Bitcoin2X",
+   "mint": "D7JhQphZ3iGSDMFeHbK77q9PUMWtp5gmKqj2AChYpump",
+   "age_s": 10,
+   "sol_in": 1.44,
+   "buys": 2,
+   "sells": 5,
+   "rise_pct": 9.7,
+   "mcap_sol": 31.1,
+   "dev_pct": 0.7,
+   "big_sell": 1.8,
+   "x": "https://x.com/ashthebonder/status/2130895291683401805",
+   "tg": false,
+   "web": "https://bitcoin2x.org/",
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
+   "symbol": "SAT",
+   "name": "Satoshi Cat",
+   "mint": "2yjr29kXQ3DJrNciXyLZSt2jfyFvLaobJqQrnk3mBBos",
+   "age_s": 21,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/dv3333333/status/2130895199186382909",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 12 more coins in 60 min",
+   "why": "serial launcher: 12 more coins in 60 min"
+  },
+  {
+   "symbol": "sat",
+   "name": "sat",
+   "mint": "CqMKYjHM25K2KyfiCR9yUSiKozMtXo7tbLdby7Vpump",
+   "age_s": 24,
+   "sol_in": -0.99,
+   "buys": 0,
+   "sells": 4,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
+   "dev_pct": 3.4,
+   "big_sell": 0.84,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "OMURA",
    "name": "Quantum Whale",
    "mint": "DjrAUU4oqVYg9u36Uah6RYP4s6vZHkTEUE4vSEoJpump",
-   "age_s": 1,
-   "sol_in": 15.86,
-   "buys": 2,
-   "sells": 0,
-   "rise_pct": 104.4,
-   "mcap_sol": 86.5,
+   "age_s": 35,
+   "sol_in": 22.03,
+   "buys": 20,
+   "sells": 16,
+   "rise_pct": 155.0,
+   "mcap_sol": 107.9,
    "dev_pct": 20.1,
-   "big_sell": 0.0,
+   "big_sell": 2.65,
    "x": "https://x.com/Wrizzy_/status/2130895116059742536?a=Hwtvk5czmkLuixZRds8&s=20",
    "tg": false,
    "web": "https://tech.theworldinsiders.com/news/orca-wins-11-8-million-contract-for-uk-photonic-quantum-computer/n4518",
@@ -3781,7 +3893,7 @@
    "symbol": "AURA",
    "name": "no name",
    "mint": "6eYZKkkuUmLWHj8jnmQWtaSW3c628NgaWCuVto77pump",
-   "age_s": 10,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3799,7 +3911,7 @@
    "symbol": "graveyard",
    "name": "TWEETED CA",
    "mint": "C2fYjAQdnPfGcH85c26WrMvHuwGUwfLKvW9TLLiBpump",
-   "age_s": 14,
+   "age_s": 48,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3817,7 +3929,7 @@
    "symbol": "graveyard",
    "name": "TWEETED CA",
    "mint": "69BPon99Fmz4cV3jJSBf1Ftt2cjbArn4YKiNYVaapump",
-   "age_s": 15,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3835,7 +3947,7 @@
    "symbol": "graveyard",
    "name": "graveyard",
    "mint": "DorY3f8fje35La6qcSKWcTRNg98oLXwz3cHGzQezpump",
-   "age_s": 37,
+   "age_s": 71,
    "sol_in": 0.03,
    "buys": 1,
    "sells": 0,
@@ -3853,7 +3965,7 @@
    "symbol": "graveyard",
    "name": "graveyard",
    "mint": "GZcNjXQKNY3X2aJHmVorbWkEehyd77ueC1SLp2fWpump",
-   "age_s": 39,
+   "age_s": 73,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3871,7 +3983,7 @@
    "symbol": "graveyard",
    "name": "graveyard",
    "mint": "GziqzbKQi8gD7K4rb8HvC2NiCBnn5sDpAoaVBVbjpump",
-   "age_s": 40,
+   "age_s": 74,
    "sol_in": 0.85,
    "buys": 2,
    "sells": 2,
@@ -3889,7 +4001,7 @@
    "symbol": "AURA",
    "name": "no name",
    "mint": "9akwDEcazk2557iG1vNod2WQLH4ncA5FjMk6qxNrpump",
-   "age_s": 112,
+   "age_s": 146,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3907,7 +4019,7 @@
    "symbol": "QSHIB",
    "name": "Quantum Shib",
    "mint": "AHzXiUgFF9oU5HgbV3nbqk3etokxgx3n7rDrWHFvpump",
-   "age_s": 143,
+   "age_s": 177,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3925,7 +4037,7 @@
    "symbol": "Test1209",
    "name": "Test1209",
    "mint": "8yvXs8ipBHgZAgAaLYcMtWiXW32nNLVFjF4AXHj2pump",
-   "age_s": 145,
+   "age_s": 179,
    "sol_in": 0.06,
    "buys": 1,
    "sells": 2,
@@ -3938,42 +4050,6 @@
    "web": "https://www.tradingview.com/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "BPCATE",
-   "name": "Looksmax CATE",
-   "mint": "Gcgytra4nQNTWfnKU6izDMRJXBqYWp7oZUawRQ8hpump",
-   "age_s": 151,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "DogeAI",
-   "name": "DogeAI",
-   "mint": "HfHEhUnEFaLLUpRiZC53xHdnoiYiFULKFDwjJY7dpump",
-   "age_s": 160,
-   "sol_in": -0.45,
-   "buys": 3,
-   "sells": 2,
-   "rise_pct": -2.9,
-   "mcap_sol": 29.0,
-   "dev_pct": 3.4,
-   "big_sell": 2.35,
-   "x": "https://x.com/TeslaModelDoge/status/2128867154145554853?a=0UkOR9Cw-HpcvPvtfbs&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
   }
  ],
  "strategies": [
