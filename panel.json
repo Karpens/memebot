@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:00:37Z",
+ "updated": "2026-12-10T18:01:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 2554,
   "checked": 0,
   "filtered": 0,
-  "lines": 4423,
+  "lines": 4424,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796889600,
-   48.9
-  ],
   [
    1796889660,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796925581,
    48.9
+  ],
+  [
+   1796925641,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T17:08:12Z",
-   "time": "18:08:12",
-   "agent": "SCANNER",
-   "coin": "CAP",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1339 is not 30 + real SOL 0 (off +1309 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2605 odd readings from 444 coins tonight",
-   "n": 4224
-  },
   {
    "t": "2026-12-10T17:08:14Z",
    "time": "18:08:14",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
    "n": 4423
+  },
+  {
+   "t": "2026-12-10T18:01:09Z",
+   "time": "19:01:09",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 19 rejected (snipe not bought: only to size 9, mayhem mode 6, serial launcher 2)",
+   "n": 4424
   }
  ],
  "nights": [
@@ -4540,15 +4540,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 21,
-    "last_event_age_s": 0.6,
+    "events": 23,
+    "last_event_age_s": 11.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 141,
+    "events": 186,
     "last_event_age_s": 0.9,
     "errors": 0,
     "last_error": null
@@ -4556,8 +4556,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 12,
-    "last_event_age_s": 5.1,
+    "events": 13,
+    "last_event_age_s": 26.3,
     "errors": 1,
     "last_error": "tmpfiles.org: timeout after 2 s"
    }
@@ -4570,7 +4570,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.6,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 12,
   "odd_readings": 2761,
@@ -4621,23 +4621,59 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 188,
+   "sent": 223,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 188,
+   "sent": 223,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BoyChan",
+   "name": "BOYCHAN",
+   "mint": "DqaHR5V2xTw1dtb6vteqsLPV7S7NXAncYuoaY57tpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.4,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "NASDAQISTAN",
+   "name": "NASDAQISTAN",
+   "mint": "C5PE2WVuqzKQHcqPAXEVFwGKPhkEQxE75CWY7XkkQyso",
+   "age_s": 26,
+   "sol_in": -6.24,
+   "buys": 3,
+   "sells": 5,
+   "rise_pct": -30.9,
+   "mcap_sol": 29.3,
+   "dev_pct": 20.1,
+   "big_sell": 6.35,
+   "x": "https://x.com/_TJRTrades/status/2131086712617238675",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 2 more coins in 60 min",
+   "why": "serial launcher: 2 more coins in 60 min"
+  },
+  {
    "symbol": "Qallet",
    "name": "Qallet",
    "mint": "EAHJvXNZ4E7h3BydEdWiGSmuR36TV9KQdNKFAaJQpump",
-   "age_s": 5,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4655,7 +4691,7 @@
    "symbol": "KNIGHT",
    "name": "Sonic Knight",
    "mint": "Cwn788hkRT5Ssid4vf49DmBV6tcC8VV3mcrepH8KajJP",
-   "age_s": 24,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4673,12 +4709,12 @@
    "symbol": "WCC",
    "name": "World Chess",
    "mint": "Gjs2Ae63YQci2TGBgmZCFB41vDCnL2kNAs6EJPPV2KyL",
-   "age_s": 26,
-   "sol_in": 0.15,
-   "buys": 6,
-   "sells": 1,
-   "rise_pct": 1.0,
-   "mcap_sol": 28.2,
+   "age_s": 59,
+   "sol_in": 0.18,
+   "buys": 12,
+   "sells": 2,
+   "rise_pct": 1.2,
+   "mcap_sol": 28.3,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": false,
@@ -4691,7 +4727,7 @@
    "symbol": "SMOKEY",
    "name": "SMOKEY",
    "mint": "4rVaGsbM8CrfohBLwCoWeCview6z6uWBgnTErrs2vCHu",
-   "age_s": 32,
+   "age_s": 65,
    "sol_in": -6.82,
    "buys": 2,
    "sells": 4,
@@ -4709,7 +4745,7 @@
    "symbol": "CCR",
    "name": "Christmas Competition Runner",
    "mint": "BXyD5JLCpoD8XoevWkgqjcPaRFUosWWXE3eC8YSZpump",
-   "age_s": 39,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,12 +4763,12 @@
    "symbol": "SMOKEY",
    "name": "SMOKEY",
    "mint": "3PW2Hs4Buttnwbh5FoyACc1ZLV2j7xvTdoajiJJwodEz",
-   "age_s": 52,
-   "sol_in": 1.76,
-   "buys": 21,
-   "sells": 28,
-   "rise_pct": 9.8,
-   "mcap_sol": 46.5,
+   "age_s": 85,
+   "sol_in": -2.77,
+   "buys": 27,
+   "sells": 44,
+   "rise_pct": -14.5,
+   "mcap_sol": 36.3,
    "dev_pct": 20.1,
    "big_sell": 9.98,
    "x": "https://x.com/sentdefender/status/2131086461286146229",
@@ -4745,7 +4781,7 @@
    "symbol": "BRON",
    "name": "Bron Coin",
    "mint": "CtC4C2kjc2kQv2EuSnk4Sw6UbjZ4viPB8KKEdWjNpump",
-   "age_s": 57,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4799,7 @@
    "symbol": "HS",
    "name": "HOUSE",
    "mint": "HXCp46HNMdewxhyRZ5qkCb6PzHjcZPzdGQF2KHvpump",
-   "age_s": 63,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4817,7 @@
    "symbol": "STC",
    "name": "Suitcoin",
    "mint": "ADv5H9G6WMnY97P5jk11UhdoCTGvpoRC8QULVKoHHZtp",
-   "age_s": 67,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4835,7 @@
    "symbol": "DTC",
    "name": "Ditcoin",
    "mint": "D4p1y2i5HoScv7Rw4ck7N9dJqmPL58kNrVMdfV5Ypump",
-   "age_s": 86,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,7 +4853,7 @@
    "symbol": "?",
    "name": "",
    "mint": "4rXyKAMxN6ah7qb3BkrWNP44Wq2LmrVmzUjbanwbpump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4835,7 +4871,7 @@
    "symbol": "Quantdom",
    "name": "Quantum Protection Model",
    "mint": "ADA57Gme9CgRKJkLWFAmcfhSQX5raLTw7Qyk2avWpump",
-   "age_s": 130,
+   "age_s": 163,
    "sol_in": -0.83,
    "buys": 2,
    "sells": 2,
@@ -4853,7 +4889,7 @@
    "symbol": "life",
    "name": "someonetooktheirlifetoday",
    "mint": "CxP3x5synNtiaAkSpDZYsfZmy1tmsetMcChW7Ywcpump",
-   "age_s": 132,
+   "age_s": 165,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4871,7 +4907,7 @@
    "symbol": "SUITCOINERS",
    "name": "suitcoiners",
    "mint": "9KvEfbWMqKJv9pWgh6byDTWi7vfzyqeW16xc2Uw1qGug",
-   "age_s": 137,
+   "age_s": 170,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4889,12 +4925,12 @@
    "symbol": "OBSIDIAN",
    "name": "Obsidian",
    "mint": "2z6V5dFse311153n6rk6io7fhndcggQsvSeX1JCdpump",
-   "age_s": 138,
-   "sol_in": 21.68,
-   "buys": 25,
-   "sells": 30,
-   "rise_pct": 152.1,
-   "mcap_sol": 106.5,
+   "age_s": 171,
+   "sol_in": 22.42,
+   "buys": 29,
+   "sells": 34,
+   "rise_pct": 158.6,
+   "mcap_sol": 109.2,
    "dev_pct": 20.0,
    "big_sell": 2.68,
    "x": "https://x.com/obsidianbitcoin",
@@ -4907,7 +4943,7 @@
    "symbol": "LOLCOIN",
    "name": "Worlds First Memecoin",
    "mint": "ArriSKJjxj1n6beF98zhA3gzcriDUfXc4ckongTVpump",
-   "age_s": 139,
+   "age_s": 172,
    "sol_in": -2.96,
    "buys": 1,
    "sells": 8,
@@ -4925,7 +4961,7 @@
    "symbol": "S&P 500",
    "name": "Spongebob and Patrick 500",
    "mint": "8UF6PkeyC5Cfkh7oe7NXER8xQiWE6AJyYYgAhQoDpump",
-   "age_s": 146,
+   "age_s": 179,
    "sol_in": -1.68,
    "buys": 0,
    "sells": 1,
@@ -4938,24 +4974,6 @@
    "web": "https://x.com/igetsjiggy6767/status/2131076516289323109",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Suitcoiners",
-   "name": "The Suitcoiners",
-   "mint": "8qcZSehX8pgSasL6J2UfiUKshUrEdEYKwpm4uxvHTKxm",
-   "age_s": 149,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/Rob1Ham/status/2131086037334069573",
-   "tg": false,
-   "web": false,
-   "status": "rejected: odd curve reading: virtual SOL 0.006909 is not 30 + real SOL 0 (off -29.99 SOL)",
-   "why": "odd curve reading: virtual SOL 0.006909 is not 30 + real SOL 0 (off -29.99 SOL)"
   }
  ],
  "strategies": [
