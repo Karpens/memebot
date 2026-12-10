@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:02:18Z",
+ "updated": "2026-12-10T12:02:44Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1625,
+  "flagged": 1626,
   "checked": 0,
   "filtered": 0,
-  "lines": 2849,
+  "lines": 2851,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LOSS",
-   "why": "snipe",
-   "t": "2026-12-10T11:58:35Z"
-  },
   {
    "coin": "β",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Shitcoin",
    "why": "snipe",
    "t": "2026-12-10T12:02:17Z"
+  },
+  {
+   "coin": "Qualt",
+   "why": "snipe",
+   "t": "2026-12-10T12:02:28Z"
   }
  ],
  "curve": [
@@ -2478,24 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T11:08:44Z",
-   "time": "12:08:44",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 4.8 a minute · 0 watched · 18 rejected (mayhem mode 8, serial launcher 4, snipe not bought: only to size 4)",
-   "n": 2650
-  },
-  {
-   "t": "2026-12-10T11:08:56Z",
-   "time": "12:08:56",
-   "agent": "SCANNER",
-   "coin": "RELIGION",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 0.3 SOL in · +2% since the create · mcap 29 SOL",
-   "n": 2651
-  },
-  {
    "t": "2026-12-10T11:09:40Z",
    "time": "12:09:40",
    "agent": "SCANNER",
@@ -4276,6 +4258,24 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 0.8 SOL in · +5% since the create · mcap 34 SOL",
    "n": 2849
+  },
+  {
+   "t": "2026-12-10T12:02:19Z",
+   "time": "13:02:19",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 9 rejected (snipe not bought: only to size 5, serial launcher 2, mayhem mode 2)",
+   "n": 2850
+  },
+  {
+   "t": "2026-12-10T12:02:28Z",
+   "time": "13:02:28",
+   "agent": "SCANNER",
+   "coin": "Qualt",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.1 SOL in · +1% since the create · mcap 29 SOL",
+   "n": 2851
   }
  ],
  "nights": [
@@ -4543,15 +4543,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1728,
-    "last_event_age_s": 2.2,
+    "events": 1731,
+    "last_event_age_s": 3.0,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 38042,
+    "events": 38092,
     "last_event_age_s": 0.0,
     "errors": 0,
     "last_error": null
@@ -4559,8 +4559,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1263,
-    "last_event_age_s": 1.0,
+    "events": 1264,
+    "last_event_age_s": 16.1,
     "errors": 49,
     "last_error": "72.61.18.133:9502: timeout after 2 s"
    }
@@ -4575,7 +4575,7 @@
   "launch_to_entry_s": null,
   "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 7,
+  "followed": 8,
   "odd_readings": 1573,
   "odd_coins": 270
  },
@@ -4624,30 +4624,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20769,
+   "sent": 20797,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20774,
+   "sent": 20802,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "$JSON.",
+   "name": "JSON.",
+   "mint": "3xkEr9D5FaF1nZfdBkVxddRbA3THwxqfnr3JYwaDpump",
+   "age_s": 2,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.6,
+   "dev_pct": 1.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Qualt",
+   "name": "Qualt",
+   "mint": "7fXu7v4BhesEgpnTEBacNjDSjWtUHydTSocfBvSBpump",
+   "age_s": 16,
+   "sol_in": 0.1,
+   "buys": 2,
+   "sells": 1,
+   "rise_pct": 0.6,
+   "mcap_sol": 29.4,
+   "dev_pct": 2.2,
+   "big_sell": 0.03,
+   "x": "https://x.com/lj8253000325647/status/2130995852483432655",
+   "tg": false,
+   "web": "https://github.com/HerbertSim",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "Shitcoin",
    "name": "Shitcoin",
    "mint": "FcA52vTqU8J5Ym6d6Fm7KyQ5BeMLwbvXeLbuoJsfQbpQ",
-   "age_s": 2,
-   "sol_in": 0.75,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 4.7,
-   "mcap_sol": 33.9,
+   "age_s": 28,
+   "sol_in": -1.49,
+   "buys": 5,
+   "sells": 2,
+   "rise_pct": -9.0,
+   "mcap_sol": 29.4,
    "dev_pct": 7.5,
-   "big_sell": 0.05,
+   "big_sell": 2.38,
    "x": "https://x.com/fearonchain/status/2130301565512671533",
    "tg": false,
    "web": "https://bitcointalk.org/index.php?topic=5598829.0",
@@ -4658,14 +4694,14 @@
    "symbol": "quant",
    "name": "quant",
    "mint": "8N6mbBPVt4VaENzcG3rdBwaCgP7MQbSLksuLaxsspump",
-   "age_s": 16,
-   "sol_in": -1.79,
-   "buys": 4,
-   "sells": 8,
-   "rise_pct": -10.0,
-   "mcap_sol": 34.1,
+   "age_s": 42,
+   "sol_in": -4.13,
+   "buys": 6,
+   "sells": 12,
+   "rise_pct": -22.2,
+   "mcap_sol": 29.5,
    "dev_pct": 15.2,
-   "big_sell": 1.89,
+   "big_sell": 2.7,
    "x": "https://x.com/quantpfun/status/2130996435957010539",
    "tg": false,
    "web": false,
@@ -4676,12 +4712,12 @@
    "symbol": "thank",
    "name": "thank me later",
    "mint": "AiZ1E8D4cTjbhQM4EKCQZFA14WNbpB8oNs2EvD3ppump",
-   "age_s": 25,
-   "sol_in": 3.24,
-   "buys": 5,
-   "sells": 3,
-   "rise_pct": 22.7,
-   "mcap_sol": 34.4,
+   "age_s": 51,
+   "sol_in": 0.28,
+   "buys": 7,
+   "sells": 8,
+   "rise_pct": 1.9,
+   "mcap_sol": 28.6,
    "dev_pct": 0.2,
    "big_sell": 1.96,
    "x": "https://x.com/search?q=thank+me+later",
@@ -4694,7 +4730,7 @@
    "symbol": "Qualt",
    "name": "Qualt",
    "mint": "2vmaJYoiPUQmEdq1M33Cde2ZcqPJTbEJiTwjrjS2pump",
-   "age_s": 61,
+   "age_s": 87,
    "sol_in": -0.64,
    "buys": 3,
    "sells": 2,
@@ -4712,7 +4748,7 @@
    "symbol": "ORC4",
    "name": "SSRF Oracle t4",
    "mint": "2DAAKP2fcoyY1T1TkTbPdfj8o1jdTBVm7LXSbyXxDQQC",
-   "age_s": 98,
+   "age_s": 124,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4730,11 +4766,11 @@
    "symbol": "PROMISE",
    "name": "Pinky",
    "mint": "WsVMQS2QnUiMKUbL5BTaPwNCAjGH4J2ZaS2tms9F5Nf",
-   "age_s": 100,
-   "sol_in": -0.96,
+   "age_s": 126,
+   "sol_in": -0.97,
    "buys": 2,
-   "sells": 2,
-   "rise_pct": -6.1,
+   "sells": 3,
+   "rise_pct": -6.2,
    "mcap_sol": 28.0,
    "dev_pct": 3.5,
    "big_sell": 0.51,
@@ -4748,7 +4784,7 @@
    "symbol": "ARM",
    "name": "Animal Rights Matter",
    "mint": "ErmEx4wnXR2Dng6TNKYaypbZ2sWv8QxL2GwFuSk6pump",
-   "age_s": 102,
+   "age_s": 128,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4766,7 +4802,7 @@
    "symbol": "Dogfood",
    "name": "DogFood Coin",
    "mint": "2kYEqzcAAayZGFmoYJpSX8EZLQ3jPs5StD8RwKLAPQRN",
-   "age_s": 119,
+   "age_s": 145,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4784,7 +4820,7 @@
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "E4FNcnqbVgGX778KqisthF5RikE6VFt2JZGR5w77pump",
-   "age_s": 134,
+   "age_s": 160,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
