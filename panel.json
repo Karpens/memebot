@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:10:35Z",
+ "updated": "2026-12-10T18:11:08Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 2587,
+  "flagged": 2588,
   "checked": 0,
   "filtered": 0,
-  "lines": 4480,
+  "lines": 4482,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "PumpTube",
-   "why": "snipe",
-   "t": "2026-12-10T18:07:52Z"
-  },
   {
    "coin": "ishowspeed",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "Y",
    "why": "snipe",
    "t": "2026-12-10T18:10:12Z"
+  },
+  {
+   "coin": "MrBeast",
+   "why": "snipe",
+   "t": "2026-12-10T18:10:58Z"
   }
  ],
  "curve": [
-  [
-   1796890200,
-   48.9
-  ],
   [
    1796890260,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796926181,
    48.9
+  ],
+  [
+   1796926241,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T17:23:17Z",
-   "time": "18:23:17",
-   "agent": "SCANNER",
-   "coin": "Jiga",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 2.4 SOL in · +16% since the create · mcap 36 SOL",
-   "n": 4281
-  },
-  {
-   "t": "2026-12-10T17:23:22Z",
-   "time": "18:23:22",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.4 a minute · 0 watched · 19 rejected (serial launcher 8, mayhem mode 6, snipe not bought: only to size 5)",
-   "n": 4282
-  },
   {
    "t": "2026-12-10T17:23:33Z",
    "time": "18:23:33",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 9.2 a minute · 0 watched · 31 rejected (snipe not bought: only to size 11, serial launcher 10, mayhem mode 7)",
    "n": 4480
+  },
+  {
+   "t": "2026-12-10T18:10:58Z",
+   "time": "19:10:58",
+   "agent": "SCANNER",
+   "coin": "5",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.02355 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2776 odd readings from 480 coins tonight",
+   "n": 4481
+  },
+  {
+   "t": "2026-12-10T18:10:58Z",
+   "time": "19:10:58",
+   "agent": "SCANNER",
+   "coin": "MrBeast",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 9.8 SOL in · +76% since the create · mcap 49 SOL",
+   "n": 4482
   }
  ],
  "nights": [
@@ -4532,7 +4532,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 54 watched · ws off · odd curve readings 2775 (479 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 56 watched · ws off · odd curve readings 2776 (480 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4540,15 +4540,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 114,
-    "last_event_age_s": 1.8,
+    "events": 117,
+    "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 1405,
+    "events": 1447,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -4556,8 +4556,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 67,
-    "last_event_age_s": 22.1,
+    "events": 69,
+    "last_event_age_s": 7.3,
     "errors": 2,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4570,11 +4570,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 8.6,
+  "creates_per_min": 8.8,
   "watching": 0,
-  "followed": 18,
-  "odd_readings": 2775,
-  "odd_coins": 479
+  "followed": 15,
+  "odd_readings": 2776,
+  "odd_coins": 480
  },
  "learner": {
   "samples": 182,
@@ -4621,23 +4621,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 824,
+   "sent": 859,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 824,
+   "sent": 859,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "TICK",
+   "name": "alvintheTICKmunk",
+   "mint": "HEFBNeUSbtvXjadYCWXSC78LeTtXdv7HARLP1GLqpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "5",
+   "name": "5",
+   "mint": "9oRmEtVJUf5svY4bteXdCmiVai9jzDwQbUG4GHBJiRZs",
+   "age_s": 9,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/i/status/2131089286179303840",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 14 more coins in 60 min",
+   "why": "serial launcher: 14 more coins in 60 min"
+  },
+  {
+   "symbol": "MrBeast",
+   "name": "MrBeast",
+   "mint": "B2ztsGvgXrwh2BbPRaTpibXT9XYzNLxnU2x5UFfrpump",
+   "age_s": 10,
+   "sol_in": 10.11,
+   "buys": 6,
+   "sells": 0,
+   "rise_pct": 78.8,
+   "mcap_sol": 50.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/MrBeast",
+   "tg": false,
+   "web": "https://www.primevideo.com/detail/0F8CR7S83CZ72C99M2PCENII4H",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "sol",
    "name": "goku coin",
    "mint": "p7bhm9z5yETWtS9SgTg6j2ERW9vr911VcFJCwTxpump",
-   "age_s": 5,
+   "age_s": 38,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4655,7 +4709,7 @@
    "symbol": "Y",
    "name": "Y",
    "mint": "51QKHBpK8vtedhdpoSgjJLAQfDyLSfQ5PXZrbWAypump",
-   "age_s": 23,
+   "age_s": 56,
    "sol_in": 0.26,
    "buys": 2,
    "sells": 2,
@@ -4673,7 +4727,7 @@
    "symbol": "Satoshi",
    "name": "Len Sassaman and Hal Finney",
    "mint": "HVWZME8dbeKLEWVvUhuNzE5qvUidapaRJ6GAt4N66Jmm",
-   "age_s": 24,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,14 +4745,14 @@
    "symbol": "HO HO HOLD",
    "name": "HO HO HOLD",
    "mint": "pKeJs9zYXHA5dLe2MfS8fpNvWgNHaPNL9CW6Q5ppump",
-   "age_s": 26,
-   "sol_in": 10.8,
+   "age_s": 59,
+   "sol_in": 0.11,
    "buys": 9,
-   "sells": 0,
-   "rise_pct": 84.9,
-   "mcap_sol": 51.7,
+   "sells": 7,
+   "rise_pct": 0.7,
+   "mcap_sol": 28.2,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 10.26,
    "x": "https://x.com/HOHOHOLDD",
    "tg": "https://telegram.me/HOHOHOLDDD",
    "web": false,
@@ -4709,7 +4763,7 @@
    "symbol": "Satoshi",
    "name": "Hal Finney and Len Sassaman",
    "mint": "H6nvs6pKsKDsfhJWUxPJNiqEnuK2hqQA15EwRZ6norZP",
-   "age_s": 45,
+   "age_s": 78,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4781,7 @@
    "symbol": "?",
    "name": "",
    "mint": "FnrnZVJdswETdk8D7cm24n1CU873vRYFqjawUDzZmfun",
-   "age_s": 48,
+   "age_s": 81,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4745,7 +4799,7 @@
    "symbol": "Satoshi",
    "name": "We are Satoshi Nakamoto",
    "mint": "6An21g1sEzZA3HYRJPPUUhHBfcnFiHKYP5wu14XA9mKM",
-   "age_s": 57,
+   "age_s": 90,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4763,7 +4817,7 @@
    "symbol": "GROKDOG",
    "name": "AIGROKDOG",
    "mint": "AoDiJ6nEGDKYroYnrXZZguufvVuwTrMFL9NE2JB8pump",
-   "age_s": 61,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4781,7 +4835,7 @@
    "symbol": "USELESS",
    "name": "Useless Coin",
    "mint": "B89M2Yt3DoduZMV3hgkdQvYcHfihkCncTxw66DnBpump",
-   "age_s": 61,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4799,7 +4853,7 @@
    "symbol": "STATOSHIS",
    "name": "The Statoshis",
    "mint": "GQGGmMRfPsBV8U36zLvgzKZPDkkCC567Ynt24JGxicWD",
-   "age_s": 61,
+   "age_s": 94,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4817,14 +4871,14 @@
    "symbol": "$5",
    "name": "$5 CAN CHANGE YOUR LIFE",
    "mint": "9vnUGxknu3prt64xwJu54nzEbmLcVDHvwBpowmoSpump",
-   "age_s": 71,
-   "sol_in": 44.22,
+   "age_s": 104,
+   "sol_in": 0.28,
    "buys": 27,
-   "sells": 28,
-   "rise_pct": 447.1,
-   "mcap_sol": 185.3,
+   "sells": 33,
+   "rise_pct": 1.7,
+   "mcap_sol": 34.4,
    "dev_pct": 9.8,
-   "big_sell": 1.94,
+   "big_sell": 42.37,
    "x": "https://twitter.com/elonmusk/status/2131088587718525389",
    "tg": false,
    "web": false,
@@ -4835,7 +4889,7 @@
    "symbol": "SATWOSHI",
    "name": "Satwoshi Nakamoto",
    "mint": "Axa812kuRrarwaV94ACYaM84WSWiqcN241s7egVfiJow",
-   "age_s": 79,
+   "age_s": 112,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4853,7 +4907,7 @@
    "symbol": "Nakamotos",
    "name": "Satoshi Nakamotos",
    "mint": "AXgpV3Xxo1vQPNtXeNqKA5sJYpZ2btTwHH29SvJNcMpG",
-   "age_s": 86,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4871,7 +4925,7 @@
    "symbol": "STANLEY",
    "name": "STANLEY SQUARE PANTS",
    "mint": "E24WCsv9TsNrd8MLpovz3Qg1WqD96fRYVHtsqTzcpump",
-   "age_s": 90,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4889,7 +4943,7 @@
    "symbol": "LMAO",
    "name": "LMAO",
    "mint": "2CmrzwSMUqu1HQ5wx4cc8ZgpvdmJJQ6KiMc2XZbSpump",
-   "age_s": 111,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4907,7 +4961,7 @@
    "symbol": "GROKDOG",
    "name": "AIGROKDOG",
    "mint": "CmizJmqzXDUxGRU5gyG2yDDqXM4tTd84hKsXmC1Lpump",
-   "age_s": 111,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4925,7 +4979,7 @@
    "symbol": "AURA",
    "name": "The Aura Verse",
    "mint": "9BbWKD7YBe3fdtznjDU4pcz88n33wfcaZEdjXbyFjayr",
-   "age_s": 113,
+   "age_s": 146,
    "sol_in": -6.93,
    "buys": 2,
    "sells": 3,
@@ -4938,60 +4992,6 @@
    "web": false,
    "status": "rejected: serial launcher: 9 more coins in 60 min",
    "why": "serial launcher: 9 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "EEbKNNFVrPt6y7f56ncaMCKDDpSVMGiwZWVLVigpump",
-   "age_s": 122,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "sol",
-   "name": "goku coin",
-   "mint": "DCfbEzPmsf7wVW5XS6XJMWEX9oHwaEnqnZaG3EuZpump",
-   "age_s": 125,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "$5",
-   "name": "$5 CAN CHANGE YOUR LIFE",
-   "mint": "z7ycNQvtG5yYA8VH9WaDai2Vxz6pCFsE5os7VS17Ai2",
-   "age_s": 139,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://twitter.com/elonmusk/status/2131088587718525389",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 7 more coins in 60 min",
-   "why": "serial launcher: 7 more coins in 60 min"
   }
  ],
  "strategies": [
