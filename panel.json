@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:10:38Z",
+ "updated": "2026-12-10T12:11:10Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -24,7 +24,7 @@
   "flagged": 1642,
   "checked": 0,
   "filtered": 0,
-  "lines": 2878,
+  "lines": 2879,
   "last_rug": null
  },
  "flags": [
@@ -70,10 +70,6 @@
   }
  ],
  "curve": [
-  [
-   1796868660,
-   48.9
-  ],
   [
    1796868720,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796904600,
    48.9
+  ],
+  [
+   1796904660,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T11:17:50Z",
-   "time": "12:17:50",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 7 rejected (snipe not bought: only to size 5, no symbol or name 1, mayhem mode 1)",
-   "n": 2679
-  },
   {
    "t": "2026-12-10T11:17:54Z",
    "time": "12:17:54",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 10.0 SOL in · +77% since the create · mcap 50 SOL",
    "n": 2878
+  },
+  {
+   "t": "2026-12-10T12:10:50Z",
+   "time": "13:10:50",
+   "agent": "SCANNER",
+   "coin": "BTK",
+   "action": "odd",
+   "text": "odd curve reading: virtual SOL 0.006815 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1575 odd readings from 272 coins tonight",
+   "n": 2879
   }
  ],
  "nights": [
@@ -4535,7 +4535,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 37 watched · ws off · odd curve readings 1574 (271 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 36 watched · ws off · odd curve readings 1575 (272 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4543,15 +4543,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1769,
-    "last_event_age_s": 9.8,
+    "events": 1772,
+    "last_event_age_s": 3.3,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 38885,
+    "events": 38952,
     "last_event_age_s": 1.0,
     "errors": 0,
     "last_error": null
@@ -4559,8 +4559,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1288,
-    "last_event_age_s": 9.6,
+    "events": 1290,
+    "last_event_age_s": 20.1,
     "errors": 49,
     "last_error": "72.61.18.133:9502: timeout after 2 s"
    }
@@ -4573,11 +4573,11 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.6,
+  "creates_per_min": 5.0,
   "watching": 0,
-  "followed": 8,
-  "odd_readings": 1574,
-  "odd_coins": 271
+  "followed": 7,
+  "odd_readings": 1575,
+  "odd_coins": 272
  },
  "learner": {
   "samples": 182,
@@ -4624,30 +4624,84 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 21301,
+   "sent": 21335,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 21306,
+   "sent": 21340,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "DOOB",
+   "name": "DOOBIE",
+   "mint": "DceiZxVy68SmTsguNw3Bdj5iAtcNHV13atj4kTehpump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.6,
+   "dev_pct": 1.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Josie",
+   "name": "RIP Josie",
+   "mint": "6wtT85vJFxx38hgSwQRkWXpK7RP1536d3XAQQ5h7bKSJ",
+   "age_s": 20,
+   "sol_in": -4.06,
+   "buys": 5,
+   "sells": 4,
+   "rise_pct": -20.3,
+   "mcap_sol": 35.6,
+   "dev_pct": 22.4,
+   "big_sell": 3.7,
+   "x": "https://x.com/firstpost/status/2130998531200795111",
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 7 more coins in 60 min",
+   "why": "serial launcher: 7 more coins in 60 min"
+  },
+  {
+   "symbol": "BTK",
+   "name": "Bittokoin",
+   "mint": "H1WAXFpuvZ9HPms7DNZ9rpHgppbz6XdGdVX1yAp2qr4F",
+   "age_s": 20,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/ITWILLRUN/status/2130998644224463050",
+   "tg": false,
+   "web": "https://www.release.tdnet.info/inbs/140120261210594467.pdf",
+   "status": "rejected: serial launcher: 12 more coins in 60 min",
+   "why": "serial launcher: 12 more coins in 60 min"
+  },
+  {
    "symbol": "fomo",
    "name": "fomo",
    "mint": "9rVitVBSG9AVh5N3irss6himNtdvZuc7mRmF31Fapump",
-   "age_s": 9,
-   "sol_in": 10.19,
-   "buys": 3,
-   "sells": 0,
-   "rise_pct": 79.5,
-   "mcap_sol": 50.2,
+   "age_s": 41,
+   "sol_in": 9.98,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 77.6,
+   "mcap_sol": 49.7,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.25,
    "x": "https://x.com/fomo",
    "tg": false,
    "web": "https://fomo.family/",
@@ -4658,7 +4712,7 @@
    "symbol": "SOOTS",
    "name": "Suits",
    "mint": "5sivtWygzeWHZhvsNek59TvfLhFYpZu8E4zwD5G3pump",
-   "age_s": 17,
+   "age_s": 49,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4676,7 +4730,7 @@
    "symbol": "ORC9",
    "name": "SSRF Oracle t9",
    "mint": "4b3wsDoFHPfiZTQW5WPJrbJG1ZviGRXyebUe8kHBXnG8",
-   "age_s": 19,
+   "age_s": 51,
    "sol_in": 0.07,
    "buys": 1,
    "sells": 0,
@@ -4694,14 +4748,14 @@
    "symbol": "Quiz",
    "name": "Compatible quiz",
    "mint": "AauM4pGozHvyjb2gjpYUea9ReQX9oPJMTCVu5zthpump",
-   "age_s": 28,
-   "sol_in": 5.36,
+   "age_s": 60,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 2,
-   "rise_pct": 38.9,
-   "mcap_sol": 38.8,
+   "sells": 9,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.74,
+   "big_sell": 1.81,
    "x": "https://x.com/jastrup7/status/2130344176453636573?a=DDkFW1g4psIzfy6jYoI&s=20",
    "tg": false,
    "web": "https://compatiblequiz.com/",
@@ -4712,7 +4766,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "Cbp2thCWx6Cp44YLn5CatBouWP48zyc5pCfd9yeYpump",
-   "age_s": 66,
+   "age_s": 98,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4730,7 +4784,7 @@
    "symbol": "TRUMF",
    "name": "DONALD TRUMF",
    "mint": "26Tu1PH12fTSkHxK8BeJ3GGH5YFovUsMDsaVmg4Xpump",
-   "age_s": 89,
+   "age_s": 121,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4748,7 +4802,7 @@
    "symbol": "ViceVault",
    "name": "ViceVault",
    "mint": "DE9FfKGAdQYWLfmshiXo7MtFTGXFnS85mhW6iu5Wpump",
-   "age_s": 92,
+   "age_s": 124,
    "sol_in": 0.02,
    "buys": 3,
    "sells": 2,
@@ -4766,7 +4820,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "5mDS7BVw9xjotnezBdC3KwHupE7sA5usXajwhRn2pump",
-   "age_s": 126,
+   "age_s": 158,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4784,12 +4838,12 @@
    "symbol": "DEADCAT",
    "name": "Dead Cat Bounce",
    "mint": "9kgYGUUJtyKMCduTN3M4A1iXuxkuwZeDjrAggxj1pump",
-   "age_s": 128,
-   "sol_in": -4.86,
+   "age_s": 160,
+   "sol_in": -4.91,
    "buys": 13,
-   "sells": 37,
-   "rise_pct": -24.0,
-   "mcap_sol": 33.9,
+   "sells": 39,
+   "rise_pct": -24.2,
+   "mcap_sol": 33.8,
    "dev_pct": 22.4,
    "big_sell": 3.43,
    "x": "https://x.com/ZzzzzSol/status/2130998085241147833",
@@ -4802,7 +4856,7 @@
    "symbol": "2FRENS",
    "name": "2frens",
    "mint": "9gyaJhvLUo5xEDPYdVBxbkti2Snj86spzSzTKFqPYgNM",
-   "age_s": 131,
+   "age_s": 163,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4820,7 +4874,7 @@
    "symbol": "DOOB",
    "name": "DOOBIE",
    "mint": "GQ9Hm464FN7qcxWnp9aS5zk8dLC6fwoPX3ocqBrupump",
-   "age_s": 147,
+   "age_s": 179,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4833,60 +4887,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "$USA",
-   "name": "DONALD TRUMF",
-   "mint": "JDsbMzY8EWezzStxuKVP6EmpubRbBf5gWyCoa8ogpump",
-   "age_s": 167,
-   "sol_in": -0.4,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": -2.6,
-   "mcap_sol": 28.0,
-   "dev_pct": 1.4,
-   "big_sell": 0.4,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "EC",
-   "name": "Elliptic Curves",
-   "mint": "8ME4PuSK1x7Bce4D3KzUuTfepW5qZaeBc1ixGqPunJcU",
-   "age_s": 178,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/i/web/status/2130997857620783226",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 11 more coins in 60 min",
-   "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "HEATZ",
-   "name": "Heatz",
-   "mint": "BDDzWDpgbtREcBimLiWKvVH8gTxmLubcimA2jETbrWoh",
-   "age_s": 178,
-   "sol_in": 0.39,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": 2.6,
-   "mcap_sol": 29.2,
-   "dev_pct": 1.0,
-   "big_sell": 1.67,
-   "x": "https://x.com/HeatzFun",
-   "tg": false,
-   "web": "https://heatz.fun",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
