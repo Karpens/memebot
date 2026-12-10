@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:38:42Z",
+ "updated": "2026-12-10T10:39:14Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1425,
+  "flagged": 1426,
   "checked": 0,
   "filtered": 0,
-  "lines": 2524,
+  "lines": 2525,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "X2",
-   "why": "snipe",
-   "t": "2026-12-10T10:31:42Z"
-  },
   {
    "coin": "EDITS",
    "why": "snipe",
@@ -67,13 +62,14 @@
    "coin": "SEXTANTPAY",
    "why": "snipe",
    "t": "2026-12-10T10:36:19Z"
+  },
+  {
+   "coin": "ARROWSA",
+   "why": "snipe",
+   "t": "2026-12-10T10:38:48Z"
   }
  ],
  "curve": [
-  [
-   1796863140,
-   48.9
-  ],
   [
    1796863200,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796899080,
    48.9
+  ],
+  [
+   1796899140,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,15 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T09:32:58Z",
-   "time": "10:32:58",
-   "agent": "SCANNER",
-   "coin": "NVFILES",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 2.462 is not 30 + real SOL 0 (off -27.54 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1206 odd readings from 233 coins tonight",
-   "n": 2325
-  },
   {
    "t": "2026-12-10T09:33:04Z",
    "time": "10:33:04",
@@ -4276,6 +4267,15 @@
    "action": "scan",
    "text": "new pairs · 4.4 a minute · 0 watched · 13 rejected (mayhem mode 7, serial launcher 3, snipe not bought: only to size 1)",
    "n": 2524
+  },
+  {
+   "t": "2026-12-10T10:38:48Z",
+   "time": "11:38:48",
+   "agent": "SCANNER",
+   "coin": "ARROWSA",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.7 SOL in · +4% since the create · mcap 30 SOL",
+   "n": 2525
   }
  ],
  "nights": [
@@ -4534,7 +4534,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 1387 (245 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 29 watched · ws off · odd curve readings 1387 (245 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4542,24 +4542,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1291,
-    "last_event_age_s": 20.0,
+    "events": 1292,
+    "last_event_age_s": 26.3,
     "errors": 2,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 28050,
-    "last_event_age_s": 0.9,
+    "events": 28091,
+    "last_event_age_s": 3.9,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 966,
-    "last_event_age_s": 26.2,
+    "events": 967,
+    "last_event_age_s": 25.3,
     "errors": 31,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4572,7 +4572,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.2,
+  "creates_per_min": 4.0,
   "watching": 0,
   "followed": 5,
   "odd_readings": 1387,
@@ -4623,23 +4623,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15431,
+   "sent": 15465,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15436,
+   "sent": 15470,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "ARROWSA",
+   "name": "Which Direction",
+   "mint": "GUoZBgQvD1Fr641M7LSADmp77k7kedyQ6xfXenVKpump",
+   "age_s": 26,
+   "sol_in": 0.48,
+   "buys": 4,
+   "sells": 1,
+   "rise_pct": 3.2,
+   "mcap_sol": 30.1,
+   "dev_pct": 2.3,
+   "big_sell": 0.46,
+   "x": false,
+   "tg": false,
+   "web": "https://www.bbc.com/sport/football/articles/ck4gn85x1y39o?mint=",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "$JSON.",
    "name": "JSON.",
    "mint": "9YhJB8n1gF9TboaRwagW82kTiFXRb31rz3ujwu9wpump",
-   "age_s": 20,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4657,7 +4675,7 @@
    "symbol": "Eien",
    "name": "Justice for Eien",
    "mint": "eZwjvyrvsfXR9bkjgFWRmRiVNzubUJTrhgTosHpC7cP",
-   "age_s": 26,
+   "age_s": 58,
    "sol_in": -3.17,
    "buys": 2,
    "sells": 9,
@@ -4675,7 +4693,7 @@
    "symbol": "Gambling",
    "name": "Gambling",
    "mint": "43mGv4k1FD2CaqXSGq8UeTmMUfvsX942unUMhQippump",
-   "age_s": 51,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4693,7 +4711,7 @@
    "symbol": "Norway",
    "name": "Sweden",
    "mint": "JBZnDFADNYvubzPwYwpAZPQPWSnbEULVfZzwtrRtpump",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4711,7 +4729,7 @@
    "symbol": "SOOTS",
    "name": "Suits",
    "mint": "HJAi2DCvy8VyZWrwmFbPV9YooNR1EpaHnPPa9LbUpump",
-   "age_s": 79,
+   "age_s": 111,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4729,7 +4747,7 @@
    "symbol": "$JSON.",
    "name": "JSON.",
    "mint": "HVs88P7k3pYEEWQ7i6d2jBTVj3FBLedG8dAnW93opump",
-   "age_s": 90,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4747,7 +4765,7 @@
    "symbol": "RaghadAjro2u",
    "name": "Joined Pois Worldwide",
    "mint": "BDBaBt3TV8ApVE9aMhBLmqD8mq59BLCQwUd7DKayf12J",
-   "age_s": 93,
+   "age_s": 125,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4765,7 +4783,7 @@
    "symbol": "Toretto",
    "name": "Fast & Furious",
    "mint": "EUSRDfZyRzyMzvvsuh36QHYvvzVwdg2WpjzVjSciaxkw",
-   "age_s": 107,
+   "age_s": 139,
    "sol_in": -0.61,
    "buys": 11,
    "sells": 16,
@@ -4783,7 +4801,7 @@
    "symbol": "LostInSauc",
    "name": "LostInSauce",
    "mint": "9d8XfhVaZUkYFsXL24Gg51fhJ3vdGYdDgCrdDACSpump",
-   "age_s": 112,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4801,7 +4819,7 @@
    "symbol": "SEXTANTPAY",
    "name": "Sextantpay",
    "mint": "7hTMdQshpMkfwB8sbqVxSeWW1JGiUHrBRZHuhzrKpump",
-   "age_s": 143,
+   "age_s": 175,
    "sol_in": -0.37,
    "buys": 4,
    "sells": 7,
@@ -4819,7 +4837,7 @@
    "symbol": "Charger",
    "name": "Iraq",
    "mint": "CZer2CJd1GGJ5sggJsctwgm1gHRUVWVMNNnB5RfDpump",
-   "age_s": 146,
+   "age_s": 178,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4832,42 +4850,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "FsZ61DqK7wgHjm64tr4TdRTMiakK1kgPqqv9djcHpump",
-   "age_s": 167,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "Grok Bot",
-   "name": "Grok Bot",
-   "mint": "6xkaBs9BXzC9LoXcCCaGnY2Qk3JQQPHibWeMTwGWpump",
-   "age_s": 171,
-   "sol_in": 11.5,
-   "buys": 11,
-   "sells": 7,
-   "rise_pct": 91.4,
-   "mcap_sol": 53.5,
-   "dev_pct": 0.0,
-   "big_sell": 0.97,
-   "x": "https://x.com/bot",
-   "tg": false,
-   "web": "https://x.ai/bot",
-   "status": "rejected: serial launcher: 11 more coins in 60 min",
-   "why": "serial launcher: 11 more coins in 60 min"
   }
  ],
  "strategies": [
