@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:07:33Z",
+ "updated": "2026-12-10T13:08:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1752,
+  "flagged": 1754,
   "checked": 0,
   "filtered": 0,
-  "lines": 3087,
+  "lines": 3090,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "JASON",
-   "why": "snipe",
-   "t": "2026-12-10T13:03:07Z"
-  },
-  {
-   "coin": "XSS1",
-   "why": "snipe",
-   "t": "2026-12-10T13:03:16Z"
-  },
   {
    "coin": "DAO",
    "why": "snipe",
@@ -67,6 +57,16 @@
    "coin": "ALM",
    "why": "snipe",
    "t": "2026-12-10T13:07:27Z"
+  },
+  {
+   "coin": "MYQUANT",
+   "why": "snipe",
+   "t": "2026-12-10T13:07:35Z"
+  },
+  {
+   "coin": "KYC",
+   "why": "snipe",
+   "t": "2026-12-10T13:08:01Z"
   }
  ],
  "curve": [
@@ -2478,33 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T12:16:26Z",
-   "time": "13:16:26",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 10 rejected (serial launcher 3, snipe not bought: last min of th 3, mayhem mode 3)",
-   "n": 2888
-  },
-  {
-   "t": "2026-12-10T12:17:16Z",
-   "time": "13:17:16",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 2889
-  },
-  {
-   "t": "2026-12-10T12:17:17Z",
-   "time": "13:17:17",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 2890
-  },
-  {
    "t": "2026-12-10T12:17:33Z",
    "time": "13:17:33",
    "agent": "SCANNER",
@@ -4276,6 +4249,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.9 s after the create · 2.3 SOL in · +16% since the create · mcap 32 SOL",
    "n": 3087
+  },
+  {
+   "t": "2026-12-10T13:07:35Z",
+   "time": "14:07:35",
+   "agent": "SCANNER",
+   "coin": "MYQUANT",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 3088
+  },
+  {
+   "t": "2026-12-10T13:07:56Z",
+   "time": "14:07:56",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.2 a minute · 0 watched · 11 rejected (snipe not bought: only to size 7, mayhem mode 2, serial launcher 1)",
+   "n": 3089
+  },
+  {
+   "t": "2026-12-10T13:08:01Z",
+   "time": "14:08:01",
+   "agent": "SCANNER",
+   "coin": "KYC",
+   "action": "flag",
+   "text": "snipe · first reading 1.0 s after the create · 13.0 SOL in · +105% since the create · mcap 58 SOL",
+   "n": 3090
   }
  ],
  "nights": [
@@ -4532,7 +4532,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 1892 (298 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 1892 (298 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4540,15 +4540,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 225,
-    "last_event_age_s": 6.7,
+    "events": 228,
+    "last_event_age_s": 5.7,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5369,
+    "events": 5456,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -4556,8 +4556,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 174,
-    "last_event_age_s": 6.6,
+    "events": 176,
+    "last_event_age_s": 5.6,
     "errors": 11,
     "last_error": "72.61.18.133:9502: timeout after 2 s"
    }
@@ -4570,9 +4570,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.8,
+  "creates_per_min": 4.4,
   "watching": 0,
-  "followed": 9,
+  "followed": 8,
   "odd_readings": 1892,
   "odd_coins": 298
  },
@@ -4621,28 +4621,82 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3211,
+   "sent": 3246,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3211,
+   "sent": 3246,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "KYC",
+   "name": "Know Your Clanker",
+   "mint": "Bhx2gAgxa2AxNy583jfU4GfqZwWiv8usFe4MRMT2pump",
+   "age_s": 5,
+   "sol_in": 16.89,
+   "buys": 3,
+   "sells": 2,
+   "rise_pct": 143.8,
+   "mcap_sol": 68.6,
+   "dev_pct": 0.4,
+   "big_sell": 1.84,
+   "x": "https://x.com/lilbruhfish/status/2131013028313530591",
+   "tg": false,
+   "web": "https://axiom.trade/token/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn?chain=sol&chains=sol&pulseChains=sol&trackerChains=sol&discoverChains=sol",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "MYQUANT",
+   "name": "Kim Is My Quant",
+   "mint": "9azKuvuyAA6CzWa1t73MfPcMJzuyDv2PKkxmzdXspump",
+   "age_s": 31,
+   "sol_in": 0.01,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 0.1,
+   "mcap_sol": 28.5,
+   "dev_pct": 1.0,
+   "big_sell": 0.0,
+   "x": "https://x.com/Ministerr/status/2131008901504004456?s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "mint": "DWcbTZhSjzTTtmMswVrpeSMv9MVkNmwDJgnjF9ofpump",
+   "age_s": 32,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "ALM",
    "name": "Asian Lives Matter",
    "mint": "kH8WtRpQMJETMochPz4UcBV1ff66R5DTgPucVgYpump",
-   "age_s": 6,
-   "sol_in": 2.36,
-   "buys": 3,
+   "age_s": 39,
+   "sol_in": 2.42,
+   "buys": 5,
    "sells": 0,
-   "rise_pct": 16.3,
-   "mcap_sol": 32.5,
+   "rise_pct": 16.7,
+   "mcap_sol": 32.6,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/ALMCoinX",
@@ -4655,7 +4709,7 @@
    "symbol": "ALM",
    "name": "Asian Lives Matter",
    "mint": "c3UXopmP627gQLrqsDPKLLCiSmLjwoEW5ALiVkdpump",
-   "age_s": 24,
+   "age_s": 57,
    "sol_in": 2.4,
    "buys": 4,
    "sells": 0,
@@ -4673,7 +4727,7 @@
    "symbol": "PEPE",
    "name": "Pepe",
    "mint": "2cMV8H5QRf6f7Fv5xyraZPAzkYQ5Cjao7qPc6yrspump",
-   "age_s": 53,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4691,7 +4745,7 @@
    "symbol": "KYC",
    "name": "Know Your Cat",
    "mint": "3Qwv69FbbwCJRd751dN4ZK1saNeTfR2kMzh5fQTTgR1P",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4709,7 +4763,7 @@
    "symbol": "?",
    "name": "",
    "mint": "5oPgdr76Ri3ARoLG1bUtBwk34SGet4dT66QgnZHBpump",
-   "age_s": 89,
+   "age_s": 122,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4727,7 +4781,7 @@
    "symbol": "SANTAHAT",
    "name": "Santa Hat",
    "mint": "qs99XiLRc812EwKRheAAC8tXxLcAzenYT5XH6wMpump",
-   "age_s": 110,
+   "age_s": 143,
    "sol_in": 0.28,
    "buys": 11,
    "sells": 5,
@@ -4745,7 +4799,7 @@
    "symbol": "BOWL",
    "name": "Bowl Coin",
    "mint": "Dna2nTyufCrzQ31e53FJ3JLEp6mS1vNJCdrgz7z7pump",
-   "age_s": 120,
+   "age_s": 153,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 4,
@@ -4763,11 +4817,11 @@
    "symbol": "SANTAHAT",
    "name": "Santa Hat",
    "mint": "dYLCD8SLjw1kBUqR81yJosEDuoe9V9iD5eLKaoCpump",
-   "age_s": 142,
-   "sol_in": -1.96,
+   "age_s": 175,
+   "sol_in": -1.99,
    "buys": 5,
-   "sells": 4,
-   "rise_pct": -11.8,
+   "sells": 5,
+   "rise_pct": -12.0,
    "mcap_sol": 28.3,
    "dev_pct": 7.2,
    "big_sell": 2.27,
@@ -4776,60 +4830,6 @@
    "web": "https://youtu.be/f7aDZ2q0Pto",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Starknet",
-   "name": "Starknet",
-   "mint": "7Rka5CVTq5X5nV3B1SBB7V5jHo6menjmB6Xfec11pump",
-   "age_s": 147,
-   "sol_in": 73.17,
-   "buys": 52,
-   "sells": 12,
-   "rise_pct": 1082.6,
-   "mcap_sol": 330.6,
-   "dev_pct": 0.0,
-   "big_sell": 1.69,
-   "x": "https://x.com/Starknet",
-   "tg": false,
-   "web": "https://www.starknet.io/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "SANTAHAT",
-   "name": "Santa Hat",
-   "mint": "YeEx1ytsVunKjJbzAiev7sU5Btm6wB3YmYA3Sd8pump",
-   "age_s": 158,
-   "sol_in": 0.31,
-   "buys": 7,
-   "sells": 1,
-   "rise_pct": 1.9,
-   "mcap_sol": 32.7,
-   "dev_pct": 7.2,
-   "big_sell": 0.02,
-   "x": "https://x.com/zumpsol/status/2129988344851439644",
-   "tg": false,
-   "web": "https://youtu.be/f7aDZ2q0Pto",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "TWO",
-   "name": "TWO",
-   "mint": "7qTEdeXs2DZ4pUS6wedv1x5b4qJ3D4nuAZJsmRnjJMez",
-   "age_s": 166,
-   "sol_in": -2.15,
-   "buys": 6,
-   "sells": 13,
-   "rise_pct": -12.6,
-   "mcap_sol": 29.5,
-   "dev_pct": 9.6,
-   "big_sell": 2.28,
-   "x": "https://x.com/arlenellaban/status/2131012223313269128?a=Fyi-sMesIQ4MGxX0_uw&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 4 more coins in 60 min",
-   "why": "serial launcher: 4 more coins in 60 min"
   }
  ],
  "strategies": [
