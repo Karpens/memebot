@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:13:10Z",
+ "updated": "2026-12-10T04:13:44Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 786,
+  "flagged": 787,
   "checked": 0,
   "filtered": 0,
-  "lines": 1325,
+  "lines": 1326,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Supercoin",
-   "why": "snipe",
-   "t": "2026-12-10T04:06:29Z"
-  },
   {
    "coin": "QBTC",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "FILES",
    "why": "snipe",
    "t": "2026-12-10T04:12:58Z"
+  },
+  {
+   "coin": "Lean Proof",
+   "why": "snipe",
+   "t": "2026-12-10T04:13:19Z"
   }
  ],
  "curve": [
@@ -1333,15 +1333,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T03:13:13Z",
-   "time": "04:13:13",
-   "agent": "SCANNER",
-   "coin": "GTA6 Coin",
-   "action": "flag",
-   "text": "snipe · first reading 0.7 s after the create · 5.0 SOL in · +36% since the create · mcap 38 SOL",
-   "n": 1126
-  },
   {
    "t": "2026-12-10T03:13:26Z",
    "time": "04:13:26",
@@ -3132,6 +3123,15 @@
    "action": "scan",
    "text": "new pairs · 3.2 a minute · 0 watched · 9 rejected (snipe not bought: only to size 4, serial launcher 2, mayhem mode 2)",
    "n": 1325
+  },
+  {
+   "t": "2026-12-10T04:13:19Z",
+   "time": "05:13:19",
+   "agent": "SCANNER",
+   "coin": "Lean Proof",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 12.9 SOL in · +102% since the create · mcap 59 SOL",
+   "n": 1326
   }
  ],
  "nights": [
@@ -3394,7 +3394,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 27 watched · ws off · odd curve readings 715 (153 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 28 watched · ws off · odd curve readings 715 (153 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3402,24 +3402,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1718,
-    "last_event_age_s": 12.7,
+    "events": 1721,
+    "last_event_age_s": 9.3,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20569,
-    "last_event_age_s": 0.0,
+    "events": 20604,
+    "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 839,
-    "last_event_age_s": 12.5,
+    "events": 841,
+    "last_event_age_s": 17.7,
     "errors": 39,
     "last_error": "pump.fun: HTTP 403"
    }
@@ -3432,7 +3432,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.2,
+  "creates_per_min": 3.0,
   "watching": 0,
   "followed": 6,
   "odd_readings": 715,
@@ -3483,28 +3483,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12551,
+   "sent": 12588,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12551,
+   "sent": 12588,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PB003",
+   "name": "Probe Three",
+   "mint": "C6oaKJoBKZqHJTxSYkYmEShC9mywELovdcTGikZc4bBW",
+   "age_s": 18,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": "https://example.com",
+   "tg": "https://example.com",
+   "web": "https://example.org",
+   "status": "rejected: serial launcher: 3 more coins in 60 min",
+   "why": "serial launcher: 3 more coins in 60 min"
+  },
+  {
+   "symbol": "Lean Proof",
+   "name": "LP",
+   "mint": "2UrsrNGdGCq7v1D1uNNqMLmU9M58NWnZUULUj31Cpump",
+   "age_s": 25,
+   "sol_in": 8.62,
+   "buys": 6,
+   "sells": 7,
+   "rise_pct": 64.4,
+   "mcap_sol": 47.6,
+   "dev_pct": 1.9,
+   "big_sell": 3.0,
+   "x": "https://x.com/useleanproof/status/2130878403431596181",
+   "tg": false,
+   "web": "https://leanproof.lol",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "FILES",
    "name": "The Pump Files",
    "mint": "8uH3d6NeHPMkJK5xWPzc5DLE3rGVdhzaRNZCzUZBpump",
-   "age_s": 12,
-   "sol_in": 0.08,
+   "age_s": 46,
+   "sol_in": 0.07,
    "buys": 3,
-   "sells": 2,
-   "rise_pct": 0.5,
-   "mcap_sol": 34.2,
+   "sells": 3,
+   "rise_pct": 0.4,
+   "mcap_sol": 34.1,
    "dev_pct": 10.0,
    "big_sell": 0.29,
    "x": "https://x.com/pumpfilesvault",
@@ -3517,7 +3553,7 @@
    "symbol": "FDIT",
    "name": "FDIT",
    "mint": "BBTFDuQnCVrpYkJMuanNj7pntTSXHc1AYsmnoE8Gpump",
-   "age_s": 68,
+   "age_s": 102,
    "sol_in": -0.2,
    "buys": 2,
    "sells": 14,
@@ -3535,7 +3571,7 @@
    "symbol": "COMMENTS",
    "name": "Nuclear war is bad for puppies",
    "mint": "FKwTmCLuT86rzJaRBvF56ubuGRZ4HZKz2kAmAu5jpump",
-   "age_s": 69,
+   "age_s": 103,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3553,7 +3589,7 @@
    "symbol": "PBCTL",
    "name": "Probe Control",
    "mint": "GfoT2WYRihrqN8pf5F51th1enaPo3G2HkdRDeBp4vYJx",
-   "age_s": 70,
+   "age_s": 104,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3571,7 +3607,7 @@
    "symbol": "VIEWBAG",
    "name": "ViewBag",
    "mint": "ERH4Y3wRXVqRtgVqsJVn4S4G4LgQy2s6GmaiqBwupump",
-   "age_s": 76,
+   "age_s": 110,
    "sol_in": 2.49,
    "buys": 3,
    "sells": 11,
@@ -3589,7 +3625,7 @@
    "symbol": "DRFR",
    "name": "jackie boy heck yea",
    "mint": "JDPXUAhGi7BkWK8WgVDSrNEnuyey1mLsqPZZVMedpump",
-   "age_s": 110,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3602,60 +3638,6 @@
    "web": false,
    "status": "rejected: mayhem mode",
    "why": "mayhem mode"
-  },
-  {
-   "symbol": "JOE",
-   "name": "The Real Killer",
-   "mint": "3d5BmvsfNdZ1aD5g7Txv89tJAVQubxx6vNkfz2hPpump",
-   "age_s": 150,
-   "sol_in": -0.14,
-   "buys": 4,
-   "sells": 4,
-   "rise_pct": -0.9,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.5,
-   "big_sell": 0.88,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 5 more coins in 60 min",
-   "why": "serial launcher: 5 more coins in 60 min"
-  },
-  {
-   "symbol": "Starknet",
-   "name": "Starknet",
-   "mint": "GC8HFFLxDfLRNAA1sbog2Utuw3goMrFdDEWEPVZ2pump",
-   "age_s": 166,
-   "sol_in": 72.66,
-   "buys": 65,
-   "sells": 15,
-   "rise_pct": 1071.0,
-   "mcap_sol": 327.4,
-   "dev_pct": 0.0,
-   "big_sell": 1.32,
-   "x": "https://x.com/Starknet",
-   "tg": false,
-   "web": "https://starknet.io/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "KILN",
-   "name": "Kiln Grid",
-   "mint": "6jURG4FBP9iFcfKPgBtHdRVEmnPNxwr8NooV4ULXZ1rk",
-   "age_s": 173,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.4,
-   "dev_pct": 2.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no bonding curve key",
-   "why": "no bonding curve key"
   }
  ],
  "strategies": [
