@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:04:07Z",
+ "updated": "2026-12-10T09:04:36Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 1249,
+  "flagged": 1250,
   "checked": 0,
   "filtered": 0,
-  "lines": 2218,
+  "lines": 2219,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CAT",
-   "why": "snipe",
-   "t": "2026-12-10T08:59:38Z"
-  },
   {
    "coin": "Horsefart",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "BaroniaFun",
    "why": "snipe",
    "t": "2026-12-10T09:04:01Z"
+  },
+  {
+   "coin": "Hanko",
+   "why": "snipe",
+   "t": "2026-12-10T09:04:36Z"
   }
  ],
  "curve": [
@@ -2478,15 +2478,6 @@
  "trades": [],
  "log": [
   {
-   "t": "2026-12-10T07:57:11Z",
-   "time": "08:57:11",
-   "agent": "SCANNER",
-   "coin": "MAGNUS",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.0239 is not 30 + real SOL 0 (off -29.98 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 1079 odd readings from 207 coins tonight",
-   "n": 2019
-  },
-  {
    "t": "2026-12-10T07:58:03Z",
    "time": "08:58:03",
    "agent": "SCANNER",
@@ -4276,6 +4267,15 @@
    "action": "flag",
    "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
    "n": 2218
+  },
+  {
+   "t": "2026-12-10T09:04:36Z",
+   "time": "10:04:36",
+   "agent": "SCANNER",
+   "coin": "Hanko",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 0.4 SOL in · +3% since the create · mcap 31 SOL",
+   "n": 2219
   }
  ],
  "nights": [
@@ -4542,15 +4542,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 730,
-    "last_event_age_s": 6.2,
+    "events": 732,
+    "last_event_age_s": 0.6,
     "errors": 1,
     "last_error": "silent for 90 s · reconnecting"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 16411,
+    "events": 16470,
     "last_event_age_s": 0.2,
     "errors": 0,
     "last_error": null
@@ -4558,8 +4558,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 514,
-    "last_event_age_s": 5.0,
+    "events": 515,
+    "last_event_age_s": 0.5,
     "errors": 20,
     "last_error": "gateway.irys.xyz: timeout after 2 s"
    }
@@ -4572,7 +4572,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 2.4,
+  "creates_per_min": 2.6,
   "watching": 0,
   "followed": 5,
   "odd_readings": 1203,
@@ -4623,30 +4623,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 9392,
+   "sent": 9423,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 9397,
+   "sent": 9428,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
-   "symbol": "BaroniaFun",
-   "name": "BaroniaFun",
-   "mint": "DJf57tX1FPEx5tYgBVRyYGuth1iu8wRd5qQeEiRSpump",
-   "age_s": 6,
+   "symbol": "Hanko",
+   "name": "Hanko",
+   "mint": "7jv3f5JPSoDkzt76pDaYLHR1PhNGESN8Fk65aZGfpump",
+   "age_s": 0,
+   "sol_in": 0.44,
+   "buys": 1,
+   "sells": 0,
+   "rise_pct": 2.8,
+   "mcap_sol": 31.1,
+   "dev_pct": 4.1,
+   "big_sell": 0.0,
+   "x": "https://x.com/hankobankxyz",
+   "tg": false,
+   "web": "https://hakobank.xyz",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "QEPE",
+   "name": "Quantum Pepe",
+   "mint": "BB2cuCYQtvDA8VgPNAPmV94h7yBkfvVgjPbREADxpump",
+   "age_s": 18,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
    "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
+   "mcap_sol": 28.9,
+   "dev_pct": 1.7,
    "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "BaroniaFun",
+   "name": "BaroniaFun",
+   "mint": "DJf57tX1FPEx5tYgBVRyYGuth1iu8wRd5qQeEiRSpump",
+   "age_s": 35,
+   "sol_in": 0.09,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 0.6,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.0,
+   "big_sell": 0.02,
    "x": "https://x.com/PlayBaronia",
    "tg": false,
    "web": "https://baronia.fun/",
@@ -4657,7 +4693,7 @@
    "symbol": "QUAT",
    "name": "solQuanta",
    "mint": "CxR16Q7HcSznzw7YDAayk7ZZfcZqxkkPhh9a83WNpump",
-   "age_s": 23,
+   "age_s": 52,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -4675,7 +4711,7 @@
    "symbol": "NBDC2B",
    "name": "1.5810 1.2992 3.1894 -2.1711",
    "mint": "7i6GUzKZwzBVKWwbjtJZG8r6aPsV2U5oBN6rBUWRKaG1",
-   "age_s": 43,
+   "age_s": 72,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4693,7 +4729,7 @@
    "symbol": "QEPE",
    "name": "Quantum Pepe",
    "mint": "H4y5pYPGMM9881yjd13rNL28zDSaPcBYKfdYViJSpump",
-   "age_s": 126,
+   "age_s": 155,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4711,7 +4747,7 @@
    "symbol": "TTS",
    "name": "talk to strangers",
    "mint": "BGUh8UGVX15No6JvfgqoboygtsDkUkmfu5522osqpump",
-   "age_s": 135,
+   "age_s": 164,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -4724,24 +4760,6 @@
    "web": "https://talktostrangers.fun/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "MAXXINU",
-   "name": "Maxxinu",
-   "mint": "ByEWrsxkKmx6dtLBKbvivoBEaCZ8yJuf6YyXLJRApump",
-   "age_s": 171,
-   "sol_in": -0.02,
-   "buys": 2,
-   "sells": 5,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.49,
-   "x": "https://x.com/MaxxinuMeme/status/2130950879641821185?a=qwIRokYcorgHzo2SOLk&s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
   }
  ],
  "strategies": [
