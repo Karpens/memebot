@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:47:14Z",
+ "updated": "2026-12-10T16:47:52Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,23 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 2393,
+  "flagged": 2395,
   "checked": 0,
   "filtered": 0,
-  "lines": 4142,
+  "lines": 4144,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "LOLLIPOP",
-   "why": "snipe",
-   "t": "2026-12-10T16:43:17Z"
-  },
-  {
-   "coin": "KAKA",
-   "why": "snipe",
-   "t": "2026-12-10T16:44:28Z"
-  },
   {
    "coin": "GMAS",
    "why": "snipe",
@@ -67,13 +57,19 @@
    "coin": "ITL",
    "why": "snipe",
    "t": "2026-12-10T16:46:28Z"
+  },
+  {
+   "coin": "TOYCOIN",
+   "why": "snipe",
+   "t": "2026-12-10T16:47:47Z"
+  },
+  {
+   "coin": "QOOP",
+   "why": "snipe",
+   "t": "2026-12-10T16:47:50Z"
   }
  ],
  "curve": [
-  [
-   1796885220,
-   48.9
-  ],
   [
    1796885280,
    48.9
@@ -2469,6 +2465,10 @@
   [
    1796921176,
    48.9
+  ],
+  [
+   1796921236,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -2477,24 +2477,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T16:05:23Z",
-   "time": "17:05:23",
-   "agent": "SCANNER",
-   "coin": "8urpin",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 1577 is not 30 + real SOL 0.009541 (off +1547 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 2539 odd readings from 403 coins tonight",
-   "n": 3943
-  },
-  {
-   "t": "2026-12-10T16:05:28Z",
-   "time": "17:05:28",
-   "agent": "SCANNER",
-   "coin": "QSNAKE",
-   "action": "flag",
-   "text": "snipe · first reading 1.0 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 3944
-  },
   {
    "t": "2026-12-10T16:05:33Z",
    "time": "17:05:33",
@@ -4276,6 +4258,24 @@
    "action": "scan",
    "text": "new pairs · 18.2 a minute · 0 watched · 47 rejected (serial launcher 37, mayhem mode 7, snipe not bought: only to size 3)",
    "n": 4142
+  },
+  {
+   "t": "2026-12-10T16:47:47Z",
+   "time": "17:47:47",
+   "agent": "SCANNER",
+   "coin": "TOYCOIN",
+   "action": "flag",
+   "text": "snipe · first reading 0.6 s after the create · 0.0 SOL in · +0% since the create · mcap 31 SOL",
+   "n": 4143
+  },
+  {
+   "t": "2026-12-10T16:47:50Z",
+   "time": "17:47:50",
+   "agent": "SCANNER",
+   "coin": "QOOP",
+   "action": "flag",
+   "text": "snipe · first reading 0.7 s after the create · 0.6 SOL in · +4% since the create · mcap 31 SOL",
+   "n": 4144
   }
  ],
  "nights": [
@@ -4535,7 +4535,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 88 watched · ws off · odd curve readings 2601 (440 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 85 watched · ws off · odd curve readings 2601 (440 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -4543,26 +4543,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2624,
-    "last_event_age_s": 27.3,
+    "events": 2627,
+    "last_event_age_s": 2.7,
     "errors": 2,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 34341,
+    "events": 34409,
     "last_event_age_s": 0.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 1633,
-    "last_event_age_s": 36.8,
-    "errors": 113,
-    "last_error": "ipfs.io: HTTP 403"
+    "connected": false,
+    "events": 1636,
+    "last_event_age_s": 0.7,
+    "errors": 114,
+    "last_error": "xgqigphrzeycycnjqwfu.supabase.co: timeout after 2 s"
    }
   ],
   "strategies": [
@@ -4573,7 +4573,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 17.8,
+  "creates_per_min": 18.0,
   "watching": 0,
   "followed": 40,
   "odd_readings": 2601,
@@ -4624,23 +4624,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 17240,
+   "sent": 17280,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 17240,
+   "sent": 17280,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "QOOP",
+   "name": "qoop",
+   "mint": "EE7acnDAaBmaP9kyHvotz2orqwj4nNr9xwhpckXMqoop",
+   "age_s": 2,
+   "sol_in": 0.54,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": 3.5,
+   "mcap_sol": 31.3,
+   "dev_pct": 4.1,
+   "big_sell": 0.03,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "TOYCOIN",
+   "name": "Toycoin",
+   "mint": "HQL1UkvZ54Php35WAxkgLU7sFfHffBunZYv3A6kpump",
+   "age_s": 5,
+   "sol_in": -1.66,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -10.2,
+   "mcap_sol": 28.0,
+   "dev_pct": 5.7,
+   "big_sell": 1.68,
+   "x": "https://x.com/GothGirlSophia/status/2131068027483386097",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "STARSHIP",
+   "name": "STARSHIP",
+   "mint": "PMk1sZmmdMdY8bhhD4YxpFTS73Ec3ZV2K9Vw5e8pump",
+   "age_s": 28,
+   "sol_in": -0.0,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": -0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.0,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: serial launcher: 73 more coins in 60 min",
+   "why": "serial launcher: 73 more coins in 60 min"
+  },
+  {
    "symbol": "nahuj",
    "name": "nx",
    "mint": "21AAAmSiZT8Gn22QsGYyQG7JnPeig7HRmA8akP88pump",
-   "age_s": 27,
+   "age_s": 65,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4658,7 +4712,7 @@
    "symbol": "SF COIN",
    "name": "six feet",
    "mint": "GqfUujTCDZo3q6SYAQ2WpLanD4dyJdf6tCHwAFHfpump",
-   "age_s": 36,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4676,7 +4730,7 @@
    "symbol": "Geekedward",
    "name": "Geeked Squidward",
    "mint": "NqqsjB8MeuhT57EWooNSUiR1x6FSYptityz1pdVpump",
-   "age_s": 43,
+   "age_s": 81,
    "sol_in": -3.08,
    "buys": 4,
    "sells": 6,
@@ -4694,7 +4748,7 @@
    "symbol": "ITL",
    "name": "INTER TALENT LLOYD- ITL",
    "mint": "8kDzockpNi8CD9eB516BBhsrtYHFPAaVRwi8WPFkpump",
-   "age_s": 46,
+   "age_s": 84,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4712,7 +4766,7 @@
    "symbol": "Babybit",
    "name": "Babybit",
    "mint": "QzobBB5hfWrzmVe4QuMF4ff4YmJEdnUWSwpG8zkpump",
-   "age_s": 50,
+   "age_s": 88,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4730,14 +4784,14 @@
    "symbol": "GHZ",
    "name": "Green Hill Zone",
    "mint": "3siC3jLBkSCz7Moa3Cm6goe3CSR379XnuTXup1Qxpump",
-   "age_s": 52,
-   "sol_in": 0.99,
+   "age_s": 90,
+   "sol_in": 0.0,
    "buys": 1,
-   "sells": 0,
-   "rise_pct": 6.7,
-   "mcap_sol": 29.8,
+   "sells": 1,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
    "dev_pct": 0.0,
-   "big_sell": 0.0,
+   "big_sell": 0.99,
    "x": "https://x.com/Dexerto/status/2131041256641896938",
    "tg": false,
    "web": false,
@@ -4748,7 +4802,7 @@
    "symbol": "SOLQUEEN",
    "name": "Solana Queen",
    "mint": "8jPR4zmcwP6Aky21BwgXpe7yzs66rztXES6ZcY89pump",
-   "age_s": 58,
+   "age_s": 96,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4766,7 +4820,7 @@
    "symbol": "CCR",
    "name": "Christmas Competition Runner",
    "mint": "HRgWiqyHskEmBYAAPPCoHBtXjhH8BH9tBf8JaVSCpump",
-   "age_s": 67,
+   "age_s": 105,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4784,7 +4838,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "5yxfW9iFh1rC8pmoJiCeq4iBmBqGLQex2cAYgEV4tYpQ",
-   "age_s": 68,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4802,7 +4856,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "Fa6m6idbEnFrr28d3MXG7QAvTk8VytYiPMyaCzcDhYTr",
-   "age_s": 68,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4820,7 +4874,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "AnXWT1MF5kvaTWxDU2SqyE9kvEciU5FUgkvraMsa82NJ",
-   "age_s": 68,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4838,7 +4892,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "8Nji5rVjnUprSchvmTTbGEb5EiT24bbXMXWupq3jHiyy",
-   "age_s": 68,
+   "age_s": 106,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4856,7 +4910,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "4b87eEkFeUjMvW2wLCm5Kp8jD9uiFxBRuMvJP6v8F9VV",
-   "age_s": 69,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4874,7 +4928,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "CG4foyDebut3LQLawhMBjrSJNhgCXfjfKv2Znd5VkSKQ",
-   "age_s": 69,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4892,7 +4946,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "RdfvnDiZHussReTp4FCiosZHeJ5P8YeqNR4B7k3B2Va",
-   "age_s": 69,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4910,7 +4964,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "KYyzDKJGm6LFftHBirJhtNsG38g1MVUimbzoMPPmVmr",
-   "age_s": 69,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4928,7 +4982,7 @@
    "symbol": "PLS LOOK!!",
    "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
    "mint": "BiCrFV4zqrmUCigWGo4hkicdoDejWTTKoYErQhu6awrk",
-   "age_s": 69,
+   "age_s": 107,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4941,60 +4995,6 @@
    "web": false,
    "status": "rejected: serial launcher: 131 more coins in 60 min",
    "why": "serial launcher: 131 more coins in 60 min"
-  },
-  {
-   "symbol": "PLS LOOK!!",
-   "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
-   "mint": "3zzEPfpdYJnFXstHSgoquc1MDEZz7zCRggsdQkP32aRy",
-   "age_s": 69,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/carrypools/status/2131063419642028285?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 130 more coins in 60 min",
-   "why": "serial launcher: 130 more coins in 60 min"
-  },
-  {
-   "symbol": "HTTYD2",
-   "name": "Dragon Season 2",
-   "mint": "GfRKcww5GwQ4eaUkeXAoA3s5wSvNuUVuMVgsKBh4w1y9",
-   "age_s": 81,
-   "sol_in": 0.0,
-   "buys": 2,
-   "sells": 1,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.2,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "PLS LOOK!!",
-   "name": "LOOK VIDEO XSTOCKS IN DMS!!!!!!",
-   "mint": "4P7cFdQ6zJd7QqRnHBo4CD9pwrsynKvG8JyyszpruX6d",
-   "age_s": 81,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/carrypools/status/2131063419642028285?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 129 more coins in 60 min",
-   "why": "serial launcher: 129 more coins in 60 min"
   }
  ],
  "strategies": [
