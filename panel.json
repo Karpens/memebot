@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T01:10:56Z",
+ "updated": "2026-12-10T01:11:30Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-09T23:00:00Z",
   "scans": 0,
-  "flagged": 377,
+  "flagged": 378,
   "checked": 0,
   "filtered": 0,
-  "lines": 632,
+  "lines": 634,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "WILDFIRE",
-   "why": "snipe",
-   "t": "2026-12-10T01:06:50Z"
-  },
   {
    "coin": "CRYM",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "primes",
    "why": "snipe",
    "t": "2026-12-10T01:10:23Z"
+  },
+  {
+   "coin": "BTC",
+   "why": "snipe",
+   "t": "2026-12-10T01:11:05Z"
   }
  ],
  "curve": [
@@ -593,6 +593,10 @@
   [
    1796865000,
    48.9
+  ],
+  [
+   1796865060,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -601,24 +605,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-10T00:23:11Z",
-   "time": "01:23:11",
-   "agent": "SCANNER",
-   "coin": "Uncrackable",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006556 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 276 odd readings from 53 coins tonight",
-   "n": 433
-  },
-  {
-   "t": "2026-12-10T00:23:18Z",
-   "time": "01:23:18",
-   "agent": "SCANNER",
-   "coin": "SHRINCS",
-   "action": "flag",
-   "text": "snipe · first reading 0.6 s after the create · 11.7 SOL in · +91% since the create · mcap 56 SOL",
-   "n": 434
-  },
   {
    "t": "2026-12-10T00:23:35Z",
    "time": "01:23:35",
@@ -2400,6 +2386,24 @@
    "action": "flag",
    "text": "snipe · first reading 0.4 s after the create · 1.8 SOL in · +12% since the create · mcap 32 SOL",
    "n": 632
+  },
+  {
+   "t": "2026-12-10T01:11:05Z",
+   "time": "02:11:05",
+   "agent": "SCANNER",
+   "coin": "BTC",
+   "action": "flag",
+   "text": "snipe · first reading 0.4 s after the create · 0.0 SOL in · +0% since the create · mcap 30 SOL",
+   "n": 633
+  },
+  {
+   "t": "2026-12-10T01:11:14Z",
+   "time": "02:11:14",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 6.2 a minute · 0 watched · 18 rejected (serial launcher 7, snipe not bought: only to size 5, mayhem mode 3)",
+   "n": 634
   }
  ],
  "nights": [
@@ -2666,15 +2670,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 106,
-    "last_event_age_s": 1.6,
+    "events": 107,
+    "last_event_age_s": 25.1,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 946,
+    "events": 1024,
     "last_event_age_s": 0.7,
     "errors": 0,
     "last_error": null
@@ -2682,8 +2686,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 67,
-    "last_event_age_s": 32.9,
+    "events": 68,
+    "last_event_age_s": 25.0,
     "errors": 9,
     "last_error": "ipfs.io: HTTP 403"
    }
@@ -2696,7 +2700,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 6.0,
+  "creates_per_min": 5.8,
   "watching": 0,
   "followed": 11,
   "odd_readings": 408,
@@ -2747,23 +2751,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 915,
+   "sent": 951,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 915,
+   "sent": 951,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BTC",
+   "name": "bitcoin",
+   "mint": "9HcmxpueZykVADkzvhqYceJZRPXVQNnCP85Ea1v8pump",
+   "age_s": 25,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 29.8,
+   "dev_pct": 3.4,
+   "big_sell": 0.0,
+   "x": "https://x.com/WhaleScan/status/2130690808437236054?a=nQ_usJjoErl0k-HsvAg&s=20",
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "ZOLANA",
    "name": "Zolana",
    "mint": "H4K66ykQvw9wLAYSMyYb3XHitZjfZKtjJdSd3bPiWuQH",
-   "age_s": 23,
+   "age_s": 57,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2781,12 +2803,12 @@
    "symbol": "primes",
    "name": "primes",
    "mint": "5Woxx3ynSbdxjhudem9tssuQLR6Yu6DMrFTj6JSupump",
-   "age_s": 33,
-   "sol_in": 31.55,
-   "buys": 11,
-   "sells": 10,
-   "rise_pct": 316.9,
-   "mcap_sol": 118.8,
+   "age_s": 67,
+   "sol_in": 39.7,
+   "buys": 24,
+   "sells": 24,
+   "rise_pct": 434.1,
+   "mcap_sol": 152.1,
    "dev_pct": 1.0,
    "big_sell": 3.26,
    "x": "https://x.com/primes_run/status/2130829303751311684",
@@ -2799,7 +2821,7 @@
    "symbol": "SCHNAPPY",
    "name": "Schnappy Coin",
    "mint": "8r44eQ4AbY2p1XUMDSBACS9Sprb9EnThpXRZusP8pump",
-   "age_s": 40,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2817,7 +2839,7 @@
    "symbol": "QPEPE SHRINCS",
    "name": "HELLO1?!?! ON SHRINCS!!!",
    "mint": "7pd17ss21XJP1JmRa1yVGMEQqeHK4Qxt9JXE7BbRpump",
-   "age_s": 48,
+   "age_s": 82,
    "sol_in": 0.02,
    "buys": 1,
    "sells": 0,
@@ -2835,7 +2857,7 @@
    "symbol": "?",
    "name": "",
    "mint": "7C21ModmgcoyBJ5eZPpEvHT8LAu9YU8a1ZS1woMnorth",
-   "age_s": 51,
+   "age_s": 85,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2853,7 +2875,7 @@
    "symbol": "QPEPE SHRINCS",
    "name": "HELLO1?!?! ON SHRINCS!!!",
    "mint": "7pGXDwo5gYAroxxaqxZdxuorEmiNZwNy8yD3wcUhpump",
-   "age_s": 80,
+   "age_s": 114,
    "sol_in": 0.04,
    "buys": 3,
    "sells": 1,
@@ -2871,7 +2893,7 @@
    "symbol": "SCHNAPPY",
    "name": "Schnappy Coin",
    "mint": "hRtBeq3EfjqmKjMkBdCEABm5oFq3tz1MWYuDAzxpump",
-   "age_s": 80,
+   "age_s": 114,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2889,7 +2911,7 @@
    "symbol": "QPEPE SHRINCS",
    "name": "HELLO1?!?! ON SHRINCS!!!",
    "mint": "AKMzJcjsYDJ9W6tfSNDLmDGQ8VRGP9Qt6uVPWjvrpump",
-   "age_s": 85,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2907,7 +2929,7 @@
    "symbol": "QPEPE SHRINCS",
    "name": "HELLO1?!?! ON SHRINCS!!!",
    "mint": "DovCToroeUe1WcMwrG2gU7HumcQd5sEEwB5wWo3ypump",
-   "age_s": 89,
+   "age_s": 123,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 0,
@@ -2925,7 +2947,7 @@
    "symbol": "QPEPE SHRINCS",
    "name": "HELLO1?!?! ON SHRINCS!!!",
    "mint": "F6e5am3DwqpWhG1f4gqNoZUuK4KwtFYds4veEoQgpump",
-   "age_s": 92,
+   "age_s": 126,
    "sol_in": 0.01,
    "buys": 2,
    "sells": 1,
@@ -2943,12 +2965,12 @@
    "symbol": "Ledger",
    "name": "The $10,000 Keys",
    "mint": "4gYHFYTyoyTHPyxo5y3uDkZCHigZLUHE8WqSgQAfpump",
-   "age_s": 105,
-   "sol_in": -0.69,
+   "age_s": 139,
+   "sol_in": -0.99,
    "buys": 7,
-   "sells": 9,
-   "rise_pct": -4.4,
-   "mcap_sol": 28.5,
+   "sells": 10,
+   "rise_pct": -6.3,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 14.41,
    "x": "https://x.com/the5figledger",
@@ -2961,7 +2983,7 @@
    "symbol": "SCHNAPPY",
    "name": "Schnappy Coin",
    "mint": "GesDZmhxJChQkgZPQJRkKcfu4Myon2MgDRQbMGofpump",
-   "age_s": 110,
+   "age_s": 144,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -2979,7 +3001,7 @@
    "symbol": "BitCat",
    "name": "Fucking huge check this",
    "mint": "3sBTNma9SrS9AnhgNiA3sMuiBLLtMdqTo1nP4RpSpump",
-   "age_s": 135,
+   "age_s": 169,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -2997,7 +3019,7 @@
    "symbol": "BitCat",
    "name": "Fucking huge check this",
    "mint": "C5PVUZrSc1PkxYd1hFZH7p4qnR6nBHPkR4M84vifpump",
-   "age_s": 139,
+   "age_s": 173,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -3015,7 +3037,7 @@
    "symbol": "BitCat",
    "name": "Fucking huge check this",
    "mint": "AVzmSkKvkcF4xMEAyPy7uioRgjNHpQUU6eKNVGWSpump",
-   "age_s": 141,
+   "age_s": 175,
    "sol_in": -0.0,
    "buys": 0,
    "sells": 1,
@@ -3028,60 +3050,6 @@
    "web": false,
    "status": "rejected: serial launcher: 4 more coins in 60 min",
    "why": "serial launcher: 4 more coins in 60 min"
-  },
-  {
-   "symbol": "BitCat",
-   "name": "Fucking huge check this",
-   "mint": "6JSYrA9HJPSasQiqyX2hfj4e8wbbp1fp1KTBzz3bpump",
-   "age_s": 147,
-   "sol_in": 0.07,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": 0.4,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/seanmikesteve/status/2130829110805184949?a=kN_Pk76sONGyYSe0q7Y&s=46",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 3 more coins in 60 min",
-   "why": "serial launcher: 3 more coins in 60 min"
-  },
-  {
-   "symbol": "?",
-   "name": "",
-   "mint": "8SebjNNN8Ho3hofZ2ZmqAc42dGJq3j8rgSx62PsQpump",
-   "age_s": 161,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: no symbol or name",
-   "why": "no symbol or name"
-  },
-  {
-   "symbol": "SCHNAPPY",
-   "name": "Schnappy Coin",
-   "mint": "6gnhgz6Lb6b1eEFDr7cZgi1jr242cq8MydimgP2rpump",
-   "age_s": 167,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 33.8,
-   "dev_pct": 9.6,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
