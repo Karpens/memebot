@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T03:35:33Z",
+ "updated": "2026-12-11T03:36:06Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-10T23:00:00Z",
   "scans": 0,
-  "flagged": 732,
+  "flagged": 733,
   "checked": 0,
   "filtered": 0,
-  "lines": 1250,
+  "lines": 1251,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "RESET",
-   "why": "snipe",
-   "t": "2026-12-11T03:31:50Z"
-  },
   {
    "coin": "GAME",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "PUNCH",
    "why": "snipe",
    "t": "2026-12-11T03:34:45Z"
+  },
+  {
+   "coin": "PRORATA",
+   "why": "snipe",
+   "t": "2026-12-11T03:35:48Z"
   }
  ],
  "curve": [
@@ -1173,6 +1173,10 @@
   [
    1796960100,
    48.9
+  ],
+  [
+   1796960160,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1181,15 +1185,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-11T02:44:32Z",
-   "time": "03:44:32",
-   "agent": "SCANNER",
-   "coin": "Pumpredict",
-   "action": "flag",
-   "text": "snipe · first reading 0.1 s after the create · 0.0 SOL in · +0% since the create · mcap 28 SOL",
-   "n": 1051
-  },
   {
    "t": "2026-12-11T02:44:42Z",
    "time": "03:44:42",
@@ -2980,6 +2975,15 @@
    "action": "scan",
    "text": "new pairs · 7.0 a minute · 0 watched · 27 rejected (serial launcher 16, snipe not bought: only to size 6, mayhem mode 4)",
    "n": 1250
+  },
+  {
+   "t": "2026-12-11T03:35:48Z",
+   "time": "04:35:48",
+   "agent": "SCANNER",
+   "coin": "PRORATA",
+   "action": "flag",
+   "text": "snipe · first reading 0.2 s after the create · 6.2 SOL in · +42% since the create · mcap 46 SOL",
+   "n": 1251
   }
  ],
  "nights": [
@@ -3262,15 +3266,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1795,
-    "last_event_age_s": 21.9,
+    "events": 1797,
+    "last_event_age_s": 18.5,
     "errors": 1,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 23660,
+    "events": 23752,
     "last_event_age_s": 0.3,
     "errors": 0,
     "last_error": null
@@ -3278,8 +3282,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1028,
-    "last_event_age_s": 21.8,
+    "events": 1029,
+    "last_event_age_s": 18.4,
     "errors": 82,
     "last_error": "shillers.netlify.app: timeout after 2 s"
    }
@@ -3292,9 +3296,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.0,
+  "creates_per_min": 6.8,
   "watching": 0,
-  "followed": 22,
+  "followed": 20,
   "odd_readings": 578,
   "odd_coins": 167
  },
@@ -3343,30 +3347,66 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 15170,
+   "sent": 15205,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 15170,
+   "sent": 15205,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "PRORATA",
+   "name": "Prorata",
+   "mint": "GgqjRPeBRgHTZaE5gGux2xXrDNdZCMN3xMQ1w4BDpump",
+   "age_s": 18,
+   "sol_in": -2.29,
+   "buys": 3,
+   "sells": 6,
+   "rise_pct": -13.7,
+   "mcap_sol": 28.2,
+   "dev_pct": 8.0,
+   "big_sell": 10.31,
+   "x": "https://x.com/proratadesk",
+   "tg": false,
+   "web": "https://proratadesk.fun",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "mint": "CKGDVZapgaX2pwVrcdDRSCdV38LEQSqrNSzJtsQDpump",
+   "age_s": 31,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "OPENFACE",
    "name": "OpenFace",
    "mint": "7Wkw4TjtY76oLZ72fbhbFzZa5sR9i1rm1sgHQj3rpump",
-   "age_s": 21,
-   "sol_in": 20.27,
-   "buys": 12,
-   "sells": 10,
-   "rise_pct": 160.8,
-   "mcap_sol": 88.0,
+   "age_s": 54,
+   "sol_in": -0.97,
+   "buys": 23,
+   "sells": 25,
+   "rise_pct": -5.8,
+   "mcap_sol": 31.8,
    "dev_pct": 9.6,
-   "big_sell": 4.14,
+   "big_sell": 13.94,
    "x": "https://x.com/DeployHux/status/2131231165067473250",
    "tg": false,
    "web": false,
@@ -3377,7 +3417,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "G3nFxFFFSuymavvJdsvNSJe2Wnnfm8fh7YwAUum3pump",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3395,7 +3435,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "2GvJJFm5XMGWyWcPpwi25Kf9DcEqYafG8jU3D5xjpump",
-   "age_s": 41,
+   "age_s": 74,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3413,7 +3453,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "Ani2vrfYkm6ziDykHvf7Nv6Hf2JHRR6UYZu4BJt3pump",
-   "age_s": 42,
+   "age_s": 75,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3431,7 +3471,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "HDsMB1U2EK9rRLDec7vgDxD9eU9AwKKcVfGUy2Rtpump",
-   "age_s": 42,
+   "age_s": 75,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3449,7 +3489,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "27c2Dcg8yLPhJYHFwxU8JYMAttybYFQ1txcnX1hMpump",
-   "age_s": 42,
+   "age_s": 75,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3467,7 +3507,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "2dLQdcKd8u11kUgBbJttnyS9x8eVAmdJzsHZJ8XYpump",
-   "age_s": 42,
+   "age_s": 75,
    "sol_in": -1.98,
    "buys": 0,
    "sells": 1,
@@ -3485,7 +3525,7 @@
    "symbol": "PUNCH",
    "name": "Punchcat",
    "mint": "3sWReZ89kJUgj7mVp9bRW9Ceq87X93XomA9MKqHEpump",
-   "age_s": 49,
+   "age_s": 82,
    "sol_in": -5.84,
    "buys": 9,
    "sells": 11,
@@ -3503,7 +3543,7 @@
    "symbol": "dox willqc",
    "name": "willqc",
    "mint": "CvtSuzCk7jWt6iKxAt4kiDJmAz6sCeXYFVzNmxYqpump",
-   "age_s": 53,
+   "age_s": 86,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3521,7 +3561,7 @@
    "symbol": "CUPSEY",
    "name": "The First Trencher",
    "mint": "Fk4jwjdc57Y1mRpVQEHwTSLH21xJ5fVxSbC3t2TTpump",
-   "age_s": 56,
+   "age_s": 89,
    "sol_in": -0.3,
    "buys": 0,
    "sells": 1,
@@ -3539,7 +3579,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "G6jXNbyph15QxuMiFWy5vEzYFhRMu2mCx6FJiTuipump",
-   "age_s": 57,
+   "age_s": 90,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3557,7 +3597,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "5gNYHij16gWKoL8rtZb7S3GzjyK1fZunf8k6aNG8pump",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3575,7 +3615,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "5nfghGvN7UXwCK1ofKfm76LyrJMZvLLhRdbHQ92gpump",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3593,7 +3633,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "HoJhKyiXR3rx76q5YycthcQicEtpbrvLir8QpQZGpump",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": -0.1,
    "buys": 0,
    "sells": 1,
@@ -3611,7 +3651,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "7GkYiWHhdiFnbLFWTBQXcRXmoQUxXbSf2LW9bZJapump",
-   "age_s": 58,
+   "age_s": 91,
    "sol_in": -0.1,
    "buys": 1,
    "sells": 9,
@@ -3629,7 +3669,7 @@
    "symbol": "PQI",
    "name": "LAUNCHED BY SOLANA DEV",
    "mint": "GLFAeKMHHz9a8D5yitLh2s4KaXW5meJhwrNA2rH2pump",
-   "age_s": 59,
+   "age_s": 92,
    "sol_in": -1.98,
    "buys": 0,
    "sells": 2,
@@ -3647,7 +3687,7 @@
    "symbol": "GREAT",
    "name": "Great",
    "mint": "7PnSjDXypaJGYZ2DbRMXCV9o2MXZo98UikYtEPPEXxb1",
-   "age_s": 66,
+   "age_s": 99,
    "sol_in": 0.22,
    "buys": 1,
    "sells": 0,
@@ -3665,7 +3705,7 @@
    "symbol": "?",
    "name": "",
    "mint": "GwaFUDzWgmG3WYNP8raitkosYtBrnFKe9DRTsVMMrush",
-   "age_s": 67,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3678,42 +3718,6 @@
    "web": false,
    "status": "rejected: no symbol or name",
    "why": "no symbol or name"
-  },
-  {
-   "symbol": "dox willqc",
-   "name": "willqc",
-   "mint": "JDbbaeFTWK1eipkWqMijpXJCSKw23zY4HSvJd9Q1pump",
-   "age_s": 84,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.0,
-   "big_sell": 0.0,
-   "x": "https://x.com/williamsweeney_/status/2131227265904120230?s=20",
-   "tg": false,
-   "web": false,
-   "status": "rejected: serial launcher: 2 more coins in 60 min",
-   "why": "serial launcher: 2 more coins in 60 min"
-  },
-  {
-   "symbol": "DERP",
-   "name": "DERPCAT",
-   "mint": "6eReCEQhqwHD8JXqRYqMzoAegq8mYPgtV3HzWVwdpump",
-   "age_s": 85,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
   }
  ],
  "strategies": [
