@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:28:29Z",
+ "updated": "2026-12-11T05:29:03Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,10 +21,10 @@
   "start_equity": 48.9,
   "started": "2026-12-10T23:00:00Z",
   "scans": 0,
-  "flagged": 999,
+  "flagged": 1000,
   "checked": 0,
   "filtered": 0,
-  "lines": 1716,
+  "lines": 1719,
   "last_rug": null
  },
  "flags": [
@@ -59,14 +59,14 @@
    "t": "2026-12-11T05:27:05Z"
   },
   {
-   "coin": "Starknet",
-   "why": "snipe",
-   "t": "2026-12-11T05:27:51Z"
-  },
-  {
    "coin": "wifmas",
    "why": "snipe",
    "t": "2026-12-11T05:28:12Z"
+  },
+  {
+   "coin": "Starknet",
+   "why": "snipe",
+   "t": "2026-12-11T05:28:53Z"
   }
  ],
  "curve": [
@@ -1633,33 +1633,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-11T04:32:59Z",
-   "time": "05:32:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.6 a minute · 0 watched · 11 rejected (snipe not bought: only to size 5, mayhem mode 4, serial launcher 1)",
-   "n": 1517
-  },
-  {
-   "t": "2026-12-11T04:33:59Z",
-   "time": "05:33:59",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 3.0 a minute · 0 watched · 10 rejected (snipe not bought: only to size 4, mayhem mode 4, serial launcher 1)",
-   "n": 1518
-  },
-  {
-   "t": "2026-12-11T04:34:59Z",
-   "time": "05:34:59",
-   "agent": "SCANNER",
-   "coin": "BOB",
-   "action": "odd",
-   "text": "odd curve reading: virtual SOL 0.006982 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 838 odd readings from 198 coins tonight",
-   "n": 1519
-  },
   {
    "t": "2026-12-11T04:35:00Z",
    "time": "05:35:00",
@@ -3432,6 +3405,33 @@
    "action": "flag",
    "text": "snipe · first reading 1.1 s after the create · 31.2 SOL in · +278% since the create · mcap 128 SOL",
    "n": 1716
+  },
+  {
+   "t": "2026-12-11T05:28:34Z",
+   "time": "06:28:34",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 7.6 a minute · 0 watched · 16 rejected (snipe not bought: only to size 9, serial launcher 3, mayhem mode 3)",
+   "n": 1717
+  },
+  {
+   "t": "2026-12-11T05:28:53Z",
+   "time": "06:28:53",
+   "agent": "SCANNER",
+   "coin": "Starknet",
+   "action": "flag",
+   "text": "snipe · first reading 0.8 s after the create · 5.1 SOL in · +37% since the create · mcap 38 SOL",
+   "n": 1718
+  },
+  {
+   "t": "2026-12-11T05:28:53Z",
+   "time": "06:28:53",
+   "agent": "SIZER",
+   "coin": "Starknet",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1719
   }
  ],
  "nights": [
@@ -3700,7 +3700,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 31 watched · ws off · odd curve readings 950 (226 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 32 watched · ws off · odd curve readings 950 (226 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3708,15 +3708,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 92,
-    "last_event_age_s": 9.4,
+    "events": 96,
+    "last_event_age_s": 3.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 651,
+    "events": 694,
     "last_event_age_s": 0.8,
     "errors": 0,
     "last_error": null
@@ -3724,8 +3724,8 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 50,
-    "last_event_age_s": 17.7,
+    "events": 51,
+    "last_event_age_s": 10.6,
     "errors": 0,
     "last_error": null
    }
@@ -3738,9 +3738,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 7.8,
+  "creates_per_min": 8.0,
   "watching": 0,
-  "followed": 13,
+  "followed": 12,
   "odd_readings": 950,
   "odd_coins": 226
  },
@@ -3789,23 +3789,77 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 649,
+   "sent": 685,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 651,
+   "sent": 687,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CHIBL",
+   "name": "Chibelle",
+   "mint": "Ffh9ckMh3W87UrLQEsZdVETMU1e4aVdM97YyhT1Ypump",
+   "age_s": 3,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.0,
+   "dev_pct": 0.1,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
+   "symbol": "Starknet",
+   "name": "Starknet",
+   "mint": "AwwhfpNV2oBbbhVLt6Yu8WjVmrL8HaLqK8K36xWzpump",
+   "age_s": 10,
+   "sol_in": 5.63,
+   "buys": 5,
+   "sells": 2,
+   "rise_pct": 41.1,
+   "mcap_sol": 39.4,
+   "dev_pct": 0.0,
+   "big_sell": 0.02,
+   "x": "https://x.com/Starknet",
+   "tg": false,
+   "web": "https://starknet.io/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "DERP",
+   "name": "DERPCAT",
+   "mint": "4tfzDzgbj3EzjSVNL27oRgANvWX7ZUjrMz6vjhE7pump",
+   "age_s": 24,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "cap",
    "name": "dog wif cap",
    "mint": "7hhXRSuKfy1UNWD3mcdHarw4PwucQwWzqZYxYmfhpump",
-   "age_s": 10,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3823,12 +3877,12 @@
    "symbol": "wifmas",
    "name": "wifmas",
    "mint": "3ARuKLzA7Xsc2dbhzpcLAkX1w1SfT8wYTSc6f6VLpump",
-   "age_s": 17,
-   "sol_in": 34.59,
-   "buys": 9,
-   "sells": 8,
-   "rise_pct": 319.9,
-   "mcap_sol": 141.7,
+   "age_s": 51,
+   "sol_in": 33.69,
+   "buys": 22,
+   "sells": 28,
+   "rise_pct": 308.8,
+   "mcap_sol": 138.0,
    "dev_pct": 9.6,
    "big_sell": 4.16,
    "x": "https://x.com/riskbetz/status/2131259666298544446?a=fEUZX_3lQHN8QOiPmKQ&s=20",
@@ -3841,7 +3895,7 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "GoSr41H3b641bKR42xsV6L2vdSwn4JWRqFz9oNEvpump",
-   "age_s": 38,
+   "age_s": 72,
    "sol_in": 0.39,
    "buys": 4,
    "sells": 4,
@@ -3859,7 +3913,7 @@
    "symbol": "LOWBATT",
    "name": "low battery",
    "mint": "GHzV4tWNt7wkgF1Fsq8iFBu1yrQJCf5R6GPLB7A8pump",
-   "age_s": 40,
+   "age_s": 74,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3877,7 +3931,7 @@
    "symbol": "Alfred",
    "name": "Alfred",
    "mint": "4Vi7AbjQiT9xAPWo1bR7qLtD8dR8UTB6h9HMu75GzpUJ",
-   "age_s": 45,
+   "age_s": 79,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3895,7 +3949,7 @@
    "symbol": "SHOT",
    "name": "Stockshot",
    "mint": "5CNDSxHdHwCLjhYzd8DxH9CHh1YtqN4BGY9o9DgXpump",
-   "age_s": 84,
+   "age_s": 118,
    "sol_in": -3.78,
    "buys": 13,
    "sells": 16,
@@ -3913,7 +3967,7 @@
    "symbol": "Simpsons",
    "name": "Simpsons Hit & Run Remastered",
    "mint": "5MYybXF9EaVoMTGYih1eDjysnmkLnNrguL9rrCRQpump",
-   "age_s": 87,
+   "age_s": 121,
    "sol_in": 0.28,
    "buys": 2,
    "sells": 1,
@@ -3931,7 +3985,7 @@
    "symbol": "READ",
    "name": "READ",
    "mint": "AT5HhebhT64L2ahnAQis3BHHCjnTTneEYjPpF7aFSxp5",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": -2.47,
    "buys": 2,
    "sells": 4,
@@ -3949,7 +4003,7 @@
    "symbol": "SOR",
    "name": "Sora",
    "mint": "2R19ZddHFFcwc6tHhPTgm4BcoE8F14uLY4awNg2Ppump",
-   "age_s": 95,
+   "age_s": 129,
    "sol_in": 0.96,
    "buys": 1,
    "sells": 1,
@@ -3967,7 +4021,7 @@
    "symbol": "RSI",
    "name": "Rogue Super Inu",
    "mint": "5qNNcLfc75q5heG97ttWZECtJVZ4X3weuQb5Y6hfFvtX",
-   "age_s": 124,
+   "age_s": 158,
    "sol_in": -8.89,
    "buys": 2,
    "sells": 6,
@@ -3985,7 +4039,7 @@
    "symbol": "MPOLIS",
    "name": "Memeopolis",
    "mint": "6Fgf8w5zWK1oZB4CvXhcJ7DZr8iW2nfhX9WXf9xVpump",
-   "age_s": 130,
+   "age_s": 164,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4003,7 +4057,7 @@
    "symbol": "toshi",
    "name": "TEK WORKS",
    "mint": "TqoAVHiTw5Z28AvoJEoEUE17hkkL2XuRRZxQjGBpump",
-   "age_s": 137,
+   "age_s": 171,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4021,7 +4075,7 @@
    "symbol": "toshi",
    "name": "TEK WORKS",
    "mint": "CnqHoAAKxsRTxAEaZtjAo6jfQSuwnVNU44dyyLCupump",
-   "age_s": 139,
+   "age_s": 173,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4034,60 +4088,6 @@
    "web": "https://toshipad.app/",
    "status": "rejected: serial launcher: 6 more coins in 60 min",
    "why": "serial launcher: 6 more coins in 60 min"
-  },
-  {
-   "symbol": "NATURALLY",
-   "name": "Naturally.",
-   "mint": "7AmRYhAMErYekZrM3cPCU1BhVgGZuhAPvyUK5Efp5r6F",
-   "age_s": 156,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": "https://x.com/PopCrave/status/2131253392865439822",
-   "tg": false,
-   "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "CHIBL",
-   "name": "Chibelle",
-   "mint": "3GcfwRLnykYjJdSZicUFUptLmAZwJJEB7kE3YLjMpump",
-   "age_s": 169,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "GTA6 Coin",
-   "name": "GTA6 Coin",
-   "mint": "F5kvQd3Hb8cB1TZYSWK2yFf5LWr8pa6eATKs2Jzgpump",
-   "age_s": 173,
-   "sol_in": 0.32,
-   "buys": 7,
-   "sells": 6,
-   "rise_pct": 2.1,
-   "mcap_sol": 28.6,
-   "dev_pct": 0.0,
-   "big_sell": 4.97,
-   "x": "https://x.com/GTA_6_Sol",
-   "tg": "https://telegram.me/gta6coinsolanaCTO",
-   "web": "https://vicountdown.com/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
