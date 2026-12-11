@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:06:45Z",
+ "updated": "2026-12-11T06:07:17Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-10T23:00:00Z",
   "scans": 0,
-  "flagged": 1085,
+  "flagged": 1086,
   "checked": 0,
   "filtered": 0,
-  "lines": 1865,
+  "lines": 1868,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "Bully",
-   "why": "snipe",
-   "t": "2026-12-11T06:01:31Z"
-  },
   {
    "coin": "DRK",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "Starknet",
    "why": "snipe",
    "t": "2026-12-11T06:06:20Z"
+  },
+  {
+   "coin": "Wrapped",
+   "why": "snipe",
+   "t": "2026-12-11T06:07:10Z"
   }
  ],
  "curve": [
@@ -1777,6 +1777,10 @@
   [
    1796969176,
    48.9
+  ],
+  [
+   1796969236,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1785,33 +1789,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-11T05:17:26Z",
-   "time": "06:17:26",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "scan",
-   "text": "new pairs · 6.6 a minute · 0 watched · 21 rejected (mayhem mode 8, serial launcher 7, snipe not bought: last min of th 6)",
-   "n": 1666
-  },
-  {
-   "t": "2026-12-11T05:18:16Z",
-   "time": "06:18:16",
-   "agent": "LOGGER",
-   "coin": null,
-   "action": "tape",
-   "text": "tape on · every create, curve reading, RugCheck summary, decision and fill to tapes/<UTC hour>.jsonl for the backtester · coins near a trigger followed 900s after launch (at most 60)",
-   "n": 1667
-  },
-  {
-   "t": "2026-12-11T05:18:17Z",
-   "time": "06:18:17",
-   "agent": "SCANNER",
-   "coin": null,
-   "action": "feed",
-   "text": "feeds · pumpportal live · curve poll 1 s · 0 watched · ws off",
-   "n": 1668
-  },
   {
    "t": "2026-12-11T05:18:23Z",
    "time": "06:18:23",
@@ -3584,6 +3561,33 @@
    "action": "flag",
    "text": "snipe · first reading 0.6 s after the create · 4.9 SOL in · +36% since the create · mcap 38 SOL",
    "n": 1865
+  },
+  {
+   "t": "2026-12-11T06:06:59Z",
+   "time": "07:06:59",
+   "agent": "SCANNER",
+   "coin": null,
+   "action": "scan",
+   "text": "new pairs · 4.0 a minute · 0 watched · 11 rejected (snipe not bought: only to size 7, mayhem mode 2, serial launcher 1)",
+   "n": 1866
+  },
+  {
+   "t": "2026-12-11T06:07:10Z",
+   "time": "07:07:10",
+   "agent": "SCANNER",
+   "coin": "Wrapped",
+   "action": "flag",
+   "text": "snipe · first reading 0.5 s after the create · 27.9 SOL in · +273% since the create · mcap 104 SOL",
+   "n": 1867
+  },
+  {
+   "t": "2026-12-11T06:07:10Z",
+   "time": "07:07:10",
+   "agent": "SIZER",
+   "coin": "Wrapped",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1868
   }
  ],
  "nights": [
@@ -3852,7 +3856,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 42 watched · ws off · odd curve readings 1045 (240 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 1045 (240 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3860,26 +3864,26 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 295,
-    "last_event_age_s": 21.5,
+    "events": 299,
+    "last_event_age_s": 3.0,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 5014,
+    "events": 5081,
     "last_event_age_s": 0.5,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
-    "connected": true,
-    "events": 172,
-    "last_event_age_s": 24.9,
-    "errors": 11,
-    "last_error": "j7m.io: HTTP 404"
+    "connected": false,
+    "events": 175,
+    "last_event_age_s": 2.4,
+    "errors": 12,
+    "last_error": "meta.sdfgsdfsdf.uk: HTTP 502"
    }
   ],
   "strategies": [
@@ -3890,9 +3894,9 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.0,
+  "creates_per_min": 4.2,
   "watching": 0,
-  "followed": 8,
+  "followed": 9,
   "odd_readings": 1045,
   "odd_coins": 240
  },
@@ -3941,23 +3945,95 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 3092,
+   "sent": 3126,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 3094,
+   "sent": 3128,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "BNKR",
+   "name": "Bunker Coin",
+   "mint": "9dy9uAeY1zaBnoT2T4cHEZJh3sEksnC5EzhyhkoEpump",
+   "age_s": 3,
+   "sol_in": -4.71,
+   "buys": 1,
+   "sells": 1,
+   "rise_pct": -25.3,
+   "mcap_sol": 28.1,
+   "dev_pct": 14.7,
+   "big_sell": 4.75,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: dump: 4.8 SOL sold",
+   "why": "dump: 4.8 SOL sold"
+  },
+  {
+   "symbol": "Wrapped",
+   "name": "Wrapped",
+   "mint": "HxUfhKuwroLH1NBbsZK2hYQ7f8AHBQb5KGghTUEspump",
+   "age_s": 7,
+   "sol_in": 29.16,
+   "buys": 3,
+   "sells": 1,
+   "rise_pct": 288.9,
+   "mcap_sol": 108.7,
+   "dev_pct": 0.0,
+   "big_sell": 1.51,
+   "x": "https://x.com/walletrecapfun",
+   "tg": false,
+   "web": "https://walletrecap.fun/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "PATRICK",
+   "name": "Peaceful Patrick",
+   "mint": "AkCcMDbqf4SCR8NbXp2ob1dMtTKGmcec7LAQavpApump",
+   "age_s": 10,
+   "sol_in": -1.18,
+   "buys": 3,
+   "sells": 8,
+   "rise_pct": -6.5,
+   "mcap_sol": 37.5,
+   "dev_pct": 17.7,
+   "big_sell": 1.54,
+   "x": "https://x.com/trackmeasJULY/status/2131269505661772067",
+   "tg": false,
+   "web": "https://x.com/search?q=2130798903243002236&src=typed_query&f=live",
+   "status": "rejected: serial launcher: 8 more coins in 60 min",
+   "why": "serial launcher: 8 more coins in 60 min"
+  },
+  {
+   "symbol": "CCR",
+   "name": "Christmas Competition Runner",
+   "mint": "32HkVfVuevWD2axdt4DkqpWX8xpSdQGUNaRX9i2Lpump",
+   "age_s": 11,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "36v2MwuuVvw5VoEQpdJBuk4m7iitvugZ9Tbky6TSpump",
-   "age_s": 21,
+   "age_s": 53,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3975,7 +4051,7 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "CunREtk68Xou9PxUm8f2qjd1ya6XABHmQsCLmscHpump",
-   "age_s": 25,
+   "age_s": 57,
    "sol_in": 5.28,
    "buys": 4,
    "sells": 2,
@@ -3993,14 +4069,14 @@
    "symbol": "PETEHEGSETH",
    "name": "Pete Hegseth",
    "mint": "GAAkkH4sBtVYgHyxp6dfdT3YAFu7bwxLHRaGuwUFpump",
-   "age_s": 37,
-   "sol_in": 25.7,
-   "buys": 25,
-   "sells": 9,
-   "rise_pct": 213.9,
-   "mcap_sol": 108.2,
+   "age_s": 69,
+   "sol_in": -3.28,
+   "buys": 29,
+   "sells": 16,
+   "rise_pct": -18.7,
+   "mcap_sol": 28.0,
    "dev_pct": 10.7,
-   "big_sell": 1.81,
+   "big_sell": 32.0,
    "x": false,
    "tg": false,
    "web": false,
@@ -4011,14 +4087,14 @@
    "symbol": "BitFaucet",
    "name": "Bitcoin Faucet",
    "mint": "BcbjUdWSuVHQx7eJWtaKQZ1f8dBEAauaA2GzDREr3AVr",
-   "age_s": 61,
-   "sol_in": 3.29,
-   "buys": 9,
-   "sells": 10,
-   "rise_pct": 22.9,
-   "mcap_sol": 35.0,
+   "age_s": 93,
+   "sol_in": 1.87,
+   "buys": 10,
+   "sells": 12,
+   "rise_pct": 12.7,
+   "mcap_sol": 32.1,
    "dev_pct": 1.0,
-   "big_sell": 1.07,
+   "big_sell": 1.13,
    "x": "https://x.com/bitfaucetfun",
    "tg": false,
    "web": "https://pqc.market/coin/BcbjUdWSuVHQx7eJWtaKQZ1f8dBEAauaA2GzDREr3AVr",
@@ -4029,7 +4105,7 @@
    "symbol": "f4chan",
    "name": "fuck4chan",
    "mint": "Fp8V3hYgpvF2URJdGcrXsExq6K4yMr96jcnYaJAtpump",
-   "age_s": 68,
+   "age_s": 100,
    "sol_in": 0.0,
    "buys": 2,
    "sells": 3,
@@ -4047,7 +4123,7 @@
    "symbol": "Starknet",
    "name": "Starknet",
    "mint": "7XSCRGAsh35CYg3F7FBvP7s7SYz6rQseSKGXkAWtpump",
-   "age_s": 84,
+   "age_s": 116,
    "sol_in": 0.28,
    "buys": 6,
    "sells": 3,
@@ -4065,7 +4141,7 @@
    "symbol": "OSC",
    "name": "Open Source Cat",
    "mint": "24qKFXPGzervQKn9DZvf6cxWHvFwqLFRt8c5a7qJrr8R",
-   "age_s": 87,
+   "age_s": 119,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -4078,78 +4154,6 @@
    "web": false,
    "status": "rejected: serial launcher: 11 more coins in 60 min",
    "why": "serial launcher: 11 more coins in 60 min"
-  },
-  {
-   "symbol": "TIF",
-   "name": "Catwifturhoise",
-   "mint": "C1uLYkMgsSFUzPemFNVTJ5ECH77muY7yU8a835L3pump",
-   "age_s": 152,
-   "sol_in": -0.01,
-   "buys": 1,
-   "sells": 1,
-   "rise_pct": -0.1,
-   "mcap_sol": 28.0,
-   "dev_pct": 0.1,
-   "big_sell": 0.04,
-   "x": false,
-   "tg": false,
-   "web": "https://www.instagram.com/reel/DgzCTY5p5wi/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "Minechy",
-   "name": "Minechy",
-   "mint": "FpmYH52c86vsx6ysqkgphNPShsPwSvf6M4ekeasLpump",
-   "age_s": 154,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.2,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "100K MC",
-   "name": "100K MC MAYHEM",
-   "mint": "36v9M4bmb8N5Lm9pPPawpEhrQsUcaoWKjuqBLMKBpump",
-   "age_s": 158,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 29.8,
-   "dev_pct": 3.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "Starknet",
-   "name": "Starknet",
-   "mint": "BbKCL9bi3UkLSNuvvPqqcwkHNxPcCfDYY7ihvMt4pump",
-   "age_s": 158,
-   "sol_in": 0.24,
-   "buys": 5,
-   "sells": 4,
-   "rise_pct": 1.6,
-   "mcap_sol": 28.4,
-   "dev_pct": 0.0,
-   "big_sell": 5.01,
-   "x": "https://x.com/Starknet",
-   "tg": false,
-   "web": "https://starknet.io/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
   }
  ],
  "strategies": [
