@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:55:29Z",
+ "updated": "2026-12-11T04:56:01Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-10T23:00:00Z",
   "scans": 0,
-  "flagged": 950,
+  "flagged": 951,
   "checked": 0,
   "filtered": 0,
-  "lines": 1599,
+  "lines": 1600,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "CI",
-   "why": "snipe",
-   "t": "2026-12-11T04:52:18Z"
-  },
   {
    "coin": "memecoins",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "GTA6 Coin",
    "why": "snipe",
    "t": "2026-12-11T04:55:20Z"
+  },
+  {
+   "coin": "Tunneling",
+   "why": "snipe",
+   "t": "2026-12-11T04:55:52Z"
   }
  ],
  "curve": [
@@ -1493,6 +1493,10 @@
   [
    1796964900,
    48.9
+  ],
+  [
+   1796964960,
+   48.9
   ]
  ],
  "position_pct": 10.0,
@@ -1501,15 +1505,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-11T04:07:05Z",
-   "time": "05:07:05",
-   "agent": "SCANNER",
-   "coin": "MN",
-   "action": "flag",
-   "text": "snipe · first reading 0.9 s after the create · 5.6 SOL in · +40% since the create · mcap 41 SOL",
-   "n": 1400
-  },
   {
    "t": "2026-12-11T04:07:07Z",
    "time": "05:07:07",
@@ -3300,6 +3295,15 @@
    "action": "flag",
    "text": "snipe · first reading 0.8 s after the create · 5.0 SOL in · +36% since the create · mcap 38 SOL",
    "n": 1599
+  },
+  {
+   "t": "2026-12-11T04:55:52Z",
+   "time": "05:55:52",
+   "agent": "SCANNER",
+   "coin": "Tunneling",
+   "action": "flag",
+   "text": "snipe · first reading 0.9 s after the create · 2.0 SOL in · +14% since the create · mcap 32 SOL",
+   "n": 1600
   }
  ],
  "nights": [
@@ -3582,15 +3586,15 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 2289,
-    "last_event_age_s": 10.4,
+    "events": 2291,
+    "last_event_age_s": 10.5,
     "errors": 4,
     "last_error": "InvalidStatus: server rejected WebSocket connection: HTTP 502"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 34348,
+    "events": 34394,
     "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
@@ -3598,7 +3602,7 @@
    {
     "name": "metadata",
     "connected": true,
-    "events": 1376,
+    "events": 1377,
     "last_event_age_s": 10.4,
     "errors": 120,
     "last_error": "callpadsol.fun: HTTP 404"
@@ -3612,7 +3616,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 3.4,
+  "creates_per_min": 3.8,
   "watching": 0,
   "followed": 6,
   "odd_readings": 848,
@@ -3663,28 +3667,64 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 20274,
+   "sent": 20309,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 20274,
+   "sent": 20309,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "Tunneling",
+   "name": "Tunneling",
+   "mint": "7v8C1RvPBmWuosuMy1XLnqSrD3nxnV1JVDtt2j5Ypump",
+   "age_s": 10,
+   "sol_in": 1.07,
+   "buys": 1,
+   "sells": 2,
+   "rise_pct": 7.2,
+   "mcap_sol": 30.2,
+   "dev_pct": 0.4,
+   "big_sell": 0.72,
+   "x": "https://x.com/TunnelingTrade",
+   "tg": false,
+   "web": "https://tunneling.trade/",
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
+   "symbol": "LOWBATT",
+   "name": "low battery",
+   "mint": "2b4qRRtXFi2Lba1Ho1EbT1LpXefmbUgrXcuykfa3pump",
+   "age_s": 16,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.1,
+   "dev_pct": 0.2,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: mayhem mode",
+   "why": "mayhem mode"
+  },
+  {
    "symbol": "GTA6 Coin",
    "name": "GTA6 Coin",
    "mint": "FErWBLX2X98zoDSjAw6NNJAeexygMED3bPd3psTCpump",
-   "age_s": 10,
-   "sol_in": 5.23,
-   "buys": 2,
+   "age_s": 42,
+   "sol_in": 5.28,
+   "buys": 4,
    "sells": 0,
-   "rise_pct": 37.9,
-   "mcap_sol": 38.5,
+   "rise_pct": 38.3,
+   "mcap_sol": 38.7,
    "dev_pct": 0.0,
    "big_sell": 0.0,
    "x": "https://x.com/GTA_6_Sol",
@@ -3697,7 +3737,7 @@
    "symbol": "WAITIWON",
    "name": "Wait, I Won?",
    "mint": "4Y3Nxp4s4LXtSTCNaKyaswaFiudwJZDp6g6dkqnYpump",
-   "age_s": 51,
+   "age_s": 83,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3715,7 +3755,7 @@
    "symbol": "CALLCAT",
    "name": "callcat",
    "mint": "4f5SThBg5avQhEXc13XGrZ4EMHqYjqibv3zq1uCvpump",
-   "age_s": 84,
+   "age_s": 116,
    "sol_in": -0.27,
    "buys": 1,
    "sells": 6,
@@ -3733,7 +3773,7 @@
    "symbol": "WASPSNAP",
    "name": "Wasp Snap",
    "mint": "76tC23SQvye1RXsAnEqufRqbY4yMFXmzekvPY8N4RyZ2",
-   "age_s": 124,
+   "age_s": 156,
    "sol_in": 0.0,
    "buys": 1,
    "sells": 1,
@@ -3751,35 +3791,17 @@
    "symbol": "INVEST",
    "name": "Invest",
    "mint": "CwLNzDmwVRPAkvSVaNkgHy1tHz9YgD5xjv5ooN26pump",
-   "age_s": 144,
-   "sol_in": -0.87,
+   "age_s": 176,
+   "sol_in": -0.94,
    "buys": 8,
-   "sells": 9,
-   "rise_pct": -5.5,
-   "mcap_sol": 28.2,
+   "sells": 10,
+   "rise_pct": -6.0,
+   "mcap_sol": 28.0,
    "dev_pct": 3.4,
    "big_sell": 2.7,
    "x": "https://x.com/InvestNowDesk/status/2131250878229201279",
    "tg": false,
    "web": "https://investnow.lol/",
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "J4ZEROPNL",
-   "name": "JUSTICE FOR ZEROPNL",
-   "mint": "BPVd54LF2g2QVzzdR7c8tC1GWV28kPmtN3etjjZ3iTC6",
-   "age_s": 152,
-   "sol_in": 0.0,
-   "buys": 1,
-   "sells": 2,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.49,
-   "x": false,
-   "tg": false,
-   "web": false,
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
