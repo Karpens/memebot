@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T02:59:30Z",
+ "updated": "2026-12-11T02:59:58Z",
  "mode": "paper",
  "start_balance": 100.0,
  "balance": 48.9,
@@ -21,18 +21,13 @@
   "start_equity": 48.9,
   "started": "2026-12-10T23:00:00Z",
   "scans": 0,
-  "flagged": 653,
+  "flagged": 654,
   "checked": 0,
   "filtered": 0,
-  "lines": 1114,
+  "lines": 1116,
   "last_rug": null
  },
  "flags": [
-  {
-   "coin": "sol",
-   "why": "snipe",
-   "t": "2026-12-11T02:54:55Z"
-  },
   {
    "coin": "SOMANY",
    "why": "snipe",
@@ -67,6 +62,11 @@
    "coin": "TYFUR",
    "why": "snipe",
    "t": "2026-12-11T02:57:27Z"
+  },
+  {
+   "coin": "CHAIRZ",
+   "why": "snipe",
+   "t": "2026-12-11T02:59:58Z"
   }
  ],
  "curve": [
@@ -1037,24 +1037,6 @@
  "positions": [],
  "trades": [],
  "log": [
-  {
-   "t": "2026-12-11T02:22:14Z",
-   "time": "03:22:14",
-   "agent": "SCANNER",
-   "coin": "CALLIT",
-   "action": "flag",
-   "text": "snipe · first reading 0.5 s after the create · 14.4 SOL in · +118% since the create · mcap 62 SOL",
-   "n": 915
-  },
-  {
-   "t": "2026-12-11T02:22:16Z",
-   "time": "03:22:16",
-   "agent": "SCANNER",
-   "coin": "PAKI",
-   "action": "flag",
-   "text": "snipe · first reading 0.4 s after the create · 0.3 SOL in · +2% since the create · mcap 35 SOL",
-   "n": 916
-  },
   {
    "t": "2026-12-11T02:22:33Z",
    "time": "03:22:33",
@@ -2836,6 +2818,24 @@
    "action": "odd",
    "text": "odd curve reading: virtual SOL 0.006982 is not 30 + real SOL 0 (off -29.99 SOL) · no standard pump.fun curve reads so: never a price, a fill or an exit's reading · not traded · 552 odd readings from 155 coins tonight",
    "n": 1114
+  },
+  {
+   "t": "2026-12-11T02:59:58Z",
+   "time": "03:59:58",
+   "agent": "SCANNER",
+   "coin": "CHAIRZ",
+   "action": "flag",
+   "text": "snipe · first reading 0.3 s after the create · 0.0 SOL in · +0% since the create · mcap 29 SOL",
+   "n": 1115
+  },
+  {
+   "t": "2026-12-11T02:59:58Z",
+   "time": "03:59:58",
+   "agent": "SIZER",
+   "coin": "CHAIRZ",
+   "action": "skip",
+   "text": "only $4.89 left to size",
+   "n": 1116
   }
  ],
  "nights": [
@@ -3110,7 +3110,7 @@
   "tick_sec": 1,
   "scan_sec": 5,
   "gt_sec": 20,
-  "feed": "pumpportal live · curve poll 1 s · 47 watched · ws off · odd curve readings 552 (155 coins, never a price) · live 1s",
+  "feed": "pumpportal live · curve poll 1 s · 43 watched · ws off · odd curve readings 552 (155 coins, never a price) · live 1s",
   "last_scan_ms": null,
   "watch_ms": 0,
   "scans_per_min": 0,
@@ -3118,24 +3118,24 @@
    {
     "name": "pumpportal",
     "connected": true,
-    "events": 1590,
-    "last_event_age_s": 16.6,
+    "events": 1591,
+    "last_event_age_s": 0.9,
     "errors": 1,
     "last_error": "closed: no close frame received or sent"
    },
    {
     "name": "curve-poll",
     "connected": true,
-    "events": 20810,
-    "last_event_age_s": 4.6,
+    "events": 20816,
+    "last_event_age_s": 0.6,
     "errors": 0,
     "last_error": null
    },
    {
     "name": "metadata",
     "connected": true,
-    "events": 883,
-    "last_event_age_s": 19.2,
+    "events": 884,
+    "last_event_age_s": 0.2,
     "errors": 73,
     "last_error": "gg.sc: HTTP 404"
    }
@@ -3148,7 +3148,7 @@
   "exit_ms": null,
   "exit_last_ms": null,
   "launch_to_entry_s": null,
-  "creates_per_min": 4.4,
+  "creates_per_min": 3.8,
   "watching": 0,
   "followed": 4,
   "odd_readings": 552,
@@ -3199,23 +3199,41 @@
  "live_stats": {
   "broker.hivemq.com": {
    "connected": true,
-   "sent": 12869,
+   "sent": 12899,
    "errors": 0,
    "last_error": null
   },
   "broker.emqx.io": {
    "connected": true,
-   "sent": 12869,
+   "sent": 12899,
    "errors": 0,
    "last_error": null
   }
  },
  "watch": [
   {
+   "symbol": "CHAIRZ",
+   "name": "CLOTHES CHAIR",
+   "mint": "BoumhX17ss8sqSe9nReaGYEeWQ5MMLHvLTf8U9rHpump",
+   "age_s": 0,
+   "sol_in": 0.0,
+   "buys": 0,
+   "sells": 0,
+   "rise_pct": 0.0,
+   "mcap_sol": 28.7,
+   "dev_pct": 1.3,
+   "big_sell": 0.0,
+   "x": false,
+   "tg": false,
+   "web": false,
+   "status": "rejected: snipe not bought: only $4.89 to size",
+   "why": "snipe not bought: only $4.89 to size"
+  },
+  {
    "symbol": "?",
    "name": "",
    "mint": "BJMov4sv3CfFPyVGm9iHyypCWyYGJjYrqov4naNPL4uU",
-   "age_s": 16,
+   "age_s": 44,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3233,7 +3251,7 @@
    "symbol": "BITCOIN",
    "name": "HarryPotterObamaSonic10Inu",
    "mint": "C1q924KYB6MPSJTcECMMEj4F1itMiiZtq4Va9y9Ku1NK",
-   "age_s": 19,
+   "age_s": 47,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3251,7 +3269,7 @@
    "symbol": "CCR",
    "name": "Christmas Competition Runner",
    "mint": "7efHjfuTMDCWJ8TxSXjpfD2nnNkA1TRCtsisHRtrpump",
-   "age_s": 95,
+   "age_s": 123,
    "sol_in": 0.0,
    "buys": 0,
    "sells": 0,
@@ -3269,11 +3287,11 @@
    "symbol": "TYFUR",
    "name": "Tyfur Fund",
    "mint": "Dkqj52nz21s8pGHpynpLdAprjpjHtVL8Bg9BvhfVpump",
-   "age_s": 123,
-   "sol_in": 1.52,
+   "age_s": 151,
+   "sol_in": 1.51,
    "buys": 14,
-   "sells": 17,
-   "rise_pct": 10.1,
+   "sells": 18,
+   "rise_pct": 10.0,
    "mcap_sol": 32.4,
    "dev_pct": 2.8,
    "big_sell": 4.12,
@@ -3287,7 +3305,7 @@
    "symbol": "EVERDAWN",
    "name": "EVERDAWN",
    "mint": "AkoGG9xMhydimTwFaV3GJJ9r7evhgAMcQpxVPCp4pump",
-   "age_s": 130,
+   "age_s": 158,
    "sol_in": 0.01,
    "buys": 1,
    "sells": 1,
@@ -3298,42 +3316,6 @@
    "x": false,
    "tg": false,
    "web": false,
-   "status": "rejected: snipe not bought: only $4.89 to size",
-   "why": "snipe not bought: only $4.89 to size"
-  },
-  {
-   "symbol": "machi",
-   "name": "christmachi",
-   "mint": "y1SsNwNStZ5EqXhzL31z83c5T2twn5nqqp2YaBJpump",
-   "age_s": 167,
-   "sol_in": 0.0,
-   "buys": 0,
-   "sells": 0,
-   "rise_pct": 0.0,
-   "mcap_sol": 28.1,
-   "dev_pct": 0.4,
-   "big_sell": 0.0,
-   "x": false,
-   "tg": false,
-   "web": false,
-   "status": "rejected: mayhem mode",
-   "why": "mayhem mode"
-  },
-  {
-   "symbol": "printr",
-   "name": "printr.trade",
-   "mint": "9qAcswC5u1c9PyDWVQY9fmeHUfsCYmipMtZJskBKpump",
-   "age_s": 178,
-   "sol_in": -1.88,
-   "buys": 0,
-   "sells": 1,
-   "rise_pct": -11.4,
-   "mcap_sol": 28.0,
-   "dev_pct": 6.3,
-   "big_sell": 1.88,
-   "x": "https://x.com/printrtrade",
-   "tg": false,
-   "web": "https://app.printr.trade/",
    "status": "rejected: snipe not bought: only $4.89 to size",
    "why": "snipe not bought: only $4.89 to size"
   }
